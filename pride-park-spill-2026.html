@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -472,10 +472,111 @@ body{
   display:block;font-family:'EB Garamond',serif;font-size:14px;line-height:1.55;
   color:rgba(255,255,255,.72);
 }
+
+.start-mythic-shell{
+  position:relative;
+  margin-top:14px;
+  border:1px solid rgba(100,240,220,0.16);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0,200,255,0.15), transparent 34%),
+    radial-gradient(circle at 84% 18%, rgba(255,120,180,0.12), transparent 30%),
+    radial-gradient(circle at 52% 82%, rgba(255,180,80,0.10), transparent 40%),
+    linear-gradient(180deg, rgba(3,10,20,0.84), rgba(1,4,10,0.9));
+  padding:24px 20px 20px;
+  overflow:hidden;
+}
+.start-mythic-shell::before{
+  content:'';
+  position:absolute;
+  inset:-30%;
+  background:
+    linear-gradient(122deg, transparent 43%, rgba(255,255,255,0.08) 50%, transparent 57%),
+    radial-gradient(circle at 50% 50%, rgba(0,255,210,0.06), transparent 60%);
+  animation:startMythSweep 12s ease-in-out infinite;
+  pointer-events:none;
+}
+.start-mythic-shell > *{position:relative;z-index:1;}
+.start-mythic-kicker{
+  font-family:'Courier Prime',monospace;
+  font-size:8px;
+  letter-spacing:.34em;
+  color:rgba(140,240,220,0.68);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.start-mythic-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(24px,5.4vw,52px);
+  line-height:1.02;
+  letter-spacing:.14em;
+  margin:0 0 14px;
+  color:rgba(245,252,255,0.98);
+  text-shadow:0 0 20px rgba(0,200,255,0.25), 0 0 40px rgba(255,160,90,0.12);
+}
+.start-mythic-title span{
+  background:linear-gradient(90deg, rgba(255,237,0,0.95), rgba(255,120,170,0.95), rgba(0,220,190,0.95));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.start-saga-typed{
+  min-height:72px;
+  margin:0 0 16px;
+  font-family:'EB Garamond',serif;
+  font-size:clamp(17px,2.2vw,22px);
+  line-height:1.62;
+  color:rgba(230,245,255,0.92);
+}
+.start-saga-typed::after{
+  content:'▍';
+  margin-left:4px;
+  color:rgba(255,190,120,0.78);
+  animation:startCaretBlink 1.1s step-start infinite;
+}
+.start-saga-typed.done::after{content:'';}
+
+.start-beasts-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+  margin:10px 0 4px;
+}
+.start-beast-card{
+  position:relative;
+  border:1px solid rgba(100,230,210,0.22);
+  background:rgba(5,14,22,0.72);
+  border-radius:10px;
+  padding:7px 6px 8px;
+  text-align:center;
+  animation:startBeastRise 850ms cubic-bezier(.2,.9,.2,1) both;
+}
+.start-beast-card:nth-child(2){animation-delay:.08s}
+.start-beast-card:nth-child(3){animation-delay:.16s}
+.start-beast-card:nth-child(4){animation-delay:.24s}
+.start-beast-card:nth-child(5){animation-delay:.32s}
+.start-beast-card img{
+  display:block;
+  width:100%;
+  height:72px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 14px rgba(255,255,255,0.22));
+}
+.start-beast-card .nm{
+  font-family:'Courier Prime',monospace;
+  font-size:8px;
+  letter-spacing:.16em;
+  color:rgba(215,245,255,0.84);
+  margin-top:5px;
+}
+@keyframes startMythSweep{0%,100%{transform:translateX(-10%) rotate(0deg)}50%{transform:translateX(10%) rotate(4deg)}}
+@keyframes startCaretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes startBeastRise{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:560px){
   .intro-landing{padding:22px 18px 18px}
   .intro-orbit{grid-template-columns:1fr}
   .intro-eira-mark{width:88px;height:88px;margin:0 auto}
+  .start-beasts-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .start-beast-card img{height:64px;}
 }
 
 /* KITTELSEN SCENE */
@@ -523,6 +624,45 @@ body{
 .mini-pride-block .mp-title{
   font-family:'Cinzel',serif;font-size:clamp(14px,3vw,20px);
   color:rgba(255,150,220,0.9);letter-spacing:0.2em;margin-bottom:16px;
+}
+
+.mini-pride-asset{
+  margin:14px auto 12px;
+  max-width:240px;
+  border:1px solid rgba(255,120,200,0.22);
+  border-radius:12px;
+  background:rgba(0,0,0,0.22);
+  padding:10px;
+  box-shadow:0 0 26px rgba(255,120,200,0.12);
+}
+.mini-pride-asset img{
+  display:block;
+  width:100%;
+  max-height:180px;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 0 16px rgba(255,255,255,0.18));
+}
+
+#game-brand-logo{
+  position:fixed;
+  left:12px;
+  bottom:12px;
+  z-index:125;
+  width:min(22vw,140px);
+  min-width:86px;
+  padding:8px 10px;
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:10px;
+  background:rgba(0,0,0,0.42);
+  backdrop-filter:blur(4px);
+}
+#game-brand-logo img{
+  display:block;
+  width:100%;
+  max-height:70px;
+  height:auto;
+  object-fit:contain;
 }
 
 .mini-pride-pass-video{
@@ -657,6 +797,21 @@ body{
   #audio-indicator{
     top:120px;
     right:10px;
+  }
+  #game-brand-logo{
+    width:min(34vw,120px);
+    left:8px;
+    bottom:8px;
+    padding:6px 8px;
+  }
+  #game-brand-logo img{
+    max-height:56px;
+  }
+  .mini-pride-asset{
+    max-width:200px;
+  }
+  .mini-pride-asset img{
+    max-height:140px;
   }
 }
 
@@ -1325,6 +1480,934 @@ body::after{
   #scroll-inner{padding:34px 22px 30px;}
 }
 
+/* =========================================================
+   IMMERSIVE INFORMATION GAME MAP REDESIGN
+   Keeps all content, changes presentation only
+   ========================================================= */
+
+#scroll.info-game-map-mode {
+  width: min(980px, calc(100vw - 28px));
+  max-width: min(980px, calc(100vw - 28px));
+  border-color: rgba(111, 255, 229, 0.18);
+  background:
+    radial-gradient(circle at 48% -10%, rgba(0, 255, 220, 0.10), transparent 38%),
+    radial-gradient(circle at 12% 84%, rgba(255, 44, 180, 0.055), transparent 34%),
+    linear-gradient(180deg, rgba(1, 8, 12, 0.88), rgba(0, 2, 6, 0.96));
+  box-shadow:
+    0 0 52px rgba(0, 255, 220, 0.08),
+    0 34px 110px rgba(0, 0, 0, 0.72),
+    inset 0 0 80px rgba(0, 255, 220, 0.025);
+}
+
+#scroll.info-game-map-mode #scroll-inner {
+  padding: clamp(18px, 3.2vw, 34px);
+}
+
+.map-game-intro {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 18px;
+  padding: clamp(15px, 2.5vw, 24px);
+  border: 1px solid rgba(111, 255, 229, 0.16);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at top left, rgba(0, 255, 220, 0.095), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(255, 44, 180, 0.06), transparent 34%),
+    linear-gradient(180deg, rgba(4, 14, 17, 0.82), rgba(0, 4, 8, 0.94));
+  box-shadow:
+    0 0 34px rgba(0, 255, 220, 0.065),
+    0 22px 70px rgba(0, 0, 0, 0.42),
+    inset 0 0 30px rgba(255, 255, 255, 0.018);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.map-game-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent, rgba(111, 255, 229, 0.08), transparent),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 4px;
+  opacity: 0.26;
+}
+
+.map-game-intro .intro-kicker {
+  display: block;
+  margin-bottom: 9px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(111, 255, 229, 0.74);
+}
+
+.map-game-intro h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.16rem, 2.6vw, 1.9rem);
+  line-height: 1.08;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: rgba(245, 255, 252, 0.94);
+  text-shadow: 0 0 22px rgba(0, 255, 220, 0.16);
+}
+
+.map-game-intro p {
+  max-width: 720px;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: rgba(225, 245, 240, 0.69);
+}
+
+.map-status-line {
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px 0 10px;
+  padding: 7px 10px;
+  border-left: 1px solid rgba(111, 255, 229, 0.36);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: rgba(204, 255, 244, 0.58);
+  background: linear-gradient(90deg, rgba(0, 255, 220, 0.045), transparent);
+}
+
+#map-canvas-wrap.info-game-map,
+#map-canvas-wrap.map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: min(62dvh, 570px);
+  min-height: 390px;
+  margin: 12px 0 22px;
+  padding: 0;
+  border: 1px solid rgba(111, 255, 229, 0.19);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 5%, rgba(0, 255, 220, 0.10), transparent 35%),
+    radial-gradient(circle at 14% 90%, rgba(255, 44, 180, 0.06), transparent 30%),
+    linear-gradient(180deg, rgba(2, 9, 13, 0.92), rgba(0, 2, 5, 0.98));
+  box-shadow:
+    0 0 44px rgba(0, 255, 220, 0.08),
+    0 35px 110px rgba(0, 0, 0, 0.72),
+    inset 0 0 70px rgba(0, 255, 220, 0.025);
+  overflow: hidden;
+}
+
+#map-canvas-wrap.info-game-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, transparent 46%, rgba(0, 0, 0, 0.34) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.10), transparent 42%, rgba(0, 0, 0, 0.24));
+  mix-blend-mode: multiply;
+}
+
+#map-canvas-wrap.info-game-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 20% 30%, rgba(111, 255, 229, 0.18) 0 1px, transparent 1.8px);
+  background-size: 100% 4px, 58px 58px;
+}
+
+#map-canvas-wrap.info-game-map #map-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  filter: brightness(0.76) contrast(1.16) saturate(0.95) sepia(0.03);
+  box-shadow:
+    0 0 0 1px rgba(111, 255, 229, 0.13),
+    0 0 42px rgba(0, 255, 220, 0.075);
+}
+
+.map-legend,
+.map-leg-item,
+#map-legend,
+#map-canvas-wrap + .legend,
+#map-canvas-wrap + .hotspot-legend,
+#map-canvas-wrap + .map-key,
+#map-canvas-wrap + .key-list,
+#map-canvas-wrap + .creature-legend,
+[data-map-legend] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#map-tooltip {
+  z-index: 7;
+  max-width: 220px;
+  border-color: rgba(111, 255, 229, 0.24);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at top left, rgba(0, 255, 220, 0.08), transparent 42%),
+    rgba(0, 8, 12, 0.84);
+  box-shadow: 0 0 26px rgba(0, 255, 220, 0.12), 0 16px 50px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+
+#scroll.node-passage:not(.info-game-map-mode) {
+  border-color: rgba(111, 255, 229, 0.15);
+  box-shadow:
+    0 0 36px rgba(0, 255, 220, 0.065),
+    0 26px 90px rgba(0, 0, 0, 0.60),
+    inset 0 0 40px rgba(255, 255, 255, 0.014);
+}
+
+#scroll.node-passage:not(.info-game-map-mode) .p-title::before {
+  content: "NODE DISCOVERED";
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(111, 255, 229, 0.58);
+  text-shadow: 0 0 14px rgba(0, 255, 220, 0.20);
+}
+
+#scroll.node-passage #scroll-inner {
+  animation: nodeReveal 420ms ease both;
+}
+
+@keyframes nodeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#scroll.info-game-map-mode .p-body > p[style*="Courier Prime"] {
+  opacity: 0.34;
+  letter-spacing: 0.12em !important;
+}
+
+#scroll.info-game-map-mode .choices {
+  display: grid;
+  gap: 10px;
+  max-width: 920px;
+  margin: 24px auto 0;
+}
+
+#scroll.info-game-map-mode .choice,
+#scroll.info-game-map-mode .story-gate {
+  min-height: 54px;
+  padding: 14px 16px;
+  border-radius: 6px !important;
+  border: 1px solid rgba(111, 255, 229, 0.18) !important;
+  background:
+    linear-gradient(90deg, rgba(0, 255, 220, 0.052), rgba(255, 255, 255, 0.018)) !important;
+  color: rgba(230, 255, 250, 0.78) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.018),
+    inset 0 0 24px rgba(0, 255, 220, 0.024);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+#scroll.info-game-map-mode .choice:hover,
+#scroll.info-game-map-mode .choice:focus-visible {
+  color: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(111, 255, 229, 0.44) !important;
+  background:
+    linear-gradient(90deg, rgba(0, 255, 220, 0.095), rgba(255, 255, 255, 0.028)) !important;
+  box-shadow:
+    0 0 26px rgba(0, 255, 220, 0.11),
+    inset 0 0 28px rgba(0, 255, 220, 0.046);
+  transform: translateX(3px);
+}
+
+@media (max-width: 760px) {
+  #scroll.info-game-map-mode {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+  }
+
+  #scroll.info-game-map-mode #scroll-inner {
+    padding: 14px;
+  }
+
+  .map-game-intro {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .map-game-intro h2 {
+    font-size: clamp(1rem, 6vw, 1.35rem);
+  }
+
+  .map-game-intro p {
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .map-status-line {
+    font-size: 9px;
+    line-height: 1.45;
+    letter-spacing: 0.12em;
+  }
+
+  #map-canvas-wrap.info-game-map,
+  #map-canvas-wrap.map-stage {
+    height: min(58dvh, 430px);
+    min-height: 330px;
+    padding: 0;
+    margin-inline: 0;
+  }
+
+  #scroll.node-passage:not(.info-game-map-mode) {
+    max-height: 86dvh;
+  }
+
+  #scroll.info-game-map-mode .choice {
+    min-height: 50px;
+    padding: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.10em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scroll.node-passage #scroll-inner,
+  #scroll.info-game-map-mode .choice {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* HERO + MAP GAME UI CLEANUP */
+#scroll[data-passage="start"] {
+  width: min(900px, calc(100vw - 28px));
+  max-width: min(900px, calc(100vw - 28px));
+  border-color: rgba(111, 255, 229, 0.09);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 255, 220, 0.09), transparent 36%),
+    radial-gradient(circle at 18% 78%, rgba(255, 44, 180, 0.04), transparent 30%),
+    linear-gradient(180deg, rgba(0, 8, 12, 0.58), rgba(0, 1, 4, 0.82));
+  box-shadow: 0 28px 110px rgba(0, 0, 0, 0.70), 0 0 48px rgba(0, 255, 220, 0.055);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+#scroll[data-passage="start"] #scroll-inner {
+  padding: clamp(18px, 4vw, 38px);
+}
+
+.game-hero {
+  min-height: min(52dvh, 520px);
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: clamp(22px, 5vw, 44px);
+  border: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(111, 255, 229, 0.105), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(255, 44, 180, 0.052), transparent 28%),
+    linear-gradient(180deg, rgba(0, 6, 10, 0.18), rgba(0, 0, 0, 0.28));
+}
+
+.game-hero::before {
+  opacity: 0.18;
+  animation-duration: 16s;
+}
+
+.game-hero .intro-kicker {
+  margin-bottom: 0;
+  font-size: 9px;
+  color: rgba(111, 255, 229, 0.66);
+}
+
+.game-hero .intro-title {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 5.3rem);
+  line-height: 0.94;
+  letter-spacing: clamp(0.035em, 0.8vw, 0.11em);
+  text-shadow: 0 0 28px rgba(0, 255, 220, 0.13), 0 24px 90px rgba(0, 0, 0, 0.78);
+}
+
+.hero-lead {
+  max-width: 520px;
+  margin: 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(0.78rem, 1.7vw, 0.98rem);
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  color: rgba(230, 255, 249, 0.72);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.enter-map-btn {
+  width: auto !important;
+  min-width: min(260px, 100%);
+  margin: 0 !important;
+}
+
+.hero-lore-link {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(111, 255, 229, 0.58);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(111, 255, 229, 0.22);
+}
+
+.game-hero .stripe {
+  max-width: 360px;
+  margin: 4px 0 0;
+  opacity: 0.64;
+}
+
+.hero-lore {
+  margin-top: 10px;
+  border-top: 1px solid rgba(111, 255, 229, 0.10);
+}
+
+.hero-lore summary {
+  cursor: pointer;
+  padding: 12px 0 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(225, 245, 240, 0.48);
+}
+
+.lore-archive {
+  max-height: min(42dvh, 360px);
+  overflow: auto;
+  padding-right: 8px;
+  opacity: 0.84;
+}
+
+.game-hero .intro-orbit {
+  display: block;
+  padding: 12px 0;
+  margin: 12px 0;
+  border-color: rgba(111, 255, 229, 0.08);
+}
+
+.game-hero .intro-eira-mark {
+  display: none !important;
+}
+
+.game-hero .intro-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  margin-top: 12px;
+}
+
+.game-hero .intro-control {
+  padding: 10px;
+  border: 1px solid rgba(111, 255, 229, 0.08);
+  border-radius: 6px;
+  background: rgba(0, 12, 14, 0.24);
+}
+
+.game-hero .intro-control span {
+  font-size: 12px;
+  line-height: 1.42;
+  color: rgba(240, 250, 246, 0.54);
+}
+
+.cdn-passage {
+  position: relative;
+}
+
+.cdn-passage > * {
+  animation: cdnLayerReveal 560ms ease both;
+}
+
+.cdn-passage > *:nth-child(2) { animation-delay: 80ms; }
+.cdn-passage > *:nth-child(3) { animation-delay: 150ms; }
+.cdn-passage > *:nth-child(4) { animation-delay: 220ms; }
+.cdn-passage > *:nth-child(5) { animation-delay: 290ms; }
+
+.cdn-hero-node,
+.cdn-module {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 0;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid rgba(111, 255, 229, 0.13);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(0, 200, 255, 0.10), transparent 35%),
+    radial-gradient(circle at 90% 20%, rgba(160, 60, 220, 0.08), transparent 30%),
+    linear-gradient(180deg, rgba(0, 12, 16, 0.62), rgba(0, 2, 6, 0.82));
+  box-shadow: 0 0 34px rgba(0, 200, 255, 0.055), inset 0 0 40px rgba(255,255,255,0.014);
+}
+
+.cdn-hero-node::after,
+.cdn-module::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.11;
+  background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 100% 5px;
+}
+
+.cdn-node-status,
+.cdn-module-kicker {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: rgba(111, 255, 229, 0.62);
+}
+
+.cdn-hero-node h2 {
+  margin: 10px 0 8px;
+  font-size: clamp(1.55rem, 4.4vw, 3.5rem);
+  line-height: 0.98;
+}
+
+.cdn-hero-node h2 span {
+  color: rgba(111, 255, 229, 0.72);
+}
+
+.cdn-tagline {
+  margin: 0 0 12px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(225, 245, 240, 0.62);
+}
+
+.cdn-hero-node blockquote {
+  margin: 14px 0 0;
+  padding-left: 14px;
+  border-left: 1px solid rgba(111, 255, 229, 0.30);
+  color: rgba(245, 255, 252, 0.82);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.5;
+}
+
+.cdn-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid rgba(111, 255, 229, 0.22) !important;
+  border-radius: 6px;
+  background: rgba(0, 255, 220, 0.055);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cdn-research-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+.cdn-research-groups li {
+  padding: 8px 10px;
+  border: 1px solid rgba(111, 255, 229, 0.12);
+  border-radius: 999px;
+  background: rgba(0, 255, 220, 0.045);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(235, 255, 250, 0.74);
+}
+
+.cdn-podcast-module iframe {
+  border: 1px solid rgba(111, 255, 229, 0.12);
+  box-shadow: 0 0 28px rgba(0, 200, 255, 0.06);
+}
+
+.cdn-podcast-module::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  height: 22px;
+  opacity: 0.20;
+  background: repeating-linear-gradient(90deg, rgba(111,255,229,.65) 0 2px, transparent 2px 11px);
+  transform-origin: center bottom;
+  animation: cdnWave 2.2s ease-in-out infinite;
+}
+
+.cdn-community-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cdn-community-card {
+  border: 1px solid rgba(111, 255, 229, 0.13);
+  border-radius: 10px;
+  padding: 12px;
+  background: rgba(0, 12, 16, 0.54);
+}
+
+.cdn-community-card .ttl {
+  margin-bottom: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: rgba(235, 255, 250, 0.9);
+}
+
+.cdn-community-card p {
+  margin: 0;
+}
+
+.cdn-asset-logo,
+.cdn-asset-minipride {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cdn-logo-card img {
+  max-height: 120px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.cdn-minipride-card img {
+  max-height: 150px;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.18));
+}
+
+.cdn-activation-burst {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.cdn-activation-core {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(111, 255, 229, 0.68);
+  background: rgba(0, 10, 14, 0.78);
+  color: rgba(235,255,250,0.95);
+  font: 700 12px 'Courier Prime', monospace;
+  letter-spacing: 0.18em;
+  box-shadow: 0 0 36px rgba(0,255,220,0.30);
+  animation: cdnCorePop 900ms ease both;
+}
+
+.cdn-activation-burst span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  white-space: nowrap;
+  color: rgba(210,255,248,0.88);
+  font: 700 10px 'Courier Prime', monospace;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 14px rgba(0,255,220,0.55);
+  animation: cdnCodeOut 1200ms ease both;
+  animation-delay: var(--delay);
+}
+
+@keyframes cdnLayerReveal {
+  from { opacity: 0; transform: translateY(12px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes cdnWave {
+  0%,100% { transform: scaleY(0.38); }
+  50% { transform: scaleY(0.95); }
+}
+
+@keyframes cdnCorePop {
+  from { opacity: 0; transform: scale(0.65); }
+  45% { opacity: 1; transform: scale(1.08); }
+  to { opacity: 0; transform: scale(1.22); }
+}
+
+@keyframes cdnCodeOut {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  18% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1); }
+}
+
+/* =========================================================
+   PRODUCTION HOTSPOT CLEANUP
+   Removes ugly rectangular debug boxes around magical nodes
+   ========================================================= */
+
+.hotspot,
+.hotspot-button,
+.map-hotspot,
+.node,
+.tap-zone,
+.discovery-zone,
+.creature-trigger,
+.hotspot-hitbox {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.hotspot:focus,
+.hotspot:active,
+.hotspot-button:focus,
+.hotspot-button:active,
+.map-hotspot:focus,
+.map-hotspot:active,
+.node:focus,
+.node:active,
+.tap-zone:focus,
+.tap-zone:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.debug-hitbox,
+.debug-box,
+.node-debug,
+.click-area-debug,
+.hotspot-debug {
+  display: none !important;
+}
+
+.hotspot,
+.map-hotspot,
+.creature-trigger {
+  position: absolute;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.hotspot-orb,
+.node-orb,
+.discovery-orb,
+.creature-node {
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.creature-image,
+.creature-figure,
+.creature-cutout,
+.hotspot .creature,
+.map-hotspot .creature {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 30;
+  transition:
+    opacity 650ms ease,
+    visibility 650ms ease,
+    transform 650ms cubic-bezier(.2,.9,.2,1),
+    filter 650ms ease;
+}
+
+.hotspot.discovered .creature-image,
+.hotspot.is-discovered .creature-image,
+.hotspot.unlocked .creature-image,
+.hotspot.activated .creature-image,
+.hotspot.awakened .creature-image,
+.map-hotspot.discovered .creature-image,
+.map-hotspot.is-discovered .creature-image,
+.map-hotspot.unlocked .creature-image,
+.map-hotspot.activated .creature-image,
+.map-hotspot.awakened .creature-image {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter:
+    drop-shadow(0 0 14px rgba(255,255,255,.35))
+    drop-shadow(0 0 34px rgba(112,255,214,.22));
+}
+
+@media (max-width: 760px) {
+  .game-hero {
+    min-height: auto;
+    padding: 20px 16px;
+  }
+
+  .game-hero .intro-title {
+    font-size: clamp(2rem, 13vw, 3.25rem);
+    letter-spacing: 0.035em;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .enter-map-btn {
+    width: 100% !important;
+  }
+
+  .game-hero .intro-control-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cdn-activation-burst span {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .cdn-community-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cdn-logo-card img {
+    max-height: 90px;
+  }
+
+  .cdn-minipride-card img {
+    max-height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdn-passage > *,
+  .cdn-podcast-module::before,
+  .cdn-activation-core,
+  .cdn-activation-burst span {
+    animation: none !important;
+  }
+}
+
+/* CREATURE PASSAGE GAME EFFECTS */
+#scroll[data-passage="nokken"] .creature-header,
+#scroll[data-passage="huldra"] .creature-header,
+#scroll[data-passage="fossegren"] .creature-header,
+#scroll[data-passage="draugen"] .creature-header,
+#scroll[data-passage="bergtroll"] .creature-header {
+  position: relative;
+  overflow: hidden;
+}
+
+#scroll[data-passage="nokken"] .creature-header::after,
+#scroll[data-passage="huldra"] .creature-header::after,
+#scroll[data-passage="fossegren"] .creature-header::after,
+#scroll[data-passage="draugen"] .creature-header::after,
+#scroll[data-passage="bergtroll"] .creature-header::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    linear-gradient(110deg, transparent 0 32%, rgba(255,255,255,0.08) 45%, transparent 58%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.028) 0 1px, transparent 1px 7px);
+  mix-blend-mode: screen;
+  transform: translateX(-42%);
+  animation: creatureNodeScan 5.8s ease-in-out infinite;
+}
+
+#scroll[data-passage="nokken"] .creature-image-stage,
+#scroll[data-passage="huldra"] .creature-image-stage,
+#scroll[data-passage="fossegren"] .creature-image-stage,
+#scroll[data-passage="draugen"] .creature-image-stage,
+#scroll[data-passage="bergtroll"] .creature-image-stage {
+  box-shadow:
+    0 0 34px color-mix(in srgb, var(--stage-color, rgba(120,255,215,1)) 18%, transparent),
+    0 26px 80px rgba(0,0,0,0.42),
+    inset 0 0 42px rgba(255,255,255,0.018);
+}
+
+#scroll[data-passage="nokken"] .creature-image-frame::before,
+#scroll[data-passage="huldra"] .creature-image-frame::before,
+#scroll[data-passage="fossegren"] .creature-image-frame::before,
+#scroll[data-passage="draugen"] .creature-image-frame::before,
+#scroll[data-passage="bergtroll"] .creature-image-frame::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 1px solid color-mix(in srgb, var(--stage-color, rgba(120,255,215,1)) 28%, transparent);
+  border-radius: 50%;
+  opacity: 0.38;
+  pointer-events: none;
+  filter: blur(0.2px);
+  animation: creatureNodePulse 4.8s ease-in-out infinite;
+}
+
+@keyframes creatureNodeScan {
+  0%, 22% { transform: translateX(-56%); opacity: 0; }
+  38% { opacity: 0.46; }
+  62%, 100% { transform: translateX(56%); opacity: 0; }
+}
+
+@keyframes creatureNodePulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.2; }
+  50% { transform: scale(1.04); opacity: 0.48; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scroll[data-passage="nokken"] .creature-header::after,
+  #scroll[data-passage="huldra"] .creature-header::after,
+  #scroll[data-passage="fossegren"] .creature-header::after,
+  #scroll[data-passage="draugen"] .creature-header::after,
+  #scroll[data-passage="bergtroll"] .creature-header::after,
+  #scroll[data-passage="nokken"] .creature-image-frame::before,
+  #scroll[data-passage="huldra"] .creature-image-frame::before,
+  #scroll[data-passage="fossegren"] .creature-image-frame::before,
+  #scroll[data-passage="draugen"] .creature-image-frame::before,
+  #scroll[data-passage="bergtroll"] .creature-image-frame::before {
+    animation: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1345,6 +2428,9 @@ body::after{
 <audio id="playlist-audio" preload="metadata" playsinline></audio>
 <div id="language-control">
   <button id="language-toggle" type="button" aria-label="Toggle language">NOR/ENG</button>
+</div>
+<div id="game-brand-logo" aria-label="Bergen Pride brand logo">
+  <img src="assets/logo.png" alt="Bergen Pride Regnbuedagene logo" loading="lazy">
 </div>
 <div id="age-gate" hidden aria-hidden="true">
   <div class="age-gate-card" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
@@ -1463,7 +2549,7 @@ const TRANSLATIONS = {
   'start-parade': { no: 'PARADEN / 6. juni fra festningskaien til nygårdsparken', en: 'PARADEN / 6 June from Festningskaien to Nygårdsparken' },
   'map-title-text': { no: 'Kartet over Nygårdsparken', en: 'Map of Nygårdsparken' },
   'intro-kicker': { no: 'REGNBUENATT / PRIDE PARK SPILL', en: 'REGNBUENATT / PRIDE PARK GAME' },
-  'intro-title': { no: 'Eiras <span>nattkart</span>', en: "Eira's <span>night map</span>" },
+  'intro-title': { no: 'Den <span>Mytiske Skogen</span>', en: 'The <span>Mythical Forest</span>' },
   'intro-scene': { no: 'Jeg fant kartet en kveld parken ikke ville sove. Det l&aring; ikke p&aring; papir. Det l&aring; som lys under r&oslash;ttene ved Langedammen, som varme i steinen ved H&oslash;yden og som en tone som kom fra scenen f&oslash;r musikken begynte. Da noen gikk inn i m&oslash;rket og f&oslash;lte seg utenfor, flyttet lyset seg n&aelig;rmere. Da forsto jeg det: Nyg&aring;rdsparken husker ikke bare stier. Den husker hvem som trengte &aring; bli funnet.', en: 'I found the map on a night when the park would not sleep. It was not on paper. It lived as light beneath the roots by Langedammen, as warmth in the stone at H&oslash;yden, and as a tone from the stage before the music began. When someone entered the dark feeling outside the world, the light moved closer. Then I understood: Nyg&aring;rdsparken does not only remember paths. It remembers who needed to be found.' },
   'intro-mission': { no: 'N&aring; l&aring;ner jeg kartet til deg. M&aring;let er enkelt: g&aring; inn i parken, f&oslash;lg de gl&oslash;dende stedene og vekk de fem vesenene som vokter natten. N&oslash;kken, Huldra, Fossegrimen, Draugen og Bergtrollet b&aelig;rer hver sin del av fortellingen. Finn dem, lytt til dem, og la kartet &aring;pne seg sone for sone.', en: 'Now I lend the map to you. The goal is simple: enter the park, follow the glowing places, and awaken the five beings that guard the night. N&oslash;kken, Huldra, Fossegrimen, Draugen and Bergtrollet each carry part of the story. Find them, listen to them, and let the map open zone by zone.' },
   'intro-eira-label': { no: 'EIRA STYRER NARRATIVET', en: 'EIRA GUIDES THE NARRATIVE' },
@@ -1546,6 +2632,11 @@ function refreshPageText() {
   if (si && state.current) {
     const content = PASSAGES[state.current];
     if (typeof content === 'function') {
+      const scroll = document.getElementById('scroll');
+      if (scroll) {
+        scroll.classList.toggle('info-game-map-mode', state.current === 'map');
+        scroll.classList.toggle('node-passage', state.current !== 'start');
+      }
       si.innerHTML = content();
       if (state.current === 'map') setTimeout(() => initMap(), 50);
       const creatures = ['nokken','huldra','fossegren','draugen','bergtroll'];
@@ -1580,6 +2671,42 @@ const state = {
   creatureTab: {},
   mapNight: true, // start in night mode
 };
+
+const DISCOVERED_CREATURES_KEY = 'discoveredCreatures';
+
+function syncHotspotDiscoveredClass(id, discovered) {
+  const node = document.querySelector(`[data-id="${id}"], [data-creature="${id}"], #${id}`);
+  if (!node) return;
+  node.classList.toggle('discovered', !!discovered);
+  node.classList.toggle('is-discovered', !!discovered);
+  node.classList.toggle('unlocked', !!discovered);
+  node.classList.toggle('activated', !!discovered);
+  node.classList.toggle('awakened', !!discovered);
+}
+
+function persistDiscoveredCreatures() {
+  try {
+    const discovered = Object.entries(state.found)
+      .filter(([, v]) => !!v)
+      .map(([k]) => k);
+    localStorage.setItem(DISCOVERED_CREATURES_KEY, JSON.stringify(discovered));
+  } catch (e) {}
+}
+
+function restoreDiscoveredCreatures() {
+  try {
+    const raw = localStorage.getItem(DISCOVERED_CREATURES_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved)) return;
+    saved.forEach(id => {
+      if (Object.prototype.hasOwnProperty.call(state.found, id)) {
+        state.found[id] = true;
+        syncHotspotDiscoveredClass(id, true);
+      }
+    });
+  } catch (e) {}
+}
 
 const MARINEHAGEN_AGE_KEY = 'marinehagenAgeVerified';
 let pendingAgeGate = null;
@@ -1669,7 +2796,11 @@ document.getElementById('age-gate-no').addEventListener('click', () => {
 });
 
 function markFound(c) {
+  if (!Object.prototype.hasOwnProperty.call(state.found, c)) return;
+  if (state.found[c]) return;
   state.found[c] = true;
+  syncHotspotDiscoveredClass(c, true);
+  persistDiscoveredCreatures();
   const dot = document.getElementById('pd-' + c);
   if (dot) dot.classList.add('found');
   haptic([40, 30, 40]);
@@ -1710,6 +2841,12 @@ function go(passage, opts = {}) {
   state.current = passage;
   updateProgress();
   const si = document.getElementById('scroll-inner');
+  const scroll = document.getElementById('scroll');
+  if (scroll) {
+    scroll.classList.toggle('info-game-map-mode', passage === 'map');
+    scroll.classList.toggle('node-passage', passage !== 'start');
+    scroll.dataset.passage = passage;
+  }
   si.style.opacity = 0;
   setTimeout(() => {
     si.innerHTML = '';
@@ -1888,7 +3025,7 @@ const MAP_ZONES = [
 
   // CREATURES - placed at their narrative locations in the park
   { id:'bergtroll', label:'BERGTROLLET', glyph:'', col:'rgba(160,60,220,', fx:0.27, fy:0.05, fw:0.12, fh:0.14, descKey:'hotspot-bergtroll' },
-  { id:'huldra',    label:'HULDRA',      glyph:'', col:'rgba(255,80,160,',  fx:0.05, fy:0.22, fw:0.16, fh:0.26, descKey:'hotspot-huldra',    hitClipBottom:0.38 },
+  { id:'huldra',    label:'HULDRA',      glyph:'', col:'rgba(255,80,160,',  fx:0.08, fy:0.12, fw:0.16, fh:0.26, descKey:'hotspot-huldra',    hitClipBottom:0.38 },
   { id:'fossegren', label:'FOSSEGRIMEN', glyph:'', col:'rgba(255,180,80,',  fx:0.30, fy:0.22, fw:0.14, fh:0.14, descKey:'hotspot-fossegren', hitClipBottom:0.29 },
   { id:'nokken',    label:'NØKKEN',      glyph:'', col:'rgba(0,200,110,',   fx:0.22, fy:0.52, fw:0.18, fh:0.18, descKey:'hotspot-nokken' },
   { id:'draugen',   label:'DRAUGEN',     glyph:'', col:'rgba(0,200,180,',   fx:0.28, fy:0.70, fw:0.16, fh:0.14, descKey:'hotspot-draugen' },
@@ -2113,6 +3250,126 @@ function initMap() {
       ctx.translate(cx2, cy2);
       ctx.scale(hovScale, hovScale);
       ctx.translate(-cx2, -cy2);
+
+      {
+      const nodeUndiscovered = isCreature && !found;
+      const nodeR = Math.max(8, Math.min(Math.min(w, h) * 0.30, isHov ? 20 : 16));
+      const haloR = Math.max(w, h) * (isHov ? 0.62 : isCreature ? 0.46 : 0.34) + pulse * 5;
+      const label = nodeUndiscovered
+        ? (LANG.current === 'en' ? 'HIDDEN NODE' : 'SKJULT NODE')
+        : z.label;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const haloG = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, haloR);
+      haloG.addColorStop(0, z.col + (isHov ? '0.30)' : isCreature ? '0.18)' : '0.12)'));
+      haloG.addColorStop(0.42, z.col + (isHov ? '0.12)' : '0.055)'));
+      haloG.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = haloG;
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, haloR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Keep rectangular hit-area for interaction, but do not render debug-style node boxes.
+
+      const ringPhase = (mapAnimT * 0.55 + z.fx * 4.5) % 1;
+      const ringR = nodeR * (1.55 + ringPhase * 1.35);
+      const ringA = Math.max(0, (1 - ringPhase) * (isHov ? 0.62 : 0.28));
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = z.col + ringA + ')';
+      ctx.lineWidth = isHov ? 1.7 : 0.85;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.shadowBlur = isHov ? 24 : 14;
+      ctx.shadowColor = z.col + (isHov ? '0.90)' : '0.62)');
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, nodeR, 0, Math.PI * 2);
+      const nodeG = ctx.createRadialGradient(cx2 - nodeR * 0.28, cy2 - nodeR * 0.34, 1, cx2, cy2, nodeR * 1.35);
+      nodeG.addColorStop(0, 'rgba(245,255,252,0.24)');
+      nodeG.addColorStop(0.42, z.col + (found || isHov ? '0.34)' : '0.20)'));
+      nodeG.addColorStop(1, 'rgba(0,8,12,0.92)');
+      ctx.fillStyle = nodeG;
+      ctx.fill();
+      ctx.strokeStyle = z.col + (isHov ? '0.98)' : found ? '0.78)' : '0.52)');
+      ctx.lineWidth = isHov ? 1.8 : 1.05;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = z.col + (isHov ? '0.80)' : '0.42)');
+      ctx.lineWidth = isHov ? 1.2 : 0.8;
+      ctx.shadowBlur = isHov ? 10 : 4;
+      ctx.shadowColor = z.col + '0.70)';
+      const tick = nodeR * 1.85;
+      const gap = nodeR * 1.18;
+      ctx.beginPath();
+      ctx.moveTo(cx2 - tick, cy2); ctx.lineTo(cx2 - gap, cy2);
+      ctx.moveTo(cx2 + gap, cy2); ctx.lineTo(cx2 + tick, cy2);
+      ctx.moveTo(cx2, cy2 - tick); ctx.lineTo(cx2, cy2 - gap);
+      ctx.moveTo(cx2, cy2 + gap); ctx.lineTo(cx2, cy2 + tick);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, Math.max(2.4, nodeR * 0.22), 0, Math.PI * 2);
+      ctx.fillStyle = found
+        ? 'rgba(190,255,228,0.92)'
+        : nodeUndiscovered
+          ? 'rgba(190,205,255,0.58)'
+          : z.col + (isHov ? '0.96)' : '0.74)');
+      ctx.fill();
+
+      const lblSz = Math.max(7, Math.min(w * 0.085, 10));
+      ctx.font = `bold ${lblSz}px 'Courier Prime',monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lblW = Math.min(Math.max(ctx.measureText(label).width + 12, nodeR * 3.2), Math.max(w * 0.92, 72));
+      const lblH = lblSz + 8;
+      const lblY = cy2 + nodeR + lblH * 0.74;
+      rRect(ctx, cx2 - lblW / 2, lblY - lblH / 2, lblW, lblH, 4);
+      ctx.fillStyle = N ? 'rgba(0,8,12,0.64)' : 'rgba(2,8,10,0.58)';
+      ctx.fill();
+      rRect(ctx, cx2 - lblW / 2, lblY - lblH / 2, lblW, lblH, 4);
+      ctx.strokeStyle = z.col + (isHov ? '0.56)' : '0.26)');
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.fillStyle = nodeUndiscovered
+        ? 'rgba(205,215,255,0.62)'
+        : isHov ? 'rgba(255,255,255,0.95)' : 'rgba(226,255,249,0.80)';
+      ctx.shadowBlur = isHov ? 8 : 3;
+      ctx.shadowColor = z.col + '0.72)';
+      ctx.fillText(label, cx2, lblY);
+      ctx.shadowBlur = 0;
+
+      if (mapDiscoveryFlash && mapDiscoveryFlash.id === z.id) {
+        const ft = mapDiscoveryFlash.t;
+        const flashA = Math.max(0, 1 - ft * ft);
+        for (let ri = 0; ri < 3; ri++) {
+          const rp = ft + ri * 0.22;
+          const rA = Math.max(0, (1 - rp) * 0.72);
+          ctx.beginPath();
+          ctx.arc(cx2, cy2, nodeR * (1.8 + rp * 5.2), 0, Math.PI * 2);
+          ctx.strokeStyle = z.col + rA + ')';
+          ctx.lineWidth = Math.max(0, 2.8 * (1 - rp));
+          ctx.stroke();
+        }
+        const burstG = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, haloR * 0.86);
+        burstG.addColorStop(0, z.col + (flashA * 0.42) + ')');
+        burstG.addColorStop(1, z.col + '0)');
+        ctx.fillStyle = burstG;
+        ctx.beginPath();
+        ctx.arc(cx2, cy2, haloR * 0.86, 0, Math.PI * 2);
+        ctx.fill();
+        mapDiscoveryFlash.t = Math.min(1.0, mapDiscoveryFlash.t + 0.018);
+        if (mapDiscoveryFlash.t >= 1.0) mapDiscoveryFlash = null;
+      }
+
+      ctx.restore();
+      return;
+      }
 
       // ── 1. Far outer glow halo (creatures only or hovered)
       if(isCreature || isHov) {
@@ -2553,6 +3810,13 @@ function initMap() {
       pridehouse:'pridehouse', parade:'parade',
     };
     const dest = ROUTE[z.id] || z.id;
+    if (dest === 'cdn') {
+      mapDiscoveryFlash = { id: z.id, t: 0 };
+      spawnCdnCodeActivation(wrap, e.clientX, e.clientY);
+      draw();
+      setTimeout(() => { if(PASSAGES[dest]) go(dest); }, 520);
+      return;
+    }
     if(PASSAGES[dest]) go(dest);
   });
 
@@ -2577,8 +3841,15 @@ function initMap() {
     haptic(['bergtroll','huldra','fossegren','nokken','draugen'].includes(z.id)
       ? (state.found[z.id] ? [42,18,52,18,42] : [12,10,12,10,12])
       : (z.id === 'marinehagen' ? [25,15,25] : [25,15,25]));
-    const ROUTE = {scene:'fossegren',scene2:'fossegren',bar:'regnbuenatt',marinehagen:'regnbuenatt',merch:'map',ladestasjon:'map',pridehouse:'pridehouse',parade:'parade'};
+    const ROUTE = {cdn:'cdn',scene:'fossegren',scene2:'fossegren',bar:'regnbuenatt',marinehagen:'regnbuenatt',merch:'map',ladestasjon:'map',pridehouse:'pridehouse',parade:'parade'};
     const dest = ROUTE[z.id] || z.id;
+    if (dest === 'cdn') {
+      mapDiscoveryFlash = { id: z.id, t: 0 };
+      spawnCdnCodeActivation(wrap, t.clientX, t.clientY);
+      draw();
+      setTimeout(() => { if(PASSAGES[dest]) go(dest); }, 520);
+      return;
+    }
     if(PASSAGES[dest]) go(dest);
   });
 
@@ -2883,9 +4154,14 @@ function eiraSVG(size=52) {
 const PASSAGES = {
 
 'cdn': () => LANG.current === 'en' ? `
-<div class="p-body">
+<div class="p-body cdn-passage">
 
-<h2>Center for Digital Narrative</h2>
+<section class="cdn-hero-node">
+<div class="cdn-node-status">RESEARCH NODE DISCOVERED</div>
+<h2>Center for Digital Narrative <span>CDN</span></h2>
+<p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Research constellation &bull; Games &bull; AI &bull; Network narratives</p>
+<blockquote>"Digital narratives are where computation, culture and imagination begin to tell stories together."</blockquote>
+</section>
 
 <p>
 The <strong>Center for Digital Narrative (CDN)</strong> at the University of Bergen is a Norwegian Centre of Research Excellence funded by the Norwegian Research Council from 2023–2033.
@@ -2897,14 +4173,16 @@ CDN researches how computation changes storytelling across games, artificial int
 
 <p>
 Learn more about the research centre here:<br>
-<a href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
+<a class="cdn-cta" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
 Visit the Center for Digital Narrative website
 </a>
 </p>
 
+<section class="cdn-module cdn-research-module">
+<div class="cdn-module-kicker">Narrative systems online</div>
 <h3>Research Groups</h3>
 
-<ul>
+<ul class="cdn-research-groups">
 <li>Electronic Literature</li>
 <li>Computer Games and Interactive Digital Narrative</li>
 <li>Computational Narrative Systems</li>
@@ -2912,7 +4190,10 @@ Visit the Center for Digital Narrative website
 <li>Extending Digital Narrative</li>
 <li>Artistic Integrated Research</li>
 </ul>
+</section>
 
+<section class="cdn-module cdn-podcast-module">
+<div class="cdn-module-kicker">Archive signal / Off Center</div>
 <h3>Listen - Off Center Podcast</h3>
 
 <p>
@@ -2940,13 +4221,39 @@ games, AI narratives and contemporary digital culture.
 The podcast brings academic research closer to the public and is available on Spotify,
 Apple Podcasts and other platforms.
 </p>
+</section>
 
+<section class="cdn-module cdn-community-module">
+<div class="cdn-module-kicker">City connections active</div>
 <h3>Community</h3>
 
-<p><strong>CDN Pride event - 2 June at Pride House (Det Akademiske Kvarter)</strong></p>
+<div class="cdn-community-grid">
+<div class="cdn-community-card cdn-logo-card">
+<div class="ttl">Bergen Pride / Regnbuedagene</div>
+<img class="cdn-asset-logo" src="assets/logo.png" alt="Bergen Pride Regnbuedagene logo" loading="lazy">
+<p>Official festival identity for Bergen Pride and Regnbuedagene, presented clearly and respectfully in the research node archive.</p>
+</div>
 
-<p><strong>Queer Game Night - first Friday every month at 15:00</strong><br>
-Langes gate 1–3, Bergen.</p>
+<div class="cdn-community-card">
+<div class="ttl">Pride House Connection</div>
+<p><strong>CDN Pride event - 2 June at Pride House (Det Akademiske Kvarter)</strong><br>
+14:00-21:00 in Storelogen.</p>
+</div>
+
+<div class="cdn-community-card">
+<div class="ttl">Queer Game Night</div>
+<p><strong>First Friday every month at 15:00</strong><br>
+Langes gate 1-3, Bergen.</p>
+</div>
+
+<div class="cdn-community-card cdn-minipride-card">
+<div class="ttl">Mini Pride Side Node</div>
+<img class="cdn-asset-minipride" src="assets/minipride.png" alt="Mini Pride enhjørning" loading="lazy">
+<p>Playful, safe and family-friendly mini-node connected to the same city constellation.</p>
+</div>
+</div>
+
+</section>
 
 <div class="choices">
 <button class="choice gold-choice" data-go="map">← ${t('back-to-map')}</button>
@@ -2954,9 +4261,14 @@ Langes gate 1–3, Bergen.</p>
 
 </div>
 ` : `
-<div class="p-body">
+<div class="p-body cdn-passage">
 
-<h2>Center for Digital Narrative</h2>
+<section class="cdn-hero-node">
+<div class="cdn-node-status">FORSKNINGSNODE OPPDAGET</div>
+<h2>Center for Digital Narrative <span>CDN</span></h2>
+<p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Forskningskonstellasjon &bull; Spill &bull; KI &bull; Nettverksnarrativer</p>
+<blockquote>"Digitale narrativer er stedet der beregning, kultur og forestillingsevne begynner å fortelle historier sammen."</blockquote>
+</section>
 
 <p>
 <strong>Center for Digital Narrative (CDN)</strong> ved Universitetet i Bergen er et norsk senter for fremragende forskning finansiert av Norges Forskningsråd fra 2023–2033.
@@ -2968,14 +4280,16 @@ CDN forsker på hvordan beregning endrer historiefortelling innen spill, kunstig
 
 <p>
 Lær mer om forskningssenteret her:<br>
-<a href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
+<a class="cdn-cta" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
 Besøk CDN-nettstedet
 </a>
 </p>
 
+<section class="cdn-module cdn-research-module">
+<div class="cdn-module-kicker">Narrative systemer er på nett</div>
 <h3>Forskningsgrupper</h3>
 
-<ul>
+<ul class="cdn-research-groups">
 <li>Elektronisk litteratur</li>
 <li>Dataspill og interaktiv digital narrativ</li>
 <li>Beregningsbaserte narrative systemer</li>
@@ -2983,8 +4297,11 @@ Besøk CDN-nettstedet
 <li>Utvidelse av digital narrativ</li>
 <li>Kunstnerisk integrert forskning</li>
 </ul>
+</section>
 
-<h3>Lytt - Off Center Podcast</h3>
+<section class="cdn-module cdn-podcast-module">
+<div class="cdn-module-kicker">Arkivsignal / Off Center</div>
+<h3>Lytt - Off Center-podkasten</h3>
 
 <p>
 Du kan lytte til <em>Off Center</em>-podkasten direkte her.
@@ -3012,12 +4329,39 @@ Podkasten bringer akademisk forskning nærmere publikum og er tilgjengelig på S
 Apple Podcasts og andre plattformer.
 </p>
 
+</section>
+
+<section class="cdn-module cdn-community-module">
+<div class="cdn-module-kicker">Byforbindelser aktive</div>
 <h3>Fellesskap</h3>
 
-<p><strong>CDN Pride-arrangement - 2. juni på Pride House (Det Akademiske Kvarter)</strong></p>
+<div class="cdn-community-grid">
+<div class="cdn-community-card cdn-logo-card">
+<div class="ttl">Bergen Pride / Regnbuedagene</div>
+<img class="cdn-asset-logo" src="assets/logo.png" alt="Bergen Pride Regnbuedagene logo" loading="lazy">
+<p>Den offisielle festivalidentiteten for Bergen Pride og Regnbuedagene, presentert tydelig og respektfullt i forskningsnoden.</p>
+</div>
 
-<p><strong>Queer Game Night - første fredag hver måned kl. 15:00</strong><br>
-Langes gate 1–3, Bergen.</p>
+<div class="cdn-community-card">
+<div class="ttl">Pride House-kobling</div>
+<p><strong>CDN Pride-arrangement - 2. juni på Pride House (Det Akademiske Kvarter)</strong><br>
+14:00-21:00 i Storelogen.</p>
+</div>
+
+<div class="cdn-community-card">
+<div class="ttl">Skeiv spillkveld</div>
+<p><strong>Første fredag hver måned kl. 15:00</strong><br>
+Langes gate 1-3, Bergen.</p>
+</div>
+
+<div class="cdn-community-card cdn-minipride-card">
+<div class="ttl">Mini Pride side-node</div>
+<img class="cdn-asset-minipride" src="assets/minipride.png" alt="Mini Pride enhjørning" loading="lazy">
+<p>Leken, trygg og familievennlig mini-node koblet til den samme bykonstellasjonen.</p>
+</div>
+</div>
+
+</section>
 
 <div class="choices">
 <button class="choice gold-choice" data-go="map">← ${t('back-to-map')}</button>
@@ -3033,6 +4377,18 @@ Langes gate 1–3, Bergen.</p>
     ${eiraSVG(80)}
   </div>
   <div class="p-body" style="margin-top:20px;">
+    <section class="start-mythic-shell">
+      <div class="start-mythic-kicker">MYTISK PROLOG / BERGEN PRIDE</div>
+      <h2 class="start-mythic-title">SKOGEN <span>VÅKNER</span></h2>
+      <p class="start-saga-typed" data-saga-no="Natten over Nygårdsparken bar navnene deres i stillheten. Når du går inn i kartet, svarer de gamle vesenene med lys, lyd og spor i tåken." data-saga-en="The night above Nygardsparken carried their names in silence. When you enter the map, the old beings answer with light, sound, and traces in the fog."></p>
+      <div class="start-beasts-grid" aria-label="Mytiske vesener i Bergen">
+        <div class="start-beast-card"><img src="assets/nokken (2).png" alt="Nokken" loading="lazy"><div class="nm">NØKKEN</div></div>
+        <div class="start-beast-card"><img src="assets/huldra.png" alt="Huldra" loading="lazy"><div class="nm">HULDRA</div></div>
+        <div class="start-beast-card"><img src="assets/fossegrimen.png" alt="Fossegrimen" loading="lazy"><div class="nm">FOSSEGRIMEN</div></div>
+        <div class="start-beast-card"><img src="assets/draugen.png" alt="Draugen" loading="lazy"><div class="nm">DRAUGEN</div></div>
+        <div class="start-beast-card"><img src="assets/bergtrollet.png" alt="Bergtrollet" loading="lazy"><div class="nm">BERGTROLLET</div></div>
+      </div>
+    </section>
     <p class="em">${t('start-scene')}</p>
     <p>${t('start-sound')}</p>
     <div class="stripe">
@@ -3070,6 +4426,14 @@ Langes gate 1–3, Bergen.</p>
   <span class="p-tag">PRIDE PARK 2026 &nbsp;/&nbsp; NYGÅRDSPARKEN, BERGEN</span>
   <h1 class="p-title">${t('map-title')} <span class="creature-col">${t('map-subtitle')}</span></h1>
   <div class="p-body">
+    <div class="map-game-intro">
+      <span class="intro-kicker">INFORMASJONSSPILL</span>
+      <h2>Utforsk Regnbuedagene som et levende kart</h2>
+      <p>
+        Trykk p&aring; nodene for &aring; &aring;pne steder, program, skeiv historie og digitale fortellinger.
+        Kartet er ikke bare en oversikt. Det er inngangen.
+      </p>
+    </div>
     <div id="eira-wrap">
       <div id="eira-svg">${eiraSVG(52)}</div>
       <div>
@@ -3077,7 +4441,8 @@ Langes gate 1–3, Bergen.</p>
         <p class="eira-text">${t('eira-welcome')}</p>
       </div>
     </div>
-    <div id="map-canvas-wrap">
+    <div class="map-status-line">Informasjon l&aring;ses opp gjennom kartet.</div>
+    <div id="map-canvas-wrap" class="info-game-map map-stage">
       <canvas id="map-canvas"></canvas>
       <div id="map-tooltip">
         <div class="tt-n"></div>
@@ -3297,9 +4662,6 @@ Langes gate 1–3, Bergen.</p>
     </div>
     <p>Pride House is Bergen's political arena during Pride week. Arranged at The Academic Quarter (Kvarteret) from May 30 to June 2, 2026, before Pride Park opens in Nygårdsparken on June 4.</p>
     <p class="lore">"Politics without culture is empty. Culture without politics is blind. Pride House is where the two meet."</p>
-    <div class="mini-pride-pass-video">
-      <video src="assets/minipride2.mp4" autoplay muted loop playsinline preload="metadata"></video>
-    </div>
     <div class="info-grid">
       <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">The Academic Quarter<br>Olav Kyrres gate 49<br>5015 Bergen</div></div>
       <div class="info-card"><div class="info-label">DATES</div><div class="info-val">Friday May 30<br>to Monday June 2, 2026</div></div>
@@ -3352,9 +4714,6 @@ Langes gate 1–3, Bergen.</p>
     </div>
     <p>Pride House er Bergens politiske arena under Pride-uken. Arrangert på Det Akademiske Kvarter (Kvarteret) 30. mai til 2. juni 2026, før Pride Park åpner i Nygårdsparken 4. juni.</p>
     <p class="lore">«Politikk uten kultur er tom. Kultur uten politikk er blind. Pride House er der de to møtes.»</p>
-    <div class="mini-pride-pass-video">
-      <video src="assets/minipride2.mp4" autoplay muted loop playsinline preload="metadata"></video>
-    </div>
     <div class="info-grid">
       <div class="info-card"><div class="info-label">STED</div><div class="info-val">Det Akademiske Kvarter<br>Olav Kyrres gate 49<br>5015 Bergen</div></div>
       <div class="info-card"><div class="info-label">DATOER</div><div class="info-val">Fredag 30. mai<br>til mandag 2. juni 2026</div></div>
@@ -3411,6 +4770,12 @@ Langes gate 1–3, Bergen.</p>
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
       <p>Mini Pride is Bergen's family-friendly area during Pride week. Here children and families can experience Bergen's queer culture in a safe and inclusive environment.</p>
       <p>Own tent, play area, and activities such as face painting, balloon animals, storytelling and workshops. All activities are smoke- and drug-free.</p>
+      <div class="mini-pride-asset">
+        <img src="assets/minipride.png" alt="Mini Pride enhjørning" loading="lazy">
+      </div>
+    </div>
+    <div class="mini-pride-pass-video">
+      <video src="assets/minipride2.mp4" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Mini Pride video">Your browser does not support the video tag.</video>
     </div>
     <div class="info-grid">
       <div class="info-card"><div class="info-label">OPENING HOURS</div><div class="info-val">Thursday-Friday: 14:00-18:00<br>Saturday: 14:00-17:00<br>Sunday: 13:00-17:00</div></div>
@@ -3427,7 +4792,6 @@ Langes gate 1–3, Bergen.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
-    <button class="choice" data-go="regnbuenatt"><span class="arr">→</span></button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 ` : `
@@ -3445,6 +4809,12 @@ Langes gate 1–3, Bergen.</p>
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
       <p>Mini Pride er Bergens familievennlige område under Pride-uken. Her kan barn og familier oppleve Bergens queerkultur i et trygt og inkluderende miljø.</p>
       <p>Eget telt, lekeområde og aktiviteter som ansiktsmaling, ballongdyr, historiefortelling og workshops. Alle aktiviteter er røyk- og rusfrie.</p>
+      <div class="mini-pride-asset">
+        <img src="assets/minipride.png" alt="Mini Pride enhjørning" loading="lazy">
+      </div>
+    </div>
+    <div class="mini-pride-pass-video">
+      <video src="assets/minipride2.mp4" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Mini Pride video">Your browser does not support the video tag.</video>
     </div>
     <div class="info-grid">
       <div class="info-card"><div class="info-label">ÅPNINGSTIDER</div><div class="info-val">Torsdag-fredag: 14:00-18:00<br>Lørdag: 14:00-17:00<br>Søndag: 13:00-17:00</div></div>
@@ -3461,7 +4831,6 @@ Langes gate 1–3, Bergen.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
-    <button class="choice" data-go="regnbuenatt"><span class="arr">→</span></button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 `,
@@ -3500,7 +4869,7 @@ Langes gate 1–3, Bergen.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
-    <button class="choice" data-go="regnbuenatt"><span class="arr">→</span></button>
+    <button class="choice" data-go="regnbuenatt"><span class="arr">→</span>${t('event-regnbuenatt-party')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 ` : `
@@ -3536,7 +4905,7 @@ Langes gate 1–3, Bergen.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
-    <button class="choice" data-go="regnbuenatt"><span class="arr">→</span></button>
+    <button class="choice" data-go="regnbuenatt"><span class="arr">→</span>${t('event-regnbuenatt-party')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 `,
@@ -3634,7 +5003,7 @@ Langes gate 1–3, Bergen.</p>
     </div>
   </div>
   <div class="choices">
-    <button class="choice gold-choice" data-go="regnbuenatt"><span class="arr">→</span></button>
+    <button class="choice gold-choice" data-go="regnbuenatt"><span class="arr">→</span>${t('event-regnbuenatt-party')}</button>
     <button class="choice" data-go="map"><span class="arr">→</span></button>
     <button class="choice back" data-go="start"><span class="arr">←</span></button>
   </div>
@@ -3663,7 +5032,7 @@ Langes gate 1–3, Bergen.</p>
     </div>
   </div>
   <div class="choices">
-    <button class="choice gold-choice" data-go="regnbuenatt"><span class="arr">→</span></button>
+    <button class="choice gold-choice" data-go="regnbuenatt"><span class="arr">→</span>${t('event-regnbuenatt-party')}</button>
     <button class="choice" data-go="map"><span class="arr">→</span></button>
     <button class="choice back" data-go="start"><span class="arr">←</span></button>
   </div>
@@ -4088,7 +5457,7 @@ const CREATURE_STAGE = {
   cdn: {
     color:'rgba(0,200,255,1)',
     get quote(){ return LANG.current==='en'?'"Digital narratives are where computation, culture and imagination begin to tell stories together."':'"Digitale narrativer er der beregning, kultur og fantasi begynner å fortelle historier sammen."'; },
-    get ident(){ return LANG.current==='en'?'Research constellation • Games • AI • Network narratives':'Forskningskonstellation • Spill • KI • Nettverksnarrativer'; }
+    get ident(){ return LANG.current==='en'?'Research constellation • Games • AI • Network narratives':'Forskningskonstellasjon • Spill • KI • Nettverksnarrativer'; }
   }
 };
 
@@ -4349,6 +5718,33 @@ function insertSpiritGrid() {
   });
 }
 
+function spawnCdnCodeActivation(host, clientX, clientY) {
+  if (!host) return;
+  const rect = host.getBoundingClientRect();
+  const overlay = document.createElement('div');
+  overlay.className = 'cdn-activation-burst';
+  overlay.style.left = ((clientX ?? rect.left + rect.width / 2) - rect.left) + 'px';
+  overlay.style.top = ((clientY ?? rect.top + rect.height / 2) - rect.top) + 'px';
+  const words = [
+    'DIGITAL NARRATIVE',
+    'AI STORIES',
+    'GAMES',
+    'NETWORK CULTURE',
+    'HUMAN FUNCTION',
+    'SURVIVINGSOGICE',
+    'OFF CENTER',
+    'QUEER GAME NIGHT',
+    'RESEARCH ACTIVATED'
+  ];
+  overlay.innerHTML = '<div class="cdn-activation-core">CDN</div>' + words.map((word, i) => {
+    const angle = (i / words.length) * Math.PI * 2 - Math.PI / 2;
+    const dist = 86 + (i % 3) * 26;
+    return `<span style="--tx:${Math.cos(angle) * dist}px;--ty:${Math.sin(angle) * dist}px;--delay:${i * 42}ms">${word}</span>`;
+  }).join('');
+  host.appendChild(overlay);
+  setTimeout(() => overlay.remove(), 1450);
+}
+
 
 function insertCDNStage() {
   const title = Array.from(document.querySelectorAll('.p-body h2')).find(el => /Center for Digital Narrative/i.test(el.textContent));
@@ -4399,7 +5795,8 @@ function insertCDNStage() {
     for(let i=0;i<8;i++) {
       const rune = document.createElement('div');
       rune.className = 'rune';
-      rune.textContent = symbols[(i + awakenCount) % symbols.length];
+      const codeWords = ['DIGITAL NARRATIVE','AI STORIES','GAMES','NETWORK CULTURE','OFF CENTER','QUEER GAME NIGHT','RESEARCH ACTIVATED','CDN'];
+      rune.textContent = codeWords[(i + awakenCount) % codeWords.length];
       rune.style.left = cx + 'px';
       rune.style.top = cy + 'px';
       rune.style.setProperty('--tx', `${Math.cos((i/8)*Math.PI*2)*(42+i*8)}px`);
@@ -4418,6 +5815,9 @@ function insertCDNStage() {
 
 
 function enhancePassageVisuals(passage, opts={}) {
+  if (passage === 'start') {
+    initStartMythicIntro();
+  }
   if (['nokken','huldra','fossegren','draugen','bergtroll'].includes(passage)) {
     insertCreatureStage(passage);
   }
@@ -4427,6 +5827,25 @@ function enhancePassageVisuals(passage, opts={}) {
   if (passage === 'cdn') {
     insertCDNStage();
   }
+}
+
+function initStartMythicIntro() {
+  const target = document.querySelector('.start-saga-typed');
+  if (!target || target.dataset.typed === '1') return;
+  const text = LANG.current === 'en' ? (target.dataset.sagaEn || '') : (target.dataset.sagaNo || '');
+  target.textContent = '';
+  target.dataset.typed = '1';
+  let i = 0;
+  const tick = () => {
+    target.textContent = text.slice(0, i);
+    i++;
+    if (i <= text.length) {
+      setTimeout(tick, 16 + Math.floor(Math.random() * 20));
+    } else {
+      target.classList.add('done');
+    }
+  };
+  tick();
 }
 
 // Aurora shader overlay inspired by Bergen sky over Nygårdsparken
@@ -4513,9 +5932,16 @@ markFound = function(c) {
 
 // Intro landing override: keeps the original passages intact, but makes the first step Eira's map briefing.
 PASSAGES.start = () => `
-  <div class="intro-landing">
-    <div class="intro-kicker">${t('intro-kicker')}</div>
-    <h1 class="intro-title">${t('intro-title')}</h1>
+  <div class="intro-landing game-hero">
+    <div class="intro-kicker">${LANG.current === 'en' ? 'INFORMATION GAME / NIGHT MAP' : 'INFORMASJONSSPILL / NATTKART'}</div>
+    <h1 class="intro-title">EIRA'S <span>NIGHT MAP</span></h1>
+    <p class="hero-lead">${LANG.current === 'en'
+      ? 'Tap a glowing node. Open the story. Follow the map.'
+      : 'Trykk p&aring; en gl&oslash;dende node. &Aring;pne fortellingen. F&oslash;lg kartet.'}</p>
+    <div class="hero-actions">
+      <button class="choice gold-choice enter-map-btn" data-go="map"><span class="arr">></span>${t('intro-enter-map')}</button>
+      <a class="hero-lore-link" href="#intro-guide" onclick="document.getElementById('intro-guide')?.setAttribute('open','open')">${LANG.current === 'en' ? 'How the map works' : 'Slik virker kartet'}</a>
+    </div>
     <div class="stripe">
       <span style="background:var(--pride-r)"></span>
       <span style="background:var(--pride-o)"></span>
@@ -4524,7 +5950,9 @@ PASSAGES.start = () => `
       <span style="background:var(--pride-b)"></span>
       <span style="background:var(--pride-p)"></span>
     </div>
-    <div class="p-body">
+    <details id="intro-guide" class="hero-lore map-guide-details">
+      <summary>${LANG.current === 'en' ? 'Open guide and lore archive' : '&Aring;pne guide og lore-arkiv'}</summary>
+      <div class="p-body lore-archive">
       <p class="em">${t('intro-scene')}</p>
       <p>${t('intro-mission')}</p>
       <div class="intro-orbit">
@@ -4540,15 +5968,14 @@ PASSAGES.start = () => `
         <div class="intro-control"><strong>${t('intro-control-sound')}</strong><span>${t('intro-control-sound-text')}</span></div>
         <div class="intro-control"><strong>${t('intro-control-language')}</strong><span>${t('intro-control-language-text')}</span></div>
       </div>
-    </div>
-  </div>
-  <div class="choices">
-    <button class="choice gold-choice" data-go="map"><span class="arr">></span>${t('intro-enter-map')}</button>
+      </div>
+    </details>
   </div>
 `;
 
 
 // Init - Language System
+restoreDiscoveredCreatures();
 initLanguageSystem();
 go('start');
 
