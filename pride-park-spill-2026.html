@@ -5013,7 +5013,6 @@ function initMap() {
       const dx = (W-dw)/2, dy = (H-dh)/2;
       ctx.globalAlpha = 1;
       ctx.drawImage(mapImg, sourceInsetLeft, 0, sourceWidth, ih, dx, dy, dw, dh);
-      scrubSourceMapRedRoute(ctx,W,H,N);
     }
     // Animated ripple on lake (night)
     if(N){
@@ -6565,7 +6564,7 @@ Apple Podcasts og andre plattformer.
   <h1 class="p-title">${t('map-title')} <span class="creature-col">${t('map-subtitle')}</span></h1>
   <div class="p-body">
     <div class="map-priority-shell">
-      <div class="map-status-line">${LANG.current==='en'?'Tap a hotspot, or use the creature scan below. Mare is anchored at the fountain ring.':'Trykk på en hotspot, eller bruk vesenscanen under. Mare er forankret ved fontenesirkelen.'}</div>
+      <div class="map-status-line">${LANG.current==='en'?'Tap a hotspot, or use the creature scan below.':'Trykk på en hotspot, eller bruk vesenscanen under.'}</div>
       <div id="map-canvas-wrap" class="info-game-map map-stage">
         <canvas id="map-canvas"></canvas>
         <div id="map-tooltip">
@@ -6581,6 +6580,7 @@ Apple Podcasts og andre plattformer.
             ? 'Tap the glowing nodes to open beings, programme, queer history and digital narrative layers. The map comes first now, so gameplay starts immediately.'
             : 'Trykk på de glødende nodene for å åpne vesener, program, skeiv historie og digitale narrativlag. Kartet kommer først nå, så gameplay starter med en gang.'}
         </p>
+        <button class="choice back" data-go="start" style="margin-top:10px;display:inline-flex;"><span class="arr">←</span>${LANG.current==='en'?'Back to start':'Tilbake til start'}</button>
       </div>
       ${mapCreatureStripHTML()}
       <details class="map-archive">
@@ -8539,7 +8539,6 @@ PASSAGES.start = () => `
     </div>
     <div class="hero-actions epic-start-actions">
       <button class="choice gold-choice enter-map-btn" data-go="map"><span class="arr">></span>${t('intro-enter-map')}</button>
-      <button class="choice" data-go="mare"><span class="arr">→</span>${LANG.current === 'en' ? 'MARE / fountain ring' : 'MARE / fontenesirkelen'}</button>
       <a class="hero-lore-link" href="#intro-guide" onclick="document.getElementById('intro-guide')?.setAttribute('open','open')">${LANG.current === 'en' ? 'Open field guide' : '&Aring;pne feltguide'}</a>
     </div>
     <details id="intro-guide" class="hero-lore map-guide-details">
