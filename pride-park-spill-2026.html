@@ -33,19 +33,6 @@ body{
   position:relative;
 }
 
-#bergtatt-backdrop{
-  position:fixed;
-  inset:-3%;
-  width:106%;
-  height:106%;
-  border:0;
-  pointer-events:none;
-  z-index:0;
-  opacity:0.28;
-  mix-blend-mode:screen;
-  filter:saturate(0.82) brightness(0.5) contrast(1.08);
-}
-
 /* CANVAS LAYERS */
 #c-bg,#c-aurora-shader,#c-mount,#c-fjord,#c-fog,#c-fog-2,#c-forest,#c-wisps{
   position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -1267,10 +1254,10 @@ body[data-passage="start"] #progress-wrap{
   position:relative;padding:16px 14px 20px;background:rgba(255,255,255,.02);
   overflow:hidden;cursor:pointer;transition:background .25s ease;
 }
-.bergtatt-embed{width:100%;height:300px;margin:20px 0;overflow:hidden;border-radius:4px;border:1px solid rgba(255,255,255,0.08);}
-.bergtatt-embed iframe{width:100%;height:100%;border:none;display:block;}
-.bergtatt-link{display:block;text-align:center;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-decoration:none;margin-top:8px;}
-.bergtatt-link:hover{color:rgba(255,255,255,0.7);}
+.regnbuenatt-visual-embed{width:100%;height:300px;margin:20px 0;overflow:hidden;border-radius:4px;border:1px solid rgba(255,255,255,0.08);}
+.regnbuenatt-visual-embed iframe{width:100%;height:100%;border:none;display:block;}
+.regnbuenatt-visual-link{display:block;text-align:center;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-decoration:none;margin-top:8px;}
+.regnbuenatt-visual-link:hover{color:rgba(255,255,255,0.7);}
 .spirit-grid-card:hover{background:rgba(255,255,255,.04)}
 .spirit-grid-card img{
   display:block;max-width:100%;max-height:122px;margin:0 auto 14px;mix-blend-mode:screen;
@@ -1680,7 +1667,7 @@ html, body{
   45%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) rotate(var(--angle)) translateX(calc((var(--dist) + 10px) * .68)) rotate(calc(var(--angle) * -1)) scale(1.03)}
 }
 
-/* BERGTATT VISUAL SKIN - CSS ONLY */
+/* PRIDE PARK VISUAL SKIN - CSS ONLY */
 :root{
   --bg:#000306;
   --ink:rgba(244,248,246,0.88);
@@ -1717,7 +1704,7 @@ body::before{
     radial-gradient(ellipse at 50% 70%, rgba(0,255,190,.10), transparent 43%),
     radial-gradient(ellipse at 50% 20%, rgba(130,80,255,.10), transparent 45%);
   filter:blur(10px) saturate(1.25);
-  animation:bergtattAuroraDrift 18s ease-in-out infinite;
+  animation:prideParkAuroraDrift 18s ease-in-out infinite;
 }
 body::after{
   z-index:0;
@@ -1730,7 +1717,7 @@ body::after{
   background-size:100% 42px,82px 100%,100% 100%,100% 100%;
   mix-blend-mode:screen;
 }
-@keyframes bergtattAuroraDrift{
+@keyframes prideParkAuroraDrift{
   0%,100%{transform:translate3d(-1.5%,0,0) scale(1.02)}
   50%{transform:translate3d(1.5%,-1%,0) scale(1.04)}
 }
@@ -4902,8 +4889,6 @@ body {
 </style>
 </head>
 <body>
-
-<iframe id="bergtatt-backdrop" src="bergtatt-visuals.html?preview=true&demo=witch" title="Decorative Bergtatt backdrop" aria-hidden="true" tabindex="-1"></iframe>
 
 <img id="bergen-pride-logo" src="assets/logo.png" alt="Bergen Pride">
 <div id="playlist-control" aria-label="Eira playlist player">
@@ -8091,10 +8076,10 @@ Apple Podcasts og andre plattformer.
       </div>
     </div>
     ${regnbuenattArtistShowcaseHTML()}
-    <div class="bergtatt-embed">
+    <div class="regnbuenatt-visual-embed">
       <iframe src="bergtatt-visuals.html?demo=pride" title="Bergtatt visual preview" loading="lazy"></iframe>
     </div>
-    <a class="bergtatt-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
+    <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Saturday June 6, 2026<br>22:00 to 03:00</div></div>
       <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Strandgaten 6, 5013 Bergen</div></div>
@@ -8123,10 +8108,10 @@ Apple Podcasts og andre plattformer.
       </div>
     </div>
     ${regnbuenattArtistShowcaseHTML()}
-    <div class="bergtatt-embed">
+    <div class="regnbuenatt-visual-embed">
       <iframe src="bergtatt-visuals.html?demo=pride" title="Bergtatt visuell forhåndsvisning" loading="lazy"></iframe>
     </div>
-    <a class="bergtatt-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
+    <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Lørdag 6. juni 2026<br>22:00 til 03:00</div></div>
       <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Strandgaten 6, 5013 Bergen</div></div>
@@ -8713,8 +8698,8 @@ function regnbuenattArtistShowcaseHTML() {
 const CREATURE_TAB_ECHOES = {
   nokken: {
     folklore: {
-      en: '<p>In the Bergtatt vision, Nøkken becomes black mirror water, moonlight, and a body that breaks the surface only when you are already looking too closely.</p>',
-      no: '<p>I Bergtatt-visjonen blir Nøkken til svart speilvann, måneskinn og en kropp som bryter overflaten først når du allerede ser for lenge.</p>'
+      en: '<p>In the night vision, Nøkken becomes black mirror water, moonlight, and a body that breaks the surface only when you are already looking too closely.</p>',
+      no: '<p>I nattvisjonen blir Nøkken til svart speilvann, måneskinn og en kropp som bryter overflaten først når du allerede ser for lenge.</p>'
     },
     queer: {
       en: '<p>There he turns longing into knowledge. He does not offer a safe reflection. He gives you the version of yourself you have been afraid to want.</p>',
@@ -8743,8 +8728,8 @@ const CREATURE_TAB_ECHOES = {
   },
   draugen: {
     folklore: {
-      en: '<p>In the Bergtatt script he rises with torn sail, cold water, and the names the sea tried to keep. The warning becomes a return.</p>',
-      no: '<p>I Bergtatt-scriptet stiger han opp med revet seil, kaldt vann og navnene havet prøvde å holde på. Varslet blir til en tilbakekomst.</p>'
+      en: '<p>In this night script he rises with torn sail, cold water, and the names the sea tried to keep. The warning becomes a return.</p>',
+      no: '<p>I dette nattscriptet stiger han opp med revet seil, kaldt vann og navnene havet prøvde å holde på. Varslet blir til en tilbakekomst.</p>'
     },
     queer: {
       en: '<p>He carries those who were written out, drowned out, or denied a proper memory. Seeing Draugen becomes an act of witness.</p>',
