@@ -5055,6 +5055,17 @@ body {
   }
 }
 
+/* WEATHER CANVAS */
+#c-weather{position:fixed;inset:0;pointer-events:none;z-index:5;}
+
+/* CHOICE PARTICLE BURST */
+.choice-particle{position:fixed;pointer-events:none;border-radius:50%;width:8px;height:8px;transform:translate(-50%,-50%);animation:choice-particle-burst 0.7s ease-out forwards;}
+@keyframes choice-particle-burst{0%{opacity:1;transform:translate(-50%,-50%) scale(1);}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(0.2);}}
+
+/* DISCOVERY FLASH */
+.discovery-flash{position:fixed;inset:0;pointer-events:none;z-index:200;background:radial-gradient(circle at center,rgba(255,255,255,0.22) 0%,rgba(180,120,255,0.08) 50%,transparent 70%);animation:discovery-flash-anim 0.7s ease-out forwards;}
+@keyframes discovery-flash-anim{0%{opacity:1;}100%{opacity:0;}}
+
 </style>
 </head>
 <body>
@@ -5093,6 +5104,7 @@ body {
 <canvas id="c-fjord"></canvas>
 <canvas id="c-fog"></canvas>
 <canvas id="c-fog-2"></canvas>
+<canvas id="c-weather"></canvas>
 <canvas id="c-forest"></canvas>
 <canvas id="c-wisps"></canvas>
 <div id="veil"></div>
@@ -5597,11 +5609,19 @@ function bindEpicStartInteractions() {
 // ============================================================
 // NAVIGATION
 // ============================================================
+function spawnDiscoveryFlash() {
+  const fl = document.createElement('div');
+  fl.className = 'discovery-flash';
+  document.body.appendChild(fl);
+  setTimeout(() => fl.remove(), 800);
+}
+
 function go(passage, opts = {}) {
   if (passage === 'regnbuenatt' && !hasMarinehagenAgeAccess()) {
     showAgeGate(passage, opts);
     return;
   }
+  haptic([50, 40, 80, 40, 50]);
   state.current = passage;
   setProgressVisibility(passage);
   updateProgress();
@@ -5647,14 +5667,36 @@ function resetAll() {
   go('start');
 }
 
+function spawnChoiceParticles(el) {
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const colors = ['#ff6eb4','#ffd700','#7bffb0','#80cfff','#ff9f55','#d070ff','#ffffff','#ff4f4f'];
+  const count = 7 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'choice-particle';
+    const angle = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+    const dist = 28 + Math.random() * 38;
+    dot.style.left = cx + 'px';
+    dot.style.top = cy + 'px';
+    dot.style.background = colors[i % colors.length];
+    dot.style.setProperty('--px', Math.cos(angle) * dist + 'px');
+    dot.style.setProperty('--py', Math.sin(angle) * dist + 'px');
+    dot.style.animationDelay = (Math.random() * 60) + 'ms';
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 820);
+  }
+}
+
 function bindChoices() {
   document.querySelectorAll('[data-go]').forEach(el => {
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (ev) => {
       const tgt = el.dataset.go;
       const opts = el.dataset.opts ? JSON.parse(el.dataset.opts) : {};
       if (el.dataset.found) markFound(el.dataset.found);
       rippleAt(el);
-      haptic([20]);
+      haptic([40, 30, 60]);
+      spawnChoiceParticles(el);
       go(tgt, opts);
     });
   });
@@ -8968,7 +9010,7 @@ function initTabs(creature, tab) {
 // ============================================================
 const TAU = Math.PI*2;
 const CW = () => window.innerWidth, CH = () => window.innerHeight;
-const CID = ['c-bg','c-mount','c-fjord','c-fog','c-forest','c-wisps'];
+const CID = ['c-bg','c-mount','c-fjord','c-fog','c-weather','c-forest','c-wisps'];
 const CV = {};
 CID.forEach(id => { const el = document.getElementById(id); CV[id] = {el, cx: el.getContext('2d', { willReadFrequently: true })}; });
 function csz(id,w,h){const dpr=devicePixelRatio||1;const{el}=CV[id];el.width=w*dpr;el.height=h*dpr;el.style.width=w+'px';el.style.height=h+'px';}
@@ -9206,9 +9248,15 @@ function draugenDiscoveryFeedback(host) {
 }
 
 function ritualFeedback(host, count=1) {
-  const pattern = [
-    [40],[24,18,40],[30,18,50,18,68],[34,18,56,18,78,18,96],[50,30,70,30,100,30,140]
-  ][Math.min(Math.max(count-1,0),4)];
+  // Escalating haptic patterns: each count feels more intense
+  const escalatingPatterns = [
+    [80, 30, 80],                          // count=1: double thump
+    [60, 20, 90, 20, 60],                  // count=2: rising crescendo
+    [40, 15, 70, 15, 100, 15, 70],         // count=3: triple ritual pulse
+    [34,18,56,18,78,18,96],                // count=4
+    [50,30,70,30,100,30,140]               // count=5+
+  ];
+  const pattern = escalatingPatterns[Math.min(Math.max(count-1,0), escalatingPatterns.length-1)];
   let vib = false;
   if ('vibrate' in navigator) {
     try { navigator.vibrate(pattern); vib = true; } catch(e){}
@@ -9229,13 +9277,19 @@ function ritualFeedback(host, count=1) {
       }
     } catch(e){}
     if (host) {
+      const shakeIntensity = Math.min(count, 4);
       host.animate([
         { transform:'translate3d(0,0,0)' },
-        { transform:'translate3d(-2px,1px,0)' },
-        { transform:'translate3d(2px,-1px,0)' },
+        { transform:`translate3d(-${shakeIntensity}px,${shakeIntensity-1}px,0)` },
+        { transform:`translate3d(${shakeIntensity}px,-${shakeIntensity-1}px,0)` },
+        { transform:`translate3d(-${shakeIntensity-1}px,1px,0)` },
         { transform:'translate3d(0,0,0)' }
-      ], { duration:260, easing:'ease-out' });
+      ], { duration: 200 + count * 60, easing:'ease-out' });
     }
+  }
+  // Discovery flash on first discovery (count=1)
+  if (count === 1 && typeof spawnDiscoveryFlash === 'function') {
+    spawnDiscoveryFlash();
   }
   showHaptic(vib ? t('haptic-vibration') : t('haptic-sound'));
 }
@@ -10157,6 +10211,273 @@ go('start');
     trackName.textContent = 'Track missing';
     setState(false);
   });
+})();
+
+// ============================================================
+// BERGEN WEATHER SYSTEM — draws on #c-weather canvas
+// Bergen cycle: sunny → overcast → rain → hail → rainbow → sunny
+// ============================================================
+(function() {
+  const wCanvas = document.getElementById('c-weather');
+  if (!wCanvas) return;
+  const wCtx = wCanvas.getContext('2d');
+
+  // Weather states in Bergen order (lots of rain!)
+  const WEATHER_STATES = ['sun', 'overcast', 'rain', 'rain', 'hail', 'rainbow', 'sun', 'overcast', 'rain'];
+  let weatherIdx = 0;
+  let weatherState = WEATHER_STATES[0];
+  let weatherTransition = 0; // 0..1 fade-in of new state
+  let weatherAlpha = 0;      // current display alpha
+  let lastWeatherChange = performance.now();
+  const WEATHER_DURATION = 44000; // ms per state
+
+  // Raindrops
+  const drops = [];
+  for (let i = 0; i < 180; i++) drops.push({
+    x: Math.random(), y: Math.random(),
+    speed: 0.004 + Math.random() * 0.006,
+    len: 6 + Math.random() * 12,
+    a: 0.2 + Math.random() * 0.45,
+    splash: 0
+  });
+
+  // Hail pellets
+  const hail = [];
+  for (let i = 0; i < 90; i++) hail.push({
+    x: Math.random(), y: Math.random(),
+    speed: 0.008 + Math.random() * 0.009,
+    r: 2 + Math.random() * 3,
+    a: 0.35 + Math.random() * 0.5
+  });
+
+  // Cloud blobs for overcast
+  const clouds = [];
+  for (let i = 0; i < 6; i++) clouds.push({
+    x: Math.random(),
+    y: 0.05 + Math.random() * 0.2,
+    w: 0.25 + Math.random() * 0.3,
+    h: 0.04 + Math.random() * 0.06,
+    speed: 0.00004 + Math.random() * 0.00006,
+    a: 0.12 + Math.random() * 0.14
+  });
+
+  // Sun ray angle
+  let sunAngle = 0;
+
+  // Rainbow arc progress
+  let rainbowProg = 0;
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    wCanvas.width  = window.innerWidth  * dpr;
+    wCanvas.height = window.innerHeight * dpr;
+    wCanvas.style.width  = window.innerWidth  + 'px';
+    wCanvas.style.height = window.innerHeight + 'px';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function drawSun(alpha) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = wCanvas.width / dpr, H = wCanvas.height / dpr;
+    wCtx.save();
+    wCtx.scale(dpr, dpr);
+    const cx = W * 0.88, cy = H * 0.08;
+    const numRays = 16;
+    for (let i = 0; i < numRays; i++) {
+      const ang = sunAngle + (i / numRays) * Math.PI * 2;
+      const len1 = Math.min(W, H) * (0.12 + 0.04 * Math.sin(sunAngle * 3 + i));
+      const len2 = len1 * (0.6 + 0.3 * Math.sin(sunAngle * 2 + i * 0.7));
+      const ax = cx + Math.cos(ang) * len2;
+      const ay = cy + Math.sin(ang) * len2;
+      const bx = cx + Math.cos(ang) * len1;
+      const by = cy + Math.sin(ang) * len1;
+      const gr = wCtx.createLinearGradient(ax, ay, bx, by);
+      gr.addColorStop(0, `rgba(255,220,80,${alpha * 0.18})`);
+      gr.addColorStop(1, `rgba(255,180,40,0)`);
+      wCtx.beginPath();
+      wCtx.moveTo(ax, ay);
+      wCtx.lineTo(bx, by);
+      wCtx.strokeStyle = gr;
+      wCtx.lineWidth = 3 + 2 * Math.sin(sunAngle + i);
+      wCtx.stroke();
+    }
+    // Glow circle
+    const grd = wCtx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.11);
+    grd.addColorStop(0, `rgba(255,240,160,${alpha * 0.22})`);
+    grd.addColorStop(0.5, `rgba(255,200,80,${alpha * 0.07})`);
+    grd.addColorStop(1, `rgba(255,180,40,0)`);
+    wCtx.beginPath();
+    wCtx.arc(cx, cy, Math.min(W, H) * 0.11, 0, Math.PI * 2);
+    wCtx.fillStyle = grd;
+    wCtx.fill();
+    wCtx.restore();
+  }
+
+  function drawRain(alpha, dt) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = wCanvas.width / dpr, H = wCanvas.height / dpr;
+    wCtx.save();
+    wCtx.scale(dpr, dpr);
+    const windTilt = 0.35; // Bergen wind tilt
+    drops.forEach(d => {
+      d.y += d.speed * dt * 0.06;
+      d.x += windTilt * d.speed * dt * 0.03;
+      if (d.y > 1.05) { d.y = -0.05; d.x = Math.random(); d.splash = 0; }
+      if (d.x > 1.1)  { d.x = -0.05; }
+      const x = d.x * W, y = d.y * H;
+      const ex = x + windTilt * d.len, ey = y + d.len;
+      const gr = wCtx.createLinearGradient(x, y, ex, ey);
+      gr.addColorStop(0, `rgba(180,210,255,0)`);
+      gr.addColorStop(0.4, `rgba(180,210,255,${alpha * d.a})`);
+      gr.addColorStop(1, `rgba(220,235,255,${alpha * d.a * 0.7})`);
+      wCtx.beginPath();
+      wCtx.moveTo(x, y);
+      wCtx.lineTo(ex, ey);
+      wCtx.strokeStyle = gr;
+      wCtx.lineWidth = 1;
+      wCtx.stroke();
+      // Small splash at bottom
+      if (d.y > 0.92 && d.y < 1.0) {
+        const splashA = (d.y - 0.92) / 0.08 * alpha * 0.3;
+        wCtx.beginPath();
+        wCtx.arc(ex, ey, 2, 0, Math.PI * 2);
+        wCtx.fillStyle = `rgba(200,225,255,${splashA})`;
+        wCtx.fill();
+      }
+    });
+    wCtx.restore();
+  }
+
+  function drawHail(alpha, dt) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = wCanvas.width / dpr, H = wCanvas.height / dpr;
+    wCtx.save();
+    wCtx.scale(dpr, dpr);
+    hail.forEach(h => {
+      h.y += h.speed * dt * 0.07;
+      h.x += 0.15 * h.speed * dt * 0.03;
+      if (h.y > 1.05) { h.y = -0.05; h.x = Math.random(); }
+      if (h.x > 1.05) { h.x = -0.02; }
+      const x = h.x * W, y = h.y * H;
+      wCtx.beginPath();
+      wCtx.arc(x, y, h.r, 0, Math.PI * 2);
+      wCtx.fillStyle = `rgba(240,248,255,${alpha * h.a})`;
+      wCtx.strokeStyle = `rgba(200,230,255,${alpha * h.a * 0.5})`;
+      wCtx.lineWidth = 0.5;
+      wCtx.fill();
+      wCtx.stroke();
+    });
+    wCtx.restore();
+  }
+
+  function drawOvercast(alpha, t) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = wCanvas.width / dpr, H = wCanvas.height / dpr;
+    wCtx.save();
+    wCtx.scale(dpr, dpr);
+    clouds.forEach(c => {
+      c.x += c.speed * t * 0.001;
+      if (c.x > 1.3) c.x = -0.4;
+      const cx = c.x * W, cy = c.y * H;
+      const cw = c.w * W, ch = c.h * H;
+      const gr = wCtx.createRadialGradient(cx, cy, 0, cx, cy, cw * 0.5);
+      gr.addColorStop(0, `rgba(180,190,200,${alpha * c.a})`);
+      gr.addColorStop(1, `rgba(160,170,185,0)`);
+      wCtx.beginPath();
+      wCtx.ellipse(cx, cy, cw * 0.5, ch * 0.5, 0, 0, Math.PI * 2);
+      wCtx.fillStyle = gr;
+      wCtx.fill();
+    });
+    // Slight dark veil
+    const veil = wCtx.createLinearGradient(0, 0, 0, H * 0.35);
+    veil.addColorStop(0, `rgba(40,50,60,${alpha * 0.13})`);
+    veil.addColorStop(1, `rgba(40,50,60,0)`);
+    wCtx.fillStyle = veil;
+    wCtx.fillRect(0, 0, W, H * 0.35);
+    wCtx.restore();
+  }
+
+  const RAINBOW_COLORS = [
+    [255, 0, 0],     // red
+    [255, 127, 0],   // orange
+    [255, 255, 0],   // yellow
+    [0, 200, 80],    // green
+    [0, 100, 255],   // blue
+    [75, 0, 130],    // indigo
+    [148, 0, 211]    // violet
+  ];
+
+  function drawRainbow(alpha, dt) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = wCanvas.width / dpr, H = wCanvas.height / dpr;
+    wCtx.save();
+    wCtx.scale(dpr, dpr);
+    rainbowProg = Math.min(1, rainbowProg + dt * 0.0008);
+    const arcCx = W * 0.5, arcCy = H * 1.05;
+    const baseR = Math.min(W, H) * 0.72;
+    const bandW = Math.min(W, H) * 0.022;
+    RAINBOW_COLORS.forEach((col, i) => {
+      const r = baseR - i * bandW;
+      const gr = wCtx.createRadialGradient(arcCx, arcCy, r - bandW * 0.5, arcCx, arcCy, r + bandW * 0.5);
+      gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      gr.addColorStop(0.4, `rgba(${col[0]},${col[1]},${col[2]},${alpha * 0.32})`);
+      gr.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      // Arc grows from top-center outward to both sides
+      const arcStart = Math.PI + Math.PI * 0.5 * (1 - rainbowProg);
+      const arcEnd   = Math.PI * 2 - Math.PI * 0.5 * (1 - rainbowProg);
+      wCtx.beginPath();
+      wCtx.arc(arcCx, arcCy, r, arcStart, arcEnd);
+      wCtx.strokeStyle = gr;
+      wCtx.lineWidth = bandW;
+      wCtx.stroke();
+    });
+    wCtx.restore();
+  }
+
+  let lastTime = performance.now();
+
+  function weatherLoop(now) {
+    requestAnimationFrame(weatherLoop);
+    const dt = Math.min(now - lastTime, 64);
+    lastTime = now;
+
+    // Advance weather state
+    if (now - lastWeatherChange > WEATHER_DURATION) {
+      lastWeatherChange = now;
+      weatherIdx = (weatherIdx + 1) % WEATHER_STATES.length;
+      weatherState = WEATHER_STATES[weatherIdx];
+      weatherAlpha = 0;
+      rainbowProg = 0;
+      // Subtle weather-change haptic
+      if (typeof haptic === 'function') haptic([30, 20, 30]);
+    }
+
+    // Fade weather alpha in
+    weatherAlpha = Math.min(1, weatherAlpha + dt * 0.0015);
+
+    const dpr = window.devicePixelRatio || 1;
+    wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+
+    sunAngle += dt * 0.00018;
+
+    if (weatherState === 'sun') {
+      drawSun(weatherAlpha);
+    } else if (weatherState === 'overcast') {
+      drawOvercast(weatherAlpha, now);
+    } else if (weatherState === 'rain') {
+      drawOvercast(weatherAlpha * 0.5, now);
+      drawRain(weatherAlpha, dt);
+    } else if (weatherState === 'hail') {
+      drawOvercast(weatherAlpha * 0.7, now);
+      drawHail(weatherAlpha, dt);
+    } else if (weatherState === 'rainbow') {
+      drawRain(weatherAlpha * 0.3, dt); // light residual rain
+      drawRainbow(weatherAlpha, dt);
+    }
+  }
+
+  requestAnimationFrame(weatherLoop);
 })();
 
 </script>
