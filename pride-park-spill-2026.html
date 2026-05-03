@@ -4931,11 +4931,11 @@ body {
 .stage-programme-head {
   margin-bottom: 14px;
   padding: 18px 18px 16px;
-  border: 1px solid rgba(255,237,0,0.16);
+  border: 1px solid rgba(196,160,92,0.22);
   background:
-    radial-gradient(circle at 20% 0%, rgba(255,237,0,0.10), transparent 34%),
-    radial-gradient(circle at 84% 14%, rgba(0,200,255,0.08), transparent 30%),
-    linear-gradient(180deg, rgba(18,16,0,0.36), rgba(0,0,0,0.22));
+    radial-gradient(circle at 20% 0%, rgba(196,160,92,0.12), transparent 38%),
+    radial-gradient(circle at 85% 15%, rgba(103,86,126,0.12), transparent 34%),
+    linear-gradient(180deg, rgba(0,0,18,0.62), rgba(0,0,10,0.30));
 }
 
 .stage-programme-head span,
@@ -4948,7 +4948,7 @@ body {
 }
 
 .stage-programme-head span {
-  color: rgba(255,237,0,0.72);
+  color: rgba(196,160,92,0.72);
   font-size: 9px;
 }
 
@@ -4958,7 +4958,8 @@ body {
   font-size: clamp(18px, 3vw, 28px);
   font-weight: 300;
   letter-spacing: 0.10em;
-  color: rgba(255,255,230,0.95);
+  color: rgba(255,255,255,0.92);
+  text-shadow: 0 0 22px rgba(196,160,92,0.28);
 }
 
 .stage-programme-head p {
@@ -4974,11 +4975,12 @@ body {
 
 .stage-day h3 {
   margin: 0 0 10px;
-  color: rgba(245,255,252,0.92);
+  color: rgba(196,160,92,0.88);
   font-family: 'Cinzel', serif;
   font-size: 18px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(196,160,92,0.35);
 }
 
 .stage-event-card {
@@ -4987,19 +4989,35 @@ body {
   gap: 12px;
   padding: 14px;
   margin-bottom: 8px;
-  border: 1px solid rgba(255,237,0,0.13);
-  background:
-    linear-gradient(180deg, rgba(20,18,0,0.34), rgba(0,0,0,0.18));
+  border: 1px solid rgba(196,160,92,0.12);
+  background: linear-gradient(180deg, rgba(0,0,18,0.45), rgba(0,0,10,0.22));
+  transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.stage-event-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: rgba(196,160,92,0.06);
+  transition: width 0.3s;
+}
+.stage-event-card:hover::before { width: 100%; }
+.stage-event-card:hover {
+  border-color: rgba(196,160,92,0.32);
+  box-shadow: 0 0 22px rgba(196,160,92,0.10), inset 0 0 14px rgba(196,160,92,0.04);
 }
 
 .stage-event-time {
-  color: rgba(255,237,0,0.78);
+  color: rgba(196,160,92,0.82);
   font-size: 9px;
 }
 
 .stage-event-main strong {
   display: block;
-  color: rgba(255,255,235,0.92);
+  color: rgba(255,255,255,0.90);
   font-family: 'EB Garamond', serif;
   font-size: 16px;
   line-height: 1.25;
@@ -5009,7 +5027,7 @@ body {
 .stage-event-main em {
   display: block;
   margin-top: 5px;
-  color: rgba(245,245,220,0.56);
+  color: rgba(255,255,255,0.42);
   font-size: 8px;
   line-height: 1.35;
   font-style: normal;
@@ -9947,6 +9965,54 @@ function enhancePassageVisuals(passage, opts={}) {
   if (passage === 'cdn') {
     insertCDNStage();
   }
+  if (passage === 'scene') {
+    bindStageInteractions();
+  }
+}
+
+function bindStageInteractions() {
+  const cards = document.querySelectorAll('.stage-event-card');
+  cards.forEach(card => {
+    if (card.dataset.stageBound) return;
+    card.dataset.stageBound = '1';
+
+    // Hover: spawn subtle gold dust from card edge
+    card.addEventListener('mouseenter', () => {
+      const r = card.getBoundingClientRect();
+      for (let i = 0; i < 5; i++) {
+        const p = document.createElement('div');
+        p.style.cssText = `position:fixed;pointer-events:none;z-index:500;border-radius:50%;width:4px;height:4px;background:rgba(196,160,92,${0.4+Math.random()*0.4});left:${r.left+Math.random()*r.width}px;top:${r.top+Math.random()*r.height}px;transition:transform 0.7s ease,opacity 0.7s ease;`;
+        document.body.appendChild(p);
+        requestAnimationFrame(() => {
+          p.style.transform = `translateY(${-18-Math.random()*22}px) scale(0)`;
+          p.style.opacity = '0';
+        });
+        setTimeout(() => p.remove(), 800);
+      }
+    });
+
+    // Touch: same effect
+    card.addEventListener('touchstart', () => {
+      const r = card.getBoundingClientRect();
+      for (let i = 0; i < 4; i++) {
+        const p = document.createElement('div');
+        p.style.cssText = `position:fixed;pointer-events:none;z-index:500;border-radius:50%;width:5px;height:5px;background:rgba(196,160,92,${0.5+Math.random()*0.4});left:${r.left+Math.random()*r.width}px;top:${r.top+Math.random()*r.height}px;transition:transform 0.6s ease,opacity 0.6s ease;`;
+        document.body.appendChild(p);
+        requestAnimationFrame(() => {
+          p.style.transform = `translateY(${-14-Math.random()*18}px) scale(0)`;
+          p.style.opacity = '0';
+        });
+        setTimeout(() => p.remove(), 700);
+      }
+      haptic([30, 15, 45]);
+    }, { passive: true });
+
+    // Click: stronger pulse
+    card.addEventListener('click', () => {
+      haptic([50, 20, 70]);
+      spawnChoiceParticles(card);
+    });
+  });
 }
 
 // Aurora shader overlay inspired by Bergen sky over Nygårdsparken
