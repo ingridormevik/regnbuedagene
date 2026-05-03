@@ -10223,31 +10223,30 @@ go('start');
   const wCtx = wCanvas.getContext('2d');
 
   // Weather states in Bergen order (lots of rain!)
-  const WEATHER_STATES = ['sun', 'overcast', 'rain', 'rain', 'hail', 'rainbow', 'sun', 'overcast', 'rain'];
+  const WEATHER_STATES = ['rain', 'overcast', 'rain', 'hail', 'rainbow', 'sun', 'overcast', 'rain', 'rain'];
   let weatherIdx = 0;
   let weatherState = WEATHER_STATES[0];
-  let weatherTransition = 0; // 0..1 fade-in of new state
-  let weatherAlpha = 0;      // current display alpha
+  let weatherAlpha = 0.8;    // start visible immediately
   let lastWeatherChange = performance.now();
-  const WEATHER_DURATION = 44000; // ms per state
+  const WEATHER_DURATION = 32000; // ms per state
 
   // Raindrops
   const drops = [];
-  for (let i = 0; i < 180; i++) drops.push({
+  for (let i = 0; i < 220; i++) drops.push({
     x: Math.random(), y: Math.random(),
-    speed: 0.004 + Math.random() * 0.006,
-    len: 6 + Math.random() * 12,
-    a: 0.2 + Math.random() * 0.45,
+    speed: 0.004 + Math.random() * 0.007,
+    len: 8 + Math.random() * 18,
+    a: 0.55 + Math.random() * 0.38,
     splash: 0
   });
 
   // Hail pellets
   const hail = [];
-  for (let i = 0; i < 90; i++) hail.push({
+  for (let i = 0; i < 110; i++) hail.push({
     x: Math.random(), y: Math.random(),
-    speed: 0.008 + Math.random() * 0.009,
-    r: 2 + Math.random() * 3,
-    a: 0.35 + Math.random() * 0.5
+    speed: 0.009 + Math.random() * 0.011,
+    r: 2.5 + Math.random() * 3.5,
+    a: 0.65 + Math.random() * 0.3
   });
 
   // Cloud blobs for overcast
@@ -10293,7 +10292,7 @@ go('start');
       const bx = cx + Math.cos(ang) * len1;
       const by = cy + Math.sin(ang) * len1;
       const gr = wCtx.createLinearGradient(ax, ay, bx, by);
-      gr.addColorStop(0, `rgba(255,220,80,${alpha * 0.18})`);
+      gr.addColorStop(0, `rgba(255,220,80,${alpha * 0.42})`);
       gr.addColorStop(1, `rgba(255,180,40,0)`);
       wCtx.beginPath();
       wCtx.moveTo(ax, ay);
@@ -10304,8 +10303,8 @@ go('start');
     }
     // Glow circle
     const grd = wCtx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.11);
-    grd.addColorStop(0, `rgba(255,240,160,${alpha * 0.22})`);
-    grd.addColorStop(0.5, `rgba(255,200,80,${alpha * 0.07})`);
+    grd.addColorStop(0, `rgba(255,240,160,${alpha * 0.55})`);
+    grd.addColorStop(0.5, `rgba(255,200,80,${alpha * 0.18})`);
     grd.addColorStop(1, `rgba(255,180,40,0)`);
     wCtx.beginPath();
     wCtx.arc(cx, cy, Math.min(W, H) * 0.11, 0, Math.PI * 2);
@@ -10328,9 +10327,9 @@ go('start');
       const x = d.x * W, y = d.y * H;
       const ex = x + windTilt * d.len, ey = y + d.len;
       const gr = wCtx.createLinearGradient(x, y, ex, ey);
-      gr.addColorStop(0, `rgba(180,210,255,0)`);
-      gr.addColorStop(0.4, `rgba(180,210,255,${alpha * d.a})`);
-      gr.addColorStop(1, `rgba(220,235,255,${alpha * d.a * 0.7})`);
+      gr.addColorStop(0, `rgba(200,225,255,0)`);
+      gr.addColorStop(0.3, `rgba(210,232,255,${alpha * d.a})`);
+      gr.addColorStop(1, `rgba(230,242,255,${alpha * d.a * 0.85})`);
       wCtx.beginPath();
       wCtx.moveTo(x, y);
       wCtx.lineTo(ex, ey);
@@ -10453,8 +10452,8 @@ go('start');
       if (typeof haptic === 'function') haptic([30, 20, 30]);
     }
 
-    // Fade weather alpha in
-    weatherAlpha = Math.min(1, weatherAlpha + dt * 0.0015);
+    // Fade weather alpha in (fast: ~5s to full)
+    weatherAlpha = Math.min(1, weatherAlpha + dt * 0.006);
 
     const dpr = window.devicePixelRatio || 1;
     wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
