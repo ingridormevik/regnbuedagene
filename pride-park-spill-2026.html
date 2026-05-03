@@ -5077,6 +5077,10 @@ body {
 .choice-particle{position:fixed;pointer-events:none;border-radius:50%;width:8px;height:8px;transform:translate(-50%,-50%);animation:choice-particle-burst 0.7s ease-out forwards;}
 @keyframes choice-particle-burst{0%{opacity:1;transform:translate(-50%,-50%) scale(1);}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(0.2);}}
 
+/* FOREST COMPLETE WIN CEREMONY */
+@keyframes fc-rise{0%{opacity:0;transform:translateY(28px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes fc-dot{0%{transform:scale(0.7);opacity:0.5;}100%{transform:scale(1.3);opacity:1;}}
+
 /* DISCOVERY FLASH */
 .discovery-flash{position:fixed;inset:0;pointer-events:none;z-index:200;background:radial-gradient(circle at center,rgba(255,255,255,0.22) 0%,rgba(180,120,255,0.08) 50%,transparent 70%);animation:discovery-flash-anim 0.7s ease-out forwards;}
 @keyframes discovery-flash-anim{0%{opacity:1;}100%{opacity:0;}}
@@ -5152,10 +5156,10 @@ body {
     <div id="progress-dots">
       <div class="prog-dot" id="pd-nokken" title="Nøkken" style="--dot-image:url('assets/nokken.png')"><span class="prog-dot-art" aria-hidden="true"></span></div>
       <div class="prog-dot" id="pd-huldra" title="Huldra" style="--dot-image:url('assets/huldra.png')"><span class="prog-dot-art" aria-hidden="true"></span></div>
-      <div class="prog-dot" id="pd-fossegren" title="Fossegrimen" style="--dot-image:url('assets/fossegrimen.PNG')"><span class="prog-dot-art" aria-hidden="true"></span></div>
-      <div class="prog-dot" id="pd-draugen" title="Draugen" style="--dot-image:url('assets/draugen.PNG')"><span class="prog-dot-art" aria-hidden="true"></span></div>
+      <div class="prog-dot" id="pd-fossegren" title="Fossegrimen" style="--dot-image:url('assets/fossegrimen.png')"><span class="prog-dot-art" aria-hidden="true"></span></div>
+      <div class="prog-dot" id="pd-draugen" title="Draugen" style="--dot-image:url('assets/draugen.png')"><span class="prog-dot-art" aria-hidden="true"></span></div>
       <div class="prog-dot" id="pd-mare" title="Mare" style="--dot-image:url('assets/mare.png')"><span class="prog-dot-art" aria-hidden="true"></span></div>
-      <div class="prog-dot" id="pd-bergtroll" title="Bergtrollet" style="--dot-image:url('assets/bergtrollet.PNG')"><span class="prog-dot-art" aria-hidden="true"></span></div>
+      <div class="prog-dot" id="pd-bergtroll" title="Bergtrollet" style="--dot-image:url('assets/bergtrollet.png')"><span class="prog-dot-art" aria-hidden="true"></span></div>
     </div>
   </div>
 </div>
@@ -5518,7 +5522,7 @@ function markFound(c) {
   const dot = document.getElementById('pd-' + c);
   if (dot) dot.classList.add('found');
   if (Object.values(state.found).every(v => v)) {
-    setTimeout(() => go('alle_funnet'), 800);
+    setTimeout(() => spawnForestComplete(), 400);
   }
 }
 
@@ -5559,12 +5563,12 @@ function eiraFremieBox() {
 function mythicPowGridHTML() {
   const isEn = LANG.current === 'en';
   const cards = [
-    { key:'fossegrimen', img:'assets/fossegrimen.PNG', name:'Fossegrimen', roleNo:'Fosse-musikeren', roleEn:'The waterfall musician' },
+    { key:'fossegrimen', img:'assets/fossegrimen.png', name:'Fossegrimen', roleNo:'Fosse-musikeren', roleEn:'The waterfall musician' },
     { key:'mare', img:'assets/mare.png', name:'Mare', roleNo:'Dr&oslash;mmepress og nattpust', roleEn:'Dream pressure and night breath' },
-    { key:'bergtrollet', img:'assets/bergtrollet.PNG', name:'Bergtrollet', roleNo:'Vokteren ved steinporten', roleEn:'Guardian at the stone gate' },
+    { key:'bergtrollet', img:'assets/bergtrollet.png', name:'Bergtrollet', roleNo:'Vokteren ved steinporten', roleEn:'Guardian at the stone gate' },
     { key:'huldra', img:'assets/huldra.png', name:'Huldra', roleNo:'Skogsglans med synlig hale', roleEn:'Forest glamour with a visible tail' },
     { key:'nokken', img:'assets/nokken.png', name:'N&oslash;kken', roleNo:'Den som lever mellom former', roleEn:'The one who lives between forms' },
-    { key:'draugen', img:'assets/draugen.PNG', name:'Draugen', roleNo:'Minnet som vender tilbake fra vannet', roleEn:'Memory returning from the water' }
+    { key:'draugen', img:'assets/draugen.png', name:'Draugen', roleNo:'Minnet som vender tilbake fra vannet', roleEn:'Memory returning from the water' }
   ];
   return `<div class="mythic-pow-grid reward-pow-grid">${cards.map(card => `<article class="mythic-pow-card reward-pow-card" data-being="${card.key}"><img src="${card.img}" alt="${card.name}"><div class="mythic-pow-meta"><span class="mythic-pow-name">${card.name}</span><span class="mythic-pow-role">${isEn ? card.roleEn : card.roleNo}</span></div></article>`).join('')}</div>`;
 }
@@ -5629,6 +5633,62 @@ function spawnDiscoveryFlash() {
   fl.className = 'discovery-flash';
   document.body.appendChild(fl);
   setTimeout(() => fl.remove(), 800);
+}
+
+function spawnForestComplete() {
+  // Full-screen win ceremony before alle_funnet
+  const ov = document.createElement('div');
+  ov.id = 'forest-complete-overlay';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,8,0);pointer-events:all;transition:background 0.8s ease;';
+  document.body.appendChild(ov);
+
+  // Pride colors
+  const PC = ['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787'];
+
+  // Burst particles in all 6 pride colors
+  for (let wave = 0; wave < 3; wave++) {
+    setTimeout(() => {
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        const col = PC[(i + wave * 4) % PC.length];
+        const angle = (i / 28) * Math.PI * 2 + wave * 0.4;
+        const dist = 80 + Math.random() * 260;
+        p.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:50%;background:${col};pointer-events:none;z-index:9001;box-shadow:0 0 12px ${col};transform:translate(-50%,-50%);transition:transform ${0.9+Math.random()*0.5}s cubic-bezier(.2,.8,.1,1),opacity 1.1s ease;`;
+        document.body.appendChild(p);
+        requestAnimationFrame(() => {
+          p.style.transform = `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(0.2)`;
+          p.style.opacity = '0';
+        });
+        setTimeout(() => p.remove(), 1800);
+      }
+    }, wave * 320);
+  }
+
+  // Text reveal
+  requestAnimationFrame(() => { ov.style.background = 'rgba(0,0,8,0.86)'; });
+  setTimeout(() => {
+    ov.innerHTML = `
+      <div style="text-align:center;animation:fc-rise 0.9s cubic-bezier(.2,.8,.2,1) forwards;">
+        <div style="font-family:'Cinzel',serif;font-size:clamp(10px,2.2vw,13px);letter-spacing:0.55em;color:rgba(255,180,80,0.7);margin-bottom:18px;">SKOGEN ER VEKKET</div>
+        <div style="font-family:'Cinzel',serif;font-size:clamp(26px,6vw,58px);font-weight:300;letter-spacing:0.18em;color:#fff;text-shadow:0 0 40px rgba(255,180,80,0.5),0 0 80px rgba(180,100,255,0.3);line-height:1.15;margin-bottom:24px;">Alle seks vesener<br>har funnet deg.</div>
+        <div style="display:flex;gap:10px;justify-content:center;margin-bottom:28px;">${PC.map(c=>`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};box-shadow:0 0 14px ${c};animation:fc-dot 1.4s ease-in-out infinite alternate;"></span>`).join('')}</div>
+        <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(15px,2.2vw,19px);color:rgba(255,255,255,0.62);max-width:420px;line-height:1.75;">Ditt skogvokterbrev venter.<br>Ta det med til MERCH / INFO.</div>
+      </div>`;
+  }, 500);
+
+  // Haptic sequence: escalating pride rhythm
+  const hapticSeq = [[80,30,80],[0,220,0],[60,25,90,25,60],[0,180,0],[40,18,70,18,100,18,70],[0,140,0],[50,20,80,20,110,20,150]];
+  hapticSeq.forEach((pat, i) => {
+    if (i % 2 === 0) setTimeout(() => haptic(pat), i * 180);
+  });
+
+  // Auto-proceed after 4.2 seconds
+  setTimeout(() => {
+    ov.style.transition = 'opacity 0.9s ease';
+    ov.style.opacity = '0';
+    setTimeout(() => { ov.remove(); go('alle_funnet'); }, 900);
+  }, 4200);
 }
 
 function go(passage, opts = {}) {
@@ -9159,7 +9219,11 @@ let mapLastTouchTime = 0;
 
 
 CREATURE_IMAGES.nokken = 'assets/nokken.png';
-CREATURE_IMAGES.draugen = 'assets/draugen.PNG';
+CREATURE_IMAGES.draugen = 'assets/draugen.png';
+CREATURE_IMAGES.fossegren = 'assets/fossegrimen.png';
+CREATURE_IMAGES.bergtroll = 'assets/bergtrollet.png';
+if (!CREATURE_IMAGES.huldra) CREATURE_IMAGES.huldra = 'assets/huldra.png';
+if (!CREATURE_IMAGES.mare)   CREATURE_IMAGES.mare   = 'assets/mare.png';
 
 const CREATURE_STAGE = {
   nokken: {
