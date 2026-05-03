@@ -134,6 +134,18 @@ body{
 }
 #scroll-inner{padding:48px 40px 40px;}
 @media(max-width:500px){#scroll-inner{padding:32px 22px 28px;}}
+@media(max-width:500px){
+  .choice{padding:13px 16px;font-size:clamp(9px,2.8vw,11px);letter-spacing:0.18em;}
+  .c-glyph{font-size:36px;}
+  .c-name{font-size:clamp(13px,3.5vw,18px);}
+  #progress-quest{padding:10px 12px 12px;}
+  #progress-label{font-size:10px;}
+  #map-canvas-wrap{height:260px;}
+}
+@media(max-width:380px){
+  .choice{padding:11px 13px;}
+  #scroll-inner{padding:24px 16px 22px;}
+}
 
 /* PASSAGE HEADER */
 .p-tag{
@@ -220,7 +232,10 @@ body{
 .c-glyph{
   font-size:44px;line-height:1;flex-shrink:0;
   filter:drop-shadow(0 0 16px rgba(255,180,80,0.45));
+  animation:glyph-pulse 3.2s ease-in-out infinite;
+  cursor:pointer;
 }
+@keyframes glyph-pulse{0%,100%{filter:drop-shadow(0 0 16px rgba(255,180,80,0.45));transform:scale(1);}50%{filter:drop-shadow(0 0 28px rgba(255,180,80,0.75));transform:scale(1.06);}}
 .c-name{
   font-family:'Cinzel',serif;font-size:clamp(14px,3vw,22px);
   font-weight:400;letter-spacing:0.22em;color:#fff;margin-bottom:5px;
@@ -5699,6 +5714,7 @@ function bindChoices() {
       spawnChoiceParticles(el);
       go(tgt, opts);
     });
+    el.addEventListener('touchstart', () => {}, {passive: true});
   });
 }
 
@@ -5752,6 +5768,14 @@ function updateProgress() {
     meter.setAttribute('aria-label', LANG.current === 'en' ? 'Discovered beings' : 'Oppdagede vesener');
   }
   if (fill) fill.style.width = `${(count / total) * 100}%`;
+  if (typeof count === 'number' && count > 0 && count === Math.ceil(total/2)) {
+    haptic([70,30,100,30,70]);
+    if (typeof spawnDiscoveryFlash === 'function') spawnDiscoveryFlash();
+  }
+  if (typeof count === 'number' && count === total && total > 0) {
+    haptic([50,20,80,20,110,20,150]);
+    if (typeof spawnDiscoveryFlash === 'function') spawnDiscoveryFlash();
+  }
   const dots = document.querySelectorAll('.prog-dot');
   dots.forEach(d => {
     d.classList.remove('active', 'found');
@@ -6720,7 +6744,7 @@ function initMap() {
       setTimeout(() => { if(PASSAGES[dest]) go(dest); }, 520);
       return;
     }
-    if(PASSAGES[dest]) go(dest);
+    if(PASSAGES[dest]) { haptic([60,25,80]); go(dest); }
   });
 
   canvas.addEventListener('touchend', e => {
@@ -6753,7 +6777,7 @@ function initMap() {
       setTimeout(() => { if(PASSAGES[dest]) go(dest); }, 520);
       return;
     }
-    if(PASSAGES[dest]) go(dest);
+    if(PASSAGES[dest]) { haptic([60,25,80]); go(dest); }
   });
 
   canvas.addEventListener('mouseleave',()=>{mapHov=null;tooltip.classList.remove('show');});
@@ -8997,7 +9021,7 @@ function showTab(creature, tab) {
   if (fn) {
     content.innerHTML = `<div class="fade-in">${fn(tab==='folklore'?kitHTML:'')}</div>`;
     if (tab !== 'folklore') playCreatureSound(creature);
-    haptic([20, 10, 20]);
+    haptic([35, 15, 35]);
   }
 }
 
@@ -9022,7 +9046,15 @@ const ambB=()=>Math.max(0,Math.sin(ambT*2.1)*0.22);
 let stars=[];
 function initSt(){stars=[];for(let i=0;i<220;i++)stars.push({x:Math.random(),y:Math.random()*0.72,r:0.3+Math.random()*1.1,a:0.2+Math.random()*0.6,tw:Math.random()*TAU,sp:0.004+Math.random()*0.009});}
 initSt();
-const AUR=[{yB:0.08,am:0.055,fr:1.8,ph:0,cl:[0,230,110],a:0.05},{yB:0.13,am:0.045,fr:2.3,ph:1.2,cl:[100,180,255],a:0.04},{yB:0.10,am:0.065,fr:1.5,ph:2.4,cl:[180,60,220],a:0.035},{yB:0.17,am:0.038,fr:2.8,ph:0.7,cl:[0,255,160],a:0.028}];
+const PRIDE_AUR_COLS=[[228,3,3],[255,140,0],[255,237,0],[0,165,50],[0,100,255],[130,0,180]];
+const AUR=[
+  {yB:0.05,am:0.048,fr:1.7,ph:0,   cl:PRIDE_AUR_COLS[0],a:0.038},
+  {yB:0.10,am:0.042,fr:2.2,ph:1.1, cl:PRIDE_AUR_COLS[1],a:0.034},
+  {yB:0.14,am:0.058,fr:1.4,ph:2.3, cl:PRIDE_AUR_COLS[2],a:0.030},
+  {yB:0.19,am:0.036,fr:2.7,ph:0.6, cl:PRIDE_AUR_COLS[3],a:0.032},
+  {yB:0.23,am:0.052,fr:1.9,ph:3.1, cl:PRIDE_AUR_COLS[4],a:0.028},
+  {yB:0.27,am:0.040,fr:2.4,ph:1.8, cl:PRIDE_AUR_COLS[5],a:0.026},
+];
 let aurPh=0;
 let _cSky=null,_csW=0,_csH=0;
 function bldSky(WW,HH){if(_cSky&&_csW===WW&&_csH===HH)return _cSky;const hy=HH*0.73;const pts=[[0.00,1.00],[0.03,0.92],[0.06,0.78],[0.09,0.68],[0.11,0.615],[0.13,0.62],[0.15,0.67],[0.17,0.74],[0.19,0.82],[0.21,0.85],[0.23,0.82],[0.25,0.80],[0.27,0.78],[0.29,0.70],[0.30,0.63],[0.31,0.585],[0.325,0.57],[0.33,0.575],[0.34,0.60],[0.36,0.67],[0.38,0.75],[0.40,0.78],[0.42,0.73],[0.44,0.67],[0.455,0.62],[0.465,0.595],[0.475,0.585],[0.49,0.62],[0.50,0.66],[0.51,0.61],[0.52,0.57],[0.535,0.535],[0.545,0.55],[0.55,0.60],[0.565,0.625],[0.575,0.60],[0.585,0.555],[0.595,0.48],[0.607,0.435],[0.623,0.415],[0.635,0.455],[0.65,0.535],[0.67,0.61],[0.73,0.70],[0.81,0.75],[0.87,0.77],[0.94,0.85],[1.00,0.93],[1.00,1.00]];_cSky=pts.map(([fx,fy])=>[fx*WW,hy-(1-fy)*(hy-HH*0.05)]);_csW=WW;_csH=HH;return _cSky;}
@@ -9059,7 +9091,7 @@ function drawMtnPines(cx,pts,peakY,baseY,HH){
     });
   });
 }
-function rMt(){const{el,cx}=CV['c-mount'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE(),ab=ambB();aurPh+=0.003+ae*0.004;const baseY=HH*0.73;const sky=cx.createLinearGradient(0,0,0,HH*0.73);sky.addColorStop(0,'rgba(0,0,5,1)');sky.addColorStop(1,'rgba(1,3,12,1)');cx.fillStyle=sky;cx.fillRect(0,0,WW,HH*0.75);stars.forEach(s=>{s.tw+=s.sp;const ta=s.a*(0.4+0.6*Math.sin(s.tw))*(0.4+ae*0.4);if(ta<0.01)return;cx.beginPath();cx.arc(s.x*WW,s.y*HH,s.r,0,TAU);cx.fillStyle=`rgba(255,255,255,${ta})`;cx.fill();});AUR.forEach((b,bi)=>{const bA=(b.a+ae*0.03)*(0.5+0.5*Math.sin(aurPh*0.6+bi*1.3));if(bA<0.005)return;const col=b.cl,bandY=HH*b.yB,ribH=HH*0.07;const steps=Math.ceil(WW/16);for(let si=0;si<steps;si++){const xf=si/(steps-1),x=xf*WW;const yOff=Math.sin(xf*b.fr*TAU+aurPh*(1+bi*0.3))*HH*b.am;const lA=bA*(0.5+0.5*Math.sin(xf*TAU*3+aurPh*(0.4+bi*0.2)));const rg=cx.createLinearGradient(x,bandY+yOff,x,bandY+yOff+ribH*2);rg.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${lA})`);rg.addColorStop(1,'transparent');cx.fillStyle=rg;cx.fillRect(x-9,bandY+yOff,18,ribH*2.5);}});const mx=WW*0.14,my=HH*0.12,mr=Math.min(WW,HH)*0.02*(1+ab*0.05);cx.beginPath();cx.arc(mx,my,mr,0,TAU);cx.fillStyle='rgba(245,240,218,0.85)';cx.shadowBlur=mr*4;cx.shadowColor='rgba(255,180,80,0.5)';cx.fill();cx.shadowBlur=0;
+function rMt(){const{el,cx}=CV['c-mount'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE(),ab=ambB();aurPh+=0.003+ae*0.004;const baseY=HH*0.73;const sky=cx.createLinearGradient(0,0,0,HH*0.73);sky.addColorStop(0,'rgba(0,0,5,1)');sky.addColorStop(1,'rgba(1,3,12,1)');cx.fillStyle=sky;cx.fillRect(0,0,WW,HH*0.75);stars.forEach(s=>{s.tw+=s.sp;const ta=s.a*(0.4+0.6*Math.sin(s.tw))*(0.4+ae*0.4);if(ta<0.01)return;cx.beginPath();cx.arc(s.x*WW,s.y*HH,s.r,0,TAU);cx.fillStyle=`rgba(255,255,255,${ta})`;cx.fill();});AUR.forEach((b,bi)=>{const bA=(b.a+ae*0.04)*(0.62+0.38*Math.sin(aurPh*0.6+bi*1.3));if(bA<0.005)return;const col=b.cl,bandY=HH*b.yB,ribH=HH*0.07;const steps=Math.ceil(WW/16);for(let si=0;si<steps;si++){const xf=si/(steps-1),x=xf*WW;const yOff=Math.sin(xf*b.fr*TAU+aurPh*(1+bi*0.3))*HH*b.am;const lA=bA*(0.5+0.5*Math.sin(xf*TAU*3+aurPh*(0.4+bi*0.2)));const rg=cx.createLinearGradient(x,bandY+yOff,x,bandY+yOff+ribH*2);rg.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${lA})`);rg.addColorStop(1,'transparent');cx.fillStyle=rg;cx.fillRect(x-9,bandY+yOff,18,ribH*2.5);}});const mx=WW*0.14,my=HH*0.12,mr=Math.min(WW,HH)*0.02*(1+ab*0.05);cx.beginPath();cx.arc(mx,my,mr,0,TAU);cx.fillStyle='rgba(245,240,218,0.85)';cx.shadowBlur=mr*4;cx.shadowColor='rgba(255,180,80,0.5)';cx.fill();cx.shadowBlur=0;
 // Far background mountains (depth layer)
 [{x:0.12,py:0.52,w:0.22},{x:0.36,py:0.46,w:0.28},{x:0.60,py:0.42,w:0.26},{x:0.83,py:0.49,w:0.22}].forEach(fm=>{
   const fpts=buildMtnRidge(fm.x*WW,fm.py*HH,fm.w*WW,WW,HH,40,0.4);
@@ -9399,6 +9431,13 @@ function insertCreatureStage(passage) {
     const t = e.changedTouches && e.changedTouches[0];
     awaken(t || null);
   }, { passive:true });
+  const glyph = header && header.querySelector('.c-glyph');
+  if (glyph) {
+    glyph.addEventListener('click', () => {
+      haptic([80, 25, 120]);
+      spawnChoiceParticles(glyph);
+    });
+  }
 }
 
 function bindCreatureRevealInteractions(passage) {
