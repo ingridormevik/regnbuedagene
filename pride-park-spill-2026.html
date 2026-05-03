@@ -3966,6 +3966,25 @@ body::after{
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.28s ease, filter 0.28s ease;
+  --mp-ritual-hue: 310;
+  --scene-accent: rgba(255,120,220,0.96);
+  --scene-glow: rgba(255,120,220,0.22);
+}
+
+.mp-logo-frame:focus-visible {
+  outline: 1px solid rgba(120,255,215,0.78);
+  outline-offset: 12px;
+  border-radius: 50%;
+}
+
+.mp-logo-frame:hover,
+.mp-logo-frame:focus-visible,
+.mp-logo-frame.is-touched {
+  transform: scale(1.045);
+  filter: saturate(1.22) brightness(1.08);
 }
 
 .mp-logo-frame .mp-logo-inner {
@@ -4021,9 +4040,122 @@ body::after{
   pointer-events: none;
 }
 
+.mp-logo-frame:hover::after,
+.mp-logo-frame:focus-visible::after,
+.mp-logo-frame.is-touched::after {
+  border-color: rgba(120,255,215,0.36);
+  box-shadow:
+    0 0 22px rgba(255,120,220,0.22),
+    0 0 42px rgba(120,255,215,0.14),
+    inset 0 0 28px rgba(255,237,0,0.08);
+}
+
+.mp-logo-frame .ritual-overlay {
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.mp-logo-frame .ritual-overlay::before,
+.mp-logo-frame .ritual-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px solid rgba(120,255,215,0.0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mp-logo-frame:hover .ritual-overlay::before,
+.mp-logo-frame:focus-visible .ritual-overlay::before,
+.mp-logo-frame.is-touched .ritual-overlay::before {
+  border-color: rgba(120,255,215,0.35);
+  animation: mp-radar-ring 1.5s ease-out infinite;
+}
+
+.mp-logo-frame:hover .ritual-overlay::after,
+.mp-logo-frame:focus-visible .ritual-overlay::after,
+.mp-logo-frame.is-touched .ritual-overlay::after {
+  border-color: rgba(255,120,220,0.30);
+  animation: mp-radar-ring 1.5s ease-out 0.42s infinite;
+}
+
+.mp-rainbow-burst,
+.mp-rainbow-trail,
+.mp-rainbow-arc {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mp-rainbow-burst {
+  width: var(--size, 18px);
+  height: var(--size, 18px);
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: var(--size, 18px);
+  line-height: 1;
+  color: hsl(var(--hue, 310) 100% 76%);
+  text-shadow:
+    0 0 8px hsl(var(--hue, 310) 100% 70%),
+    0 0 24px rgba(255,255,255,0.28);
+  animation: mp-rainbow-burst 1.2s ease-out forwards;
+}
+
+.mp-rainbow-trail {
+  width: var(--trail-w, 58px);
+  height: 3px;
+  border-radius: 999px;
+  transform-origin: left center;
+  background: linear-gradient(90deg,#ff4f8b,#ffd45a,#62f0b4,#56d7ff,#c58bff);
+  box-shadow: 0 0 14px rgba(255,255,255,0.28);
+  animation: mp-rainbow-trail 1.05s ease-out forwards;
+}
+
+.mp-rainbow-arc {
+  width: var(--arc-size, 118px);
+  height: var(--arc-size, 118px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  border-top: 4px solid #ff4f8b;
+  border-right: 4px solid #ffd45a;
+  border-bottom: 4px solid #62f0b4;
+  border-left: 4px solid #56d7ff;
+  filter: drop-shadow(0 0 14px rgba(255,255,255,0.24));
+  animation: mp-rainbow-arc 1.35s ease-out forwards;
+}
+
 @keyframes mp-glow-pulse {
   0%, 100% { opacity: 0.7; transform: scale(1); }
   50% { opacity: 1.0; transform: scale(1.04); }
+}
+
+@keyframes mp-radar-ring {
+  0% { opacity: 0.74; transform: scale(0.76); }
+  100% { opacity: 0; transform: scale(1.72); }
+}
+
+@keyframes mp-rainbow-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+  14% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(1.35) rotate(var(--rot, 18deg)); }
+}
+
+@keyframes mp-rainbow-trail {
+  0% { opacity: 0; transform: translate(-50%, -50%) scaleX(0.2) rotate(var(--rot, 0deg)); }
+  20% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scaleX(1.1) rotate(var(--rot, 0deg)); }
+}
+
+@keyframes mp-rainbow-arc {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(var(--rot, 0deg)); }
+  18% { opacity: 0.82; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42) rotate(calc(var(--rot, 0deg) + 36deg)); }
 }
 
 .mp-stars {
@@ -7942,7 +8074,7 @@ Apple Podcasts og andre plattformer.
         <p class="eira-text">"This is my corner! Everyone is welcome here. Families, children, grandparents, all kinds of people. I took care of this place long before anyone knew they needed such a place."</p>
       </div>
     </div>
-    <div class="mp-logo-frame" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
+    <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride ritual logo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
       <div class="mp-stars">
         <span class="mp-star"></span>
         <span class="mp-star"></span>
@@ -7954,6 +8086,7 @@ Apple Podcasts og andre plattformer.
       <div class="mp-logo-inner">
         <img src="assets/minipride.png" alt="Mini Pride" />
       </div>
+      <div class="ritual-overlay" aria-hidden="true"></div>
     </div>
     <div class="mini-pride-block">
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
@@ -7989,7 +8122,7 @@ Apple Podcasts og andre plattformer.
         <p class="eira-text">«Dette er mitt hjørne! Alle er velkomne her. Familier, barn, besteforeldre, alle slags folk. Jeg tok vare på dette stedet lenge før noen visste at de trengte et slikt sted.»</p>
       </div>
     </div>
-    <div class="mp-logo-frame" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
+    <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride-rituallogo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
       <div class="mp-stars">
         <span class="mp-star"></span>
         <span class="mp-star"></span>
@@ -8001,6 +8134,7 @@ Apple Podcasts og andre plattformer.
       <div class="mp-logo-inner">
         <img src="assets/minipride.png" alt="Mini Pride" />
       </div>
+      <div class="ritual-overlay" aria-hidden="true"></div>
     </div>
     <div class="mini-pride-block">
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
@@ -9235,6 +9369,113 @@ function bindCreatureRevealInteractions(passage) {
   });
 }
 
+function bindMiniPrideLogoRitual() {
+  const frame = document.querySelector('#scroll[data-passage="minipride"] [data-minipride-ritual]');
+  if (!frame || frame.dataset.bound === '1') return;
+  frame.dataset.bound = '1';
+  const overlay = frame.querySelector('.ritual-overlay') || (() => {
+    const el = document.createElement('div');
+    el.className = 'ritual-overlay';
+    el.setAttribute('aria-hidden', 'true');
+    frame.appendChild(el);
+    return el;
+  })();
+
+  let awakenCount = 0;
+  let visualCount = 0;
+  let hoverTimer = null;
+  let lastTouchAt = 0;
+  const symbols = ['✦','✧','★','♡','•'];
+  const haptics = [[18,10,18],[12,8,18,10,26],[10,8,16,8,24,10,36]];
+
+  const spawn = (ev, { soft = false } = {}) => {
+    visualCount++;
+    if (!soft) awakenCount++;
+    const mode = soft ? 0 : (awakenCount - 1) % 3;
+    const rect = frame.getBoundingClientRect();
+    const x = typeof ev?.clientX === 'number' ? ev.clientX - rect.left : rect.width * 0.5;
+    const y = typeof ev?.clientY === 'number' ? ev.clientY - rect.top : rect.height * 0.5;
+    if (!soft) {
+      ritualFeedback(frame, Math.min(awakenCount, 4));
+      haptic(haptics[Math.min(mode, haptics.length - 1)], frame);
+      frame.classList.remove('is-touched');
+      void frame.offsetWidth;
+      frame.classList.add('is-touched');
+      clearTimeout(frame._miniPrideTimer);
+      frame._miniPrideTimer = setTimeout(() => frame.classList.remove('is-touched'), 720);
+    }
+
+    const count = soft ? 8 : 18 + mode * 4;
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * Math.PI * 2 + awakenCount * 0.18;
+      const distance = (soft ? 28 : 42) + (i % 5) * (soft ? 6 : 12) + mode * 8;
+      const burst = document.createElement('span');
+      burst.className = 'mp-rainbow-burst';
+      burst.textContent = symbols[(i + visualCount) % symbols.length];
+      burst.style.setProperty('--x', `${x}px`);
+      burst.style.setProperty('--y', `${y}px`);
+      burst.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+      burst.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+      burst.style.setProperty('--rot', `${(i % 2 ? 32 : -24) + mode * 10}deg`);
+      burst.style.setProperty('--size', `${soft ? 10 + (i % 3) * 2 : 13 + (i % 4) * 4}px`);
+      burst.style.setProperty('--hue', `${(i * 54 + visualCount * 22) % 360}`);
+      overlay.appendChild(burst);
+      setTimeout(() => burst.remove(), 1250);
+    }
+
+    if (!soft) {
+      for (let i = 0; i < 5; i++) {
+        const trail = document.createElement('span');
+        const angle = -38 + i * 19 + mode * 7;
+        trail.className = 'mp-rainbow-trail';
+        trail.style.setProperty('--x', `${x}px`);
+        trail.style.setProperty('--y', `${y}px`);
+        trail.style.setProperty('--tx', `${(i - 2) * 22}px`);
+        trail.style.setProperty('--ty', `${-48 - i * 8}px`);
+        trail.style.setProperty('--rot', `${angle}deg`);
+        trail.style.setProperty('--trail-w', `${46 + i * 10}px`);
+        overlay.appendChild(trail);
+        setTimeout(() => trail.remove(), 1150);
+      }
+      for (let i = 0; i < 2; i++) {
+        const arc = document.createElement('span');
+        arc.className = 'mp-rainbow-arc';
+        arc.style.setProperty('--x', `${rect.width * 0.5}px`);
+        arc.style.setProperty('--y', `${rect.height * 0.5}px`);
+        arc.style.setProperty('--rot', `${i ? 28 : -18}deg`);
+        arc.style.setProperty('--arc-size', `${92 + i * 42 + mode * 18}px`);
+        overlay.appendChild(arc);
+        setTimeout(() => arc.remove(), 1400);
+      }
+    }
+  };
+
+  frame.addEventListener('click', ev => {
+    if (Date.now() - lastTouchAt < 520) return;
+    spawn(ev);
+  });
+  frame.addEventListener('touchend', e => {
+    lastTouchAt = Date.now();
+    const touch = e.changedTouches && e.changedTouches[0];
+    spawn(touch || null);
+  }, { passive: true });
+  frame.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      spawn();
+    }
+  });
+  frame.addEventListener('pointerenter', e => {
+    clearTimeout(hoverTimer);
+    spawn(e, { soft: true });
+  });
+  frame.addEventListener('pointermove', e => {
+    if (hoverTimer) return;
+    hoverTimer = setTimeout(() => { hoverTimer = null; }, 360);
+    spawn(e, { soft: true });
+  });
+}
+
 function insertSpiritGrid() {
   if (document.querySelector('.spirit-grid')) return;
   const regTitle = Array.from(document.querySelectorAll('.p-title')).find(n => /regnbuenatt/i.test(n.textContent));
@@ -9479,6 +9720,9 @@ function enhancePassageVisuals(passage, opts={}) {
   }
   if (TRACKED_CREATURES.includes(passage)) {
     bindCreatureRevealInteractions(passage);
+  }
+  if (passage === 'minipride') {
+    bindMiniPrideLogoRitual();
   }
   if (passage === 'regnbuenatt') {
     insertSpiritGrid();
