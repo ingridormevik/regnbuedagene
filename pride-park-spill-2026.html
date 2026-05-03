@@ -3211,6 +3211,43 @@ body::after{
   margin-top: 16px;
 }
 
+.cdn-learning-game {
+  margin: 16px 0 18px;
+  padding: 18px;
+  border: 1px solid rgba(111, 255, 229, 0.18);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 14% 0%, rgba(111, 255, 229, 0.14), transparent 32%),
+    radial-gradient(circle at 92% 18%, rgba(255, 203, 139, 0.10), transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,0.045), rgba(0,0,0,0.18));
+  box-shadow: inset 0 0 48px rgba(111,255,229,0.035);
+}
+
+.cdn-learning-game strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(245,255,250,0.96);
+}
+
+.cdn-learning-game span {
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(255,203,139,0.74);
+  text-transform: uppercase;
+}
+
+.cdn-learning-game .cdn-cta {
+  display: inline-flex;
+  margin-top: 8px;
+}
+
 .cdn-feature-card {
   padding: 14px;
   border: 1px solid rgba(111, 255, 229, 0.14);
@@ -7300,6 +7337,13 @@ Apple Podcasts and other platforms.
 
 <p>This passage turns CDN research themes into a public-facing, playable narrative prototype inside Pride Park.</p>
 
+<div class="cdn-learning-game">
+<span>Playable learning lab / surveillance literacy</span>
+<strong>The Data Trace Game</strong>
+<p>Swim through a future Bergen and notice how phones, maps, AI guesses and movement patterns can become stories about people. The game translates CDN research into a hands-on lesson for all ages: technology does not only collect data, it also shapes narratives about who we are.</p>
+<p><a class="cdn-cta" href="minipride%20game.html">Open the CDN learning game</a></p>
+</div>
+
 <div class="cdn-feature-grid">
 <article class="cdn-feature-card">
 <strong>Spatial Narrative Map</strong>
@@ -7410,6 +7454,13 @@ Apple Podcasts og andre plattformer.
 <p><strong>CDN Pride-arrangement - 2. juni på Pride House (Det Akademiske Kvarter)</strong></p>
 
 <p>Denne passasjen gjør CDN sine forskningstemaer om til en offentlig, spillbar narrativ prototype inne i Pride Park.</p>
+
+<div class="cdn-learning-game">
+<span>Spillbar læringslab / overvåkingsforståelse</span>
+<strong>Dataspor-spillet</strong>
+<p>Svøm gjennom et fremtidig Bergen og legg merke til hvordan telefoner, kart, KI-gjetninger og bevegelsesmønstre kan bli historier om mennesker. Spillet gjør CDN-forskning til en konkret læringsopplevelse for alle aldre: teknologi samler ikke bare data, den former også narrativer om hvem vi er.</p>
+<p><a class="cdn-cta" href="minipride%20game.html">Åpne CDN-læringsspillet</a></p>
+</div>
 
 <div class="cdn-feature-grid">
 <article class="cdn-feature-card">
@@ -7922,11 +7973,6 @@ Apple Podcasts og andre plattformer.
     </div>
     <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. And because children deserve to see their future represented.</p>
     ${miniPrideProgrammeHTML('en')}
-    <div class="mini-pride-block">
-      <div class="mp-title">MINI PRIDE GAME</div>
-      <p>A small playable side quest for Mini Pride: guide the sea unicorn through a dreamlike Bergen under water. It is made as a gentle, family-friendly game moment connected to Eira and the Mini Pride universe.</p>
-      <p><a class="cdn-cta" href="minipride game.html" style="color:rgba(255,120,220,0.92);text-decoration:none;border-bottom:1px solid rgba(255,120,220,0.42);">Open the Mini Pride game</a></p>
-    </div>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
@@ -7974,11 +8020,6 @@ Apple Podcasts og andre plattformer.
     </div>
     <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert.</p>
     ${miniPrideProgrammeHTML('no')}
-    <div class="mini-pride-block">
-      <div class="mp-title">MINI PRIDE-SPILLET</div>
-      <p>Et lite spillbart sidespor for Mini Pride: styr hav-enhjørningen gjennom et drømmeaktig Bergen under vann. Det er laget som et rolig, familievennlig spilløyeblikk knyttet til Eira og Mini Pride-universet.</p>
-      <p><a class="cdn-cta" href="minipride game.html" style="color:rgba(255,120,220,0.92);text-decoration:none;border-bottom:1px solid rgba(255,120,220,0.42);">Åpne Mini Pride-spillet</a></p>
-    </div>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
