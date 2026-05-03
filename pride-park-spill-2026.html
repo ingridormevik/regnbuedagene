@@ -8461,13 +8461,13 @@ nokken: {
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
-        <p class="history">The Association of 1948 (Forbundet av 1948) was founded in 1950. It was one of the world's first organisations for queer people. In Bergen the local branch became active in the 1970s. It changed names, merged, and is today FRI Vestland. That means there has been queer organising in this city for over fifty years.</p>
+        <p class="history">The first Norwegian queer organisation was DF-48, Den Norske Forening 48, which became Det Norske Forbundet av 1948 (DNF-48). In Vestland, that history continues today through FRI Vestland. That means there has been queer organising in this city for over fifty years.</p>
         <p>It also means there are queer Bergensers who remember when it was illegal. Who remember the first Pride parade in Norway. Who remember when AIDS came. Who remember the day they could marry. They are still here. Many of them will be in the park that weekend.</p>
         <p>The mountain troll has seen it all. It remembers from before. If you want to know something, ask the elders in the park. They are the troll's people.</p>
       </div>
     ` : `
       <div class="p-body">
-        <p class="history">Forbundet av 1948 ble stiftet i 1950. Det var en av verdens første organisasjoner for skeive. I Bergen ble lokallaget aktivt på 1970-tallet. Det skiftet navn, fusjonerte, og er i dag FRI Vestland. Det betyr at det har vært skeiv organisering i denne byen i over femti år.</p>
+        <p class="history">Den første norske skeive organiseringen var DF-48, Den Norske Forening 48, som ble Det Norske Forbundet av 1948 (DNF-48). I Vestland lever denne historien videre i dag gjennom FRI Vestland. Det betyr at det har vært skeiv organisering i denne byen i over femti år.</p>
         <p>Det betyr også at det finnes skeive bergensere som husker da det var ulovlig. Som husker det første prideparadet i Norge. Som husker da aids kom. Som husker da de fikk gifte seg. De er fortsatt her. Mange av dem skal være i parken den helgen.</p>
         <p>Bergtrollet har sett alt. Det husker fra før. Hvis du vil vite noe, spør de eldste i parken. De er trollets folk.</p>
       </div>
@@ -8492,7 +8492,7 @@ nokken: {
           <div class="info-card"><div class="info-label"></div><div class="info-val"><br></div></div>
           <div class="info-card"><div class="info-label">DATOER</div><div class="info-val">Pride Park<br>3. til 6. juni 2026</div></div>
         </div>
-        <p>FRI Vestland har stand på Pride Park. Bergen Pride har infotelt. Begge er steder man kan stille spørsmål.</p>
+        <p>FRI Vestland har stand i Pride Park. Bergen Pride har infotelt. Begge er steder man kan stille spørsmål.</p>
       </div>
     `,
   },
@@ -9690,50 +9690,44 @@ go('start');
   const DEFAULT_PLAYLIST_KEY = 'map';
   const PASSAGE_PLAYLISTS = {
     map: [
-      '../audio/Map audio/Ethereal Nightfall (Mystic Deep House Mix) (Remastered).mp3',
-      '../audio/Map audio/Nattens Åndepuls.mp3',
-      '../audio/Map audio/Server Communion.mp3'
+      'audio/Server Communion.mp3',
+      'audio/Lio Fjello (Remastered).mp3',
+      'audio/Grått Spasérskjørt (Remastered).mp3'
     ],
     cdn: [
-      '../audio/CDN audio/Der Kjem Systemet.mp3',
-      '../audio/CDN audio/Epic Systems Ascend (Remastered x2).mp3',
-      '../audio/CDN audio/Epic Systems Ascend (Remastered) (1).mp3',
-      '../audio/CDN audio/Epic Systems Ascend (Remastered).mp3',
-      '../audio/CDN audio/Fjord and Fiber  (Remastered).mp3'
+      'audio/Der Kjem Systemet.mp3',
+      'audio/Server Communion.mp3'
     ],
     draugen: [
-      '../audio/Draugen audio/I didn’t come here to be seen (1).mp3'
+      'audio/Lio Fjello (Remastered).mp3',
+      'audio/Grått Spasérskjørt (Remastered).mp3'
     ],
     fossegren: [
-      '../audio/Fossegrimen audio/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3',
-      '../audio/Fossegrimen audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3',
-      '../audio/Fossegrimen audio/Server Communion.mp3'
+      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3',
+      'audio/Server Communion.mp3'
     ],
     huldra: [
-      '../audio/Huldra audio/Guten og Huldra (Norwegian folk song) (Remastered) (1).mp3',
-      '../audio/Huldra audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3'
+      'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3',
+      'audio/Grått Spasérskjørt (Remastered).mp3'
     ],
     minipride: [
-      '../audio/Mini Pride Audio/Bukkene Bruse - Miriams Voggelåt (1).mp3',
-      '../audio/Mini Pride Audio/Minipride theme 2.mp3',
-      '../audio/Mini Pride Audio/Minipride theme.mp3',
-      '../audio/Mini Pride Audio/The Forest Have Never Asked The Trees.mp3',
-      '../audio/Mini Pride Audio/Unicorns in Bergen.mp3'
+      'audio/Server Communion.mp3',
+      'audio/Grått Spasérskjørt (Remastered).mp3'
     ],
     nokken: [
-      '../audio/Nøkken audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3',
-      '../audio/Nøkken audio/Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered).mp3'
+      'audio/Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered).mp3',
+      'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3'
     ],
     pridehouse: [
-      '../audio/Pride House audio/Kim Friele Forteller Reimagined.mp3'
+      'audio/Vinterflat Politikarer.mp3',
+      'audio/Der Kjem Systemet.mp3'
     ],
     marinehagen: [
-      '../audio/Marinehagen audio/1. Witch Princess - Forest Meeting EP - The Journey after Trøllabundin (Original Mix).wav',
-      '../audio/Marinehagen audio/2. Witch Princess - Forest Meeting EP - Forest Meeting (Original Mix).wav',
-      '../audio/Marinehagen audio/WitchPrincess-Snow Raven.mp3'
+      'audio/WitchPrincess-Snow Raven.mp3',
+      'audio/Server Communion.mp3'
     ],
     bergtroll: [
-      '../audio/Bergtrollet audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3'
+      'audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3'
     ]
   };
 
