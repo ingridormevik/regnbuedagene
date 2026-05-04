@@ -5386,11 +5386,29 @@ body {
 .ambient-being.one { left: 4vw; top: 52vh; }
 .ambient-being.two { right: 3vw; top: 24vh; width: min(155px, 20vw); }
 .ambient-being.three { left: 68vw; bottom: 5vh; width: min(170px, 22vw); }
+.ambient-being.four { left: 16vw; top: 19vh; width: min(145px, 19vw); }
+.ambient-being.five { right: 17vw; top: 58vh; width: min(150px, 20vw); }
+.ambient-being.six { left: 42vw; bottom: 2vh; width: min(135px, 18vw); }
 @keyframes ambientBeingDrift {
   0%, 100% { opacity: 0; transform: translate3d(0, 18px, 0) scale(.96); }
   18%, 34% { opacity: .10; }
   50% { opacity: .045; transform: translate3d(0, -14px, 0) scale(1.02); }
   72% { opacity: .11; }
+}
+.ambient-flare {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0;
+  background: rgba(190,255,232,.82);
+  box-shadow: 0 0 18px rgba(120,255,215,.65), 0 0 34px rgba(255,120,210,.26);
+  animation: ambientFlare 1.7s ease-out forwards;
+}
+@keyframes ambientFlare {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(.4); }
+  18% { opacity: .62; }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) scale(0); }
 }
 
 /* EXTRA CINEMATIC START */
@@ -5448,10 +5466,10 @@ body {
 
 <img id="bergen-pride-logo" src="assets/logo.png" alt="Bergen Pride">
 <details id="accessibility-menu">
-  <summary>Tilgjengelighet</summary>
+  <summary id="access-menu-title">Tilgjengelighet</summary>
   <div class="access-menu-body">
     <section class="access-menu-section">
-      <span>Lydspor</span>
+      <span id="access-menu-sound">Lydspor</span>
       <div id="playlist-control" aria-label="Eira playlist player">
         <button id="playlist-toggle" class="playlist-button" type="button" aria-label="Play playlist">&gt;</button>
         <div class="playlist-meta">
@@ -5462,7 +5480,7 @@ body {
       </div>
     </section>
     <section class="access-menu-section">
-      <span>Volum</span>
+      <span id="access-menu-volume">Volum</span>
       <div id="vol-panel">
         <button id="vol-toggle" aria-label="Volumkontroll" aria-expanded="false">VOL</button>
         <div id="vol-sliders" hidden>
@@ -5478,7 +5496,7 @@ body {
       </div>
     </section>
     <section class="access-menu-section">
-      <span>Språk og lagring</span>
+      <span id="access-menu-language-storage">Språk og lagring</span>
       <div id="language-control">
         <button id="language-toggle" type="button" aria-label="Toggle language">NOR/ENG</button>
       </div>
@@ -5578,7 +5596,7 @@ const TRANSLATIONS = {
 
   // Hotspot descriptions
   'hotspot-bergtroll': { no: 'Vokter Høyden-inngangen. Klikk for å møte ham.', en: 'Guards the Høyden entrance. Click to meet him.' },
-  'hotspot-huldra': { no: 'Bor i den vestlige tresonen. Hale synlig.', en: 'Lives in the western tree zone. Tail visible.' },
+  'hotspot-huldra': { no: 'Skjuler seg ved stien mellom backstage, Høyden og trærne.', en: 'Hides by the path between backstage, Høyden and the trees.' },
   'hotspot-fossegren': { no: 'Spiller på Hovedscenen.', en: 'Plays on the Main Stage.' },
   'hotspot-nokken': { no: 'Bor i Langedammen.', en: 'Lives in Langedammen.' },
   'hotspot-draugen': { no: 'Stiger opp fra Langedammen i mørket.', en: 'Rises from Langedammen in the dark.' },
@@ -5658,6 +5676,11 @@ const TRANSLATIONS = {
   'event-access': { no: 'TILGANG', en: 'ACCESS' },
   'day-mode': { no: 'DAGMODUS', en: 'DAY MODE' },
   'night-mode': { no: 'NATTMODUS', en: 'NIGHT MODE' },
+  'access-menu-title': { no: 'Tilgjengelighet', en: 'Accessibility' },
+  'access-menu-sound': { no: 'Lydspor', en: 'Soundtrack' },
+  'access-menu-volume': { no: 'Volum', en: 'Volume' },
+  'access-menu-language-storage': { no: 'Språk og lagring', en: 'Language & storage' },
+  'access-reset-progress': { no: 'Nullstill funn', en: 'Reset discoveries' },
   'haptic-vibration': { no: 'RITUELL HAPTIKK · VIBRASJON', en: 'RITUAL HAPTICS · VIBRATION' },
   'haptic-sound': { no: 'RITUELL HAPTIKK · LYD + RISTING', en: 'RITUAL HAPTICS · SOUND + SHAKE' },
   'age-gate-tag': { no: 'MARINEHAGEN / 18+', en: 'MARINEHAGEN / 18+' },
@@ -5686,6 +5709,16 @@ function initLanguageSystem() {
   function updateLangUI() {
     btn.textContent = t('toggle-btn');
     document.title = t('document-title');
+    [
+      'access-menu-title',
+      'access-menu-sound',
+      'access-menu-volume',
+      'access-menu-language-storage',
+      'access-reset-progress'
+    ].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t(id);
+    });
   }
   
   btn.addEventListener('click', () => {
@@ -5739,11 +5772,12 @@ function refreshPageText() {
 }
 
 const TRACKED_CREATURES = ['nokken','huldra','fossegren','draugen','mare','bergtroll'];
-const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v4_cleanAccessibilityStart';
+const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v5_hotspotStart';
 const LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS = [
   'prideParkDiscoveredCreatures',
   'prideParkDiscoveredCreatures_v2_hiddenStart',
-  'prideParkDiscoveredCreatures_v3_cleanRitualStart'
+  'prideParkDiscoveredCreatures_v3_cleanRitualStart',
+  'prideParkDiscoveredCreatures_v4_cleanAccessibilityStart'
 ];
 
 const state = {
@@ -6435,14 +6469,14 @@ const MAP_ZONES = [
 
   // CREATURES - placed at their narrative locations in the park
   { id:'bergtroll', label:'BERGTROLLET', glyph:'', col:'rgba(160,60,220,', fx:0.27, fy:0.05, fw:0.12, fh:0.14, descKey:'hotspot-bergtroll' },
-  { id:'huldra',    label:'HULDRA',      glyph:'', col:'rgba(255,80,160,',  fx:0.10, fy:0.14, fw:0.15, fh:0.20, descKey:'hotspot-huldra' },
+  { id:'huldra',    label:'HULDRA',      glyph:'', col:'rgba(255,80,160,',  fx:0.34, fy:0.12, fw:0.13, fh:0.17, descKey:'hotspot-huldra' },
   { id:'fossegren', label:'FOSSEGRIMEN', glyph:'', col:'rgba(255,180,80,',  fx:0.34, fy:0.30, fw:0.15, fh:0.16, descKey:'hotspot-fossegren' },
   { id:'nokken',    label:'NØKKEN',      glyph:'', col:'rgba(0,200,110,',   fx:0.22, fy:0.52, fw:0.18, fh:0.18, descKey:'hotspot-nokken' },
   { id:'draugen',   label:'DRAUGEN',     glyph:'', col:'rgba(0,200,180,',   fx:0.44, fy:0.75, fw:0.16, fh:0.13, descKey:'hotspot-draugen' },
   { id:'mare',      label:'MARE',        glyph:'', col:'rgba(255,138,31,',  fx:0.40, fy:0.52, fw:0.16, fh:0.16, descKey:'hotspot-mare' },
   // PARK FACILITIES - fra offisielt kart
   { id:'minipride', label:'MINI PRIDE',  glyph:'', col:'rgba(255,120,200,', fx:0.07, fy:0.34, fw:0.18, fh:0.22, descKey:'hotspot-minipride', hitClipTop:0.38 },
-  { id:'scene',     get label(){ return LANG.current==='en'?'MAIN STAGE':'STORSCENE'; },     glyph:'', col:'rgba(255,237,0,',   fx:0.18, fy:0.28, fw:0.16, fh:0.14, descKey:'hotspot-scene' },
+  { id:'scene',     get label(){ return LANG.current==='en'?'MAIN STAGE':'HOVEDSCENE'; },     glyph:'', col:'rgba(255,237,0,',   fx:0.24, fy:0.29, fw:0.14, fh:0.11, descKey:'hotspot-scene' },
   { id:'scene2',    get label(){ return LANG.current==='en'?'STAGE 2':'SCENE 2'; },           glyph:'', col:'rgba(255,140,0,',   fx:0.56, fy:0.56, fw:0.12, fh:0.12, descKey:'hotspot-scene2' },
   { id:'bar',       label:'BAR',         glyph:'', col:'rgba(100,180,255,', fx:0.55, fy:0.38, fw:0.14, fh:0.13, descKey:'hotspot-bar' },
   { id:'merch',     label:'MERCH/INFO',  glyph:'',col:'rgba(255,80,80,',  fx:0.51, fy:0.50, fw:0.12, fh:0.11, descKey:'hotspot-merch' },
@@ -7909,7 +7943,7 @@ function mapCreatureStripHTML() {
   const isEn = LANG.current === 'en';
   const beings = [
     { id:'bergtroll', title:'BERGTROLLET', clue:isEn ? 'Høyden gate' : 'Høyden-porten', color:'rgba(160,60,220,0.88)' },
-    { id:'huldra', title:'HULDRA', clue:isEn ? 'West tree line' : 'Vestlige tresonen', color:'rgba(255,80,160,0.88)' },
+    { id:'huldra', title:'HULDRA', clue:isEn ? 'Backstage tree path' : 'Stien ved backstage', color:'rgba(255,80,160,0.88)' },
     { id:'fossegren', title:'FOSSEGRIMEN', clue:isEn ? 'Main stage edge' : 'Ved hovedscenen', color:'rgba(255,180,80,0.88)' },
     { id:'nokken', title:'NØKKEN', clue:isEn ? 'Langedammen' : 'Langedammen', color:'rgba(0,200,110,0.88)' },
     { id:'draugen', title:'DRAUGEN', clue:isEn ? 'South lake dark' : 'Sør for dammen', color:'rgba(0,200,180,0.88)' },
@@ -10629,7 +10663,10 @@ function initAmbientLifeLayer() {
   [
     ['one','assets/huldra.png','-7s'],
     ['two','assets/bergtrollet.png','-15s'],
-    ['three','assets/draugen.png','-22s']
+    ['three','assets/draugen.png','-22s'],
+    ['four','assets/nokken.png','-11s'],
+    ['five','assets/fossegrimen.png','-19s'],
+    ['six','assets/mare.png','-27s']
   ].forEach(([cls, src, delay]) => {
     const wrap = document.createElement('div');
     wrap.className = `ambient-being ${cls}`;
@@ -10641,6 +10678,19 @@ function initAmbientLifeLayer() {
     wrap.appendChild(img);
     layer.appendChild(wrap);
   });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.setInterval(() => {
+      if (!layer.isConnected) return;
+      const flare = document.createElement('span');
+      flare.className = 'ambient-flare';
+      flare.style.left = (12 + Math.random() * 76) + 'vw';
+      flare.style.top = (18 + Math.random() * 62) + 'vh';
+      flare.style.setProperty('--tx', ((Math.random() - 0.5) * 120) + 'px');
+      flare.style.setProperty('--ty', (-40 - Math.random() * 120) + 'px');
+      layer.appendChild(flare);
+      setTimeout(() => flare.remove(), 1800);
+    }, 4200);
+  }
 }
 initAmbientLifeLayer();
 
@@ -11350,8 +11400,7 @@ bindAccessibilityMenu();
       window._currentWeather = weatherState;
       weatherAlpha = 0;
       rainbowProg = 0;
-      // Subtle weather-change haptic
-      if (typeof haptic === 'function') haptic([30, 20, 30]);
+      // Passive weather changes must not vibrate; haptics belong to player actions.
     }
 
     // Fade weather alpha in (fast: ~5s to full)
