@@ -10903,25 +10903,40 @@ go('start');
     const W = wCanvas.width / dpr, H = wCanvas.height / dpr;
     wCtx.save();
     wCtx.scale(dpr, dpr);
-    rainbowProg = Math.min(1, rainbowProg + dt * 0.0008);
-    const arcCx = W * 0.5, arcCy = H * 1.05;
-    const baseR = Math.min(W, H) * 0.72;
-    const bandW = Math.min(W, H) * 0.022;
+    rainbowProg += dt * 0.00035;
+    const t = rainbowProg;
+    wCtx.globalCompositeOperation = 'lighter';
     RAINBOW_COLORS.forEach((col, i) => {
-      const r = baseR - i * bandW;
-      const gr = wCtx.createRadialGradient(arcCx, arcCy, r - bandW * 0.5, arcCx, arcCy, r + bandW * 0.5);
-      gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
-      gr.addColorStop(0.4, `rgba(${col[0]},${col[1]},${col[2]},${alpha * 0.32})`);
-      gr.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
-      // Arc grows from top-center outward to both sides
-      const arcStart = Math.PI + Math.PI * 0.5 * (1 - rainbowProg);
-      const arcEnd   = Math.PI * 2 - Math.PI * 0.5 * (1 - rainbowProg);
+      const y = H * (0.18 + i * 0.085) + Math.sin(t * 1.8 + i) * 18;
+      const gr = wCtx.createLinearGradient(0, y - 70, W, y + 90);
+      gr.addColorStop(0, 'rgba(0,0,0,0)');
+      gr.addColorStop(0.45, `rgba(${col[0]},${col[1]},${col[2]},${alpha * 0.055})`);
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
       wCtx.beginPath();
-      wCtx.arc(arcCx, arcCy, r, arcStart, arcEnd);
+      for (let x = -40; x <= W + 40; x += 18) {
+        const py = y + Math.sin(x * 0.006 + t * 2.4 + i * 0.7) * 20;
+        if (x === -40) wCtx.moveTo(x, py);
+        else wCtx.lineTo(x, py);
+      }
       wCtx.strokeStyle = gr;
-      wCtx.lineWidth = bandW;
+      wCtx.lineWidth = 1.1 + (i % 2) * 0.7;
       wCtx.stroke();
     });
+
+    const glints = window.innerWidth < 700 ? 18 : 32;
+    for (let i = 0; i < glints; i++) {
+      const col = RAINBOW_COLORS[i % RAINBOW_COLORS.length];
+      const x = ((i * 131 + t * 38) % (W + 120)) - 60;
+      const y = H * (0.15 + ((i * 47) % 70) / 100) + Math.sin(t * 3 + i) * 16;
+      const tw = 0.35 + 0.65 * Math.max(0, Math.sin(t * 5 + i * 1.7));
+      wCtx.beginPath();
+      wCtx.arc(x, y, 0.7 + (i % 3) * 0.45, 0, Math.PI * 2);
+      wCtx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${alpha * 0.24 * tw})`;
+      wCtx.shadowBlur = 8;
+      wCtx.shadowColor = `rgba(${col[0]},${col[1]},${col[2]},${alpha * 0.35})`;
+      wCtx.fill();
+      wCtx.shadowBlur = 0;
+    }
     wCtx.restore();
   }
 
