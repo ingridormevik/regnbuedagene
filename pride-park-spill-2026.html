@@ -5217,6 +5217,216 @@ body {
   }
 }
 
+/* ACCESSIBILITY / SETTINGS MENU */
+#accessibility-menu {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1100;
+  width: min(330px, calc(100vw - 28px));
+  font-family: 'Courier Prime', monospace;
+}
+#accessibility-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid rgba(120,255,215,.30);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(1,10,13,.94), rgba(0,5,8,.88));
+  color: rgba(210,255,235,.96);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.045) inset, 0 18px 46px rgba(0,0,0,.45), 0 0 32px rgba(120,255,215,.10);
+  letter-spacing: .22em;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+#accessibility-menu > summary::-webkit-details-marker { display: none; }
+#accessibility-menu > summary::after {
+  content: "+";
+  color: rgba(255,220,150,.75);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+#accessibility-menu[open] > summary::after { content: "-"; }
+.access-menu-body {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid rgba(120,255,215,.22);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(0,255,220,.10), transparent 38%),
+    radial-gradient(circle at 90% 80%, rgba(255,80,180,.065), transparent 32%),
+    linear-gradient(180deg, rgba(1,10,13,.96), rgba(0,5,8,.92));
+  box-shadow: 0 22px 70px rgba(0,0,0,.52), inset 0 0 34px rgba(255,255,255,.025);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: grid;
+  gap: 10px;
+}
+.access-menu-section {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.055);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+.access-menu-section > span {
+  font-size: 8px;
+  letter-spacing: .26em;
+  color: rgba(140,255,215,.72);
+  text-transform: uppercase;
+}
+#accessibility-menu #playlist-control,
+#accessibility-menu #vol-panel,
+#accessibility-menu #language-control {
+  position: relative;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  width: 100%;
+}
+#accessibility-menu #playlist-control {
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+}
+#accessibility-menu #vol-panel {
+  align-items: stretch;
+}
+#accessibility-menu #vol-toggle,
+#accessibility-menu #language-toggle,
+#access-reset-progress {
+  width: 100%;
+  min-height: 34px;
+}
+#accessibility-menu #vol-sliders {
+  width: 100%;
+}
+#access-reset-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(255,180,120,.28);
+  border-radius: 10px;
+  background: rgba(255,180,80,.055);
+  color: rgba(255,222,176,.92);
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#access-reset-progress:hover,
+#access-reset-progress:focus-visible {
+  outline: none;
+  border-color: rgba(255,210,140,.52);
+  background: rgba(255,180,80,.10);
+}
+
+/* BACKGROUND LIFE: birds + mythic silhouettes */
+#ambient-life {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+.ambient-bird {
+  position: absolute;
+  left: -8vw;
+  top: var(--y);
+  width: 18px;
+  height: 8px;
+  opacity: .34;
+  transform: translateX(-20vw) scale(var(--s));
+  animation: ambientBirdFly var(--dur) linear infinite;
+  animation-delay: var(--delay);
+}
+.ambient-bird::before,
+.ambient-bird::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 11px;
+  height: 6px;
+  border-top: 1.4px solid rgba(180,255,235,.82);
+}
+.ambient-bird::before {
+  right: 8px;
+  transform: rotate(18deg);
+  border-radius: 90% 0 0 0;
+}
+.ambient-bird::after {
+  left: 8px;
+  transform: rotate(-18deg);
+  border-radius: 0 90% 0 0;
+}
+@keyframes ambientBirdFly {
+  0% { transform: translateX(-18vw) translateY(0) scale(var(--s)); opacity: 0; }
+  10%, 78% { opacity: .28; }
+  46% { transform: translateX(52vw) translateY(-18px) scale(var(--s)); }
+  100% { transform: translateX(118vw) translateY(10px) scale(var(--s)); opacity: 0; }
+}
+.ambient-being {
+  position: absolute;
+  width: min(190px, 24vw);
+  opacity: 0;
+  filter: sepia(.35) saturate(.9) contrast(1.08) brightness(.65) drop-shadow(0 0 28px rgba(120,255,215,.18));
+  mix-blend-mode: screen;
+  animation: ambientBeingDrift 24s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+.ambient-being img {
+  width: 100%;
+  display: block;
+}
+.ambient-being.one { left: 4vw; top: 52vh; }
+.ambient-being.two { right: 3vw; top: 24vh; width: min(155px, 20vw); }
+.ambient-being.three { left: 68vw; bottom: 5vh; width: min(170px, 22vw); }
+@keyframes ambientBeingDrift {
+  0%, 100% { opacity: 0; transform: translate3d(0, 18px, 0) scale(.96); }
+  18%, 34% { opacity: .10; }
+  50% { opacity: .045; transform: translate3d(0, -14px, 0) scale(1.02); }
+  72% { opacity: .11; }
+}
+
+/* EXTRA CINEMATIC START */
+.epic-start-scan {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 2px;
+  padding: 10px;
+  border: 1px solid rgba(120,255,215,.12);
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(0,255,220,.045), rgba(255,80,180,.035), rgba(255,220,120,.035));
+  overflow: hidden;
+}
+.epic-start-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(180,255,235,.12), transparent);
+  transform: translateX(-100%);
+  animation: epicScanSweep 4.8s ease-in-out infinite;
+}
+.epic-start-scan span {
+  min-height: 34px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 8px;
+  background: radial-gradient(circle, rgba(120,255,215,.12), rgba(0,0,0,.12) 64%);
+  box-shadow: inset 0 0 22px rgba(120,255,215,.035);
+}
+@keyframes epicScanSweep {
+  0%, 30% { transform: translateX(-100%); opacity: 0; }
+  46%, 64% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
 /* WEATHER CANVAS */
 #c-weather{position:fixed;inset:0;pointer-events:none;z-index:5;}
 
@@ -5237,31 +5447,46 @@ body {
 <body>
 
 <img id="bergen-pride-logo" src="assets/logo.png" alt="Bergen Pride">
-<div id="playlist-control" aria-label="Eira playlist player">
-  <button id="playlist-toggle" class="playlist-button" type="button" aria-label="Play playlist">&gt;</button>
-  <div class="playlist-meta">
-    <span id="playlist-label" class="playlist-label">SPILLELISTE</span>
-    <span id="playlist-track" class="playlist-track">Eiras lydspor</span>
+<details id="accessibility-menu">
+  <summary>Tilgjengelighet</summary>
+  <div class="access-menu-body">
+    <section class="access-menu-section">
+      <span>Lydspor</span>
+      <div id="playlist-control" aria-label="Eira playlist player">
+        <button id="playlist-toggle" class="playlist-button" type="button" aria-label="Play playlist">&gt;</button>
+        <div class="playlist-meta">
+          <span id="playlist-label" class="playlist-label">SPILLELISTE</span>
+          <span id="playlist-track" class="playlist-track">Eiras lydspor</span>
+        </div>
+        <button id="playlist-next" class="playlist-button" type="button" aria-label="Next track">&gt;&gt;</button>
+      </div>
+    </section>
+    <section class="access-menu-section">
+      <span>Volum</span>
+      <div id="vol-panel">
+        <button id="vol-toggle" aria-label="Volumkontroll" aria-expanded="false">VOL</button>
+        <div id="vol-sliders" hidden>
+          <label class="vol-row">
+            <span>MUSIKK</span>
+            <input type="range" id="vol-music" min="0" max="1" step="0.05" value="1">
+          </label>
+          <label class="vol-row">
+            <span>SFX</span>
+            <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="1">
+          </label>
+        </div>
+      </div>
+    </section>
+    <section class="access-menu-section">
+      <span>Språk og lagring</span>
+      <div id="language-control">
+        <button id="language-toggle" type="button" aria-label="Toggle language">NOR/ENG</button>
+      </div>
+      <button id="access-reset-progress" type="button">Nullstill funn</button>
+    </section>
   </div>
-  <button id="playlist-next" class="playlist-button" type="button" aria-label="Next track">&gt;&gt;</button>
-</div>
+</details>
 <audio id="playlist-audio" preload="metadata" playsinline></audio>
-<div id="vol-panel">
-  <button id="vol-toggle" aria-label="Volumkontroll" aria-expanded="false">VOL</button>
-  <div id="vol-sliders" hidden>
-    <label class="vol-row">
-      <span>MUSIKK</span>
-      <input type="range" id="vol-music" min="0" max="1" step="0.05" value="1">
-    </label>
-    <label class="vol-row">
-      <span>SFX</span>
-      <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="1">
-    </label>
-  </div>
-</div>
-<div id="language-control">
-  <button id="language-toggle" type="button" aria-label="Toggle language">NOR/ENG</button>
-</div>
 <div id="age-gate" hidden aria-hidden="true">
   <div class="age-gate-card" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
     <span class="age-gate-tag" id="age-gate-tag"></span>
@@ -5286,6 +5511,7 @@ body {
 <canvas id="c-weather"></canvas>
 <canvas id="c-forest"></canvas>
 <canvas id="c-wisps"></canvas>
+<div id="ambient-life" aria-hidden="true"></div>
 <div id="veil"></div>
 
 <div id="game">
@@ -5513,10 +5739,11 @@ function refreshPageText() {
 }
 
 const TRACKED_CREATURES = ['nokken','huldra','fossegren','draugen','mare','bergtroll'];
-const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v3_cleanRitualStart';
+const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v4_cleanAccessibilityStart';
 const LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS = [
   'prideParkDiscoveredCreatures',
-  'prideParkDiscoveredCreatures_v2_hiddenStart'
+  'prideParkDiscoveredCreatures_v2_hiddenStart',
+  'prideParkDiscoveredCreatures_v3_cleanRitualStart'
 ];
 
 const state = {
@@ -5910,12 +6137,27 @@ function go(passage, opts = {}) {
 
 function resetAll() {
   Object.keys(state.found).forEach(k => state.found[k] = false);
+  TRACKED_CREATURES.forEach(id => {
+    creatureDiscoveryElements(id).forEach(el => el.classList.remove('discovered', 'is-discovered', 'unlocked'));
+  });
   try {
     localStorage.removeItem(DISCOVERED_CREATURES_STORAGE_KEY);
     LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
   } catch (e) {}
   saveDiscoveredCreatures();
+  updateProgress();
   go('start');
+}
+
+function bindAccessibilityMenu() {
+  const reset = document.getElementById('access-reset-progress');
+  if (reset && reset.dataset.bound !== '1') {
+    reset.dataset.bound = '1';
+    reset.addEventListener('click', () => {
+      haptic([35, 20, 55]);
+      resetAll();
+    });
+  }
 }
 
 function spawnChoiceParticles(el) {
@@ -6868,11 +7110,32 @@ function initMap() {
     });
 
     // ── Day/Night toggle button (top-right corner of canvas)
+    drawMapMythicFilter(ctx, W, H, N, mapAnimT);
+
     const btnX=W*0.72, btnY=4, btnW=W*0.26, btnH=H*0.075;
     rRect(ctx,btnX,btnY,btnW,btnH,5);
-    ctx.fillStyle=N?'rgba(12,18,20,0.92)':'rgba(214,194,142,0.92)'; ctx.fill();
+    const btnG = ctx.createLinearGradient(btnX, btnY, btnX + btnW, btnY + btnH);
+    if (N) {
+      btnG.addColorStop(0, 'rgba(4,18,20,0.96)');
+      btnG.addColorStop(0.48, 'rgba(18,32,34,0.96)');
+      btnG.addColorStop(1, 'rgba(34,24,42,0.94)');
+    } else {
+      btnG.addColorStop(0, 'rgba(238,220,164,0.96)');
+      btnG.addColorStop(1, 'rgba(188,164,92,0.94)');
+    }
+    ctx.fillStyle=btnG; ctx.fill();
     rRect(ctx,btnX,btnY,btnW,btnH,5);
-    ctx.strokeStyle=N?'rgba(196,160,92,0.52)':'rgba(94,74,32,0.56)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.strokeStyle=N?'rgba(120,255,215,0.58)':'rgba(94,74,32,0.64)'; ctx.lineWidth=1.2; ctx.stroke();
+    ctx.save();
+    ctx.globalCompositeOperation='screen';
+    const btnGlow=ctx.createLinearGradient(btnX,btnY,btnX+btnW,btnY);
+    btnGlow.addColorStop(0,'rgba(120,255,215,0)');
+    btnGlow.addColorStop(0.5,N?'rgba(120,255,215,0.20)':'rgba(255,255,210,0.16)');
+    btnGlow.addColorStop(1,'rgba(255,80,180,0)');
+    ctx.fillStyle=btnGlow;
+    rRect(ctx,btnX+2,btnY+2,btnW-4,btnH-4,4);
+    ctx.fill();
+    ctx.restore();
     ctx.font=`bold ${Math.max(8,btnH*0.45)}px 'Courier Prime',monospace`;
     ctx.fillStyle=N?'rgba(238,221,176,0.94)':'rgba(54,38,10,0.92)';
     ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -6891,6 +7154,46 @@ function initMap() {
 
   function drawMapTree(ctx2,x,y,h,sway,night){
     branchMap(ctx2,x,y,-Math.PI/2,h,2,5,sway,night);
+  }
+  function drawMapMythicFilter(ctx2,W,H,night,t){
+    ctx2.save();
+    ctx2.globalCompositeOperation = night ? 'screen' : 'multiply';
+    for (let i=0;i<5;i++) {
+      const y = H*(0.16+i*0.17)+Math.sin(t*0.7+i)*H*0.012;
+      const g = ctx2.createLinearGradient(0,y-H*0.045,W,y+H*0.045);
+      if (night) {
+        g.addColorStop(0,'rgba(0,0,0,0)');
+        g.addColorStop(0.5,'rgba(120,255,220,0.035)');
+        g.addColorStop(1,'rgba(0,0,0,0)');
+      } else {
+        g.addColorStop(0,'rgba(255,255,255,0)');
+        g.addColorStop(0.5,'rgba(92,70,42,0.035)');
+        g.addColorStop(1,'rgba(255,255,255,0)');
+      }
+      ctx2.fillStyle=g;
+      ctx2.fillRect(0,y-H*0.05,W,H*0.10);
+    }
+    ctx2.restore();
+
+    ctx2.save();
+    ctx2.globalCompositeOperation = 'screen';
+    const scanX = ((t*0.045)%1)*W;
+    const scan = ctx2.createLinearGradient(scanX-W*0.16,0,scanX+W*0.16,H);
+    scan.addColorStop(0,'rgba(0,0,0,0)');
+    scan.addColorStop(0.5, night ? 'rgba(130,255,225,0.055)' : 'rgba(255,255,210,0.035)');
+    scan.addColorStop(1,'rgba(0,0,0,0)');
+    ctx2.fillStyle=scan;
+    ctx2.fillRect(0,0,W,H);
+    ctx2.restore();
+
+    ctx2.save();
+    const vignette = ctx2.createRadialGradient(W*0.50,H*0.48,Math.min(W,H)*0.24,W*0.50,H*0.48,Math.max(W,H)*0.78);
+    vignette.addColorStop(0,'rgba(0,0,0,0)');
+    vignette.addColorStop(0.72, night ? 'rgba(0,16,14,0.04)' : 'rgba(60,45,20,0.035)');
+    vignette.addColorStop(1, night ? 'rgba(0,0,8,0.22)' : 'rgba(70,45,20,0.11)');
+    ctx2.fillStyle=vignette;
+    ctx2.fillRect(0,0,W,H);
+    ctx2.restore();
   }
   function branchMap(ctx2,x,y,angle,len,w,depth,sway,night){
     if(depth===0||len<1.5) return;
@@ -6964,6 +7267,7 @@ function initMap() {
       mapHov = null;
       tooltip.classList.remove('show');
       haptic([20,10,20]);
+      if (window.pulsePrideWeather) window.pulsePrideWeather(state.mapNight ? 'mist' : 'sun', 0.8);
       draw();
       return;
     }
@@ -7013,6 +7317,7 @@ function initMap() {
       mapHov = null;
       tooltip.classList.remove('show');
       haptic([20,10,20]);
+      if (window.pulsePrideWeather) window.pulsePrideWeather(state.mapNight ? 'mist' : 'sun', 0.8);
       draw();
       return;
     }
@@ -10301,6 +10606,44 @@ function auroraLoop() {
 }
 setTimeout(() => requestAnimationFrame(auroraLoop), 120);
 
+function initAmbientLifeLayer() {
+  const layer = document.getElementById('ambient-life');
+  if (!layer || layer.dataset.ready === '1') return;
+  layer.dataset.ready = '1';
+  const birds = [
+    { y:'18vh', s:.72, dur:'28s', delay:'-4s' },
+    { y:'23vh', s:.48, dur:'34s', delay:'-16s' },
+    { y:'31vh', s:.58, dur:'31s', delay:'-24s' },
+    { y:'14vh', s:.38, dur:'38s', delay:'-9s' },
+    { y:'39vh', s:.52, dur:'36s', delay:'-28s' }
+  ];
+  birds.forEach(b => {
+    const el = document.createElement('span');
+    el.className = 'ambient-bird';
+    el.style.setProperty('--y', b.y);
+    el.style.setProperty('--s', b.s);
+    el.style.setProperty('--dur', b.dur);
+    el.style.setProperty('--delay', b.delay);
+    layer.appendChild(el);
+  });
+  [
+    ['one','assets/huldra.png','-7s'],
+    ['two','assets/bergtrollet.png','-15s'],
+    ['three','assets/draugen.png','-22s']
+  ].forEach(([cls, src, delay]) => {
+    const wrap = document.createElement('div');
+    wrap.className = `ambient-being ${cls}`;
+    wrap.style.setProperty('--delay', delay);
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(img);
+    layer.appendChild(wrap);
+  });
+}
+initAmbientLifeLayer();
+
 // preserve original haptics and add legendary on discovery
 const _origMarkFound = markFound;
 markFound = function(c) {
@@ -10321,12 +10664,15 @@ PASSAGES.start = () => `
       <div class="epic-start-copy">
         <h1 class="intro-title">${LANG.current === 'en' ? 'THE <span>MYTHIC FOREST</span>' : 'DEN <span>MYTISKE SKOGEN</span>'}</h1>
         <p class="hero-lead">${LANG.current === 'en'
-          ? 'A living mythic map for Bergen Pride. Follow the lights, awaken the beings, and unlock the reward in Pride Store. For children, families, friends and the whole city.'
-          : 'Et levende mytisk kart for Bergen Pride. F&oslash;lg lysene, vekk vesenene og l&aring;s opp premien i Pride Store. For barn, familier, venner og hele byen.'}</p>
+          ? 'A living mythic map for Bergen Pride. Rain moves across the park, lights answer your touch, and every hidden being changes how the forest reads back. Follow the signals, awaken the beings, and unlock the reward in Pride Store.'
+          : 'Et levende mytisk kart for Bergen Pride. Regnet beveger seg over parken, lysene svarer p&aring; ber&oslash;ring, og hvert skjulte vesen endrer hvordan skogen leser deg tilbake. F&oslash;lg signalene, vekk vesenene og l&aring;s opp premien i Pride Store.'}</p>
         <div class="epic-start-metrics">
           <div class="epic-start-metric"><strong>${TRACKED_CREATURES.length} ${LANG.current === 'en' ? 'BEINGS' : 'VESENER'}</strong><span>${LANG.current === 'en' ? 'Hidden across the park map' : 'Skjult rundt i park-kartet'}</span></div>
           <div class="epic-start-metric"><strong>${LANG.current === 'en' ? '1 REWARD' : '1 PREMIE'}</strong><span>${LANG.current === 'en' ? 'Unlock the guardian screen' : 'L&aring;s opp vokterskjermen'}</span></div>
           <div class="epic-start-metric"><strong>${LANG.current === 'en' ? 'WHOLE CITY' : 'HELE BYEN'}</strong><span>${LANG.current === 'en' ? 'Built for families, friends and first-timers' : 'Laget for familier, venner og nye spillere'}</span></div>
+        </div>
+        <div class="epic-start-scan" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
       <div class="epic-start-sigil-wrap">
@@ -10386,6 +10732,7 @@ PASSAGES.start = () => `
 // Init - Language System
 initLanguageSystem();
 go('start');
+bindAccessibilityMenu();
 
 // SMALL STARTUP SONG CONTROL - ADDED ONLY
 (function(){
