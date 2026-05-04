@@ -5513,8 +5513,11 @@ function refreshPageText() {
 }
 
 const TRACKED_CREATURES = ['nokken','huldra','fossegren','draugen','mare','bergtroll'];
-const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v2_hiddenStart';
-const LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS = ['prideParkDiscoveredCreatures'];
+const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v3_cleanRitualStart';
+const LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS = [
+  'prideParkDiscoveredCreatures',
+  'prideParkDiscoveredCreatures_v2_hiddenStart'
+];
 
 const state = {
   found: { nokken:false, huldra:false, fossegren:false, draugen:false, mare:false, bergtroll:false },
