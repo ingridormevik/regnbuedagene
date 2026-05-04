@@ -5344,7 +5344,7 @@ const TRANSLATIONS = {
   'back-to-map': { no: 'Tilbake til kartet', en: 'Back to map' },
   'back-to-start': { no: 'Tilbake til start', en: 'Back to start' },
   'folklore': { no: 'Folklore', en: 'Folklore' },
-  'queer-history': { no: 'Skeiv-historien', en: 'Queer history' },
+  'queer-history': { no: 'Den Skeive Historien', en: 'Queer history' },
   'park-info': { no: 'Parkinformasjon', en: 'Park info' },
   'mark-found': { no: 'Marker som funnet', en: 'Mark as found' },
   'audio-sound': { no: 'LYDBAROMETER', en: 'AUDIO METER' },
@@ -5941,7 +5941,13 @@ function bindChoices() {
     el.addEventListener('click', (ev) => {
       const tgt = el.dataset.go;
       const opts = el.dataset.opts ? JSON.parse(el.dataset.opts) : {};
-      if (el.dataset.found) markFound(el.dataset.found);
+      if (el.dataset.found) {
+        markFound(el.dataset.found);
+        if (window.pulsePrideWeather) {
+          const discoveryWeather = { nokken:'water', huldra:'forest', fossegren:'music', draugen:'water', mare:'dream', bergtroll:'stone' };
+          window.pulsePrideWeather(discoveryWeather[el.dataset.found] || 'rainbow', 1.2);
+        }
+      }
       rippleAt(el);
       haptic([40, 30, 60]);
       spawnChoiceParticles(el);
@@ -9266,6 +9272,38 @@ function showTab(creature, tab) {
     content.innerHTML = `<div class="fade-in">${fn(tab==='folklore'?kitHTML:'')}</div>`;
     if (tab !== 'folklore') playCreatureSound(creature);
     haptic([35, 15, 35]);
+    spawnTabRitual(content, creature, tab);
+    if (window.pulsePrideWeather) {
+      window.pulsePrideWeather(tab === 'queer' ? 'rainbow' : tab === 'park' ? 'sun' : 'mist', tab === 'queer' ? 1.1 : 0.7);
+    }
+  }
+}
+
+function spawnTabRitual(host, creature, tab) {
+  if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = host.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const color = (typeof CREATURE_STAGE !== 'undefined' && CREATURE_STAGE[creature]?.color) || 'rgba(128,255,220,0.86)';
+  const symbols = tab === 'queer'
+    ? ['+', '*', 'o', '#', '+']
+    : tab === 'park'
+      ? ['.', '|', '+', '/', '.']
+      : ['~', '.', '*', '~'];
+  const count = tab === 'queer' ? 12 : 8;
+  const cx = r.left + r.width * 0.5;
+  const cy = r.top + Math.min(r.height * 0.18, 82);
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('span');
+    const angle = (-Math.PI / 2) + (i - count / 2) * 0.17 + Math.random() * 0.12;
+    const dist = 38 + (i % 4) * 13 + Math.random() * 18;
+    p.textContent = symbols[(i + tab.length) % symbols.length];
+    p.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;z-index:620;pointer-events:none;color:${color};font:700 ${11 + (i % 3) * 2}px/1 'Courier Prime','Courier New',monospace;text-shadow:0 0 10px currentColor;opacity:.82;transition:transform .9s cubic-bezier(.2,.9,.1,1),opacity .9s ease;`;
+    document.body.appendChild(p);
+    requestAnimationFrame(() => {
+      p.style.transform = `translate(${Math.cos(angle) * dist}px,${Math.sin(angle) * dist - 18}px) rotate(${(i % 2 ? 22 : -18)}deg) scale(.12)`;
+      p.style.opacity = '0';
+    });
+    setTimeout(() => p.remove(), 980);
   }
 }
 
@@ -9721,6 +9759,7 @@ function bindCreatureRevealInteractions(passage) {
     haptic(pattern, scene);
     playCreatureSound(passage);
     scene.dataset.effect = config.effect;
+    if (window.pulsePrideWeather) window.pulsePrideWeather(config.effect, 1 + mode * 0.25);
     scene.classList.remove('is-touched');
     void scene.offsetWidth;
     scene.classList.add('is-touched');
@@ -9796,6 +9835,7 @@ function bindMiniPrideLogoRitual() {
     if (!soft) {
       ritualFeedback(frame, Math.min(awakenCount, 4));
       haptic(haptics[Math.min(mode, haptics.length - 1)], frame);
+      if (window.pulsePrideWeather) window.pulsePrideWeather('rainbow', 1.2 + mode * 0.2);
       frame.classList.remove('is-touched');
       void frame.offsetWidth;
       frame.classList.add('is-touched');
@@ -9905,6 +9945,10 @@ function insertSpiritGrid() {
     card.addEventListener('click', () => {
       const key = card.dataset.spirit;
       ritualFeedback(card, 3);
+      if (window.pulsePrideWeather) {
+        const weatherBySpirit = { nokken:'water', huldra:'forest', bergtroll:'stone', fossegren:'music', draugen:'water', mare:'dream' };
+        window.pulsePrideWeather(weatherBySpirit[key] || 'rainbow', 1);
+      }
     });
   });
 }
@@ -9995,6 +10039,7 @@ function insertCDNStage() {
   const awaken = (ev) => {
     awakenCount++;
     ritualFeedback(frame, awakenCount);
+    if (window.pulsePrideWeather) window.pulsePrideWeather('network', 1.15);
     const overlay = stage.querySelector('.ritual-overlay');
     const symbols = ['✦','✧','ᚱ','ᛟ','ᚲ','ᛞ'];
     overlay.innerHTML = '';
@@ -10177,6 +10222,7 @@ function bindStageInteractions() {
     card.addEventListener('click', () => {
       haptic([50, 20, 70]);
       spawnChoiceParticles(card);
+      if (window.pulsePrideWeather) window.pulsePrideWeather('sun', 0.9);
     });
   });
 }
@@ -10614,7 +10660,63 @@ go('start');
   window._currentWeather = weatherState;
   let weatherAlpha = 0.4;    // start subtle overcast
   let lastWeatherChange = performance.now();
+  let manualWeatherUntil = 0;
+  let weatherBoost = 0;
   const WEATHER_DURATION = 32000; // ms per state
+  const PASSAGE_WEATHER = {
+    start: 'overcast',
+    map: 'rain',
+    cdn: 'rainbow',
+    minipride: 'sun',
+    regnbuenatt: 'rainbow',
+    scene: 'sun',
+    pridehouse: 'overcast',
+    parade: 'rainbow',
+    marinehagen: 'rain',
+    nokken: 'rain',
+    huldra: 'overcast',
+    fossegren: 'sun',
+    draugen: 'hail',
+    mare: 'overcast',
+    bergtroll: 'hail'
+  };
+  const WEATHER_HINTS = {
+    water: 'rain',
+    forest: 'overcast',
+    music: 'sun',
+    dream: 'rainbow',
+    stone: 'hail',
+    rainbow: 'rainbow',
+    sun: 'sun',
+    mist: 'overcast',
+    network: 'rainbow'
+  };
+
+  function setWeatherState(next, options = {}) {
+    if (!WEATHER_STATES.includes(next)) return;
+    const now = performance.now();
+    if (weatherState !== next) {
+      weatherState = next;
+      weatherAlpha = Math.max(0.16, Math.min(0.7, options.startAlpha ?? 0.22));
+      rainbowProg = 0;
+    }
+    weatherIdx = WEATHER_STATES.indexOf(next);
+    window._currentWeather = weatherState;
+    lastWeatherChange = now;
+    manualWeatherUntil = now + (options.duration ?? 22000);
+    weatherBoost = Math.max(weatherBoost, options.boost ?? 0.18);
+  }
+
+  window.setPrideWeather = (weather, options) => setWeatherState(weather, options);
+  window.pulsePrideWeather = (hint, strength = 1) => {
+    const next = WEATHER_HINTS[hint] || (WEATHER_STATES.includes(hint) ? hint : null);
+    if (!next) return;
+    setWeatherState(next, {
+      duration: 14000 + Math.min(1.5, Math.max(0.4, strength)) * 6000,
+      boost: Math.min(0.58, 0.24 * Math.max(0.5, strength)),
+      startAlpha: 0.35
+    });
+  };
 
   // Raindrops
   const drops = [];
@@ -10828,7 +10930,7 @@ go('start');
     lastTime = now;
 
     // Advance weather state
-    if (now - lastWeatherChange > WEATHER_DURATION) {
+    if (now > manualWeatherUntil && now - lastWeatherChange > WEATHER_DURATION) {
       lastWeatherChange = now;
       weatherIdx = (weatherIdx + 1) % WEATHER_STATES.length;
       weatherState = WEATHER_STATES[weatherIdx];
@@ -10841,6 +10943,8 @@ go('start');
 
     // Fade weather alpha in (fast: ~5s to full)
     weatherAlpha = Math.min(1, weatherAlpha + dt * 0.006);
+    weatherBoost = Math.max(0, weatherBoost - dt * 0.0009);
+    const activeAlpha = Math.min(1, weatherAlpha + weatherBoost);
 
     const dpr = window.devicePixelRatio || 1;
     wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
@@ -10848,20 +10952,26 @@ go('start');
     sunAngle += dt * 0.00018;
 
     if (weatherState === 'sun') {
-      drawSun(weatherAlpha);
+      drawSun(activeAlpha);
     } else if (weatherState === 'overcast') {
-      drawOvercast(weatherAlpha, now);
+      drawOvercast(activeAlpha, now);
     } else if (weatherState === 'rain') {
-      drawOvercast(weatherAlpha * 0.5, now);
-      drawRain(weatherAlpha, dt);
+      drawOvercast(activeAlpha * 0.5, now);
+      drawRain(activeAlpha, dt);
     } else if (weatherState === 'hail') {
-      drawOvercast(weatherAlpha * 0.7, now);
-      drawHail(weatherAlpha, dt);
+      drawOvercast(activeAlpha * 0.7, now);
+      drawHail(activeAlpha, dt);
     } else if (weatherState === 'rainbow') {
-      drawRain(weatherAlpha * 0.3, dt); // light residual rain
-      drawRainbow(weatherAlpha, dt);
+      drawRain(activeAlpha * 0.3, dt); // light residual rain
+      drawRainbow(activeAlpha, dt);
     }
   }
+
+  document.addEventListener('passage-change', (event) => {
+    const passage = event.detail?.passage || state.current || 'start';
+    const next = PASSAGE_WEATHER[passage] || 'overcast';
+    setWeatherState(next, { duration: 26000, boost: 0.12, startAlpha: 0.28 });
+  });
 
   requestAnimationFrame(weatherLoop);
 })();
