@@ -4440,6 +4440,21 @@ svg.eira-figure {
   }
 }
 
+/* Mythic zone entry — map canvas reveal */
+@keyframes mythic-zone-enter {
+  0%   { opacity:0; filter:brightness(2.2) saturate(0) blur(8px);
+         box-shadow:0 0 0 0 rgba(0,255,220,0); }
+  18%  { opacity:1; filter:brightness(1.5) saturate(0.2) blur(2px);
+         box-shadow:0 0 90px 18px rgba(0,255,220,0.28),inset 0 0 60px rgba(0,255,220,0.12); }
+  55%  { filter:brightness(1.12) saturate(0.7) blur(0);
+         box-shadow:0 0 50px 6px rgba(0,255,220,0.14),inset 0 0 40px rgba(0,255,220,0.06); }
+  100% { opacity:1; filter:brightness(1) saturate(1) blur(0);
+         box-shadow:0 0 44px rgba(0,255,220,0.08),0 35px 110px rgba(0,0,0,0.72),inset 0 0 70px rgba(0,255,220,0.025); }
+}
+#map-canvas-wrap.mythic-entry {
+  animation: mythic-zone-enter 1.35s cubic-bezier(0.22,0.8,0.22,1) both;
+}
+
 @keyframes passage-glow-line {
   0%, 100% { opacity: 0.28; transform: scaleX(0.72); }
   50% { opacity: 0.86; transform: scaleX(1); }
@@ -5876,7 +5891,17 @@ function go(passage, opts = {}) {
     si.classList.add('fade-in');
     si.style.opacity = 1;
     document.getElementById('scroll').scrollTop = 0;
-    if (passage === 'map') initMap();
+    if (passage === 'map') {
+      requestAnimationFrame(() => {
+        initMap();
+        const wrap = document.getElementById('map-canvas-wrap');
+        if (wrap) {
+          wrap.classList.remove('mythic-entry');
+          void wrap.offsetWidth;
+          wrap.classList.add('mythic-entry');
+        }
+      });
+    }
     bindChoices();
     if (opts.tab) initTabs(opts.creature, opts.tab);
     else if (TRACKED_CREATURES.includes(passage)) initTabs(passage, state.creatureTab[passage] || 'folklore');
@@ -10387,30 +10412,23 @@ go('start');
 
   const DEFAULT_PLAYLIST_KEY = 'map';
   const PASSAGE_PLAYLISTS = {
+    start: [
+      'audio/Server Communion.mp3'
+    ],
     map: [
-      'audio/Server Communion.mp3',
-      'audio/Lio Fjello (Remastered).mp3',
-      'audio/Grått Spasérskjørt (Remastered).mp3'
+      'audio/Lio Fjello (Remastered).mp3'
     ],
     cdn: [
-      'audio/Der Kjem Systemet.mp3',
-      'audio/Server Communion.mp3'
+      'audio/Der Kjem Systemet.mp3'
     ],
     draugen: [
-      'audio/Lio Fjello (Remastered).mp3',
-      'audio/Grått Spasérskjørt (Remastered).mp3'
+      'audio/Lio Fjello (Remastered).mp3'
     ],
     fossegren: [
-      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3',
-      'audio/Server Communion.mp3'
+      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3'
     ],
     huldra: [
-      'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3',
-      'audio/Grått Spasérskjørt (Remastered).mp3'
-    ],
-    minipride: [
-      'audio/Server Communion.mp3',
-      'audio/Grått Spasérskjørt (Remastered).mp3'
+      'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3'
     ],
     nokken: [
       'audio/Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered).mp3',
@@ -10418,19 +10436,19 @@ go('start');
     ],
     pridehouse: [
       'audio/Vinterflat Politikarer.mp3',
+      'audio/Grått Spasérskjørt (Remastered).mp3',
       'audio/Der Kjem Systemet.mp3'
     ],
     marinehagen: [
-      'audio/WitchPrincess-Snow Raven.mp3',
-      'audio/Server Communion.mp3'
+      'audio/WitchPrincess-Snow Raven.mp3'
     ],
     bergtroll: [
-      'audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3'
+      'audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3'
     ]
   };
 
   const PASSAGE_PLAYLIST_ALIASES = {
-    start: 'map',
+    start: 'start',
     map: 'map',
     cdn: 'cdn',
     nokken: 'nokken',
@@ -10439,7 +10457,7 @@ go('start');
     draugen: 'draugen',
     bergtroll: 'bergtroll',
     pridehouse: 'pridehouse',
-    minipride: 'minipride',
+    minipride: 'map',
     regnbuenatt: 'marinehagen',
     marinehagen: 'marinehagen',
     alle: 'map'
