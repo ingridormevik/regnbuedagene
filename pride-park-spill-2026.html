@@ -369,8 +369,26 @@ body{
   padding:22px;margin:20px 0;
 }
 #eira-svg{width:52px;height:52px;flex-shrink:0;animation:float-eira 4s ease-in-out infinite;}
+.forest-voice-wrap{
+  position:relative;
+  background:
+    linear-gradient(90deg, rgba(120,255,215,0.06), rgba(255,180,80,0.035)),
+    rgba(255,180,80,0.035);
+  border:1px solid rgba(120,255,215,0.14);
+  padding:20px 22px;
+  margin:20px 0;
+}
+.forest-voice-wrap::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:14px;
+  bottom:14px;
+  width:3px;
+  background:linear-gradient(180deg, rgba(120,255,215,0.72), rgba(255,180,80,0.56));
+}
 .eira-fremie-box{display:flex;gap:14px;align-items:flex-start;background:rgba(255,180,80,0.04);border:1px solid rgba(255,180,80,0.12);border-radius:6px;padding:18px;margin:20px 0 0;}
-.eira-fremie-icon{width:32px;height:32px;flex-shrink:0;animation:float-eira 4s ease-in-out infinite;}
+.eira-fremie-icon{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',Georgia,serif;font-size:20px;color:rgba(255,220,170,0.82);filter:drop-shadow(0 0 10px rgba(120,255,215,0.24));animation:float-eira 4s ease-in-out infinite;}
 @keyframes float-eira{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 .eira-name{font-family:system-ui, sans-serif;font-size:8px;letter-spacing:0.35em;color:rgba(255,180,80,0.7);margin-bottom:8px;}
 .eira-text{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(14px,1.8vw,16px);line-height:1.75;color:rgba(255,255,255,0.7);}
@@ -807,6 +825,15 @@ body[data-passage="start"] #progress-wrap{
   opacity:1;
   pointer-events:auto;
   transform:scale(1);
+}
+
+.night-showcase-slide.is-ritual .night-showcase-media img{
+  filter:saturate(1.18) contrast(1.08) brightness(1.08) drop-shadow(0 0 34px rgba(120,255,215,0.28));
+}
+
+.night-showcase-slide[data-night-creature="nokken"] .night-showcase-media img{
+  transform:scale(1.14);
+  transform-origin:center top;
 }
 
 .night-showcase-slide::after{
@@ -5712,8 +5739,8 @@ const TRANSLATIONS = {
   },
   'start-scene': { no: 'Nygårdsparken, Bergen. Det er natt. Lyktene langs Langedammen lyser blågrønt mot vannet, og noe beveger seg mellom trærne.', en: 'Nygårdsparken, Bergen. It is night. The lights along Langedammen glow teal across the water, and something moves between the trees.' },
   'start-sound': { no: 'Du hører musikk. Ikke fra en høyttaler. Fra skogen.', en: 'You hear music. Not from a speaker. From the forest.' },
-  'start-eira-label': { no: 'EIRA / MINI PRIDE ENHJØRNINGEN', en: 'EIRA / MINI PRIDE UNICORN' },
-  'start-eira-text': { no: '"Hei! Jeg heter Eira. Jeg har bodd i denne skogen lenge. Lenger enn Pride Park, lenger enn Nygårdsparken, lenger enn Bergen selv. Og jeg er ikke alene her. Vil du møte de andre?"', en: '"Hi! My name is Eira. I have lived in this forest for a long time. Longer than Pride Park, longer than Nygårdsparken, longer than Bergen itself. And I am not alone here. Do you want to meet the others?"' },
+  'start-eira-label': { no: 'SKOGENS STEMME', en: 'THE FOREST VOICE' },
+  'start-eira-text': { no: 'Du trenger ikke kunne alle stedene. Lytt etter lysene, trykk på kartet, og la parken vise hva den skjuler. Eira møter du tydeligst i Mini Pride.', en: 'You do not need to know every place. Listen for the lights, tap the map, and let the park show what it is hiding. You meet Eira most clearly in Mini Pride.' },
   'start-summary': { no: 'Pride Park 2026. Nygårdsparken, Bergen. 4. juni til 6. juni. Det er seks vesener som bor her, og hver av dem har en historie å fortelle. En historie om Bergen, om skogen, om Langedammen, og om det å finne seg selv.', en: 'Pride Park 2026. Nygårdsparken, Bergen. June 4 to June 6. Six beings live here, and each of them has a story to tell. A story about Bergen, the forest, Langedammen, and finding yourself.' },
   'start-open-map': { no: 'ÅPNE KARTET - NYGÅRDSPARKEN PRIDE PARK', en: 'OPEN THE MAP - NYGÅRDSPARKEN PRIDE PARK' },
   'start-nokken': { no: 'NØKKEN / innsjøånden i langedammen', en: 'NØKKEN / the lake spirit at Langedammen' },
@@ -5729,8 +5756,8 @@ const TRANSLATIONS = {
   'intro-title': { no: 'Den <span>mytiske skogen</span>', en: 'The <span>mythic forest</span>' },
   'intro-scene': { no: 'Jeg fant kartet en kveld parken ikke ville sove. Det l&aring; ikke p&aring; papir. Det l&aring; som lys under r&oslash;ttene ved Langedammen, som varme i steinen ved H&oslash;yden og som en tone som kom fra scenen f&oslash;r musikken begynte. Da noen gikk inn i m&oslash;rket og f&oslash;lte seg utenfor, flyttet lyset seg n&aelig;rmere. Da forsto jeg det: Nyg&aring;rdsparken husker ikke bare stier. Den husker hvem som trengte &aring; bli funnet.', en: 'I found the map on a night when the park would not sleep. It was not on paper. It lived as light beneath the roots by Langedammen, as warmth in the stone at H&oslash;yden, and as a tone from the stage before the music began. When someone entered the dark feeling outside the world, the light moved closer. Then I understood: Nyg&aring;rdsparken does not only remember paths. It remembers who needed to be found.' },
   'intro-mission': { no: 'N&aring; l&aring;ner jeg kartet til deg. M&aring;let er enkelt: g&aring; inn i parken, f&oslash;lg de gl&oslash;dende stedene og vekk de seks vesenene som vokter natten. N&oslash;kken, Huldra, Fossegrimen, Draugen, Mare og Bergtrollet b&aelig;rer hver sin del av fortellingen. Finn dem, lytt til dem, og la kartet &aring;pne seg sone for sone.', en: 'Now I lend the map to you. The goal is simple: enter the park, follow the glowing places, and awaken the six beings that guard the night. N&oslash;kken, Huldra, Fossegrimen, Draugen, Mare and Bergtrollet each carry part of the story. Find them, listen to them, and let the map open zone by zone.' },
-  'intro-eira-label': { no: 'EIRA STYRER NARRATIVET', en: 'EIRA GUIDES THE NARRATIVE' },
-  'intro-eira-text': { no: 'Du trenger ikke kunne veien. Trykk p&aring; et lys, s&aring; viser jeg deg hva stedet skjuler. Etter hver scene kan du vende tilbake til kartet og lete videre. N&aring;r alle vesenene er vekket, har parken gitt deg hele nattens hemmelighet.', en: 'You do not need to know the way. Tap a light, and I will show you what the place is hiding. After each scene you can return to the map and keep searching. When every being is awakened, the park has given you the whole secret of the night.' },
+  'intro-eira-label': { no: 'SKOGENS STEMME', en: 'THE FOREST VOICE' },
+  'intro-eira-text': { no: 'Du trenger ikke kunne veien. Trykk p&aring; et lys, s&aring; viser stedet hva det skjuler. Etter hver scene kan du vende tilbake til kartet og lete videre. N&aring;r alle vesenene er vekket, har parken gitt deg hele nattens hemmelighet.', en: 'You do not need to know the way. Tap a light, and the place will show what it is hiding. After each scene you can return to the map and keep searching. When every being is awakened, the park has given you the whole secret of the night.' },
   'intro-control-map': { no: 'Kart', en: 'Map' },
   'intro-control-map-text': { no: 'Trykk eller klikk p&aring; gl&oslash;dende soner. Hver sone &aring;pner en scene, et sted eller et vesen.', en: 'Tap or click glowing zones. Each zone opens a scene, a place or a being.' },
   'intro-control-mode': { no: 'Dag / natt', en: 'Day / night' },
@@ -5740,7 +5767,7 @@ const TRANSLATIONS = {
   'intro-control-language': { no: 'Spr&aring;k', en: 'Language' },
   'intro-control-language-text': { no: 'NOR/ENG bytter fortellingen uten &aring; flytte deg ut av scenen.', en: 'NOR/ENG switches the story without moving you out of the scene.' },
   'intro-enter-map': { no: 'G&Aring; INN I KARTET', en: 'ENTER THE MAP' },
-  'map-eira-says': { no: 'EIRA SIER', en: 'EIRA SAYS' },
+  'map-eira-says': { no: 'SKOGENS STEMME', en: 'THE FOREST VOICE' },
   'map-summary': { no: 'Pride Park åpner seg her. MARINEHAGEN (18+) er Regnbuenatt-scenen. Inngang fra Høyden (nord), Marinen (vest) og Florida (øst).', en: 'Pride Park opens here. MARINEHAGEN (18+) is the Regnbuenatt stage. Entrances from Høyden (north), Marinen (west), and Florida (east).' },
   'map-pridehouse': { no: 'PRIDE HOUSE / det akademiske kvarter 30. mai-2. juni', en: 'PRIDE HOUSE / Det Akademiske Kvarter, 30 May - 2 June' },
   'map-parade': { no: 'PARADEN / 6. juni kl 13:00', en: 'PARADEN / 6 June at 13:00' },
@@ -6064,7 +6091,7 @@ function eiraFremieBox() {
   if (!allCreaturesFound()) return '';
   return `
   <div class="eira-fremie-box">
-    <div class="eira-fremie-icon">${eiraSVG(32)}</div>
+    <div class="eira-fremie-icon" aria-hidden="true">✦</div>
     <div>
       <div class="eira-name">${t('map-eira-says')}</div>
       <p class="eira-text">${t('fremie-shop-msg')}</p>
@@ -7899,7 +7926,7 @@ const PRIDE_HOUSE_EVENTS = [
   { dateNo:'1. juni', dateEn:'June 1', time:'17:30-19:00', room:'Teglverket', titleNo:'Konverteringsterapi', titleEn:'Conversion therapy', typeNo:'Samtale', typeEn:'Talk' },
   { dateNo:'1. juni', dateEn:'June 1', time:'19:30-20:30', room:'Teglverket', titleNo:'Den vanskelige samtalen om trans', titleEn:'The difficult conversation about trans', typeNo:'Samtale', typeEn:'Talk' },
   { dateNo:'1. juni', dateEn:'June 1', time:'21:00-22:30', room:'Tivoli', titleNo:'Revy', titleEn:'Revue', typeNo:'Show', typeEn:'Show' },
-  { dateNo:'2. juni', dateEn:'June 2', time:'14:00-21:00', room:'Storelogen', titleNo:'CDN', titleEn:'CDN', typeNo:'Forskningsnode / møteplass', typeEn:'Research node / meeting place' },
+  { dateNo:'2. juni', dateEn:'June 2', time:'14:00-21:00', room:'Storelogen', titleNo:'CDN', titleEn:'CDN', typeNo:'Forskningspunkt / møteplass', typeEn:'Research point / meeting place' },
   { dateNo:'2. juni', dateEn:'June 2', time:'15:30-16:30', room:'Teglverket', titleNo:'Helseutvalget + Kvinnehelsehuset', titleEn:'Helseutvalget + Kvinnehelsehuset', typeNo:'Samtale', typeEn:'Talk' },
   { dateNo:'2. juni', dateEn:'June 2', time:'16:30-19:00', room:'Tivoli', titleNo:'Praying for Armageddon', titleEn:'Praying for Armageddon', typeNo:'Film / samtale', typeEn:'Film / talk' },
   { dateNo:'2. juni', dateEn:'June 2', time:'18:00-19:00', room:'Teglverket', titleNo:'Globale skeive rettigheter', titleEn:'Global queer rights', typeNo:'Samtale', typeEn:'Talk' },
@@ -8138,7 +8165,7 @@ const PASSAGES = {
 </div>
 
 <section class="cdn-hero-node">
-<div class="cdn-node-status">RESEARCH NODE DISCOVERED</div>
+<div class="cdn-node-status">RESEARCH POINT DISCOVERED</div>
 <h2>Center for Digital Narrative <span>CDN</span></h2>
 <p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Research constellation &bull; Games &bull; AI &bull; Network narratives</p>
 <blockquote>"Digital narratives are where computation, culture and imagination begin to tell stories together."</blockquote>
@@ -8255,7 +8282,7 @@ Apple Podcasts and other platforms.
 </div>
 
 <section class="cdn-hero-node">
-<div class="cdn-node-status">FORSKNINGSNODE OPPDAGET</div>
+<div class="cdn-node-status">FORSKNINGSPUNKT OPPDAGET</div>
 <h2>Center for Digital Narrative <span>CDN</span></h2>
 <p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Forskningskonstellasjon &bull; Spill &bull; KI &bull; Nettverksnarrativer</p>
 <blockquote>"Digitale narrativer er stedet der beregning, kultur og forestillingsevne begynner å fortelle historier sammen."</blockquote>
@@ -8424,16 +8451,15 @@ Apple Podcasts og andre plattformer.
         <h2>${LANG.current==='en'?'Enter Pride Park through the live map':'Gå inn i Pride Park gjennom det levende kartet'}</h2>
         <p>
           ${LANG.current==='en'
-            ? 'Tap the glowing nodes to open beings, programme, queer history and digital narrative layers. The map comes first now, so gameplay starts immediately.'
-            : 'Trykk på de glødende nodene for å åpne vesener, program, skeiv historie og digitale narrativlag. Kartet kommer først nå, så gameplay starter med en gang.'}
+            ? 'Tap the glowing points to open beings, programme, queer history and digital narrative layers. The map comes first now, so gameplay starts immediately.'
+            : 'Trykk på de glødende punktene for å åpne vesener, program, skeiv historie og digitale narrativlag. Kartet kommer først nå, så gameplay starter med en gang.'}
         </p>
         <button class="choice back" data-go="start" style="margin-top:10px;display:inline-flex;"><span class="arr">←</span>${LANG.current==='en'?'Back to start':'Tilbake til start'}</button>
       </div>
       <details class="map-archive">
-        <summary>${LANG.current==='en'?'Open Eira notes and park archive':'Åpne Eira-notater og parkarkiv'}</summary>
+        <summary>${LANG.current==='en'?'Open help and park stories':'Åpne hjelp og parkhistorier'}</summary>
         <div class="map-archive-copy">
-          <div id="eira-wrap">
-            <div id="eira-svg">${eiraSVG(52)}</div>
+          <div class="forest-voice-wrap">
             <div>
               <div class="eira-name">${t('map-eira-says')}</div>
               <p class="eira-text">${t('eira-welcome')}</p>
@@ -8706,12 +8732,9 @@ Apple Podcasts og andre plattformer.
   <h1 class="p-title"><span class="creature-col">Pride House</span></h1>
   <div class="p-body">
     <img id="ph-photo" src="" alt="Pride House - Det Akademiske Kvarter" style="width:100%;border-radius:8px;display:none;object-fit:cover;max-height:240px;margin-bottom:1rem;" onload="this.style.display='block'"><!-- INSERT PRIDE HOUSE PHOTO: set src="data:image/jpeg;base64,..." -->
-    <div id="eira-wrap">
-      <div id="eira-svg">${eiraSVG(52)}</div>
-      <div>
-        <div class="eira-name"></div>
-        <p class="eira-text">"Pride House is where the brain meets the heart. Debates, lectures, workshops and cultural expressions. And free entry until 21:00! If you're under 18, you can fill out the parent form."</p>
-      </div>
+    <div class="forest-voice-wrap">
+      <div class="eira-name">THE FOREST VOICE</div>
+      <p class="eira-text">"Pride House is where the brain meets the heart. Debates, lectures, workshops and cultural expressions. And free entry until 21:00! If you're under 18, you can fill out the parent form."</p>
     </div>
     <p>Pride House is Bergen's political arena during Pride week. Arranged at The Academic Quarter (Kvarteret) from May 30 to June 2, 2026, before Pride Park opens in Nygårdsparken on June 4.</p>
     <p class="lore">"Politics without culture is empty. Culture without politics is blind. Pride House is where the two meet."</p>
@@ -8758,12 +8781,9 @@ Apple Podcasts og andre plattformer.
   <h1 class="p-title"><span class="creature-col">Pride House</span></h1>
   <div class="p-body">
     <img id="ph-photo" src="" alt="Pride House - Det Akademiske Kvarter" style="width:100%;border-radius:8px;display:none;object-fit:cover;max-height:240px;margin-bottom:1rem;" onload="this.style.display='block'"><!-- SETT INN PRIDE HOUSE BILDE: src="data:image/jpeg;base64,..." -->
-    <div id="eira-wrap">
-      <div id="eira-svg">${eiraSVG(52)}</div>
-      <div>
-        <div class="eira-name"></div>
-        <p class="eira-text">«Pride House er der hjernen møter hjertet. Debatter, foredrag, workshops og kulturuttrykk. Og gratis inngang til 21:00! Er du under 18, kan du fylle ut skjema for foresatte.»</p>
-      </div>
+    <div class="forest-voice-wrap">
+      <div class="eira-name">SKOGENS STEMME</div>
+      <p class="eira-text">«Pride House er der hjernen møter hjertet. Debatter, foredrag, workshops og kulturuttrykk. Og gratis inngang til 21:00! Er du under 18, kan du fylle ut skjema for foresatte.»</p>
     </div>
     <p>Pride House er Bergens politiske arena under Pride-uken. Arrangert på Det Akademiske Kvarter (Kvarteret) 30. mai til 2. juni 2026, før Pride Park åpner i Nygårdsparken 4. juni.</p>
     <p class="lore">«Politikk uten kultur er tom. Kultur uten politikk er blind. Pride House er der de to møtes.»</p>
@@ -8987,12 +9007,9 @@ Apple Podcasts og andre plattformer.
   <div class="p-body">
     <p class="em">The parade is over. Nygårdsparken has closed. Then Marinehagen opens. And then the forest is truly alive.</p>
     <p>Regnbuenatt 2026 is the closing party for Bergen Pride. Marinehagen is the adult stage, separate from family-friendly Nygårdsparken. Here there is age verification and ticket requirement. It is the night the six creatures you met in the park during the day are back, but bigger, brighter and to steady bass.</p>
-    <div id="eira-wrap">
-      <div id="eira-svg">${eiraSVG(52)}</div>
-      <div>
-        <div class="eira-name"></div>
-        <p class="eira-text">"I am for all ages, but Regnbuenatt is for adults. Nygårdsparken is my home during the day. Marinehagen is where the forest burns at night. Both places are equally valuable. But they are for different moments."</p>
-      </div>
+    <div class="forest-voice-wrap">
+      <div class="eira-name">THE FOREST VOICE</div>
+      <p class="eira-text">"Mini Pride belongs to all ages. Regnbuenatt belongs to adults. Nygårdsparken holds the family forest by day; Marinehagen lets the same myth burn after dark. Both places matter. They simply ask for different kinds of care."</p>
     </div>
     ${regnbuenattArtistShowcaseHTML()}
     <div class="regnbuenatt-visual-embed">
@@ -9019,12 +9036,9 @@ Apple Podcasts og andre plattformer.
   <div class="p-body">
     <p class="em">Paraden er over. Nygårdsparken har stengt. Så åpner Marinehagen. Og da er skogen virkelig levende.</p>
     <p>Regnbuenatt 2026 er avslutningsfesten for Bergen Pride. Marinehagen er voksenscenen, adskilt fra familievennlige Nygårdsparken. Her er det aldersverifisering og billettkrav. Det er natten de seks skapningene du møtte i parken på dagtid er tilbake, men større, sterkere og til stødig bass.</p>
-    <div id="eira-wrap">
-      <div id="eira-svg">${eiraSVG(52)}</div>
-      <div>
-        <div class="eira-name"></div>
-        <p class="eira-text">«Jeg er for alle aldre, men Regnbuenatt er for voksne. Nygårdsparken er hjemmet mitt på dagtid. Marinehagen er der skogen brenner om natten. Begge stedene er like verdifulle. Men de er for forskjellige øyeblikk.»</p>
-      </div>
+    <div class="forest-voice-wrap">
+      <div class="eira-name">SKOGENS STEMME</div>
+      <p class="eira-text">«Mini Pride er for alle aldre. Regnbuenatt er for voksne. Nygårdsparken bærer familieskogen på dagtid; Marinehagen lar den samme myten brenne etter mørkets frembrudd. Begge stedene betyr noe. De ber bare om ulik omsorg.»</p>
     </div>
     ${regnbuenattArtistShowcaseHTML()}
     <div class="regnbuenatt-visual-embed">
@@ -9075,7 +9089,7 @@ Apple Podcasts og andre plattformer.
     </section>
     <section class="completion-proof">
       <div class="eira-fremie-box">
-        <div class="eira-fremie-icon">${eiraSVG(32)}</div>
+        <div class="eira-fremie-icon" aria-hidden="true">✦</div>
         <div>
           <div class="eira-name">${t('map-eira-says')}</div>
           <p class="eira-text">${t('fremie-shop-msg')}</p>
@@ -9119,7 +9133,7 @@ Apple Podcasts og andre plattformer.
     </section>
     <section class="completion-proof">
       <div class="eira-fremie-box">
-        <div class="eira-fremie-icon">${eiraSVG(32)}</div>
+        <div class="eira-fremie-icon" aria-hidden="true">✦</div>
         <div>
           <div class="eira-name">${t('map-eira-says')}</div>
           <p class="eira-text">${t('fremie-shop-msg')}</p>
@@ -9459,6 +9473,7 @@ function getRegnbuenattArtistEntries() {
   return [
     {
       showInCast:true,
+      creature:'huldra',
       being:'Huldra',
       performer:'Selina',
       pronouns: isEn ? 'she/her' : 'hun/henne',
@@ -9471,6 +9486,7 @@ function getRegnbuenattArtistEntries() {
     },
     {
       showInCast:true,
+      creature:'fossegren',
       being:'Fossegrimen',
       performer:'Aftab',
       pronouns: isEn ? 'they/them' : 'de/dem',
@@ -9483,6 +9499,7 @@ function getRegnbuenattArtistEntries() {
     },
     {
       showInCast:true,
+      creature:'nokken',
       being:'Nøkken',
       performer:'Logan Moore',
       pronouns: isEn ? 'he/him' : 'han/ham',
@@ -9495,6 +9512,7 @@ function getRegnbuenattArtistEntries() {
     },
     {
       showInCast:true,
+      creature:'draugen',
       being:'Draugen',
       performer:'Dennixx',
       pronouns: isEn ? 'he/him' : 'han/ham',
@@ -9507,6 +9525,7 @@ function getRegnbuenattArtistEntries() {
     },
     {
       showInCast:true,
+      creature:'bergtroll',
       being:'Bergtrollet',
       performer:'Diesel / Daniel Soheili',
       pronouns: isEn ? 'he/him' : 'han/ham',
@@ -9519,6 +9538,7 @@ function getRegnbuenattArtistEntries() {
     },
     {
       showInCast:true,
+      creature:'mare',
       being:'Mare',
       performer:'Alma Adore',
       pronouns: isEn ? 'she/her' : 'hun/henne',
@@ -9588,7 +9608,7 @@ function regnbuenattArtistShowcaseHTML() {
       <div class="night-showcase-stage" data-night-showcase>
         <div class="night-showcase-slides">
           ${entries.map((entry, index) => `
-            <article class="night-showcase-slide${index === 0 ? ' is-active' : ''}" data-night-slide aria-hidden="${index === 0 ? 'false' : 'true'}">
+            <article class="night-showcase-slide${index === 0 ? ' is-active' : ''}" data-night-slide data-night-creature="${entry.creature || 'night'}" aria-hidden="${index === 0 ? 'false' : 'true'}">
               <div class="night-showcase-media">
                 <img src="${entry.image}" alt="${entry.alt}" loading="${index === 0 ? 'eager' : 'lazy'}">
               </div>
@@ -9603,7 +9623,7 @@ function regnbuenattArtistShowcaseHTML() {
         </div>
         <div class="night-showcase-nav" role="tablist" aria-label="${isEn ? 'Artist image navigation' : 'Navigasjon for artistbilder'}">
           ${entries.map((entry, index) => `
-            <button class="night-showcase-thumb${index === 0 ? ' is-active' : ''}" type="button" data-night-showcase-to="${index}" aria-pressed="${index === 0 ? 'true' : 'false'}" aria-label="${isEn ? `Show ${entry.performer}` : `Vis ${entry.performer}`}">
+            <button class="night-showcase-thumb${index === 0 ? ' is-active' : ''}" type="button" data-night-showcase-to="${index}" data-night-creature="${entry.creature || 'night'}" aria-pressed="${index === 0 ? 'true' : 'false'}" aria-label="${isEn ? `Show ${entry.performer}` : `Vis ${entry.performer}`}">
               <strong>${entry.performer}</strong>
               <span>${entry.scene}</span>
             </button>
@@ -10560,6 +10580,75 @@ function startRegnbuenattShowcaseCycle(host) {
   }, 3800);
 }
 
+function triggerRegnbuenattShowcaseRitual(host, ev) {
+  if (!host) return;
+  const slide = host.querySelector('.night-showcase-slide.is-active');
+  if (!slide) return;
+  const creature = slide.dataset.nightCreature || 'night';
+  const target = slide.querySelector('.night-showcase-media') || slide;
+  const count = Number(host.dataset.ritualCount || 0) + 1;
+  host.dataset.ritualCount = String(count);
+  ritualFeedback(target, Math.min(count, 5));
+  if (TRACKED_CREATURES.includes(creature)) playCreatureSound(creature);
+  const weather = {
+    nokken:'water',
+    huldra:'forest',
+    fossegren:'music',
+    draugen:'water',
+    mare:'dream',
+    bergtroll:'stone'
+  }[creature] || 'rainbow';
+  if (window.pulsePrideWeather) window.pulsePrideWeather(weather, 1.2);
+
+  let overlay = slide.querySelector('.ritual-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.className = 'ritual-overlay';
+    slide.appendChild(overlay);
+  }
+  overlay.innerHTML = '';
+  slide.classList.remove('is-ritual');
+  void slide.offsetWidth;
+  slide.classList.add('is-ritual');
+  clearTimeout(slide._ritualTimer);
+  slide._ritualTimer = setTimeout(() => slide.classList.remove('is-ritual'), 700);
+
+  const rect = slide.getBoundingClientRect();
+  const cx = typeof ev?.clientX === 'number' ? ev.clientX - rect.left : rect.width * 0.5;
+  const cy = typeof ev?.clientY === 'number' ? ev.clientY - rect.top : rect.height * 0.45;
+  const wordSets = LANG.current === 'en'
+    ? {
+        nokken:['MIRROR','WATER','LONGING','SURFACE'],
+        huldra:['TAIL','FOREST','GLAMOUR','PULL'],
+        fossegren:['BASS','STRING','FALLS','PULSE'],
+        draugen:['MEMORY','SEA','NAME','RETURN'],
+        mare:['DREAM','WEIGHT','RED','BREATH'],
+        bergtroll:['STONE','CAVE','MOUNTAIN','RISE']
+      }
+    : {
+        nokken:['SPEIL','VANN','LENGSEL','OVERFLATE'],
+        huldra:['HALE','SKOG','GLAMOUR','DRAG'],
+        fossegren:['BASS','STRENG','FOSS','PULS'],
+        draugen:['MINNE','HAV','NAVN','TILBAKE'],
+        mare:['DRØM','TRYKK','RØD','PUST'],
+        bergtroll:['STEIN','HULE','FJELL','REIS']
+      };
+  const words = wordSets[creature] || (LANG.current === 'en' ? ['NIGHT','PRIDE','FOREST','LIGHT'] : ['NATT','PRIDE','SKOG','LYS']);
+  for (let i = 0; i < 12; i++) {
+    const rune = document.createElement('div');
+    rune.className = 'rune';
+    rune.textContent = words[(i + count) % words.length];
+    rune.style.left = cx + 'px';
+    rune.style.top = cy + 'px';
+    const angle = (i / 12) * Math.PI * 2 + count * 0.22;
+    const distance = 42 + (i % 4) * 20;
+    rune.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+    rune.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+    overlay.appendChild(rune);
+    setTimeout(() => rune.remove(), 1500);
+  }
+}
+
 function initRegnbuenattShowcase() {
   stopRegnbuenattShowcase();
   const host = document.querySelector('[data-night-showcase]');
@@ -10569,10 +10658,16 @@ function initRegnbuenattShowcase() {
   if (host.dataset.bound !== '1') {
     host.dataset.bound = '1';
     thumbs.forEach(thumb => {
-      thumb.addEventListener('click', () => {
+      thumb.addEventListener('click', ev => {
         setRegnbuenattShowcaseIndex(host, Number(thumb.dataset.nightShowcaseTo || 0));
+        triggerRegnbuenattShowcaseRitual(host, ev);
         startRegnbuenattShowcaseCycle(host);
       });
+    });
+    host.addEventListener('click', ev => {
+      if (ev.target.closest('[data-night-showcase-to]')) return;
+      triggerRegnbuenattShowcaseRitual(host, ev);
+      startRegnbuenattShowcaseCycle(host);
     });
     host.addEventListener('mouseenter', () => stopRegnbuenattShowcase());
     host.addEventListener('mouseleave', () => startRegnbuenattShowcaseCycle(host));
@@ -10833,25 +10928,24 @@ PASSAGES.start = () => `
       </div>
     </div>
     <div class="epic-start-paths">
-      <button class="epic-start-step" type="button"><strong>${LANG.current === 'en' ? '1 / FOLLOW THE LIGHTS' : '1 / F&Oslash;LG LYSENE'}</strong><span>${LANG.current === 'en' ? 'Tap glowing nodes and let the park open itself.' : 'Trykk p&aring; gl&oslash;dende noder og la parken &aring;pne seg.'}</span></button>
-      <button class="epic-start-step" type="button"><strong>${LANG.current === 'en' ? '2 / MEET THE BEINGS' : '2 / M&Oslash;T VESENENE'}</strong><span>${LANG.current === 'en' ? 'Choose any glowing node when the map opens.' : 'Velg en gl&oslash;dende node n&aring;r kartet &aring;pner seg.'}</span></button>
+      <button class="epic-start-step" type="button"><strong>${LANG.current === 'en' ? '1 / FOLLOW THE LIGHTS' : '1 / F&Oslash;LG LYSENE'}</strong><span>${LANG.current === 'en' ? 'Tap glowing points and let the park open itself.' : 'Trykk p&aring; gl&oslash;dende punkter og la parken &aring;pne seg.'}</span></button>
+      <button class="epic-start-step" type="button"><strong>${LANG.current === 'en' ? '2 / MEET THE BEINGS' : '2 / M&Oslash;T VESENENE'}</strong><span>${LANG.current === 'en' ? 'Choose any glowing point when the map opens.' : 'Velg et gl&oslash;dende punkt n&aring;r kartet &aring;pner seg.'}</span></button>
       <button class="epic-start-step" type="button"><strong>${LANG.current === 'en' ? '3 / CLAIM THE REWARD' : '3 / HENT PREMIEN'}</strong><span>${LANG.current === 'en' ? 'When the forest is complete, Pride Store gives the prize.' : 'N&aring;r skogen er fullf&oslash;rt, venter premien i Pride Store.'}</span></button>
     </div>
     <div class="hero-actions epic-start-actions">
       <button class="choice gold-choice enter-map-btn" data-go="map"><span class="arr">></span>${t('intro-enter-map')}</button>
-      <a class="hero-lore-link" href="#intro-guide" onclick="document.getElementById('intro-guide')?.setAttribute('open','open')">${LANG.current === 'en' ? 'Open field guide' : '&Aring;pne feltguide'}</a>
+      <a class="hero-lore-link" href="#intro-guide" onclick="document.getElementById('intro-guide')?.setAttribute('open','open')">${LANG.current === 'en' ? 'Need help?' : 'Trenger du hjelp?'}</a>
     </div>
     <details id="intro-guide" class="hero-lore map-guide-details">
-      <summary>${LANG.current === 'en' ? 'Open guide and lore archive' : '&Aring;pne guide og lore-arkiv'}</summary>
+      <summary>${LANG.current === 'en' ? 'How to play and what the story means' : 'Slik spiller du og forst&aring;r historien'}</summary>
       <div class="p-body lore-archive">
       <p class="em">${t('intro-scene')}</p>
       <p>${t('intro-mission')}</p>
-      <div class="intro-orbit">
+      <div class="intro-orbit forest-voice-wrap">
         <div>
           <div class="eira-name">${t('intro-eira-label')}</div>
           <p class="eira-text">${t('intro-eira-text')}</p>
         </div>
-        <div class="intro-eira-mark">${eiraSVG(86)}</div>
       </div>
       <div class="intro-control-grid">
         <div class="intro-control"><strong>${t('intro-control-map')}</strong><span>${t('intro-control-map-text')}</span></div>
