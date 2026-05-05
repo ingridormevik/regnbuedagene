@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="theme-color" content="#00000a">
 <title>Pride Park 2026 - The Mythic Forest</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Courier+Prime:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
@@ -76,7 +76,7 @@ body{
   padding:28px 24px 24px;
 }
 .age-gate-tag{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:9px;
   letter-spacing:0.35em;
   color:var(--gold-d);
@@ -149,7 +149,7 @@ body{
 
 /* PASSAGE HEADER */
 .p-tag{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:9px;letter-spacing:0.45em;
   color:var(--gold-d);margin-bottom:16px;display:block;
 }
@@ -242,7 +242,7 @@ body{
   text-shadow:0 0 18px rgba(255,180,80,0.35), 0 1px 3px rgba(0,0,0,0.6);
 }
 .c-myth{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:9px;letter-spacing:0.28em;color:var(--ink-dim);text-transform:uppercase;
 }
 .c-tabs{
@@ -252,7 +252,7 @@ body{
 }
 .c-tab{
   flex:1;padding:11px 8px;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:8px;letter-spacing:0.22em;
   color:var(--ink-ghost);
   background:none;border:none;
@@ -288,7 +288,7 @@ body{
   line-height:1.85;margin:0 auto 0.7rem;max-width:460px;
 }
 .mystery-sub{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:9px;letter-spacing:0.32em;color:rgba(255,255,255,0.22);
 }
 @keyframes r-breath{0%,100%{opacity:0.36;}50%{opacity:0.76;}}
@@ -296,7 +296,7 @@ body{
 /* INFO CARDS */
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--b);margin:20px 0;}
 .info-card{padding:16px 18px;}
-.info-label{font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:0.3em;color:var(--gold-d);margin-bottom:6px;}
+.info-label{font-family:system-ui, sans-serif;font-size:8px;letter-spacing:0.3em;color:var(--gold-d);margin-bottom:6px;}
 .info-val{font-family:'EB Garamond',serif;font-size:14px;line-height:1.6;color:var(--ink);}
 @media(max-width:400px){.info-grid{grid-template-columns:1fr;}}
 
@@ -354,7 +354,7 @@ body{
 }
 .map-legend{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--b);}
 .map-leg-item{
-  padding:8px 14px;font-family:'Courier Prime',monospace;
+  padding:8px 14px;font-family:system-ui, sans-serif;
   font-size:8px;letter-spacing:0.15em;color:var(--ink-ghost);
   display:flex;align-items:center;gap:7px;
   border-right:1px solid var(--b);
@@ -372,7 +372,7 @@ body{
 .eira-fremie-box{display:flex;gap:14px;align-items:flex-start;background:rgba(255,180,80,0.04);border:1px solid rgba(255,180,80,0.12);border-radius:6px;padding:18px;margin:20px 0 0;}
 .eira-fremie-icon{width:32px;height:32px;flex-shrink:0;animation:float-eira 4s ease-in-out infinite;}
 @keyframes float-eira{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-.eira-name{font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:0.35em;color:rgba(255,180,80,0.7);margin-bottom:8px;}
+.eira-name{font-family:system-ui, sans-serif;font-size:8px;letter-spacing:0.35em;color:rgba(255,180,80,0.7);margin-bottom:8px;}
 .eira-text{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(14px,1.8vw,16px);line-height:1.75;color:rgba(255,255,255,0.7);}
 
 /* PROGRESS BAR */
@@ -451,7 +451,7 @@ body[data-passage="start"] #progress-wrap{
   margin-bottom:12px;
 }
 #progress-label{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:clamp(10px,2.6vw,12px);
   letter-spacing:0.28em;
   text-transform:uppercase;
@@ -572,7 +572,7 @@ body[data-passage="start"] #progress-wrap{
   color:#fff;line-height:1.2;margin-bottom:12px;
 }
 .title-sub{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;letter-spacing:0.4em;
   color:var(--gold-d);margin-bottom:28px;
 }
@@ -598,7 +598,7 @@ body[data-passage="start"] #progress-wrap{
 @keyframes introSweep{0%,100%{transform:translateX(-12%) rotate(0deg)}50%{transform:translateX(12%) rotate(5deg)}}
 .intro-landing > *{position:relative;z-index:1}
 .intro-kicker{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:8px;letter-spacing:.34em;color:rgba(196,160,92,.62);
   margin-bottom:14px;text-transform:uppercase;
 }
@@ -633,7 +633,7 @@ body[data-passage="start"] #progress-wrap{
   padding:14px 13px;background:rgba(255,255,255,.025);
 }
 .intro-control strong{
-  display:block;font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:.2em;
+  display:block;font-family:system-ui, sans-serif;font-size:8px;letter-spacing:.2em;
   color:rgba(196,160,92,.72);margin-bottom:7px;text-transform:uppercase;
 }
 .intro-control span{
@@ -682,7 +682,7 @@ body[data-passage="start"] #progress-wrap{
 .night-cast-kicker{
   display:inline-block;
   margin-bottom:10px;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;
   letter-spacing:0.24em;
   text-transform:uppercase;
@@ -708,7 +708,7 @@ body[data-passage="start"] #progress-wrap{
   margin-bottom:6px;
 }
 .night-cast-performer{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;
   letter-spacing:0.18em;
   text-transform:uppercase;
@@ -744,7 +744,7 @@ body[data-passage="start"] #progress-wrap{
 
 .night-showcase-kicker{
   display:inline-block;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;
   letter-spacing:0.24em;
   text-transform:uppercase;
@@ -850,7 +850,7 @@ body[data-passage="start"] #progress-wrap{
   border:1px solid rgba(255,214,110,0.24);
   border-radius:999px;
   background:rgba(0,0,0,0.28);
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;
   letter-spacing:0.18em;
   text-transform:uppercase;
@@ -868,7 +868,7 @@ body[data-passage="start"] #progress-wrap{
 }
 
 .night-showcase-meta{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;
   line-height:1.6;
   letter-spacing:0.14em;
@@ -926,7 +926,7 @@ body[data-passage="start"] #progress-wrap{
 }
 
 .night-showcase-thumb span{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:9px;
   line-height:1.55;
   letter-spacing:0.12em;
@@ -992,7 +992,7 @@ body[data-passage="start"] #progress-wrap{
 .programme.parade-programme .prog-row{flex-direction:column;}
 .prog-time{
   padding:12px 16px;min-width:90px;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;letter-spacing:0.15em;color:var(--gold-d);
   border-right:1px solid var(--b);flex-shrink:0;
   display:flex;align-items:center;
@@ -1038,7 +1038,7 @@ body[data-passage="start"] #progress-wrap{
 #audio-indicator{
   position:fixed;top:132px;right:16px;z-index:30;
   display:flex;align-items:center;gap:8px;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:8px;letter-spacing:0.2em;color:var(--ink-ghost);
   cursor:pointer;padding:8px 12px;
   border:1px solid var(--b);background:rgba(0,0,8,0.6);
@@ -1066,7 +1066,7 @@ body[data-passage="start"] #progress-wrap{
   background:rgba(0,5,8,.68);
   border:1px solid rgba(120,255,215,.22);
   border-radius:4px;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:8px;letter-spacing:.22em;
   color:rgba(140,255,215,.84);
   cursor:pointer;
@@ -1088,7 +1088,7 @@ body[data-passage="start"] #progress-wrap{
   display:flex;flex-direction:column;gap:4px;cursor:default;
 }
 .vol-row span{
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:7px;letter-spacing:.26em;
   color:rgba(140,255,215,.72);
   text-transform:uppercase;
@@ -1134,7 +1134,7 @@ body[data-passage="start"] #progress-wrap{
   box-shadow:0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 30px rgba(120,255,215,0.08), 0 18px 40px rgba(0,0,0,0.44);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   color:rgba(225,238,235,0.82);
 }
 #playlist-control::before{
@@ -1161,7 +1161,7 @@ body[data-passage="start"] #progress-wrap{
   justify-content:center;
   padding:0;
   cursor:pointer;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;
   line-height:1;
   transition:border-color .2s ease, background .2s ease, transform .2s ease;
@@ -1253,7 +1253,7 @@ body[data-passage="start"] #progress-wrap{
   position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(16px);
   z-index:121;padding:10px 14px;border-radius:999px;opacity:0;pointer-events:none;
   border:1px solid rgba(255,180,80,.22);background:rgba(0,0,12,.72);color:rgba(255,255,255,.82);
-  font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:.25em;
+  font-family:system-ui, sans-serif;font-size:8px;letter-spacing:.25em;
   transition:opacity .25s ease, transform .25s ease;backdrop-filter:blur(8px);
 }
 #hapticIndicator.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -1302,7 +1302,7 @@ body[data-passage="start"] #progress-wrap{
   background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.14));
 }
 .creature-stage-id{
-  font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:.3em;color:var(--gold-d);margin-bottom:8px;
+  font-family:system-ui, sans-serif;font-size:8px;letter-spacing:.3em;color:var(--gold-d);margin-bottom:8px;
 }
 .creature-stage-quote{
   font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(15px,1.9vw,18px);
@@ -1332,7 +1332,7 @@ body[data-passage="start"] #progress-wrap{
 }
 .regnbuenatt-visual-embed{width:100%;height:300px;margin:20px 0;overflow:hidden;border-radius:4px;border:1px solid rgba(255,255,255,0.08);}
 .regnbuenatt-visual-embed iframe{width:100%;height:100%;border:none;display:block;}
-.regnbuenatt-visual-link{display:block;text-align:center;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-decoration:none;margin-top:8px;}
+.regnbuenatt-visual-link{display:block;text-align:center;font-family:system-ui, sans-serif;font-size:11px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-decoration:none;margin-top:8px;}
 .regnbuenatt-visual-link:hover{color:rgba(255,255,255,0.7);}
 .spirit-grid-card:hover{background:rgba(255,255,255,.04)}
 .spirit-grid-card img{
@@ -1345,7 +1345,7 @@ body[data-passage="start"] #progress-wrap{
 .sg-sub{
   font-family:'EB Garamond',serif;font-size:13px;line-height:1.55;color:rgba(255,255,255,.68);text-align:center;
 }
-.sg-archetype{font-family:'Courier Prime',monospace;font-size:8.5px;font-style:italic;letter-spacing:0.22em;color:var(--card-color);opacity:0.9;text-align:center;margin:2px 0 14px;}
+.sg-archetype{font-family:system-ui, sans-serif;font-size:8.5px;font-style:italic;letter-spacing:0.22em;color:var(--card-color);opacity:0.9;text-align:center;margin:2px 0 14px;}
 .sg-desc{font-family:'EB Garamond',serif;font-size:13px;line-height:1.65;color:rgba(255,255,255,0.8);text-align:center;margin-bottom:12px;}
 .sg-divider{width:55%;height:1px;background:rgba(255,255,255,0.12);margin:10px auto 12px;}
 .sg-quote{font-family:'EB Garamond',serif;font-style:italic;font-size:12px;line-height:1.55;color:rgba(255,255,255,0.5);text-align:center;}
@@ -1372,7 +1372,7 @@ body[data-passage="start"] #progress-wrap{
   box-shadow:0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 30px rgba(120,255,215,0.08), 0 18px 40px rgba(0,0,0,0.44);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:8px;
   letter-spacing:0.28em;
   color:rgba(225,238,235,0.82);
@@ -1454,13 +1454,13 @@ body[data-passage="start"] #progress-wrap{
   display:flex;
   align-items:center;
   justify-content:center;
-  min-width:0;
+  min-width:104px;
   min-height:0;
-  padding:6px;
-  border:1px solid rgba(120,255,215,0.20);
+  padding:7px;
+  border:1px solid rgba(120,255,215,0.36);
   border-radius:14px;
-  background:linear-gradient(180deg, rgba(1,10,13,0.92), rgba(0,5,8,0.84));
-  box-shadow:0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 28px rgba(120,255,215,0.08), 0 18px 36px rgba(0,0,0,0.42);
+  background:linear-gradient(180deg, rgba(4,22,25,0.96), rgba(0,8,12,0.92));
+  box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset, 0 0 34px rgba(120,255,215,0.16), 0 18px 36px rgba(0,0,0,0.46);
   transition:border-color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease;
 }
 #language-control:hover{
@@ -1480,11 +1480,12 @@ body[data-passage="start"] #progress-wrap{
   align-items:center;
   justify-content:center;
   cursor:pointer;
-  padding:10px 12px 9px;
+  padding:10px 14px 9px;
   line-height:1;
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:0.24em;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:0.04em;
   transition:border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
 }
 #language-toggle:hover,
@@ -1683,7 +1684,7 @@ html, body{
   border-radius:999px;
   background:rgba(0,12,18,.42);
   color:rgba(222,255,249,.82);
-  font:700 9px 'Courier Prime',monospace;
+  font:700 9px system-ui, sans-serif;
   letter-spacing:.14em;
   text-transform:uppercase;
   text-shadow:0 0 14px rgba(0,255,220,.45);
@@ -1712,7 +1713,7 @@ html, body{
 }
 .cdn-reveal-kicker{
   margin-bottom:8px;
-  font:700 10px 'Courier Prime', monospace;
+  font:700 10px system-ui, sans-serif;
   letter-spacing:.18em;
   text-transform:uppercase;
   color:rgba(111,255,229,.76);
@@ -2063,6 +2064,15 @@ body::after{
   #game{padding:14px;}
   #scroll{max-height:calc(100vh - 28px);}
   #scroll-inner{padding:34px 22px 30px;}
+  #accessibility-menu {
+    top: 64px;
+    right: 10px;
+    width: min(330px, calc(100vw - 20px));
+  }
+  #language-control {
+    top: 10px;
+    right: 10px;
+  }
 }
 
 /* =========================================================
@@ -2123,7 +2133,7 @@ body::after{
 .map-game-intro .intro-kicker {
   display: block;
   margin-bottom: 9px;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 0.68rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -2174,7 +2184,7 @@ body::after{
 }
 
 .map-being-strip-head span {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -2245,7 +2255,7 @@ body::after{
 .map-being-chip span {
   display: block;
   padding-left: 8px;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2281,7 +2291,7 @@ body::after{
   padding: 14px 16px;
   cursor: pointer;
   list-style: none;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2319,7 +2329,7 @@ body::after{
   margin: 18px 0 10px;
   padding: 7px 10px;
   border-left: 1px solid rgba(111, 255, 229, 0.36);
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -2425,7 +2435,7 @@ body::after{
   content: "NODE DISCOVERED";
   display: block;
   margin-bottom: 8px;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.24em;
   color: rgba(111, 255, 229, 0.58);
@@ -2447,7 +2457,7 @@ body::after{
   }
 }
 
-#scroll.info-game-map-mode .p-body > p[style*="Courier Prime"] {
+#scroll.info-game-map-mode .p-body > p[style*="system-ui"] {
   opacity: 0.34;
   letter-spacing: 0.12em !important;
 }
@@ -2627,7 +2637,7 @@ body::after{
 .hero-lead {
   max-width: 520px;
   margin: 0;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: clamp(0.78rem, 1.7vw, 0.98rem);
   line-height: 1.55;
   letter-spacing: 0.06em;
@@ -2649,7 +2659,7 @@ body::after{
 }
 
 .hero-lore-link {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2672,7 +2682,7 @@ body::after{
 .hero-lore summary {
   cursor: pointer;
   padding: 12px 0 0;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2899,7 +2909,7 @@ body::after{
   top:18px;
   left:50%;
   transform:translateX(-50%);
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:8px;
   letter-spacing:0.28em;
   color:rgba(196,160,92,0.74);
@@ -2953,7 +2963,7 @@ body::after{
 .completion-status-card strong,
 .completion-badge{
   display:block;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:8px;
   letter-spacing:0.24em;
   text-transform:uppercase;
@@ -3025,7 +3035,7 @@ body::after{
 
 .completion-blessing{
   margin:0;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:11px;
   line-height:1.7;
   letter-spacing:0.08em;
@@ -3057,7 +3067,7 @@ body::after{
   padding:10px 16px;
   border:1px solid rgba(255,214,110,0.26);
   border-radius:999px;
-  font-family:'Courier Prime',monospace;
+  font-family:system-ui, sans-serif;
   font-size:10px;
   letter-spacing:0.24em;
   text-transform:uppercase;
@@ -3141,7 +3151,7 @@ body::after{
   border: 1px solid rgba(111, 255, 229, 0.18);
   border-radius: 999px;
   background: rgba(0, 255, 220, 0.05);
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3193,7 +3203,7 @@ body::after{
 
 .cdn-node-status,
 .cdn-module-kicker {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.20em;
   text-transform: uppercase;
@@ -3212,7 +3222,7 @@ body::after{
 
 .cdn-tagline {
   margin: 0 0 12px;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3236,7 +3246,7 @@ body::after{
   border: 1px solid rgba(111, 255, 229, 0.22) !important;
   border-radius: 6px;
   background: rgba(0, 255, 220, 0.055);
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3256,7 +3266,7 @@ body::after{
   border: 1px solid rgba(111, 255, 229, 0.12);
   border-radius: 999px;
   background: rgba(0, 255, 220, 0.045);
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.08em;
   color: rgba(235, 255, 250, 0.74);
@@ -3312,7 +3322,7 @@ body::after{
 .cdn-learning-game span {
   display: block;
   margin-bottom: 10px;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 9px;
   letter-spacing: 0.16em;
   color: rgba(255,203,139,0.74);
@@ -3337,7 +3347,7 @@ body::after{
 .cdn-feature-card strong {
   display: block;
   margin-bottom: 8px;
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3366,7 +3376,7 @@ body::after{
   border: 1px solid rgba(111, 255, 229, 0.68);
   background: rgba(0, 10, 14, 0.78);
   color: rgba(235,255,250,0.95);
-  font: 700 12px 'Courier Prime', monospace;
+  font: 700 12px system-ui, sans-serif;
   letter-spacing: 0.18em;
   box-shadow: 0 0 36px rgba(0,255,220,0.30);
   animation: cdnCorePop 900ms ease both;
@@ -3378,7 +3388,7 @@ body::after{
   top: 50%;
   white-space: nowrap;
   color: rgba(210,255,248,0.88);
-  font: 700 10px 'Courier Prime', monospace;
+  font: 700 10px system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-shadow: 0 0 14px rgba(0,255,220,0.55);
   animation: cdnCodeOut 1200ms ease both;
@@ -3906,7 +3916,7 @@ body::after{
 .ph-event-time,
 .ph-event-main span,
 .ph-event-main em {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.13em;
 }
@@ -4612,12 +4622,12 @@ body::after{
 }
 
 .creature-reveal-scene[data-effect="water"] .creature-burst {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   letter-spacing: 0.12em;
 }
 
 .creature-reveal-scene[data-effect="stone"] .creature-burst {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   font-weight: 700;
 }
 
@@ -4645,7 +4655,7 @@ body::after{
 
 .creature-reveal-kicker,
 .creature-reveal-prompt {
-  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 9px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -4937,7 +4947,7 @@ body {
   padding: 5px 8px;
   border: 1px solid color-mix(in srgb, var(--scene-accent, rgba(232,200,150,0.8)) 28%, transparent);
   background: rgba(0,0,0,0.30);
-  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 9px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -4979,7 +4989,7 @@ body {
 .mp-event-time,
 .mp-event-main span,
 .mp-event-main em {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.13em;
 }
@@ -5071,7 +5081,7 @@ body {
 .stage-event-time,
 .stage-event-main span,
 .stage-event-main em {
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.13em;
 }
@@ -5221,7 +5231,7 @@ body {
 #accessibility-menu {
   position: fixed;
   top: 14px;
-  right: 14px;
+  right: 118px;
   z-index: 1100;
   width: min(330px, calc(100vw - 28px));
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -5363,6 +5373,17 @@ body {
   border-color: rgba(255,210,140,.52);
   background: rgba(255,180,80,.10);
 }
+@media(max-width:500px){
+  #accessibility-menu {
+    top: 64px;
+    right: 10px;
+    width: min(330px, calc(100vw - 20px));
+  }
+  #language-control {
+    top: 10px;
+    right: 10px;
+  }
+}
 
 /* BACKGROUND LIFE: birds + mythic silhouettes */
 #ambient-life {
@@ -5499,11 +5520,40 @@ body {
 .discovery-flash{position:fixed;inset:0;pointer-events:none;z-index:200;background:radial-gradient(circle at center,rgba(255,255,255,0.22) 0%,rgba(180,120,255,0.08) 50%,transparent 70%);animation:discovery-flash-anim 0.7s ease-out forwards;}
 @keyframes discovery-flash-anim{0%{opacity:1;}100%{opacity:0;}}
 
+/* READABLE IMMERSION PASS: small UI text without terminal font */
+.age-gate-tag,
+.c-myth,
+.mystery-sub,
+.info-label,
+.eira-name,
+.intro-kicker,
+.intro-control strong,
+#hapticIndicator,
+.creature-stage-id,
+.sg-archetype,
+.regnbuenatt-visual-link {
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size:clamp(11px, 0.85rem, 13px);
+  line-height:1.35;
+  letter-spacing:0.08em;
+  color:rgba(226,244,238,0.78);
+}
+.c-tab {
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height:44px;
+  font-size:12px;
+  line-height:1.2;
+  letter-spacing:0.05em;
+}
+
 </style>
 </head>
 <body>
 
 <img id="bergen-pride-logo" src="assets/logo.png" alt="Bergen Pride">
+<div id="language-control">
+  <button id="language-toggle" type="button" aria-label="Toggle language">NOR / ENG</button>
+</div>
 <details id="accessibility-menu">
   <summary id="access-menu-title">Tilgjengelighet</summary>
   <div class="access-menu-body">
@@ -5535,10 +5585,7 @@ body {
       </div>
     </section>
     <section class="access-menu-section">
-      <span id="access-menu-language-storage">Språk og lagring</span>
-      <div id="language-control">
-        <button id="language-toggle" type="button" aria-label="Toggle language">NOR/ENG</button>
-      </div>
+      <span id="access-menu-language-storage">Lagring</span>
       <button id="access-reset-progress" type="button">Nullstill funn</button>
     </section>
   </div>
@@ -5622,7 +5669,7 @@ const LANG = {
 };
 
 const TRANSLATIONS = {
-  'toggle-btn': { no: 'NOR/ENG', en: 'NOR/ENG' },
+  'toggle-btn': { no: 'NOR / ENG', en: 'NOR / ENG' },
   'document-title': { no: 'Pride Park 2026 - Den Mytiske Skogen', en: 'Pride Park 2026 - The Mythic Forest' },
   'back-to-map': { no: 'Tilbake til kartet', en: 'Back to map' },
   'back-to-start': { no: 'Tilbake til start', en: 'Back to start' },
@@ -5718,7 +5765,7 @@ const TRANSLATIONS = {
   'access-menu-title': { no: 'Tilgjengelighet', en: 'Accessibility' },
   'access-menu-sound': { no: 'Lydspor', en: 'Soundtrack' },
   'access-menu-volume': { no: 'Volum', en: 'Volume' },
-  'access-menu-language-storage': { no: 'Språk og lagring', en: 'Language & storage' },
+  'access-menu-language-storage': { no: 'Lagring', en: 'Storage' },
   'access-reset-progress': { no: 'Nullstill funn', en: 'Reset discoveries' },
   'haptic-vibration': { no: 'RITUELL HAPTIKK · VIBRASJON', en: 'RITUAL HAPTICS · VIBRATION' },
   'haptic-sound': { no: 'RITUELL HAPTIKK · LYD + RISTING', en: 'RITUAL HAPTICS · SOUND + SHAKE' },
@@ -6688,7 +6735,7 @@ function initMap() {
     ctx.beginPath(); ctx.arc(W*0.45,H*0.44,W*0.038,0,Math.PI*2);
     ctx.fillStyle=N?'rgba(255,180,80,0.07)':'rgba(210,185,120,0.45)'; ctx.fill();
     ctx.strokeStyle=N?'rgba(255,180,80,0.22)':'rgba(170,140,60,0.55)'; ctx.lineWidth=1; ctx.stroke();
-    ctx.font=`${Math.max(6,W*0.012)}px 'Courier Prime',monospace`;
+    ctx.font=`${Math.max(6,W*0.012)}px system-ui, sans-serif`;
     ctx.fillStyle=N?'rgba(255,180,80,0.40)':'rgba(100,80,20,0.7)';
     ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText('FONTPLASSEN',W*0.45,H*0.44);
@@ -6701,7 +6748,7 @@ function initMap() {
     rbc.forEach((c,i)=>{
       ctx.fillStyle=`rgba(${c},${N?0.5:0.35})`; ctx.fillRect(W*0.47+i*bw,H*0.25,bw,H*0.06);
     });
-    ctx.font=`${Math.max(5,W*0.011)}px 'Courier Prime',monospace`;
+    ctx.font=`${Math.max(5,W*0.011)}px system-ui, sans-serif`;
     ctx.fillStyle=N?'rgba(255,255,255,0.35)':'rgba(0,0,0,0.5)';
     ctx.textAlign='center'; ctx.fillText('REGNBUEDAGENE',W*0.51,H*0.34);
 
@@ -6736,7 +6783,7 @@ function initMap() {
     });
 
     // ── Balkonene / Sangertrapppen label (upper right, between exits)
-    ctx.font=`${Math.max(6,W*0.012)}px 'Courier Prime',monospace`;
+    ctx.font=`${Math.max(6,W*0.012)}px system-ui, sans-serif`;
     ctx.fillStyle=N?'rgba(255,255,255,0.25)':'rgba(0,0,0,0.4)';
     ctx.textAlign='center';
     ctx.fillText('BALKONER',W*0.64,H*0.22);
@@ -6831,7 +6878,7 @@ function initMap() {
 
       if (isHov || (isCreature && found)) {
       const lblSz = Math.max(7, Math.min(w * 0.082, isHov ? 10 : 9));
-      ctx.font = `bold ${lblSz}px 'Courier Prime',monospace`;
+      ctx.font = `bold ${lblSz}px system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const lblW = Math.min(Math.max(ctx.measureText(label).width + 12, nodeR * 3.2), Math.max(w * 0.92, 72));
@@ -7073,7 +7120,7 @@ function initMap() {
         ? (isHov ? '✦  ?  ?  ?  ✦' : '· · ·')
         : z.label;
       const lblSz = Math.max(7, Math.min(w*0.125, 11));
-      ctx.font = `bold ${lblSz}px 'Courier Prime',monospace`;
+      ctx.font = `bold ${lblSz}px system-ui, sans-serif`;
       ctx.textAlign='center';
       const lblMetrics = ctx.measureText(displayLabel);
       const lblW = Math.max(lblMetrics.width + 14, w*0.70), lblH = lblSz + 8;
@@ -7209,7 +7256,7 @@ function initMap() {
     rRect(ctx,btnX+2,btnY+2,btnW-4,btnH-4,4);
     ctx.fill();
     ctx.restore();
-    ctx.font=`bold ${Math.max(8,btnH*0.45)}px 'Courier Prime',monospace`;
+    ctx.font=`bold ${Math.max(8,btnH*0.45)}px system-ui, sans-serif`;
     ctx.fillStyle=N?'rgba(238,221,176,0.94)':'rgba(54,38,10,0.92)';
     ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(N ? t('day-mode') : t('night-mode'), btnX+btnW/2, btnY+btnH/2);
@@ -7217,7 +7264,7 @@ function initMap() {
     canvas._dayNightBtn = {x:btnX,y:btnY,w:btnW,h:btnH};
 
     // ── Scale / credit
-    ctx.font=`${Math.max(6,W*0.012)}px 'Courier Prime',monospace`;
+    ctx.font=`${Math.max(6,W*0.012)}px system-ui, sans-serif`;
     ctx.fillStyle=N?'rgba(255,255,255,0.16)':'rgba(0,0,0,0.30)';
     ctx.textAlign='left'; ctx.textBaseline='bottom';
     ctx.fillText('NYGÅRDSPARKEN / PRIDE PARK 2026  ·  bergenpride.no',7,H-4);
@@ -8392,7 +8439,7 @@ Apple Podcasts og andre plattformer.
               <p class="eira-text">${t('eira-welcome')}</p>
             </div>
           </div>
-          <p style="font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.46);margin:0;">
+          <p style="font-family:system-ui, sans-serif;font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.46);margin:0;">
             ${t('map-summary')}
           </p>
         </div>
@@ -9678,7 +9725,7 @@ function spawnTabRitual(host, creature, tab) {
     const angle = (-Math.PI / 2) + (i - count / 2) * 0.17 + Math.random() * 0.12;
     const dist = 38 + (i % 4) * 13 + Math.random() * 18;
     p.textContent = symbols[(i + tab.length) % symbols.length];
-    p.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;z-index:620;pointer-events:none;color:${color};font:700 ${11 + (i % 3) * 2}px/1 'Courier Prime','Courier New',monospace;text-shadow:0 0 10px currentColor;opacity:.82;transition:transform .9s cubic-bezier(.2,.9,.1,1),opacity .9s ease;`;
+    p.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;z-index:620;pointer-events:none;color:${color};font:700 ${11 + (i % 3) * 2}px/1 system-ui, sans-serif;text-shadow:0 0 10px currentColor;opacity:.82;transition:transform .9s cubic-bezier(.2,.9,.1,1),opacity .9s ease;`;
     document.body.appendChild(p);
     requestAnimationFrame(() => {
       p.style.transform = `translate(${Math.cos(angle) * dist}px,${Math.sin(angle) * dist - 18}px) rotate(${(i % 2 ? 22 : -18)}deg) scale(.12)`;
