@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#00000a">
 <title>Pride Park 2026 - The Mythic Forest</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/huldra.png" as="image">
+<link rel="preload" href="assets/nokken.png" as="image">
+<link rel="preload" href="assets/fossegrimen.png" as="image">
+<link rel="preload" href="assets/draugen.png" as="image">
+<link rel="preload" href="assets/bergtrollet.PNG" as="image">
+<link rel="preload" href="assets/mare.png" as="image">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
@@ -669,6 +675,8 @@ body[data-passage="start"] #progress-wrap{
   background:
     linear-gradient(180deg, rgba(255,255,255,0.03), transparent 48%),
     linear-gradient(135deg, rgba(7,12,22,0.96), rgba(18,9,28,0.92) 58%, rgba(5,17,24,0.92));
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
   border:1px solid rgba(196,160,92,0.18);
   border-radius:24px;
   box-shadow:0 18px 40px rgba(0,0,0,0.26), inset 0 0 0 1px rgba(255,255,255,0.025);
@@ -1473,11 +1481,23 @@ body[data-passage="start"] #progress-wrap{
 }
 
 /* LANGUAGE TOGGLE - ADDED */
-#language-control{
+#top-controls{
   position:fixed;
-  top:16px;
+  top:14px;
   right:16px;
-  z-index:1000;
+  z-index:1100;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:10px;
+  width:min(460px, calc(100vw - 20px));
+  pointer-events:none;
+}
+#top-controls > *{
+  pointer-events:auto;
+}
+#language-control{
   display:flex;
   align-items:center;
   justify-content:center;
@@ -2028,7 +2048,7 @@ body::after{
     radial-gradient(circle at 75% 72%,rgba(178,112,255,.12),transparent 38%) !important;
 }
 .cdn-sigil{width:min(100%,720px) !important;height:360px !important;}
-.cdn-logo-bg{width:min(96%,620px) !important;opacity:.055 !important;filter:grayscale(1) brightness(1.2) contrast(1.1) blur(2px) !important;}
+.cdn-logo-bg{width:min(96%,620px) !important;opacity:.18 !important;filter:brightness(1.08) contrast(1.04) drop-shadow(0 0 22px rgba(255,255,255,.18)) !important;}
 .cdn-core{
   width:min(270px,58vw) !important;
   height:min(178px,38vw) !important;
@@ -2043,8 +2063,8 @@ body::after{
   width:82%;
   max-height:92px;
   object-fit:contain;
-  opacity:.94;
-  filter:brightness(1.26) contrast(1.08) drop-shadow(0 0 18px rgba(120,255,215,.38));
+  opacity:1;
+  filter:brightness(1.08) contrast(1.04) drop-shadow(0 0 18px rgba(255,255,255,.22)) drop-shadow(0 0 28px rgba(120,255,215,.24));
 }
 .cdn-core .cdn-mark{
   position:absolute;
@@ -2091,14 +2111,11 @@ body::after{
   #game{padding:14px;}
   #scroll{max-height:calc(100vh - 28px);}
   #scroll-inner{padding:34px 22px 30px;}
-  #accessibility-menu {
-    top: 64px;
-    right: 10px;
-    width: min(330px, calc(100vw - 20px));
-  }
-  #language-control {
+  #top-controls {
     top: 10px;
     right: 10px;
+    gap: 8px;
+    width: calc(100vw - 20px);
   }
 }
 
@@ -3781,7 +3798,7 @@ body::after{
 #scroll[data-passage="minipride"] .p-body p {
   max-width: 70ch;
   line-height: 1.8;
-  color: rgba(244,251,255,0.86);
+  color: rgba(244,251,255,0.94);
 }
 
 #scroll[data-passage="pridehouse"] .lore,
@@ -4557,6 +4574,8 @@ body::after{
     radial-gradient(circle at 22% 16%, var(--scene-glow), transparent 34%),
     radial-gradient(circle at 78% 24%, rgba(255,255,255,0.07), transparent 24%),
     linear-gradient(135deg, rgba(2,6,10,0.97), rgba(13,10,8,0.93));
+  backdrop-filter: blur(8px) saturate(1.08);
+  -webkit-backdrop-filter: blur(8px) saturate(1.08);
   box-shadow:
     0 24px 70px rgba(0,0,0,0.44),
     inset 0 0 92px rgba(255,255,255,0.035);
@@ -4571,11 +4590,30 @@ body::after{
     0 28px 84px rgba(0,0,0,0.48),
     0 0 44px color-mix(in srgb, var(--scene-accent) 18%, transparent),
     inset 0 0 98px rgba(255,255,255,0.04);
-  outline: none;
+  outline: 2px solid color-mix(in srgb, var(--scene-accent) 80%, white);
+  outline-offset: 3px;
 }
 
 .creature-reveal-scene.is-touched {
   animation: creature-touch-surge 520ms cubic-bezier(.2,.8,.2,1);
+}
+
+.creature-hook {
+  font-size: clamp(13px, 2.4vw, 16px);
+  font-style: italic;
+  color: color-mix(in srgb, var(--scene-accent, rgba(232,200,150,0.9)) 90%, white);
+  margin: 0 0 18px;
+  line-height: 1.55;
+  text-align: center;
+  opacity: 0.92;
+}
+
+.creatures-hint {
+  font-size: 12px;
+  color: rgba(255,255,255,0.38);
+  text-align: center;
+  margin: 8px 0 0;
+  letter-spacing: 0.04em;
 }
 
 .creature-reveal-scene::before {
@@ -4621,6 +4659,7 @@ body::after{
     drop-shadow(0 24px 34px rgba(0,0,0,0.55))
     saturate(1.08);
   animation: creature-float 5.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .creature-reveal-scene.is-touched .creature-reveal-media img {
@@ -5256,11 +5295,9 @@ body {
 
 /* ACCESSIBILITY / SETTINGS MENU */
 #accessibility-menu {
-  position: fixed;
-  top: 14px;
-  right: 118px;
-  z-index: 1100;
-  width: min(330px, calc(100vw - 28px));
+  position: relative;
+  width: auto;
+  max-width: 100%;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 #accessibility-menu > summary {
@@ -5281,6 +5318,7 @@ body {
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 #accessibility-menu > summary::-webkit-details-marker { display: none; }
 #accessibility-menu > summary::after {
@@ -5291,7 +5329,10 @@ body {
 }
 #accessibility-menu[open] > summary::after { content: "-"; }
 .access-menu-body {
-  margin-top: 8px;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(330px, calc(100vw - 20px));
   padding: 12px;
   border: 1px solid rgba(120,255,215,.22);
   border-radius: 14px;
@@ -5401,14 +5442,11 @@ body {
   background: rgba(255,180,80,.10);
 }
 @media(max-width:500px){
-  #accessibility-menu {
-    top: 64px;
-    right: 10px;
-    width: min(330px, calc(100vw - 20px));
-  }
-  #language-control {
+  #top-controls {
     top: 10px;
     right: 10px;
+    gap: 8px;
+    width: calc(100vw - 20px);
   }
 }
 
@@ -5578,45 +5616,47 @@ body {
 <body>
 
 <img id="bergen-pride-logo" src="assets/logo.png" alt="Bergen Pride">
-<div id="language-control">
-  <button id="language-toggle" type="button" aria-label="Toggle language">NOR / ENG</button>
-</div>
-<details id="accessibility-menu">
-  <summary id="access-menu-title">Tilgjengelighet</summary>
-  <div class="access-menu-body">
-    <section class="access-menu-section">
-      <span id="access-menu-sound">Lydspor</span>
-      <div id="playlist-control" aria-label="Eira playlist player">
-        <button id="playlist-toggle" class="playlist-button" type="button" aria-label="Play playlist">&gt;</button>
-        <div class="playlist-meta">
-          <span id="playlist-label" class="playlist-label">SPILLELISTE</span>
-          <span id="playlist-track" class="playlist-track">Eiras lydspor</span>
-        </div>
-        <button id="playlist-next" class="playlist-button" type="button" aria-label="Next track">&gt;&gt;</button>
-      </div>
-    </section>
-    <section class="access-menu-section">
-      <span id="access-menu-volume">Volum</span>
-      <div id="vol-panel">
-        <button id="vol-toggle" aria-label="Volumkontroll" aria-expanded="false">VOL</button>
-        <div id="vol-sliders" hidden>
-          <label class="vol-row">
-            <span>MUSIKK</span>
-            <input type="range" id="vol-music" min="0" max="1" step="0.05" value="1">
-          </label>
-          <label class="vol-row">
-            <span>SFX</span>
-            <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="1">
-          </label>
-        </div>
-      </div>
-    </section>
-    <section class="access-menu-section">
-      <span id="access-menu-language-storage">Lagring</span>
-      <button id="access-reset-progress" type="button">Nullstill funn</button>
-    </section>
+<div id="top-controls">
+  <div id="language-control">
+    <button id="language-toggle" type="button" aria-label="Toggle language">NOR / ENG</button>
   </div>
-</details>
+  <details id="accessibility-menu">
+    <summary id="access-menu-title">Tilgjengelighet</summary>
+    <div class="access-menu-body">
+      <section class="access-menu-section">
+        <span id="access-menu-sound">Lydspor</span>
+        <div id="playlist-control" aria-label="Eira playlist player">
+          <button id="playlist-toggle" class="playlist-button" type="button" aria-label="Play playlist">&gt;</button>
+          <div class="playlist-meta">
+            <span id="playlist-label" class="playlist-label">SPILLELISTE</span>
+            <span id="playlist-track" class="playlist-track">Eiras lydspor</span>
+          </div>
+          <button id="playlist-next" class="playlist-button" type="button" aria-label="Next track">&gt;&gt;</button>
+        </div>
+      </section>
+      <section class="access-menu-section">
+        <span id="access-menu-volume">Volum</span>
+        <div id="vol-panel">
+          <button id="vol-toggle" aria-label="Volumkontroll" aria-expanded="false">VOL</button>
+          <div id="vol-sliders" hidden>
+            <label class="vol-row">
+              <span>MUSIKK</span>
+              <input type="range" id="vol-music" min="0" max="1" step="0.05" value="1">
+            </label>
+            <label class="vol-row">
+              <span>SFX</span>
+              <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="1">
+            </label>
+          </div>
+        </div>
+      </section>
+      <section class="access-menu-section">
+        <span id="access-menu-language-storage">Lagring</span>
+        <button id="access-reset-progress" type="button">Nullstill funn</button>
+      </section>
+    </div>
+  </details>
+</div>
 <audio id="playlist-audio" preload="metadata" playsinline></audio>
 <div id="age-gate" hidden aria-hidden="true">
   <div class="age-gate-card" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
@@ -5709,7 +5749,7 @@ const TRANSLATIONS = {
 
   // Hotspot descriptions
   'hotspot-bergtroll': { no: 'Vokter Høyden-inngangen. Klikk for å møte ham.', en: 'Guards the Høyden entrance. Click to meet him.' },
-  'hotspot-huldra': { no: 'Skjuler seg ved stien mellom backstage, Høyden og trærne.', en: 'Hides by the path between backstage, Høyden and the trees.' },
+  'hotspot-huldra': { no: 'Skjuler seg i skogen sør for Høyden, nær bekken.', en: 'Hides in the forest south of Høyden, near the stream.' },
   'hotspot-fossegren': { no: 'Spiller på Hovedscenen.', en: 'Plays on the Main Stage.' },
   'hotspot-nokken': { no: 'Bor i Langedammen.', en: 'Lives in Langedammen.' },
   'hotspot-draugen': { no: 'Stiger opp fra Langedammen i mørket.', en: 'Rises from Langedammen in the dark.' },
@@ -5741,7 +5781,7 @@ const TRANSLATIONS = {
   'start-sound': { no: 'Du hører musikk. Ikke fra en høyttaler. Fra skogen.', en: 'You hear music. Not from a speaker. From the forest.' },
   'start-eira-label': { no: 'SKOGENS STEMME', en: 'THE FOREST VOICE' },
   'start-eira-text': { no: 'Du trenger ikke kunne alle stedene. Lytt etter lysene, trykk på kartet, og la parken vise hva den skjuler. Eira møter du tydeligst i Mini Pride.', en: 'You do not need to know every place. Listen for the lights, tap the map, and let the park show what it is hiding. You meet Eira most clearly in Mini Pride.' },
-  'start-summary': { no: 'Pride Park 2026. Nygårdsparken, Bergen. 4. juni til 6. juni. Det er seks vesener som bor her, og hver av dem har en historie å fortelle. En historie om Bergen, om skogen, om Langedammen, og om det å finne seg selv.', en: 'Pride Park 2026. Nygårdsparken, Bergen. June 4 to June 6. Six beings live here, and each of them has a story to tell. A story about Bergen, the forest, Langedammen, and finding yourself.' },
+  'start-summary': { no: 'Pride Park 2026. Nygårdsparken, Bergen. 4. juni til 6. juni. Det er seks vesener som bor her, og hver av dem har en historie å fortelle. En historie om Bergen, om skogen, om Langedammen, og om det å finne seg selv. De har levd her lenge. De møter deg med åpne armer.', en: 'Pride Park 2026. Nygårdsparken, Bergen. June 4 to June 6. Six beings live here, and each of them has a story to tell. A story about Bergen, the forest, Langedammen, and finding yourself. They have lived here a long time. They meet you with open arms.' },
   'start-open-map': { no: 'ÅPNE KARTET - NYGÅRDSPARKEN PRIDE PARK', en: 'OPEN THE MAP - NYGÅRDSPARKEN PRIDE PARK' },
   'start-nokken': { no: 'NØKKEN / innsjøånden i langedammen', en: 'NØKKEN / the lake spirit at Langedammen' },
   'start-huldra': { no: 'HULDRA / skogens frue i nord', en: 'HULDRA / the forest lady in the north' },
@@ -6582,19 +6622,19 @@ const MAP_ZONES = [
 
   // CREATURES - placed at their narrative locations in the park
   { id:'bergtroll', label:'BERGTROLLET', glyph:'', col:'rgba(160,60,220,', fx:0.27, fy:0.05, fw:0.12, fh:0.14, descKey:'hotspot-bergtroll' },
-  { id:'huldra',    label:'HULDRA',      glyph:'', col:'rgba(255,80,160,',  fx:0.34, fy:0.12, fw:0.13, fh:0.17, descKey:'hotspot-huldra' },
-  { id:'fossegren', label:'FOSSEGRIMEN', glyph:'', col:'rgba(255,180,80,',  fx:0.34, fy:0.30, fw:0.15, fh:0.16, descKey:'hotspot-fossegren' },
+  { id:'huldra',    label:'HULDRA',      glyph:'', col:'rgba(255,80,160,',  fx:0.24, fy:0.29, fw:0.13, fh:0.17, descKey:'hotspot-huldra' },
+  { id:'fossegren', label:'FOSSEGRIMEN', glyph:'', col:'rgba(255,180,80,',  fx:0.34, fy:0.38, fw:0.15, fh:0.16, descKey:'hotspot-fossegren' },
   { id:'nokken',    label:'NØKKEN',      glyph:'', col:'rgba(0,200,110,',   fx:0.22, fy:0.52, fw:0.18, fh:0.18, descKey:'hotspot-nokken' },
   { id:'draugen',   label:'DRAUGEN',     glyph:'', col:'rgba(0,200,180,',   fx:0.44, fy:0.75, fw:0.16, fh:0.13, descKey:'hotspot-draugen' },
   { id:'mare',      label:'MARE',        glyph:'', col:'rgba(255,138,31,',  fx:0.40, fy:0.52, fw:0.16, fh:0.16, descKey:'hotspot-mare' },
   // PARK FACILITIES - fra offisielt kart
   { id:'minipride', label:'MINI PRIDE',  glyph:'', col:'rgba(255,120,200,', fx:0.07, fy:0.34, fw:0.18, fh:0.22, descKey:'hotspot-minipride', hitClipTop:0.38 },
-  { id:'scene',     get label(){ return LANG.current==='en'?'MAIN STAGE':'HOVEDSCENE'; },     glyph:'', col:'rgba(255,237,0,',   fx:0.24, fy:0.29, fw:0.14, fh:0.11, descKey:'hotspot-scene' },
+  { id:'scene',     get label(){ return LANG.current==='en'?'MAIN STAGE':'HOVEDSCENE'; },     glyph:'', col:'rgba(255,237,0,',   fx:0.34, fy:0.12, fw:0.14, fh:0.11, descKey:'hotspot-scene' },
   { id:'scene2',    get label(){ return LANG.current==='en'?'STAGE 2':'SCENE 2'; },           glyph:'', col:'rgba(255,140,0,',   fx:0.56, fy:0.56, fw:0.12, fh:0.12, descKey:'hotspot-scene2' },
   { id:'bar',       label:'BAR',         glyph:'', col:'rgba(100,180,255,', fx:0.55, fy:0.38, fw:0.14, fh:0.13, descKey:'hotspot-bar' },
   { id:'merch',     label:'MERCH/INFO',  glyph:'',col:'rgba(255,80,80,',  fx:0.51, fy:0.50, fw:0.12, fh:0.11, descKey:'hotspot-merch' },
-  { id:'ladestasjon',get label(){ return LANG.current==='en'?'CHARGING STATION':'LADESTASJON'; }, glyph:'', col:'rgba(255,237,0,',   fx:0.68, fy:0.68, fw:0.14, fh:0.13, descKey:'hotspot-ladestasjon' },
-  { id:'pridehouse',label:'PRIDE HOUSE', glyph:'', col:'rgba(0,200,110,',   fx:0.38, fy:0.06, fw:0.14, fh:0.13, descKey:'hotspot-pridehouse' },
+  { id:'ladestasjon',get label(){ return LANG.current==='en'?'CHARGING STATION':'LADESTASJON'; }, glyph:'', col:'rgba(100,255,200,',   fx:0.68, fy:0.68, fw:0.14, fh:0.13, descKey:'hotspot-ladestasjon' },
+  { id:'pridehouse',label:'PRIDE HOUSE', glyph:'', col:'rgba(0,200,110,',   fx:0.44, fy:0.00, fw:0.14, fh:0.13, descKey:'hotspot-pridehouse' },
   { id:'marinehagen',label:'MARINEHAGEN',glyph:'', col:'rgba(255,180,80,',  fx:0.28, fy:0.70, fw:0.16, fh:0.14, descKey:'hotspot-marinehagen' },
   { id:'parade',    label:'PARADE',      glyph:'', col:'rgba(0,200,110,',   fx:0.04, fy:0.76, fw:0.18, fh:0.11, descKey:'hotspot-parade' },
 ];
@@ -6634,10 +6674,10 @@ function initMap() {
       return;
     }
     
-    const dpr = devicePixelRatio || 1;
+    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.25 : 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
     wrap.style.height = H + 'px';
@@ -6718,7 +6758,7 @@ function initMap() {
   }
 
   function draw() {
-    const dpr = devicePixelRatio||1;
+    const dpr = Math.min(devicePixelRatio||1, window.innerWidth < 800 ? 1.25 : 1.5);
     const W = canvas.width/dpr, H = canvas.height/dpr;
     const parkPath = (pts) => { ctx.beginPath(); pts.forEach(([fx,fy],i)=> i===0?ctx.moveTo(fx*W,fy*H):ctx.lineTo(fx*W,fy*H)); ctx.closePath(); };
 
@@ -6837,7 +6877,7 @@ function initMap() {
 
       {
       const nodeUndiscovered = isCreature && !found;
-      const nodeR = Math.max(9, Math.min(Math.min(w, h) * 0.30, isHov ? 22 : 17));
+      const nodeR = Math.max(11, Math.min(Math.min(w, h) * 0.30, isHov ? 22 : 17));
       const haloR = Math.max(w, h) * (isHov ? 0.72 : isCreature ? 0.58 : 0.44) + pulse * 7;
       const label = nodeUndiscovered
         ? (LANG.current === 'en' ? 'HIDDEN BEING' : 'SKJULT VESEN')
@@ -6846,7 +6886,7 @@ function initMap() {
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       const haloG = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, haloR);
-      haloG.addColorStop(0, z.col + (isHov ? '0.38)' : isCreature ? '0.24)' : '0.18)'));
+      haloG.addColorStop(0, z.col + (isHov ? '0.38)' : isCreature ? '0.32)' : '0.18)'));
       haloG.addColorStop(0.42, z.col + (isHov ? '0.18)' : isCreature ? '0.10)' : '0.075)'));
       haloG.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = haloG;
@@ -7488,8 +7528,17 @@ function initMap() {
   canvas.addEventListener('mouseleave',()=>{mapHov=null;tooltip.classList.remove('show');});
 
   let running = true;
-  function loop(){if(!running)return;mapAnimT+=0.016;draw();requestAnimationFrame(loop);}
-  loop();
+  let lastMapFrame = 0;
+  function loop(ts=0){
+    if(!running)return;
+    if(ts-lastMapFrame>=33){
+      mapAnimT+=0.033;
+      draw();
+      lastMapFrame=ts;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
   document.addEventListener('passage-change', ()=>{running=false;},{once:true});
 }
 
@@ -8057,7 +8106,7 @@ function mapCreatureStripHTML() {
   const beings = [
     { id:'bergtroll', title:'BERGTROLLET', clue:isEn ? 'Høyden gate' : 'Høyden-porten', color:'rgba(160,60,220,0.88)' },
     { id:'huldra', title:'HULDRA', clue:isEn ? 'Backstage tree path' : 'Stien ved backstage', color:'rgba(255,80,160,0.88)' },
-    { id:'fossegren', title:'FOSSEGRIMEN', clue:isEn ? 'Main stage edge' : 'Ved hovedscenen', color:'rgba(255,180,80,0.88)' },
+    { id:'fossegren', title:'FOSSEGRIMEN', clue:isEn ? 'By the creek and the south path' : 'Ved bekken og sørstien', color:'rgba(255,180,80,0.88)' },
     { id:'nokken', title:'NØKKEN', clue:isEn ? 'Langedammen' : 'Langedammen', color:'rgba(0,200,110,0.88)' },
     { id:'draugen', title:'DRAUGEN', clue:isEn ? 'South lake dark' : 'Sør for dammen', color:'rgba(0,200,180,0.88)' },
     { id:'mare', title:'MARE', clue:isEn ? 'Fountain ring' : 'Fontenesirkelen', color:'rgba(255,138,31,0.88)' }
@@ -8092,42 +8141,54 @@ function creatureRevealScene(id) {
       nameHtml: 'N&Oslash;KKEN',
       nameText: 'Nokken',
       no: 'To &oslash;yne over vannet. Resten lar Langedammen v&aelig;re usagt.',
-      en: 'Two eyes above the water. The rest is left unsaid by the lake.'
+      en: 'Two eyes above the water. The rest is left unsaid by the lake.',
+      hookNo: 'Den som ser ned i Langedammen ser aldri hva som ser tilbake.',
+      hookEn: 'Those who look into Langedammen never see what looks back.'
     },
     huldra: {
       img: 'assets/huldra.png',
       nameHtml: 'HULDRA',
       nameText: 'Huldra',
       no: 'Hun skjuler ikke halen lenger. Skogen flytter seg rundt henne.',
-      en: 'She no longer hides the tail. The forest shifts around her.'
+      en: 'She no longer hides the tail. The forest shifts around her.',
+      hookNo: 'Hun har bodd her i 800 år. Nå er det Pride i skogen hennes.',
+      hookEn: 'She has lived here for 800 years. Now Pride is in her forest.'
     },
     fossegren: {
       img: 'assets/fossegrimen.png',
       nameHtml: 'FOSSEGRIMEN',
       nameText: 'Fossegrimen',
       no: 'Strengene lyser i Pride-farger. Musikken viser veien videre.',
-      en: 'The strings glow in Pride colors. The music points onward.'
+      en: 'The strings glow in Pride colors. The music points onward.',
+      hookNo: 'Han lærte ikke de beste. Han lærte dem som trengte det mest.',
+      hookEn: 'He never taught the greatest. He taught those who needed it most.'
     },
     draugen: {
       img: 'assets/draugen.png',
       nameHtml: 'DRAUGEN',
       nameText: 'Draugen',
       no: 'Vannet husker navnene byen pr&oslash;vde &aring; glemme.',
-      en: 'The water remembers the names the city tried to forget.'
+      en: 'The water remembers the names the city tried to forget.',
+      hookNo: 'Havet glemmer aldri. Draugen glemmer enda mindre.',
+      hookEn: 'The sea never forgets. Draugen forgets even less.'
     },
     mare: {
       img: 'assets/mare.png',
       nameHtml: 'MARE',
       nameText: 'Mare',
       no: 'Natten puster mot glasset. Dr&oslash;mmen svarer f&oslash;r du rekker &aring; v&aring;kne.',
-      en: 'The night breathes against the glass. The dream answers before you wake.'
+      en: 'The night breathes against the glass. The dream answers before you wake.',
+      hookNo: 'Hun er ikke drømmene dine. Hun er det du ikke tør si høyt.',
+      hookEn: 'She is not your dreams. She is what you dare not say aloud.'
     },
     bergtroll: {
       img: 'assets/bergtrollet.png',
       nameHtml: 'BERGTROLLET',
       nameText: 'Bergtrollet',
       no: 'Steinen v&aring;kner sakte. Vokteren har sett flere tider enn byen kan telle.',
-      en: 'The stone wakes slowly. The guardian has seen more ages than the city can count.'
+      en: 'The stone wakes slowly. The guardian has seen more ages than the city can count.',
+      hookNo: 'Høyden har stått siden isen dro. Nå er han vokter for alle.',
+      hookEn: 'The heights have stood since the ice left. Now he guards everyone.'
     }
   };
   const scene = scenes[id];
@@ -8139,12 +8200,13 @@ function creatureRevealScene(id) {
   <section class="creature-reveal-scene" data-creature="${id}" aria-label="${scene.nameText}">
     <div class="creature-reveal-orbit"></div>
     <div class="creature-reveal-media">
-      <img src="${scene.img}" alt="${scene.nameText}" loading="lazy" />
+      <img src="${scene.img}" alt="${scene.nameText}" loading="lazy" width="280" height="320" />
     </div>
     <div class="creature-reveal-copy">
       <div class="creature-reveal-state">${fragmentLabel}</div>
       <div class="creature-reveal-kicker">${labels.unlocked}</div>
       <div class="creature-reveal-title">${scene.nameHtml}</div>
+      <p class="creature-hook">${LANG.current==='en'?scene.hookEn:scene.hookNo}</p>
       <p class="creature-reveal-sub">${isEn ? scene.en : scene.no}</p>
       <div class="creature-reveal-prompt">${labels.prompt}</div>
     </div>
@@ -8178,13 +8240,6 @@ The <strong>Center for Digital Narrative (CDN)</strong> at the University of Ber
 <p>
 CDN researches how computation changes storytelling across games, artificial intelligence, digital literature and network culture.
 </p>
-
-<div class="cdn-learning-game">
-<span>Playable learning lab / surveillance literacy</span>
-<strong>The Data Trace Game</strong>
-<p>Swim through a future Bergen and notice how phones, maps, AI guesses and movement patterns can become stories about people. The game translates CDN research into a hands-on lesson for all ages: technology does not only collect data, it also shapes narratives about who we are.</p>
-<p><a class="cdn-cta" href="minipride%20game.html">Open the CDN learning game</a></p>
-</div>
 
 <p>
 Learn more about the research centre here:<br>
@@ -8228,7 +8283,7 @@ loading="lazy">
 </iframe>
 
 <p>
-Off Center is the official podcast from the Center for Digital Narrative.
+Off Center is the podcast from the Center for Digital Narrative.
 Host Scott Rettberg speaks with researchers and artists about digital storytelling,
 games, AI narratives and contemporary digital culture.
 </p>
@@ -8268,6 +8323,13 @@ Apple Podcasts and other platforms.
 
 </section>
 
+<div class="cdn-learning-game">
+<span>Playable learning lab / surveillance literacy</span>
+<strong>The Data Trace Game</strong>
+<p>Swim through a future Bergen and notice how phones, maps, AI guesses and movement patterns can become stories about people. The game translates CDN research into a hands-on lesson for all ages: technology does not only collect data, it also shapes narratives about who we are.</p>
+<p><a class="cdn-cta" href="minipride%20game.html">Open the CDN learning game</a></p>
+</div>
+
 <div class="choices">
 <button class="choice gold-choice" data-go="map">← ${t('back-to-map')}</button>
 </div>
@@ -8283,25 +8345,18 @@ Apple Podcasts and other platforms.
 
 <section class="cdn-hero-node">
 <div class="cdn-node-status">FORSKNINGSPUNKT OPPDAGET</div>
-<h2>Center for Digital Narrative <span>CDN</span></h2>
-<p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Forskningskonstellasjon &bull; Spill &bull; KI &bull; Nettverksnarrativer</p>
+<h2>Senter for digitale fortellinger <span>CDN</span></h2>
+<p class="cdn-tagline">SENTER FOR DIGITALE FORTELLINGER / Forskningskonstellasjon &bull; Spill &bull; KI &bull; Nettverksnarrativer</p>
 <blockquote>"Digitale narrativer er stedet der beregning, kultur og forestillingsevne begynner å fortelle historier sammen."</blockquote>
 </section>
 
 <p>
-<strong>Center for Digital Narrative (CDN)</strong> ved Universitetet i Bergen er et norsk senter for fremragende forskning.
+<strong>Senter for digitale fortellinger (CDN)</strong> ved Universitetet i Bergen er et norsk Senter for fremragende forskning.
 </p>
 
 <p>
 CDN forsker på hvordan beregning endrer historiefortelling innen spill, kunstig intelligens, digital litteratur og nettverkskultur.
 </p>
-
-<div class="cdn-learning-game">
-<span>Spillbar læringslab / overvåkingsforståelse</span>
-<strong>Dataspor-spillet</strong>
-<p>Svøm gjennom et fremtidig Bergen og legg merke til hvordan telefoner, kart, KI-gjetninger og bevegelsesmønstre kan bli historier om mennesker. Spillet gjør CDN-forskning til en konkret læringsopplevelse for alle aldre: teknologi samler ikke bare data, den former også narrativer om hvem vi er.</p>
-<p><a class="cdn-cta" href="minipride%20game.html">Åpne CDN-læringsspillet</a></p>
-</div>
 
 <p>
 Lær mer om forskningssenteret her:<br>
@@ -8345,7 +8400,7 @@ loading="lazy">
 </iframe>
 
 <p>
-Off Center er den offisielle podkasten fra Center for Digital Narrative.
+Off Center er podkasten fra Senter for digitale fortellinger.
 Programleder Scott Rettberg snakker med forskere og kunstnere om digital historiefortelling,
 spill, AI-narrativer og samtidig digital kultur.
 </p>
@@ -8385,6 +8440,13 @@ Apple Podcasts og andre plattformer.
 </div>
 
 </section>
+
+<div class="cdn-learning-game">
+<span>Spillbar læringslab / overvåkingsforståelse</span>
+<strong>Dataspor-spillet</strong>
+<p>Svøm gjennom et fremtidig Bergen og legg merke til hvordan telefoner, kart, KI-gjetninger og bevegelsesmønstre kan bli historier om mennesker. Spillet gjør CDN-forskning til en konkret læringsopplevelse for alle aldre: teknologi samler ikke bare data, den former også narrativer om hvem vi er.</p>
+<p><a class="cdn-cta" href="minipride%20game.html">Åpne CDN-læringsspillet</a></p>
+</div>
 
 <div class="choices">
 <button class="choice gold-choice" data-go="map">← ${t('back-to-map')}</button>
@@ -8426,6 +8488,7 @@ Apple Podcasts og andre plattformer.
     <button class="choice" data-go="fossegren"><span class="arr">→</span>${t('start-fossegren')}</button>
     <button class="choice" data-go="draugen"><span class="arr">→</span>${t('start-draugen')}</button>
     <button class="choice" data-go="bergtroll"><span class="arr">→</span>${t('start-bergtroll')}</button>
+    <p class="creatures-hint">${LANG.current==='en'?'Each being has a story. Find them all in the park.':'Hvert vesen har en historie. Finn dem alle i parken.'}</p>
     <button class="choice family-choice" data-go="minipride"><span class="arr">→</span>${t('start-minipride')}</button>
     <button class="choice" data-go="pridehouse"><span class="arr">→</span>${t('start-pridehouse')}</button>
     <button class="choice" data-go="parade"><span class="arr">→</span>${t('start-parade')}</button>
@@ -9767,7 +9830,8 @@ const CW = () => window.innerWidth, CH = () => window.innerHeight;
 const CID = ['c-bg','c-mount','c-fjord','c-fog','c-weather','c-forest','c-wisps'];
 const CV = {};
 CID.forEach(id => { const el = document.getElementById(id); CV[id] = {el, cx: el.getContext('2d', { willReadFrequently: false })}; });
-function csz(id,w,h){const dpr=devicePixelRatio||1;const{el}=CV[id];el.width=w*dpr;el.height=h*dpr;el.style.width=w+'px';el.style.height=h+'px';}
+const gfxDpr=()=>Math.min(devicePixelRatio||1,window.innerWidth<800?1.2:1.5);
+function csz(id,w,h){const dpr=gfxDpr();const{el}=CV[id];el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=w+'px';el.style.height=h+'px';}
 function resizeAll(){const w=CW(),h=CH();CID.forEach(id=>csz(id,w,h));initFrst();initFg();initWsp();_cSky=null;}
 window.addEventListener('resize',resizeAll);
 let ambT=0;
@@ -9788,7 +9852,7 @@ const AUR=[
 let aurPh=0;
 let _cSky=null,_csW=0,_csH=0;
 function bldSky(WW,HH){if(_cSky&&_csW===WW&&_csH===HH)return _cSky;const hy=HH*0.73;const pts=[[0.00,1.00],[0.03,0.92],[0.06,0.78],[0.09,0.68],[0.11,0.615],[0.13,0.62],[0.15,0.67],[0.17,0.74],[0.19,0.82],[0.21,0.85],[0.23,0.82],[0.25,0.80],[0.27,0.78],[0.29,0.70],[0.30,0.63],[0.31,0.585],[0.325,0.57],[0.33,0.575],[0.34,0.60],[0.36,0.67],[0.38,0.75],[0.40,0.78],[0.42,0.73],[0.44,0.67],[0.455,0.62],[0.465,0.595],[0.475,0.585],[0.49,0.62],[0.50,0.66],[0.51,0.61],[0.52,0.57],[0.535,0.535],[0.545,0.55],[0.55,0.60],[0.565,0.625],[0.575,0.60],[0.585,0.555],[0.595,0.48],[0.607,0.435],[0.623,0.415],[0.635,0.455],[0.65,0.535],[0.67,0.61],[0.73,0.70],[0.81,0.75],[0.87,0.77],[0.94,0.85],[1.00,0.93],[1.00,1.00]];_cSky=pts.map(([fx,fy])=>[fx*WW,hy-(1-fy)*(hy-HH*0.05)]);_csW=WW;_csH=HH;return _cSky;}
-function rBg(){const{el,cx}=CV['c-bg'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);cx.fillStyle='rgba(0,0,8,1)';cx.fillRect(0,0,WW,HH);const ae=ambE(),ab=ambB();const hg=cx.createLinearGradient(0,HH*0.6,0,HH);hg.addColorStop(0,'transparent');hg.addColorStop(1,`rgba(255,180,80,${ae*0.05+ab*0.03})`);cx.fillStyle=hg;cx.fillRect(0,HH*0.55,WW,HH*0.45);cx.restore();}
+function rBg(){const{el,cx}=CV['c-bg'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);cx.fillStyle='rgba(0,0,8,1)';cx.fillRect(0,0,WW,HH);const ae=ambE(),ab=ambB();const hg=cx.createLinearGradient(0,HH*0.6,0,HH);hg.addColorStop(0,'transparent');hg.addColorStop(1,`rgba(255,180,80,${ae*0.05+ab*0.03})`);cx.fillStyle=hg;cx.fillRect(0,HH*0.55,WW,HH*0.45);cx.restore();}
 function buildMtnRidge(px,peakY,hw,WW,HH,detail,roughness){
   const baseY=HH*0.73,lx=px-hw*0.78,rx=px+hw*0.78,pts=[],seed=px;
   const sn=(v,o)=>Math.sin(v*2.1*o+seed*0.3)*0.5+Math.sin(v*3.7*o+seed*0.7)*0.3+Math.sin(v*7.3*o+seed*1.1)*0.2;
@@ -9821,7 +9885,7 @@ function drawMtnPines(cx,pts,peakY,baseY,HH){
     });
   });
 }
-function rMt(){const{el,cx}=CV['c-mount'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE(),ab=ambB();aurPh+=0.003+ae*0.004;const baseY=HH*0.73;const sky=cx.createLinearGradient(0,0,0,HH*0.73);sky.addColorStop(0,'rgba(0,0,5,1)');sky.addColorStop(1,'rgba(1,3,12,1)');cx.fillStyle=sky;cx.fillRect(0,0,WW,HH*0.75);stars.forEach(s=>{s.tw+=s.sp;const ta=s.a*(0.4+0.6*Math.sin(s.tw))*(0.4+ae*0.4);if(ta<0.01)return;cx.beginPath();cx.arc(s.x*WW,s.y*HH,s.r,0,TAU);cx.fillStyle=`rgba(255,255,255,${ta})`;cx.fill();});AUR.forEach((b,bi)=>{const bA=(b.a+ae*0.04)*(0.62+0.38*Math.sin(aurPh*0.6+bi*1.3));if(bA<0.005)return;const col=b.cl,bandY=HH*b.yB,ribH=HH*0.07;const steps=Math.ceil(WW/16);for(let si=0;si<steps;si++){const xf=si/(steps-1),x=xf*WW;const yOff=Math.sin(xf*b.fr*TAU+aurPh*(1+bi*0.3))*HH*b.am;const lA=bA*(0.5+0.5*Math.sin(xf*TAU*3+aurPh*(0.4+bi*0.2)));const rg=cx.createLinearGradient(x,bandY+yOff,x,bandY+yOff+ribH*2);rg.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${lA})`);rg.addColorStop(1,'transparent');cx.fillStyle=rg;cx.fillRect(x-9,bandY+yOff,18,ribH*2.5);}});const mx=WW*0.14,my=HH*0.12,mr=Math.min(WW,HH)*0.02*(1+ab*0.05);cx.beginPath();cx.arc(mx,my,mr,0,TAU);cx.fillStyle='rgba(245,240,218,0.85)';cx.shadowBlur=mr*4;cx.shadowColor='rgba(255,180,80,0.5)';cx.fill();cx.shadowBlur=0;
+function rMt(){const{el,cx}=CV['c-mount'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE(),ab=ambB();aurPh+=0.003+ae*0.004;const baseY=HH*0.73;const sky=cx.createLinearGradient(0,0,0,HH*0.73);sky.addColorStop(0,'rgba(0,0,5,1)');sky.addColorStop(1,'rgba(1,3,12,1)');cx.fillStyle=sky;cx.fillRect(0,0,WW,HH*0.75);stars.forEach(s=>{s.tw+=s.sp;const ta=s.a*(0.4+0.6*Math.sin(s.tw))*(0.4+ae*0.4);if(ta<0.01)return;cx.beginPath();cx.arc(s.x*WW,s.y*HH,s.r,0,TAU);cx.fillStyle=`rgba(255,255,255,${ta})`;cx.fill();});AUR.forEach((b,bi)=>{const bA=(b.a+ae*0.04)*(0.62+0.38*Math.sin(aurPh*0.6+bi*1.3));if(bA<0.005)return;const col=b.cl,bandY=HH*b.yB,ribH=HH*0.07;const steps=Math.ceil(WW/24);for(let si=0;si<steps;si++){const xf=si/(steps-1),x=xf*WW;const yOff=Math.sin(xf*b.fr*TAU+aurPh*(1+bi*0.3))*HH*b.am;const lA=bA*(0.5+0.5*Math.sin(xf*TAU*3+aurPh*(0.4+bi*0.2)));const rg=cx.createLinearGradient(x,bandY+yOff,x,bandY+yOff+ribH*2);rg.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${lA})`);rg.addColorStop(1,'transparent');cx.fillStyle=rg;cx.fillRect(x-13,bandY+yOff,26,ribH*2.5);}});const mx=WW*0.14,my=HH*0.12,mr=Math.min(WW,HH)*0.02*(1+ab*0.05);cx.beginPath();cx.arc(mx,my,mr,0,TAU);cx.fillStyle='rgba(245,240,218,0.85)';cx.shadowBlur=mr*4;cx.shadowColor='rgba(255,180,80,0.5)';cx.fill();cx.shadowBlur=0;
 // Far background mountains (depth layer)
 [{x:0.12,py:0.52,w:0.22},{x:0.36,py:0.46,w:0.28},{x:0.60,py:0.42,w:0.26},{x:0.83,py:0.49,w:0.22}].forEach(fm=>{
   const fpts=buildMtnRidge(fm.x*WW,fm.py*HH,fm.w*WW,WW,HH,40,0.4);
@@ -9848,18 +9912,19 @@ FJELL_BERGEN.forEach((f,i)=>{
 });
 const skyPts=bldSky(WW,HH);cx.beginPath();cx.moveTo(0,HH);skyPts.forEach(([px,py])=>cx.lineTo(px,py));cx.lineTo(WW,HH);cx.closePath();const mg2=cx.createLinearGradient(0,HH*0.42,0,HH*0.73);mg2.addColorStop(0,'rgba(4,4,14,0.99)');mg2.addColorStop(1,'rgba(2,3,10,0.97)');cx.fillStyle=mg2;cx.fill();cx.beginPath();skyPts.forEach(([px,py],i)=>i===0?cx.moveTo(px,py):cx.lineTo(px,py));cx.strokeStyle=`rgba(255,200,120,${0.32+ab*0.06+ae*0.03})`;cx.lineWidth=1.5;cx.shadowBlur=12+ab*16;cx.shadowColor='rgba(255,180,80,0.3)';cx.stroke();cx.shadowBlur=0;const mA=0.035+ae*0.015,peakY=HH*0.415;cx.save();cx.beginPath();cx.moveTo(0,HH);skyPts.forEach(([px,py])=>cx.lineTo(px,py));cx.lineTo(WW,HH);cx.closePath();cx.clip();for(let li=0;li<14;li++){const lineY=peakY+((li+1)/14)*(HH*0.73-peakY);cx.beginPath();cx.moveTo(0,lineY);cx.lineTo(WW,lineY);cx.strokeStyle=`rgba(255,180,80,${li%3===0?mA:mA*0.5})`;cx.lineWidth=li%3===0?0.7:0.35;cx.stroke();}for(let vi=0;vi<20;vi++){const vx=(vi/19)*WW;cx.beginPath();cx.moveTo(vx,peakY);cx.lineTo(vx,HH*0.73);cx.strokeStyle=`rgba(255,180,80,${mA*0.35*(0.5+0.5*Math.sin(vi*0.4+aurPh*0.3))})`;cx.lineWidth=0.3;cx.stroke();}cx.restore();cx.restore();}
 let fjT=0;
-function rFj(){const{el,cx}=CV['c-fjord'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();fjT+=0.003+ae*0.004;const fy=HH*0.71;const wg=cx.createLinearGradient(0,fy,0,HH);wg.addColorStop(0,'rgba(0,2,10,0.92)');wg.addColorStop(1,'rgba(0,1,6,1)');cx.fillStyle=wg;cx.fillRect(0,fy,WW,HH-fy);for(let w=0;w<3;w++){const wY=fy+w*(HH-fy)*0.08;const amp=1.5+w*0.5+ae*2;cx.beginPath();cx.moveTo(0,wY);for(let x=0;x<=WW;x+=7)cx.lineTo(x,wY+Math.sin(x*0.004+fjT*(0.4+w*0.12))*amp);cx.lineTo(WW,wY+amp*2);cx.lineTo(0,wY+amp*2);cx.closePath();cx.fillStyle=`rgba(255,180,80,${(0.035-w*0.006)+ae*0.025})`;cx.fill();}cx.restore();}
+function rFj(){const{el,cx}=CV['c-fjord'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();fjT+=0.003+ae*0.004;const fy=HH*0.71;const wg=cx.createLinearGradient(0,fy,0,HH);wg.addColorStop(0,'rgba(0,2,10,0.92)');wg.addColorStop(1,'rgba(0,1,6,1)');cx.fillStyle=wg;cx.fillRect(0,fy,WW,HH-fy);for(let w=0;w<3;w++){const wY=fy+w*(HH-fy)*0.08;const amp=1.5+w*0.5+ae*2;cx.beginPath();cx.moveTo(0,wY);for(let x=0;x<=WW;x+=10)cx.lineTo(x,wY+Math.sin(x*0.004+fjT*(0.4+w*0.12))*amp);cx.lineTo(WW,wY+amp*2);cx.lineTo(0,wY+amp*2);cx.closePath();cx.fillStyle=`rgba(255,180,80,${(0.035-w*0.006)+ae*0.025})`;cx.fill();}cx.restore();}
 let fgB=[];
 function initFg(){fgB=[];for(let i=0;i<14;i++)fgB.push({x:Math.random()*CW(),y:CH()*(0.38+Math.random()*0.45),r:180+Math.random()*140,vx:(Math.random()-0.5)*0.12,vy:(Math.random()-0.5)*0.03,a:0.022+Math.random()*0.020,ph:Math.random()*TAU,layer:i<8?0:1});}
-function rFog(){const{el,cx}=CV['c-fog'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();fgB.forEach(f=>{const spd=(f.layer===0?0.3:0.65)*(ae*0.3+0.04);f.x+=f.vx*spd;f.y+=f.vy*spd;f.ph+=0.0004+ae*0.001;if(f.x<-f.r)f.x=WW+f.r;if(f.x>WW+f.r)f.x=-f.r;const a=Math.max(0,f.a*(f.layer===0?1.4:0.9)*(1+0.05*Math.sin(f.ph))*(0.4+ae*0.7));const r2=f.r*(1+ae*0.1);const g2=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,r2);g2.addColorStop(0,`rgba(20,10,40,${a})`);g2.addColorStop(1,'transparent');cx.fillStyle=g2;cx.beginPath();cx.ellipse(f.x,f.y,r2,r2*0.5,0,0,TAU);cx.fill();});cx.restore();}
+function rFog(){const{el,cx}=CV['c-fog'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();fgB.forEach(f=>{const spd=(f.layer===0?0.3:0.65)*(ae*0.3+0.04);f.x+=f.vx*spd;f.y+=f.vy*spd;f.ph+=0.0004+ae*0.001;if(f.x<-f.r)f.x=WW+f.r;if(f.x>WW+f.r)f.x=-f.r;const a=Math.max(0,f.a*(f.layer===0?1.4:0.9)*(1+0.05*Math.sin(f.ph))*(0.4+ae*0.7));const r2=f.r*(1+ae*0.1);const g2=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,r2);g2.addColorStop(0,`rgba(20,10,40,${a})`);g2.addColorStop(1,'transparent');cx.fillStyle=g2;cx.beginPath();cx.ellipse(f.x,f.y,r2,r2*0.5,0,0,TAU);cx.fill();});cx.restore();}
 let trs=[];
 function initFrst(){trs=[];const n=5+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const x=(i/(n-1))*CW()+(Math.random()-0.5)*CW()*0.08;trs.push({x,y:CH(),h:CH()*(0.22+Math.random()*0.22),trunk:4+Math.random()*6,depth:6+Math.floor(Math.random()*2),spread:0.5+Math.random()*0.4,sway:0,swayV:0,seed:Math.random()*1000});}}
 function dBr(cx,x,y,angle,len,width,depth,sway,en,tr){if(depth===0||len<1.5)return;const ex=x+Math.cos(angle+sway)*len,ey=y+Math.sin(angle+sway)*len;const glow=depth<3?en:0;cx.beginPath();cx.moveTo(x,y);cx.lineTo(ex,ey);cx.strokeStyle=`rgba(${8+glow*60},${12+glow*30},${16+glow*90},${0.45+glow*0.4})`;cx.lineWidth=width;cx.stroke();const sr=0.8+Math.sin(tr.seed+depth)*0.1;dBr(cx,ex,ey,angle-tr.spread*0.7+sway*0.3,len*sr,width*0.65,depth-1,sway*0.8,en,tr);dBr(cx,ex,ey,angle+tr.spread*0.6+sway*0.2,len*sr*0.9,width*0.6,depth-1,sway*0.8,en,tr);}
-function rFrst(){const{el,cx}=CV['c-forest'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE(),t=performance.now()*0.001;trs.forEach(tr=>{tr.swayV+=(-tr.sway*0.01+Math.sin(t*0.4+tr.seed)*0.0003);tr.swayV*=0.94;tr.sway+=tr.swayV;dBr(cx,tr.x,tr.y,-Math.PI/2,tr.h,tr.trunk,tr.depth,tr.sway*(0.5+ae*0.5),ae*0.35,tr);});cx.restore();}
+function rFrst(){const{el,cx}=CV['c-forest'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE(),t=performance.now()*0.001;trs.forEach(tr=>{tr.swayV+=(-tr.sway*0.01+Math.sin(t*0.4+tr.seed)*0.0003);tr.swayV*=0.94;tr.sway+=tr.swayV;dBr(cx,tr.x,tr.y,-Math.PI/2,tr.h,tr.trunk,tr.depth,tr.sway*(0.5+ae*0.5),ae*0.35,tr);});cx.restore();}
 let wsps=[];
 function initWsp(){wsps=[];for(let i=0;i<8;i++)wsps.push({x:Math.random()*CW(),y:CH()*(0.38+Math.random()*0.42),vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.25,r:2+Math.random()*3.5,a:0.22+Math.random()*0.3,ph:Math.random()*TAU,phSpd:0.01+Math.random()*0.018,speed:0.3+Math.random()*0.45});}
-function rWsp(){const{el,cx}=CV['c-wisps'],dpr=devicePixelRatio||1,WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();wsps.forEach(w=>{w.ph+=w.phSpd*(1+ae*1.5);w.vx+=(Math.random()-0.5)*0.03+Math.sin(w.ph*0.7)*0.015;w.vy+=(Math.random()-0.5)*0.02-0.006+Math.cos(w.ph*0.5)*0.008;w.vx*=0.97;w.vy*=0.97;w.x+=w.vx*w.speed;w.y+=w.vy*w.speed;if(w.x<-20)w.x=WW+20;if(w.x>WW+20)w.x=-20;if(w.y<HH*0.2)w.vy=Math.abs(w.vy);if(w.y>HH*0.9)w.vy=-Math.abs(w.vy);const a=w.a*(0.35+0.3*Math.sin(w.ph)+ae*0.3);const r=w.r*(1+ae*0.2);const wg=cx.createRadialGradient(w.x,w.y,0,w.x,w.y,r*5);wg.addColorStop(0,`rgba(255,200,100,${a*0.4})`);wg.addColorStop(1,'transparent');cx.fillStyle=wg;cx.fillRect(w.x-r*5,w.y-r*5,r*10,r*10);cx.beginPath();cx.arc(w.x,w.y,r,0,TAU);cx.fillStyle=`rgba(255,255,255,${a*0.75})`;cx.shadowBlur=r*4;cx.shadowColor='rgba(255,200,100,0.8)';cx.fill();cx.shadowBlur=0;});cx.restore();}
-function mainLoop(){ambT+=0.012;rBg();rMt();rFj();rFog();rFrst();rWsp();requestAnimationFrame(mainLoop);}
+function rWsp(){const{el,cx}=CV['c-wisps'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();wsps.forEach(w=>{w.ph+=w.phSpd*(1+ae*1.5);w.vx+=(Math.random()-0.5)*0.03+Math.sin(w.ph*0.7)*0.015;w.vy+=(Math.random()-0.5)*0.02-0.006+Math.cos(w.ph*0.5)*0.008;w.vx*=0.97;w.vy*=0.97;w.x+=w.vx*w.speed;w.y+=w.vy*w.speed;if(w.x<-20)w.x=WW+20;if(w.x>WW+20)w.x=-20;if(w.y<HH*0.2)w.vy=Math.abs(w.vy);if(w.y>HH*0.9)w.vy=-Math.abs(w.vy);const a=w.a*(0.35+0.3*Math.sin(w.ph)+ae*0.3);const r=w.r*(1+ae*0.2);const wg=cx.createRadialGradient(w.x,w.y,0,w.x,w.y,r*5);wg.addColorStop(0,`rgba(255,200,100,${a*0.4})`);wg.addColorStop(1,'transparent');cx.fillStyle=wg;cx.fillRect(w.x-r*5,w.y-r*5,r*10,r*10);cx.beginPath();cx.arc(w.x,w.y,r,0,TAU);cx.fillStyle=`rgba(255,255,255,${a*0.75})`;cx.shadowBlur=r*4;cx.shadowColor='rgba(255,200,100,0.8)';cx.fill();cx.shadowBlur=0;});cx.restore();}
+let _mainFrame=0;
+function mainLoop(ts=0){if(ts-_mainFrame>=33){ambT+=0.024;rBg();rMt();rFj();rFog();rFrst();rWsp();_mainFrame=ts;}requestAnimationFrame(mainLoop);}
 resizeAll();
 setTimeout(()=>requestAnimationFrame(mainLoop),60);
 
@@ -10442,7 +10507,7 @@ function insertCDNStage() {
     <div class="creature-image-frame" tabindex="0" aria-label="CDN immersive research stage">
       <div class="creature-stage-fog"></div>
       <div class="cdn-sigil">
-        <img class="cdn-logo-bg" src="assets/CDN.avif" alt="" aria-hidden="true">
+        <img class="cdn-logo-bg" src="assets/CDN.png" alt="" aria-hidden="true">
         <div class="cdn-gridline" style="width:108px;transform:translate(-50%,-50%) rotate(8deg)"></div>
         <div class="cdn-gridline" style="width:136px;transform:translate(-50%,-50%) rotate(52deg)"></div>
         <div class="cdn-gridline" style="width:126px;transform:translate(-50%,-50%) rotate(110deg)"></div>
@@ -10457,7 +10522,7 @@ function insertCDNStage() {
         <span class="cdn-sigil-word" style="--angle:156deg;--dist:154px;--delay:1s">SPATIAL MAP</span>
         <span class="cdn-sigil-word" style="--angle:214deg;--dist:142px;--delay:1.2s">RESEARCH</span>
         <span class="cdn-sigil-word" style="--angle:266deg;--dist:152px;--delay:1.4s">PUBLIC STORY</span>
-        <button class="cdn-core cdn-logo-trigger" type="button" aria-expanded="false" aria-controls="cdn-reveal-copy"><img class="cdn-core-logo" src="assets/CDN.avif" alt="Center for Digital Narrative"><div class="cdn-mark">CDN</div></button>
+        <button class="cdn-core cdn-logo-trigger" type="button" aria-expanded="false" aria-controls="cdn-reveal-copy"><img class="cdn-core-logo" src="assets/CDN.png" alt="Center for Digital Narrative"><div class="cdn-mark">CDN</div></button>
         <div class="cdn-node" style="left:18%;top:58%;animation-delay:.2s"></div>
         <div class="cdn-node violet" style="left:28%;top:20%;animation-delay:1.1s"></div>
         <div class="cdn-node" style="left:50%;top:10%;animation-delay:.6s"></div>
@@ -10759,8 +10824,9 @@ const fog2Ctx = fog2Canvas ? fog2Canvas.getContext('2d', { willReadFrequently: t
 function resizeAddedCanvases() {
   [auroraCanvas, fog2Canvas].forEach(c => {
     if (!c) return;
-    c.width = window.innerWidth * (devicePixelRatio || 1);
-    c.height = window.innerHeight * (devicePixelRatio || 1);
+    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.2 : 1.4);
+    c.width = Math.round(window.innerWidth * dpr);
+    c.height = Math.round(window.innerHeight * dpr);
     c.style.width = window.innerWidth + 'px';
     c.style.height = window.innerHeight + 'px';
   });
@@ -10769,14 +10835,20 @@ resizeAddedCanvases();
 window.addEventListener('resize', resizeAddedCanvases);
 
 let auroraT = 0;
-function auroraLoop() {
+let auroraLastFrame = 0;
+function auroraLoop(ts=0) {
+  if (ts - auroraLastFrame < 42) {
+    requestAnimationFrame(auroraLoop);
+    return;
+  }
+  auroraLastFrame = ts;
   if (auroraCtx && auroraCanvas) {
-    const dpr = devicePixelRatio || 1;
+    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.2 : 1.4);
     const W = auroraCanvas.width / dpr, H = auroraCanvas.height / dpr;
     auroraCtx.setTransform(dpr,0,0,dpr,0,0);
     auroraCtx.clearRect(0,0,W,H);
     auroraCtx.globalCompositeOperation = 'lighter';
-    const bands = window.innerWidth < 700 ? 5 : 7;
+    const bands = window.innerWidth < 700 ? 3 : 5;
     for (let i=0;i<bands;i++) {
       const baseY = H*(0.10+i*0.06);
       const amp = 22 + i*14;
@@ -10788,7 +10860,7 @@ function auroraLoop() {
       grad.addColorStop(1, 'rgba(0,0,0,0)');
       auroraCtx.beginPath();
       auroraCtx.moveTo(0,H);
-      for(let x=0;x<=W;x+=8){
+      for(let x=0;x<=W;x+=14){
         const y = baseY + Math.sin(x*0.006 + auroraT*(0.8+i*0.1))*amp
           + Math.sin(x*0.013 - auroraT*1.1)*(amp*0.45)
           + Math.cos(x*0.0025 + auroraT*0.8)*(amp*0.8);
@@ -10799,11 +10871,11 @@ function auroraLoop() {
     }
   }
   if (fog2Ctx && fog2Canvas) {
-    const dpr = devicePixelRatio || 1;
+    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.2 : 1.4);
     const W = fog2Canvas.width / dpr, H = fog2Canvas.height / dpr;
     fog2Ctx.setTransform(dpr,0,0,dpr,0,0);
     fog2Ctx.clearRect(0,0,W,H);
-    for(let i=0;i<7;i++) {
+    for(let i=0;i<4;i++) {
       const x = ((auroraT*10)+(i*160))%(W+220)-110;
       const y = H*(0.15 + (i%4)*0.16) + Math.sin(auroraT*0.5+i)*18;
       const g = fog2Ctx.createRadialGradient(x,y,8,x,y,140+i*18);
@@ -12015,24 +12087,34 @@ const ctx = canvas.getContext("2d", { willReadFrequently: true });
 let nodes = [];
 
 function resize(){
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 800 ? 1 : 1.25);
+  canvas.width = Math.round(window.innerWidth * dpr);
+  canvas.height = Math.round(window.innerHeight * dpr);
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 resize();
 window.addEventListener("resize",resize);
 
-for(let i=0;i<26;i++){
+for(let i=0;i<(window.innerWidth < 800 ? 12 : 18);i++){
   nodes.push({
-    x:Math.random()*canvas.width,
-    y:Math.random()*canvas.height,
+    x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,
     vx:(Math.random()-0.5)*0.25,
     vy:(Math.random()-0.5)*0.25
   });
 }
 
-function draw(){
+let lastNetworkFrame = 0;
+function draw(ts=0){
+  if(ts-lastNetworkFrame<50){
+    requestAnimationFrame(draw);
+    return;
+  }
+  lastNetworkFrame=ts;
 
-  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
 
   ctx.strokeStyle="rgba(0,200,255,0.12)";
   ctx.lineWidth=1;
@@ -12043,8 +12125,8 @@ function draw(){
     a.x+=a.vx;
     a.y+=a.vy;
 
-    if(a.x<0||a.x>canvas.width)a.vx*=-1;
-    if(a.y<0||a.y>canvas.height)a.vy*=-1;
+    if(a.x<0||a.x>window.innerWidth)a.vx*=-1;
+    if(a.y<0||a.y>window.innerHeight)a.vy*=-1;
 
     for(let j=i+1;j<nodes.length;j++){
       let b=nodes[j];
@@ -12053,8 +12135,8 @@ function draw(){
       let dy=a.y-b.y;
       let d=Math.sqrt(dx*dx+dy*dy);
 
-      if(d<160){
-        ctx.globalAlpha=1-(d/160);
+      if(d<135){
+        ctx.globalAlpha=1-(d/135);
         ctx.beginPath();
         ctx.moveTo(a.x,a.y);
         ctx.lineTo(b.x,b.y);
@@ -12072,7 +12154,7 @@ function draw(){
   requestAnimationFrame(draw);
 }
 
-draw();
+requestAnimationFrame(draw);
 
 const dust=document.createElement("canvas");
 dust.style.position="fixed";
@@ -12086,31 +12168,41 @@ document.body.appendChild(dust);
 const dctx=dust.getContext("2d", { willReadFrequently: true });
 
 function resizeDust(){
-dust.width=window.innerWidth;
-dust.height=window.innerHeight;
+const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 800 ? 1 : 1.25);
+dust.width=Math.round(window.innerWidth*dpr);
+dust.height=Math.round(window.innerHeight*dpr);
+dust.style.width=window.innerWidth+"px";
+dust.style.height=window.innerHeight+"px";
+dctx.setTransform(dpr,0,0,dpr,0,0);
 }
 resizeDust();
 window.addEventListener("resize",resizeDust);
 
 let particles=[];
 
-for(let i=0;i<60;i++){
+for(let i=0;i<(window.innerWidth < 800 ? 18 : 32);i++){
 particles.push({
-x:Math.random()*dust.width,
-y:Math.random()*dust.height,
+x:Math.random()*window.innerWidth,
+y:Math.random()*window.innerHeight,
 vy:0.1+Math.random()*0.2
 });
 }
 
-function drawDust(){
+let lastDustFrame = 0;
+function drawDust(ts=0){
+if(ts-lastDustFrame<50){
+requestAnimationFrame(drawDust);
+return;
+}
+lastDustFrame=ts;
 
-dctx.clearRect(0,0,dust.width,dust.height);
+dctx.clearRect(0,0,window.innerWidth,window.innerHeight);
 
 dctx.fillStyle="rgba(255,255,255,0.6)";
 
 particles.forEach(p=>{
 p.y-=p.vy;
-if(p.y<0)p.y=dust.height;
+if(p.y<0)p.y=window.innerHeight;
 
 dctx.beginPath();
 dctx.arc(p.x,p.y,1,0,Math.PI*2);
@@ -12120,7 +12212,7 @@ dctx.fill();
 requestAnimationFrame(drawDust);
 }
 
-drawDust();
+requestAnimationFrame(drawDust);
 
 })();
 </script>
