@@ -5224,7 +5224,7 @@ body {
   right: 14px;
   z-index: 1100;
   width: min(330px, calc(100vw - 28px));
-  font-family: 'Courier Prime', monospace;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 #accessibility-menu > summary {
   list-style: none;
@@ -5240,8 +5240,9 @@ body {
   background: linear-gradient(180deg, rgba(1,10,13,.94), rgba(0,5,8,.88));
   color: rgba(210,255,235,.96);
   box-shadow: 0 0 0 1px rgba(255,255,255,.045) inset, 0 18px 46px rgba(0,0,0,.45), 0 0 32px rgba(120,255,215,.10);
-  letter-spacing: .22em;
-  font-size: 9px;
+  letter-spacing: .04em;
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
 }
 #accessibility-menu > summary::-webkit-details-marker { display: none; }
@@ -5276,10 +5277,37 @@ body {
   background: rgba(255,255,255,.025);
 }
 .access-menu-section > span {
-  font-size: 8px;
-  letter-spacing: .26em;
-  color: rgba(140,255,215,.72);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: rgba(210,255,238,.92);
   text-transform: uppercase;
+}
+#accessibility-menu button,
+#accessibility-menu label,
+#accessibility-menu input,
+#accessibility-menu .playlist-label,
+#accessibility-menu .playlist-track,
+#accessibility-menu .vol-row span {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .02em;
+}
+#accessibility-menu .playlist-label,
+#accessibility-menu .playlist-track {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+#accessibility-menu .playlist-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: rgba(210,255,238,.92);
+}
+#accessibility-menu .playlist-track,
+#accessibility-menu .vol-row span {
+  font-size: 12px;
+  line-height: 1.25;
+  color: rgba(238,246,242,.94);
 }
 #accessibility-menu #playlist-control,
 #accessibility-menu #vol-panel,
@@ -5302,6 +5330,16 @@ body {
   width: 100%;
   min-height: 34px;
 }
+#accessibility-menu #vol-toggle,
+#accessibility-menu #language-toggle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+#accessibility-menu .playlist-button {
+  font-size: 13px;
+  font-weight: 800;
+}
 #accessibility-menu #vol-sliders {
   width: 100%;
 }
@@ -5312,9 +5350,10 @@ body {
   border-radius: 10px;
   background: rgba(255,180,80,.055);
   color: rgba(255,222,176,.92);
-  font-family: 'Courier Prime', monospace;
-  font-size: 9px;
-  letter-spacing: .18em;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .03em;
   text-transform: uppercase;
   cursor: pointer;
 }
