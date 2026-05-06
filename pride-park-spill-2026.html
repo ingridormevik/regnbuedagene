@@ -7213,6 +7213,8 @@ const PASSAGE_RITUAL_COPY = {
 };
 
 let passageRitualTimeout = null;
+let passageRitualEndsAt = 0;
+let legendaryDisplayTimeout = null;
 
 function prefersReducedPassageMotion() {
   return document.body.classList.contains('access-low-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7233,6 +7235,7 @@ function showPassageRitual(fromPassage, toPassage) {
   if (!hasVisiblePassage && toPassage === 'start') {
     ritual.classList.remove('show');
     document.body.classList.remove('passage-transition-active');
+    passageRitualEndsAt = 0;
     return { swapDelay: 0 };
   }
   const lang = LANG.current === 'en' ? 'en' : 'no';
@@ -7249,10 +7252,13 @@ function showPassageRitual(fromPassage, toPassage) {
   document.body.classList.add('passage-transition-active');
   ritual.classList.add('show');
   const lowMotion = prefersReducedPassageMotion();
+  const ritualDuration = lowMotion ? 160 : 620;
+  passageRitualEndsAt = performance.now() + ritualDuration;
   passageRitualTimeout = setTimeout(() => {
     ritual.classList.remove('show');
     document.body.classList.remove('passage-transition-active');
-  }, lowMotion ? 160 : 620);
+    if (performance.now() >= passageRitualEndsAt) passageRitualEndsAt = 0;
+  }, ritualDuration);
   return { swapDelay: lowMotion ? 30 : (mode === 'map' ? 180 : 140) };
 }
 
@@ -11774,18 +11780,27 @@ function showLegendary(key) {
   if (!data) return;
   const box = document.getElementById('legendaryNotification');
   if (!box) return;
-  box.style.setProperty('--ln-color', data.color);
-  box.querySelector('.ln-icon').textContent = data.icon;
-  box.querySelector('.ln-title').textContent = data.title;
-  box.querySelector('.ln-sub').textContent = data.sub;
-  box.classList.remove('show');
-  box.setAttribute('aria-hidden', 'false');
-  void box.offsetWidth;
-  box.classList.add('show');
-  setTimeout(() => {
+  const render = () => {
+    box.style.setProperty('--ln-color', data.color);
+    box.querySelector('.ln-icon').textContent = data.icon;
+    box.querySelector('.ln-title').textContent = data.title;
+    box.querySelector('.ln-sub').textContent = data.sub;
     box.classList.remove('show');
-    box.setAttribute('aria-hidden', 'true');
-  }, 2200);
+    box.setAttribute('aria-hidden', 'false');
+    void box.offsetWidth;
+    box.classList.add('show');
+    setTimeout(() => {
+      box.classList.remove('show');
+      box.setAttribute('aria-hidden', 'true');
+    }, 2200);
+  };
+  clearTimeout(legendaryDisplayTimeout);
+  const waitForRitual = Math.max(0, Math.ceil(passageRitualEndsAt - performance.now()));
+  if (waitForRitual > 40) {
+    legendaryDisplayTimeout = setTimeout(render, waitForRitual + 90);
+    return;
+  }
+  render();
 }
 
 function showHaptic(text) {
