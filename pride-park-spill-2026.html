@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/nokken.png" as="image">
 <link rel="preload" href="assets/fossegrimen.png" as="image">
 <link rel="preload" href="assets/draugen.png" as="image">
-<link rel="preload" href="assets/bergtrollet.PNG" as="image">
+<link rel="preload" href="assets/bergtrollet.png" as="image">
 <link rel="preload" href="assets/mare.png" as="image">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -550,6 +550,15 @@ body[data-passage="start"] #progress-wrap{
     linear-gradient(135deg, rgba(8,16,28,0.96), rgba(18,10,28,0.92) 54%, rgba(7,21,24,0.92));
   box-shadow:0 18px 38px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(255,255,255,0.025);
   overflow:hidden;
+}
+#progress-quest.reward-unlocked{
+  cursor:pointer;
+  border-color:rgba(255,220,165,0.34);
+  box-shadow:0 18px 38px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(255,255,255,0.025), 0 0 24px rgba(255,180,80,0.14);
+}
+#progress-quest.reward-unlocked:focus-visible{
+  outline:2px solid rgba(255,220,165,0.56);
+  outline-offset:3px;
 }
 #progress-quest::before,
 #progress-quest::after{
@@ -7090,6 +7099,24 @@ function foundCount() {
   return Object.values(state.found).filter(Boolean).length;
 }
 
+function bindCompletionRewardAccess() {
+  const quest = document.getElementById('progress-quest');
+  if (!quest || quest.dataset.rewardBound === '1') return;
+  quest.dataset.rewardBound = '1';
+  const openReward = () => {
+    if (!allCreaturesFound() || state.current === 'alle_funnet') return;
+    haptic([36,18,60]);
+    go('alle_funnet');
+  };
+  quest.addEventListener('click', openReward);
+  quest.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (!allCreaturesFound() || state.current === 'alle_funnet') return;
+    event.preventDefault();
+    openReward();
+  });
+}
+
 function allCreaturesFound() {
   return Object.values(state.found).every(Boolean);
 }
@@ -7489,21 +7516,23 @@ function updateProgress() {
   const creatures = TRACKED_CREATURES;
   const total = creatures.length;
   const count = foundCount();
+  const rewardUnlocked = total > 0 && count === total;
   if (document.body) {
     document.body.dataset.foundCount = String(count);
     document.body.style.setProperty('--forest-awake', total ? (count / total).toFixed(3) : '0');
-    document.body.classList.toggle('forest-complete', count === total);
+    document.body.classList.toggle('forest-complete', rewardUnlocked);
   }
   const label = document.getElementById('progress-label');
   const subline = document.getElementById('progress-subline');
   const countEl = document.getElementById('progress-count');
   const meter = document.getElementById('progress-meter');
   const fill = document.getElementById('progress-meter-fill');
+  const quest = document.getElementById('progress-quest');
   if (label) label.textContent = LANG.current === 'en' ? `${count} OF ${total} BEINGS FOUND` : `${count} AV ${total} VESENER FUNNET`;
   if (subline) {
     subline.textContent = LANG.current === 'en'
-      ? (count === total ? 'The whole forest answers you now' : 'The forest opens zone by zone')
-      : (count === total ? 'Hele skogen svarer deg nå' : 'Skogen åpner seg sone for sone');
+      ? (rewardUnlocked ? 'Tap here to open the reward screen for MERCH / INFO' : 'The forest opens zone by zone')
+      : (rewardUnlocked ? 'Trykk her for å åpne belønningsskjermen til MERCH / INFO' : 'Skogen åpner seg sone for sone');
   }
   if (subline) {
     const linesEn = [
@@ -7513,7 +7542,7 @@ function updateProgress() {
       'Half the forest is awake. A pattern appears',
       'Four beings found. Pride Park gains another layer',
       'Five lights are lit. The last one ties it together',
-      'The whole forest answers you now'
+      'Tap here to open the reward screen for MERCH / INFO'
     ];
     const linesNo = [
       'Skogen venter p\u00e5 det f\u00f8rste tegnet',
@@ -7522,11 +7551,19 @@ function updateProgress() {
       'Halve skogen er v\u00e5ken. M\u00f8nsteret trer frem',
       'Fire vesen funnet. Pride Park f\u00e5r enda et lag',
       'Fem lys er tent. Det siste binder alt sammen',
-      'Hele skogen svarer deg n\u00e5'
+      'Trykk her for \u00e5 \u00e5pne bel\u00f8nningsskjermen til MERCH / INFO'
     ];
     subline.textContent = (LANG.current === 'en' ? linesEn : linesNo)[Math.min(count, total)];
   }
   if (countEl) countEl.textContent = `${count}/${total}`;
+  if (quest) {
+    quest.classList.toggle('reward-unlocked', rewardUnlocked && state.current !== 'alle_funnet');
+    quest.setAttribute('role', rewardUnlocked && state.current !== 'alle_funnet' ? 'button' : 'group');
+    quest.setAttribute('tabindex', rewardUnlocked && state.current !== 'alle_funnet' ? '0' : '-1');
+    quest.setAttribute('aria-label', rewardUnlocked
+      ? (LANG.current === 'en' ? 'Open the reward screen for merch and info' : 'Åpne belønningsskjermen for merch og info')
+      : (LANG.current === 'en' ? 'Forest progress' : 'Skogens progresjon'));
+  }
   if (meter) {
     meter.setAttribute('role', 'progressbar');
     meter.setAttribute('aria-valuemin', '0');
@@ -12788,6 +12825,7 @@ PASSAGES.start = () => `
 
 // Init - Language System
 initLanguageSystem();
+bindCompletionRewardAccess();
 go('start');
 bindAccessibilityMenu();
 
