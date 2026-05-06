@@ -128,6 +128,8 @@ body{
   position:relative;
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
   scrollbar-width:thin;
   scrollbar-color:rgba(255,180,80,0.2) transparent;
 }
@@ -274,6 +276,96 @@ body{
 }
 .c-tab:hover{background:rgba(255,180,80,0.07);color:rgba(255,180,80,0.75);}
 
+.reading-ritual{
+  margin:24px 0 0;
+  border:1px solid rgba(120,255,215,0.14);
+  background:
+    linear-gradient(160deg, rgba(120,255,215,0.05) 0%, rgba(255,180,80,0.035) 100%),
+    rgba(255,255,255,0.02);
+  border-radius:8px;
+  padding:18px;
+  box-shadow:0 12px 36px rgba(0,0,0,0.16);
+}
+.reading-ritual-kicker,
+.reading-summary-kicker{
+  display:block;
+  font-family:system-ui, sans-serif;
+  font-size:8px;
+  letter-spacing:0.32em;
+  color:rgba(120,255,215,0.65);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.reading-ritual-title,
+.completion-reading-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(16px,2.7vw,20px);
+  letter-spacing:0.12em;
+  color:#fff;
+  margin-bottom:10px;
+}
+.reading-ritual-copy,
+.completion-reading-copy{
+  font-family:'EB Garamond',serif;
+  font-size:clamp(15px,1.8vw,17px);
+  line-height:1.8;
+  color:rgba(255,255,255,0.72);
+  margin-bottom:16px;
+}
+.reading-ritual-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:10px;
+}
+.reading-option{
+  appearance:none;
+  width:100%;
+  text-align:left;
+  border:1px solid rgba(255,255,255,0.10);
+  background:rgba(3,8,18,0.52);
+  color:rgba(255,255,255,0.82);
+  padding:14px 15px 13px;
+  border-radius:7px;
+  cursor:pointer;
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.reading-option:hover,
+.reading-option:focus-visible{
+  outline:none;
+  transform:translateY(-1px);
+  border-color:rgba(120,255,215,0.34);
+  box-shadow:0 0 0 1px rgba(120,255,215,0.12) inset, 0 12px 28px rgba(0,0,0,0.18);
+}
+.reading-option.is-selected{
+  border-color:rgba(255,180,80,0.44);
+  background:linear-gradient(180deg, rgba(255,180,80,0.14), rgba(120,255,215,0.08));
+  box-shadow:0 0 0 1px rgba(255,180,80,0.12) inset, 0 16px 34px rgba(0,0,0,0.22);
+}
+.reading-option-label{
+  display:block;
+  font-family:'Cinzel',serif;
+  font-size:12px;
+  letter-spacing:0.16em;
+  color:#fff;
+  margin-bottom:6px;
+}
+.reading-option-copy{
+  display:block;
+  font-family:'EB Garamond',serif;
+  font-size:15px;
+  line-height:1.6;
+  color:rgba(255,255,255,0.68);
+}
+.reading-summary{
+  margin-top:14px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:12px;
+}
+.reading-summary p{margin:0;}
+@media(max-width:620px){
+  .reading-ritual-grid{grid-template-columns:1fr;}
+}
+
 /* CREATURE MYSTERY - undiscovered state */
 .mystery-state{text-align:center;padding:2.5rem 0 1rem;}
 .mystery-rune{
@@ -357,6 +449,28 @@ body{
   letter-spacing:0.04em;font-family:'EB Garamond',serif;
   border-top:1px solid rgba(255,180,80,0.12);
   padding-top:7px;
+}
+@media (max-width:680px), (pointer:coarse){
+  #map-tooltip{
+    padding:10px 12px 9px;
+    max-width:min(156px, calc(100vw - 96px));
+    border-radius:12px;
+    font-size:8px;
+    letter-spacing:0.14em;
+    box-shadow:0 8px 22px rgba(0,0,0,0.42), 0 0 14px rgba(255,180,80,0.16);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+  #map-tooltip .tt-n{
+    margin-bottom:5px;
+    font-size:10px;
+    letter-spacing:0.18em;
+  }
+  #map-tooltip .tt-d{
+    font-size:10px;
+    line-height:1.45;
+    padding-top:6px;
+  }
 }
 .map-legend{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--b);}
 .map-leg-item{
@@ -840,8 +954,8 @@ body[data-passage="start"] #progress-wrap{
 }
 
 .night-showcase-slide[data-night-creature="nokken"] .night-showcase-media img{
-  transform:scale(1.14);
-  transform-origin:center top;
+  transform:none;
+  transform-origin:center center;
 }
 
 .night-showcase-slide::after{
@@ -1362,7 +1476,7 @@ body[data-passage="start"] #progress-wrap{
   border:1px solid var(--b);margin:24px 0;
 }
 .spirit-grid-card{
-  position:relative;padding:16px 14px 20px;background:rgba(255,255,255,.02);
+  position:relative;display:flex;flex-direction:column;padding:16px 14px 20px;background:rgba(255,255,255,.02);
   overflow:hidden;cursor:pointer;transition:background .25s ease;
 }
 .regnbuenatt-visual-embed{width:100%;height:300px;margin:20px 0;overflow:hidden;border-radius:4px;border:1px solid rgba(255,255,255,0.08);}
@@ -1371,7 +1485,7 @@ body[data-passage="start"] #progress-wrap{
 .regnbuenatt-visual-link:hover{color:rgba(255,255,255,0.7);}
 .spirit-grid-card:hover{background:rgba(255,255,255,.04)}
 .spirit-grid-card img{
-  display:block;max-width:100%;max-height:122px;margin:0 auto 14px;mix-blend-mode:screen;
+  display:block;width:min(100%, 172px);height:122px;margin:0 auto 14px;object-fit:contain;object-position:center center;mix-blend-mode:screen;
   filter:drop-shadow(0 0 18px var(--card-color)) drop-shadow(0 0 36px var(--card-color));
 }
 .sg-title{
@@ -2381,6 +2495,62 @@ body::after{
   background: linear-gradient(90deg, rgba(0, 255, 220, 0.045), transparent);
 }
 
+.map-resonance-panel{
+  display:grid;
+  gap:12px;
+  padding:14px 16px 16px;
+  border:1px solid rgba(111,255,229,0.12);
+  border-radius:8px;
+  background:
+    radial-gradient(circle at top left, rgba(111,255,229,0.08), transparent 34%),
+    linear-gradient(180deg, rgba(4,14,17,0.72), rgba(0,4,8,0.90));
+}
+
+.map-resonance-route{
+  display:grid;
+  gap:8px;
+}
+
+.map-resonance-route strong,
+.map-combo-heading{
+  font-family:system-ui, sans-serif;
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:rgba(111,255,229,0.74);
+}
+
+.map-resonance-route p,
+.map-combo-chip p{
+  margin:0;
+  font-family:'EB Garamond',serif;
+  font-size:15px;
+  line-height:1.65;
+  color:rgba(240,250,247,0.78);
+}
+
+.map-combo-grid{
+  display:grid;
+  gap:10px;
+  grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.map-combo-chip{
+  padding:12px 14px;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;
+  background:rgba(255,255,255,0.03);
+}
+
+.map-combo-chip strong{
+  display:block;
+  margin-bottom:6px;
+  font-family:'Cinzel',serif;
+  font-size:12px;
+  letter-spacing:0.12em;
+  color:rgba(255,232,188,0.9);
+}
+
 #map-canvas-wrap.info-game-map,
 #map-canvas-wrap.map-stage {
   position: relative;
@@ -3065,6 +3235,15 @@ body::after{
     linear-gradient(135deg, rgba(5,18,25,0.88), rgba(18,11,26,0.82));
 }
 
+.completion-reading{
+  padding:16px 18px;
+  border-radius:10px;
+  border:1px solid rgba(255,180,80,0.14);
+  background:
+    radial-gradient(circle at top left, rgba(255,180,80,0.09), transparent 36%),
+    linear-gradient(160deg, rgba(120,255,215,0.05), rgba(255,255,255,0.02));
+}
+
 .completion-anthem .completion-badge,
 .completion-coupon .completion-badge{
   margin-bottom:0;
@@ -3130,6 +3309,68 @@ body::after{
   background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
 }
 
+.completion-reading-list{
+  display:grid;
+  gap:10px;
+  margin:16px 0 0;
+}
+
+.completion-combo-list{
+  display:grid;
+  gap:10px;
+  margin-top:14px;
+}
+
+.completion-combo-item{
+  padding:12px 14px;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:7px;
+  background:rgba(255,255,255,0.03);
+}
+
+.completion-combo-item strong{
+  display:block;
+  margin-bottom:5px;
+  font-family:'Cinzel',serif;
+  font-size:12px;
+  letter-spacing:0.12em;
+  color:rgba(255,224,170,0.88);
+}
+
+.completion-combo-item span{
+  display:block;
+  font-family:'EB Garamond',serif;
+  font-size:15px;
+  line-height:1.6;
+  color:rgba(244,244,236,0.78);
+}
+
+.completion-reading-item{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:12px 14px;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:7px;
+  background:rgba(3,8,18,0.42);
+}
+
+.completion-reading-being{
+  min-width:118px;
+  font-family:'Cinzel',serif;
+  font-size:11px;
+  letter-spacing:0.16em;
+  color:rgba(255,220,170,0.86);
+  text-transform:uppercase;
+}
+
+.completion-reading-line{
+  font-family:'EB Garamond',serif;
+  font-size:16px;
+  line-height:1.65;
+  color:rgba(255,255,255,0.78);
+}
+
 .reward-pow-grid{margin-top:0;}
 
 .reward-pow-card{
@@ -3144,6 +3385,14 @@ body::after{
   .completion-status-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
   .epic-start-paths{grid-template-columns:1fr;}
   .completion-coupon{grid-template-columns:1fr;}
+}
+
+@media(max-width:560px){
+  .completion-reading-item{
+    flex-direction:column;
+    gap:6px;
+  }
+  .completion-reading-being{min-width:0;}
 }
 
 @media(max-width:560px){
@@ -3860,6 +4109,201 @@ body::after{
   box-shadow: 0 18px 42px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 
+#scroll[data-passage="minipride"] .mini-pride-parent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-parent-card {
+  padding: 16px 16px 15px;
+  border: 1px solid rgba(255,214,120,0.16);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255,214,120,0.14), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.018));
+  box-shadow: 0 14px 34px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+#scroll[data-passage="minipride"] .mini-pride-parent-title {
+  margin-bottom: 8px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: rgba(255,231,164,0.92);
+  text-transform: uppercase;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-parent-note {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border-left: 3px solid rgba(255,120,220,0.54);
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(90deg, rgba(255,120,220,0.08), rgba(255,255,255,0.015));
+}
+
+#scroll[data-passage="minipride"] .mini-pride-unicorn-panel {
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0 24px;
+  padding: 22px 20px 20px;
+  border: 1px solid rgba(255,190,120,0.18);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(120,240,255,0.18), transparent 32%),
+    radial-gradient(circle at 100% 18%, rgba(255,120,220,0.18), transparent 26%),
+    linear-gradient(180deg, rgba(8,14,26,0.95), rgba(6,8,14,0.92));
+  box-shadow: 0 22px 64px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+#scroll[data-passage="minipride"] .mini-pride-unicorn-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,0.05), transparent 34%);
+  pointer-events: none;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-unicorn-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 7px 12px;
+  border: 1px solid rgba(120,240,255,0.22);
+  border-radius: 999px;
+  background: rgba(6,16,30,0.58);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(196,247,255,0.92);
+  text-transform: uppercase;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-unicorn-title {
+  margin-bottom: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  letter-spacing: 0.12em;
+  color: rgba(255,244,225,0.96);
+  text-wrap: balance;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-unicorn-copy {
+  max-width: 68ch;
+  color: rgba(241,247,255,0.92);
+}
+
+#scroll[data-passage="minipride"] .mini-pride-quickfacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-quickfacts li {
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(244,246,250,0.92);
+}
+
+#scroll[data-passage="minipride"] .mini-pride-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-track::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(120,240,255,0.18), rgba(255,120,220,0.28), rgba(255,214,120,0.18));
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-track-card {
+  position: relative;
+  z-index: 1;
+  min-height: 178px;
+  padding: 16px 15px 15px;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,0.10), transparent 35%),
+    linear-gradient(180deg, rgba(11,20,34,0.96), rgba(8,10,16,0.92));
+  box-shadow: 0 16px 38px rgba(0,0,0,0.24);
+}
+
+#scroll[data-passage="minipride"] .mini-pride-track-card strong,
+#scroll[data-passage="minipride"] .mini-pride-track-card span {
+  display: block;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-track-card strong {
+  margin-bottom: 6px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: rgba(255,239,186,0.95);
+  text-transform: uppercase;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-track-card span {
+  margin-bottom: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: rgba(197,240,255,0.96);
+}
+
+#scroll[data-passage="minipride"] .mini-pride-track-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+#scroll[data-passage="minipride"] .mini-pride-prototype-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgba(120,240,255,0.22);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(5,24,34,0.92), rgba(5,14,20,0.90));
+  color: rgba(228,251,255,0.96);
+  text-decoration: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.24);
+}
+
+#scroll[data-passage="minipride"] .mini-pride-prototype-link:hover,
+#scroll[data-passage="minipride"] .mini-pride-prototype-link:focus-visible {
+  border-color: rgba(255,214,120,0.48);
+  background: linear-gradient(180deg, rgba(8,30,42,0.95), rgba(6,18,26,0.92));
+}
+
 .ph-programme-head,
 .mp-programme-head,
 .stage-programme-head {
@@ -3938,6 +4382,16 @@ body::after{
   .mp-event-card,
   .stage-event-card {
     border-radius: 16px;
+  }
+
+  #scroll[data-passage="minipride"] .mini-pride-parent-grid,
+  #scroll[data-passage="minipride"] .mini-pride-quickfacts,
+  #scroll[data-passage="minipride"] .mini-pride-track {
+    grid-template-columns: 1fr;
+  }
+
+  #scroll[data-passage="minipride"] .mini-pride-track::before {
+    display: none;
   }
 }
 
@@ -5441,12 +5895,185 @@ body {
   border-color: rgba(255,210,140,.52);
   background: rgba(255,180,80,.10);
 }
+
+.access-range-row {
+  display: grid;
+  gap: 8px;
+}
+
+.access-range-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.access-range-head label {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(238,246,242,.94);
+}
+
+.access-range-head output {
+  min-width: 54px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 999px;
+  background: rgba(255,255,255,.04);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-align: center;
+  color: rgba(210,255,238,.92);
+}
+
+.access-range-row input[type="range"] {
+  width: 100%;
+}
+
+.access-check-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.access-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255,255,255,.055);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.access-check input {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: rgba(120,255,215,.9);
+  flex: 0 0 auto;
+}
+
+.access-check span {
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(238,246,242,.94);
+}
+
+.access-settings-note {
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgba(210,255,238,.62);
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(255,220,150,.92);
+  outline-offset: 4px;
+}
+
+body.access-high-contrast {
+  --ink: rgba(255,255,255,0.98);
+  --ink-dim: rgba(255,255,255,0.72);
+  --ink-ghost: rgba(255,255,255,0.28);
+}
+
+body.access-high-contrast #scroll,
+body.access-high-contrast #map-tooltip,
+body.access-high-contrast #accessibility-menu > summary,
+body.access-high-contrast .access-menu-body,
+body.access-high-contrast #language-control,
+body.access-high-contrast #startup-audio-control {
+  border-color: rgba(255,232,168,.58) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 24px 64px rgba(0,0,0,.56), 0 0 28px rgba(255,214,120,.14) !important;
+}
+
+body.access-high-contrast .p-tag,
+body.access-high-contrast .info-label,
+body.access-high-contrast .eira-name,
+body.access-high-contrast #map-tooltip .tt-n {
+  color: rgba(255,235,168,.96) !important;
+}
+
+body.access-readable-font,
+body.access-readable-font button,
+body.access-readable-font input,
+body.access-readable-font label,
+body.access-readable-font summary,
+body.access-readable-font .p-tag,
+body.access-readable-font .info-label,
+body.access-readable-font #map-tooltip,
+body.access-readable-font .eira-name,
+body.access-readable-font .playlist-label,
+body.access-readable-font .playlist-track {
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif !important;
+}
+
+body.access-readable-font .p-body p,
+body.access-readable-font .eira-text,
+body.access-readable-font .history,
+body.access-readable-font .lore,
+body.access-readable-font #map-tooltip .tt-d {
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif !important;
+  letter-spacing: 0.01em;
+}
+
+body.access-low-stimulus #ambient-life,
+body.access-low-stimulus #cdn-network,
+body.access-low-stimulus #cursor,
+body.access-low-stimulus .ambient-flare,
+body.access-low-stimulus .choice-particle,
+body.access-low-stimulus .discovery-flash,
+body.access-low-stimulus .ripple {
+  display: none !important;
+}
+
+body.access-low-stimulus #veil,
+body.access-low-stimulus #c-weather {
+  opacity: 0.42;
+}
+
+body.access-low-motion *,
+body.access-low-motion *::before,
+body.access-low-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
 @media(max-width:500px){
   #top-controls {
     top: 10px;
     right: 10px;
     gap: 8px;
     width: calc(100vw - 20px);
+  }
+}
+
+@media (max-width:680px), (pointer:coarse) {
+  #top-controls {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    gap: 8px;
+    width: min(272px, calc(100vw - 78px));
+  }
+
+  #bergen-pride-logo {
+    top: max(-6px, calc(env(safe-area-inset-top) - 6px));
+    left: max(8px, env(safe-area-inset-left));
+    width: clamp(44px, 11vw, 58px);
+  }
+
+  #scroll[data-passage]:not([data-passage="start"]) #scroll-inner {
+    padding-top: 74px;
+  }
+
+  #scroll[data-passage]:not([data-passage="start"]) .p-tag {
+    max-width: calc(100% - 72px);
+    margin-left: 56px;
   }
 }
 
@@ -5654,6 +6281,39 @@ body {
         <span id="access-menu-language-storage">Lagring</span>
         <button id="access-reset-progress" type="button">Nullstill funn</button>
       </section>
+      <section class="access-menu-section">
+        <span id="access-menu-visual">Lesbarhet og ro</span>
+        <div class="access-range-row">
+          <div class="access-range-head">
+            <label for="access-text-scale" id="access-text-scale-label">Tekststørrelse</label>
+            <output id="access-text-scale-value" for="access-text-scale">100%</output>
+          </div>
+          <input type="range" id="access-text-scale" min="0.95" max="1.2" step="0.05" value="1" aria-labelledby="access-text-scale-label">
+        </div>
+        <div class="access-check-grid">
+          <label class="access-check" for="access-readable-font">
+            <input id="access-readable-font" type="checkbox">
+            <span id="access-readable-font-label">Lesbar skrift</span>
+          </label>
+          <label class="access-check" for="access-high-contrast">
+            <input id="access-high-contrast" type="checkbox">
+            <span id="access-high-contrast-label">Høy kontrast</span>
+          </label>
+          <label class="access-check" for="access-low-stimulus">
+            <input id="access-low-stimulus" type="checkbox">
+            <span id="access-low-stimulus-label">Roligere grafikk</span>
+          </label>
+          <label class="access-check" for="access-low-motion">
+            <input id="access-low-motion" type="checkbox">
+            <span id="access-low-motion-label">Mindre bevegelse</span>
+          </label>
+          <label class="access-check" for="access-haptics">
+            <input id="access-haptics" type="checkbox" checked>
+            <span id="access-haptics-label">Haptikk aktiv</span>
+          </label>
+        </div>
+        <p class="access-settings-note" id="access-settings-note">Innstillingene lagres på denne enheten.</p>
+      </section>
     </div>
   </details>
 </div>
@@ -5833,7 +6493,15 @@ const TRANSLATIONS = {
   'access-menu-sound': { no: 'Lydspor', en: 'Soundtrack' },
   'access-menu-volume': { no: 'Volum', en: 'Volume' },
   'access-menu-language-storage': { no: 'Lagring', en: 'Storage' },
+  'access-menu-visual': { no: 'Lesbarhet og ro', en: 'Readability and calm' },
   'access-reset-progress': { no: 'Nullstill funn', en: 'Reset discoveries' },
+  'access-text-scale-label': { no: 'Tekststørrelse', en: 'Text size' },
+  'access-readable-font-label': { no: 'Lesbar skrift', en: 'Readable font' },
+  'access-high-contrast-label': { no: 'Høy kontrast', en: 'Higher contrast' },
+  'access-low-stimulus-label': { no: 'Roligere grafikk', en: 'Calmer graphics' },
+  'access-low-motion-label': { no: 'Mindre bevegelse', en: 'Reduce motion' },
+  'access-haptics-label': { no: 'Haptikk aktiv', en: 'Haptics on' },
+  'access-settings-note': { no: 'Innstillingene lagres på denne enheten.', en: 'These settings are stored on this device.' },
   'haptic-vibration': { no: 'RITUELL HAPTIKK · VIBRASJON', en: 'RITUAL HAPTICS · VIBRATION' },
   'haptic-sound': { no: 'RITUELL HAPTIKK · LYD + RISTING', en: 'RITUAL HAPTICS · SOUND + SHAKE' },
   'age-gate-tag': { no: 'MARINEHAGEN / 18+', en: 'MARINEHAGEN / 18+' },
@@ -5867,11 +6535,20 @@ function initLanguageSystem() {
       'access-menu-sound',
       'access-menu-volume',
       'access-menu-language-storage',
-      'access-reset-progress'
+      'access-menu-visual',
+      'access-reset-progress',
+      'access-text-scale-label',
+      'access-readable-font-label',
+      'access-high-contrast-label',
+      'access-low-stimulus-label',
+      'access-low-motion-label',
+      'access-haptics-label',
+      'access-settings-note'
     ].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = t(id);
     });
+    updateAccessibilityMenuLanguage();
   }
   
   btn.addEventListener('click', () => {
@@ -5904,6 +6581,7 @@ function refreshPageText() {
         initTabs(state.current, activeTab);
       }
       bindChoices();
+      bindCreatureReadingChoices();
       enhancePassageVisuals(state.current);
       syncDiscoveredCreatureDom();
     }
@@ -5926,6 +6604,16 @@ function refreshPageText() {
 
 const TRACKED_CREATURES = ['nokken','huldra','fossegren','draugen','mare','bergtroll'];
 const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v5_hotspotStart';
+const CREATURE_READING_STORAGE_KEY = 'prideParkCreatureReadings_v1';
+const ACCESSIBILITY_SETTINGS_STORAGE_KEY = 'prideParkAccessibilitySettings_v1';
+const ACCESSIBILITY_DEFAULTS = Object.freeze({
+  textScale: 1,
+  readableFont: false,
+  highContrast: false,
+  lowStimulus: false,
+  lowMotion: false,
+  haptics: true
+});
 const LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS = [
   'prideParkDiscoveredCreatures',
   'prideParkDiscoveredCreatures_v2_hiddenStart',
@@ -5941,9 +6629,77 @@ const state = {
   sfxGain: null,
   sfxVolume: 1,
   musicVolume: 1,
+  accessibility: loadAccessibilitySettings(),
   creatureTab: {},
+  readings: { nokken:null, huldra:null, fossegren:null, draugen:null, mare:null, bergtroll:null },
+  lastReadingCreature: null,
   mapNight: true, // start in night mode
 };
+
+syncRuntimeEnvironmentClasses();
+applyAccessibilitySettings();
+
+function loadAccessibilitySettings() {
+  try {
+    const raw = localStorage.getItem(ACCESSIBILITY_SETTINGS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return { ...ACCESSIBILITY_DEFAULTS, ...(parsed || {}) };
+  } catch (error) {
+    return { ...ACCESSIBILITY_DEFAULTS };
+  }
+}
+
+function saveAccessibilitySettings() {
+  try {
+    localStorage.setItem(ACCESSIBILITY_SETTINGS_STORAGE_KEY, JSON.stringify(state.accessibility));
+  } catch (error) {
+    // Ignore storage write failures and keep the in-memory setting.
+  }
+}
+
+function updateAccessibilityMenuLanguage() {
+  const output = document.getElementById('access-text-scale-value');
+  if (output) output.textContent = `${Math.round((state.accessibility?.textScale || 1) * 100)}%`;
+}
+
+function syncRuntimeEnvironmentClasses() {
+  if (!document.body) return;
+  const touchOptimized = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
+  document.body.classList.toggle('touch-optimized', touchOptimized);
+}
+
+function applyAccessibilitySettings() {
+  const settings = state.accessibility || { ...ACCESSIBILITY_DEFAULTS };
+  document.documentElement.style.setProperty('--user-text-scale', String(settings.textScale || 1));
+  if (document.body) {
+    document.body.classList.toggle('access-readable-font', !!settings.readableFont);
+    document.body.classList.toggle('access-high-contrast', !!settings.highContrast);
+    document.body.classList.toggle('access-low-stimulus', !!settings.lowStimulus);
+    document.body.classList.toggle('access-low-motion', !!settings.lowMotion);
+  }
+  const textScale = document.getElementById('access-text-scale');
+  if (textScale) textScale.value = String(settings.textScale || 1);
+  [
+    ['access-readable-font', settings.readableFont],
+    ['access-high-contrast', settings.highContrast],
+    ['access-low-stimulus', settings.lowStimulus],
+    ['access-low-motion', settings.lowMotion],
+    ['access-haptics', settings.haptics]
+  ].forEach(([id, value]) => {
+    const control = document.getElementById(id);
+    if (control) control.checked = !!value;
+  });
+  updateAccessibilityMenuLanguage();
+}
+
+function setAccessibilitySetting(key, value) {
+  state.accessibility = { ...ACCESSIBILITY_DEFAULTS, ...(state.accessibility || {}), [key]: value };
+  saveAccessibilitySettings();
+  applyAccessibilitySettings();
+}
+
+window.addEventListener('resize', syncRuntimeEnvironmentClasses, { passive: true });
+window.addEventListener('orientationchange', syncRuntimeEnvironmentClasses);
 
 function creatureDiscoveryElements(id) {
   const selectors = [
@@ -5986,6 +6742,12 @@ function saveDiscoveredCreatures() {
   } catch (e) {}
 }
 
+function saveCreatureReadings() {
+  try {
+    localStorage.setItem(CREATURE_READING_STORAGE_KEY, JSON.stringify(state.readings));
+  } catch (e) {}
+}
+
 function restoreDiscoveredCreatures() {
   try {
     LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
@@ -5998,6 +6760,17 @@ function restoreDiscoveredCreatures() {
   } catch (e) {}
 }
 
+function restoreCreatureReadings() {
+  try {
+    const raw = localStorage.getItem(CREATURE_READING_STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    TRACKED_CREATURES.forEach(id => {
+      state.readings[id] = saved && typeof saved[id] === 'string' ? saved[id] : null;
+    });
+  } catch (e) {}
+}
+
 function syncDiscoveredCreatureDom() {
   TRACKED_CREATURES.forEach(id => {
     if (state.found[id]) applyCreatureDiscoveryDom(id);
@@ -6005,6 +6778,7 @@ function syncDiscoveredCreatureDom() {
 }
 
 restoreDiscoveredCreatures();
+restoreCreatureReadings();
 
 const MARINEHAGEN_AGE_KEY = 'marinehagenAgeVerified';
 let pendingAgeGate = null;
@@ -6095,6 +6869,7 @@ document.getElementById('age-gate-no').addEventListener('click', () => {
 
 function markFound(c) {
   if (!TRACKED_CREATURES.includes(c)) return;
+  if (state.found[c]) return;
   state.found[c] = true;
   const hotspotElement = applyCreatureDiscoveryDom(c);
   saveDiscoveredCreatures();
@@ -6313,6 +7088,7 @@ function go(passage, opts = {}) {
       });
     }
     bindChoices();
+    bindCreatureReadingChoices();
     if (opts.tab) initTabs(opts.creature, opts.tab);
     else if (TRACKED_CREATURES.includes(passage)) initTabs(passage, state.creatureTab[passage] || 'folklore');
     else if (passage.includes('_')) initTabs(passage.split('_')[0], 'folklore');
@@ -6324,14 +7100,18 @@ function go(passage, opts = {}) {
 
 function resetAll() {
   Object.keys(state.found).forEach(k => state.found[k] = false);
+  Object.keys(state.readings).forEach(k => state.readings[k] = null);
+  state.lastReadingCreature = null;
   TRACKED_CREATURES.forEach(id => {
     creatureDiscoveryElements(id).forEach(el => el.classList.remove('discovered', 'is-discovered', 'unlocked'));
   });
   try {
     localStorage.removeItem(DISCOVERED_CREATURES_STORAGE_KEY);
+    localStorage.removeItem(CREATURE_READING_STORAGE_KEY);
     LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
   } catch (e) {}
   saveDiscoveredCreatures();
+  saveCreatureReadings();
   updateProgress();
   go('start');
 }
@@ -6345,9 +7125,37 @@ function bindAccessibilityMenu() {
       resetAll();
     });
   }
+
+  const textScale = document.getElementById('access-text-scale');
+  if (textScale && textScale.dataset.bound !== '1') {
+    textScale.dataset.bound = '1';
+    textScale.addEventListener('input', () => {
+      setAccessibilitySetting('textScale', parseFloat(textScale.value));
+    });
+  }
+
+  [
+    ['access-readable-font', 'readableFont'],
+    ['access-high-contrast', 'highContrast'],
+    ['access-low-stimulus', 'lowStimulus'],
+    ['access-low-motion', 'lowMotion'],
+    ['access-haptics', 'haptics']
+  ].forEach(([id, key]) => {
+    const control = document.getElementById(id);
+    if (control && control.dataset.bound !== '1') {
+      control.dataset.bound = '1';
+      control.addEventListener('change', () => {
+        setAccessibilitySetting(key, !!control.checked);
+      });
+    }
+  });
+
+  updateAccessibilityMenuLanguage();
+  applyAccessibilitySettings();
 }
 
 function spawnChoiceParticles(el) {
+  if (state.accessibility?.lowStimulus || state.accessibility?.lowMotion) return;
   const r = el.getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   const colors = ['#ff6eb4','#ffd700','#7bffb0','#80cfff','#ff9f55','#d070ff','#ffffff','#ff4f4f'];
@@ -6488,6 +7296,7 @@ function updateProgress() {
 // HAPTICS
 // ============================================================
 function haptic(pattern, host = document.body) {
+  if (state.accessibility && state.accessibility.haptics === false) return;
   let vib = false;
   if (navigator.vibrate) {
     try {
@@ -6511,6 +7320,7 @@ function haptic(pattern, host = document.body) {
 }
 
 function rippleAt(el) {
+  if (state.accessibility?.lowStimulus || state.accessibility?.lowMotion) return;
   const r = el.getBoundingClientRect();
   const cx = r.left + r.width/2, cy = r.top + r.height/2;
   const rip = document.createElement('div');
@@ -6859,12 +7669,15 @@ function initMap() {
 
     // ── ZONES - AAA immersive hotspots
     const CREATURE_IDS = new Set(TRACKED_CREATURES);
+    const routeHint = getReadingRouteHint();
+    const routeTargetId = routeHint ? routeHint.target : null;
     MAP_ZONES.forEach(z => {
       const x=z.fx*W, y=z.fy*H, w=z.fw*W, h=z.fh*H;
       const cx2=x+w/2, cy2=y+h/2;
       const isHov = mapHov && mapHov.id === z.id;
       const found = state.found[z.id];
       const isCreature = CREATURE_IDS.has(z.id);
+      const isRecommended = routeTargetId === z.id && isCreature && !found;
       const pulse  = 0.5+0.5*Math.sin(mapAnimT*1.6+z.fx*9);
       const pulse2 = 0.5+0.5*Math.sin(mapAnimT*2.2+z.fy*7+1.2);
       const hovScale = isHov ? 1.08 : 1.0;
@@ -6894,6 +7707,39 @@ function initMap() {
       ctx.arc(cx2, cy2, haloR, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+
+      if (isRecommended) {
+        const guidePulse = 0.5 + 0.5 * Math.sin(mapAnimT * 2.8 + z.fx * 12 + z.fy * 8);
+        const guideRingR = haloR * 0.92 + guidePulse * 6;
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.arc(cx2, cy2, guideRingR, 0, Math.PI * 2);
+        ctx.strokeStyle = z.col + (0.48 + guidePulse * 0.24) + ')';
+        ctx.lineWidth = 1.9;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        const guideLabel = LANG.current === 'en' ? 'NEXT TRACE' : 'NESTE SPOR';
+        const guideSize = Math.max(6, Math.min(w * 0.10, 9));
+        ctx.font = `bold ${guideSize}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const guideW = ctx.measureText(guideLabel).width + 12;
+        const guideH = guideSize + 7;
+        const guideY = Math.max(guideH * 0.6 + 2, y - guideH * 0.35);
+        rRect(ctx, cx2 - guideW / 2, guideY - guideH / 2, guideW, guideH, guideH / 2);
+        ctx.fillStyle = N ? 'rgba(10,16,18,0.90)' : 'rgba(255,247,225,0.92)';
+        ctx.fill();
+        rRect(ctx, cx2 - guideW / 2, guideY - guideH / 2, guideW, guideH, guideH / 2);
+        ctx.strokeStyle = z.col + '0.72)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = N ? 'rgba(255,244,205,0.96)' : 'rgba(86,48,18,0.92)';
+        ctx.fillText(guideLabel, cx2, guideY);
+      }
 
       rRect(ctx, x, y, w, h, 8);
       ctx.strokeStyle = z.col + (isHov ? '0.72)' : '0.34)');
@@ -8073,6 +8919,74 @@ function miniPrideProgrammeHTML(lang = LANG.current) {
   </section>`;
 }
 
+function miniPrideParentInfoHTML(lang = LANG.current) {
+  const isEn = lang === 'en';
+  const cards = isEn
+    ? [
+        { title:'QUIET LANDING', text:'A softer pocket with seating, shade and slower pacing for children who need breaks between activities.' },
+        { title:'PARENT OVERVIEW', text:'Adults can see the play area, creative tables and exit path at a glance, so the space feels easy to navigate together.' },
+        { title:'SMOKE-FREE FLOW', text:'The zone stays smoke- and alcohol-free, with short activity loops so children can join, leave, and return without pressure.' },
+        { title:'CARE ACCESS', text:'Changing space, wheelchair access and calmer edges of the park are communicated clearly for families who need practical support.' }
+      ]
+    : [
+        { title:'ROLIG LANDING', text:'En mykere lomme med sitteplasser, skygge og lavere tempo for barn som trenger pauser mellom aktivitetene.' },
+        { title:'FORELDREOVERSIKT', text:'Voksne kan se lekeområdet, kreative bord og utgangen raskt, slik at sonen er enkel å bevege seg gjennom sammen.' },
+        { title:'RØYKFRI FLYT', text:'Området holder seg røyk- og alkoholfritt, med korte aktivitetsløyper så barn kan bli med, gå ut og komme tilbake uten press.' },
+        { title:'OMSORG OG TILGANG', text:'Stellerom, rullestoltilgang og roligere kanter av parken kommuniseres tydelig for familier som trenger praktisk støtte.' }
+      ];
+
+  return `<section class="mini-pride-parent-grid">${cards.map(card => `
+    <article class="mini-pride-parent-card">
+      <div class="mini-pride-parent-title">${card.title}</div>
+      <p>${card.text}</p>
+    </article>`).join('')}
+  </section>
+  <p class="mini-pride-parent-note">${isEn
+    ? 'Parents and carers should feel like they can enter, pause, and leave the zone without losing the story. Mini Pride works best when orientation, calmness, and joy are visible at the same time.'
+    : 'Foreldre og andre omsorgspersoner skal kunne gå inn, ta pause og forlate sonen uten å miste historien. Mini Pride fungerer best når orientering, ro og glede er synlige samtidig.'}</p>`;
+}
+
+function miniPrideUnicornPreviewHTML(lang = LANG.current) {
+  const isEn = lang === 'en';
+  const beats = isEn
+    ? [
+        { label:'WATER GLEAM', title:'Nøkken', text:'The unicorn meets a mirror-lake guide who teaches that reflection can feel playful instead of scary.' },
+        { label:'STAR TAIL', title:'Huldra', text:'A bright forest friend swishes a sparkling tail and shows that what makes you different can also make you radiant.' },
+        { label:'MOUNTAIN PATH', title:'Bergtrollet', text:'A gentle giant opens shortcuts through stones and reminds small players that strength can be kind.' },
+        { label:'RAINBOW STRINGS', title:'Fossegrimen', text:'Music ripples across puddles, turning every hop into rhythm and every rhythm into courage.' },
+        { label:'LOST STORY', title:'Draugen', text:'A wave captain lifts forgotten stories back to the surface so nothing important has to stay hidden.' },
+        { label:'SOFT NIGHT', title:'Mare', text:'The final trail glows in deep evening colors, and a dream guide slows the world down with calm breathing cues.' }
+      ]
+    : [
+        { label:'VANNGLANS', title:'Nøkken', text:'Enhjørningen møter en speilblank vannguide som viser at refleksjon kan være lekent i stedet for skummelt.' },
+        { label:'STJERNEHALE', title:'Huldra', text:'En lys skogsvenn svinger en glitrende hale og viser at det som gjør deg annerledes også kan gjøre deg strålende.' },
+        { label:'FJELLSTI', title:'Bergtrollet', text:'En mild kjempe åpner snarveier gjennom steinene og minner små spillere på at styrke kan være snill.' },
+        { label:'REGNBUETRÅDER', title:'Fossegrimen', text:'Musikken bølger over vannpyttene og gjør hvert hopp til rytme, og hver rytme til mot.' },
+        { label:'MISTET FORTELLING', title:'Draugen', text:'En bølgekaptein løfter glemte historier opp til overflaten, så ingenting viktig må forbli skjult.' },
+        { label:'MYK NATT', title:'Mare', text:'Den siste løypen gløder i dype kveldstoner, og en drømmeguide roer verden ned med rolige pustepauser.' }
+      ];
+  const quickFacts = isEn
+    ? ['Child-safe narrative beats', 'Heroic comic-book motion with cinematic mist lighting', 'Six friendly creature encounters on one bright park route']
+    : ['Barnevennlige fortellingsslag', 'Heroisk tegneseriebevegelse med filmatisk dislys', 'Seks vennlige vesenmøter på én lys parksti'];
+
+  return `<section class="mini-pride-unicorn-panel">
+    <div class="mini-pride-unicorn-kicker">${isEn ? 'NEW FAMILY MINIGAME PREVIEW' : 'NYTT FAMILIEMINISPILL / FORHÅNDSVISNING'}</div>
+    <h2 class="mini-pride-unicorn-title">Magic Robot Unicorn Goes Pride Park</h2>
+    <p class="mini-pride-unicorn-copy">${isEn
+      ? 'Inside Mini Pride, the visual direction can feel lavish without becoming overwhelming: polished puddles, soft fog, chrome reflections, rainbow contrails and a gentle forward flow through Nygårdsparken. The point is wonder first, competition second.'
+      : 'Inne i Mini Pride kan den visuelle retningen føles påkostet uten å bli overveldende: regnblanke stier, myk dis, kromglans, regnbuespor og en mild framdrift gjennom Nygårdsparken. Poenget er undring først, konkurranse etterpå.'}</p>
+    <ul class="mini-pride-quickfacts">${quickFacts.map(item => `<li>${item}</li>`).join('')}</ul>
+    <div class="mini-pride-track">${beats.map(beat => `
+      <article class="mini-pride-track-card">
+        <strong>${beat.label}</strong>
+        <span>${beat.title}</span>
+        <p>${beat.text}</p>
+      </article>`).join('')}
+    </div>
+    <a class="mini-pride-prototype-link" href="minipride%20game.html">${isEn ? 'Open the unicorn prototype' : 'Åpne enhjørningsprototypen'}</a>
+  </section>`;
+}
+
 function mainStageProgrammeHTML(lang = LANG.current) {
   const isEn = lang === 'en';
   const labels = isEn
@@ -8501,7 +9415,10 @@ Apple Podcasts og andre plattformer.
   <h1 class="p-title">${t('map-title')} <span class="creature-col">${t('map-subtitle')}</span></h1>
   <div class="p-body">
     <div class="map-priority-shell">
-      <div class="map-status-line">${LANG.current==='en'?'Tap a hotspot, or use the creature scan below.':'Trykk på en hotspot, eller bruk vesenscanen under.'}</div>
+      <div class="map-status-line" id="map-status-line">${(() => {
+        const route = getReadingRouteHint();
+        return route ? (LANG.current === 'en' ? route.en : route.no) : (LANG.current==='en'?'Tap a hotspot, or use the creature scan below.':'Trykk på en hotspot, eller bruk vesenscanen under.');
+      })()}</div>
       <div id="map-canvas-wrap" class="info-game-map map-stage">
         <canvas id="map-canvas"></canvas>
         <div id="map-tooltip">
@@ -8531,6 +9448,7 @@ Apple Podcasts og andre plattformer.
           <p style="font-family:system-ui, sans-serif;font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.46);margin:0;">
             ${t('map-summary')}
           </p>
+          ${renderMapResonancePanel()}
         </div>
       </details>
     </div>
@@ -8601,6 +9519,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('nokken','park')">${t('park-info')}</button>
   </div>
   <div id="tab-content"></div>
+  ${renderCreatureReadingRitual('nokken')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
@@ -8637,6 +9556,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('huldra','park')">${t('park-info')}</button>
   </div>
   <div id="tab-content"></div>
+  ${renderCreatureReadingRitual('huldra')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
@@ -8673,6 +9593,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('fossegren','park')">${t('park-info')}</button>
   </div>
   <div id="tab-content"></div>
+  ${renderCreatureReadingRitual('fossegren')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
@@ -8709,6 +9630,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('draugen','park')">${t('park-info')}</button>
   </div>
   <div id="tab-content"></div>
+  ${renderCreatureReadingRitual('draugen')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
@@ -8745,6 +9667,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('mare','park')">${t('park-info')}</button>
   </div>
   <div id="tab-content"></div>
+  ${renderCreatureReadingRitual('mare')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
@@ -8781,6 +9704,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('bergtroll','park')">${t('park-info')}</button>
   </div>
   <div id="tab-content"></div>
+  ${renderCreatureReadingRitual('bergtroll')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
@@ -8926,12 +9850,14 @@ Apple Podcasts og andre plattformer.
       <div class="info-card"><div class="info-label">ACTIVITIES</div><div class="info-val">Face painting, balloon animals, storytelling with Eira, creative workshop</div></div>
       <div class="info-card"><div class="info-label">CONTACT</div><div class="info-val">post@bergenpride.no<br>pridepark@bergenpride.no<br>@minipridebergen</div></div>
     </div>
+    ${miniPrideParentInfoHTML('en')}
     <div class="stripe">
       <span style="background:var(--pride-r)"></span><span style="background:var(--pride-o)"></span>
       <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
       <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
     </div>
     <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. And because children deserve to see their future represented.</p>
+    ${miniPrideUnicornPreviewHTML('en')}
     ${miniPrideProgrammeHTML('en')}
   </div>
   <div class="choices">
@@ -8974,12 +9900,14 @@ Apple Podcasts og andre plattformer.
       <div class="info-card"><div class="info-label">AKTIVITETER</div><div class="info-val">Ansiktsmaling, ballongdyr, historiefortelling med Eira, kreativ workshop</div></div>
       <div class="info-card"><div class="info-label">KONTAKT</div><div class="info-val">post@bergenpride.no<br>pridepark@bergenpride.no<br>@minipridebergen</div></div>
     </div>
+    ${miniPrideParentInfoHTML('no')}
     <div class="stripe">
       <span style="background:var(--pride-r)"></span><span style="background:var(--pride-o)"></span>
       <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
       <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
     </div>
     <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert.</p>
+    ${miniPrideUnicornPreviewHTML('no')}
     ${miniPrideProgrammeHTML('no')}
   </div>
   <div class="choices">
@@ -9143,6 +10071,7 @@ Apple Podcasts og andre plattformer.
       <p class="completion-chorus">Nøkken moved between forms. Huldra kept her tail visible. Fossegrimen tuned the air. Draugen carried memory back to the surface. Mare gave the dream a voice. Bergtrollet opened the stone gate.</p>
       <p class="completion-blessing">Happy Pride. You walked the park with curiosity, care and courage. Keep that feeling: you do not need to shrink to belong, and there is room here for every honest version of you.</p>
     </section>
+    ${completionReadingSummaryHTML()}
     <section class="completion-coupon">
       <div>
         <div class="completion-badge">SHOW THIS AT MERCH / INFO</div>
@@ -9187,6 +10116,7 @@ Apple Podcasts og andre plattformer.
       <p class="completion-chorus">Nøkken beveget seg mellom former. Huldra lot halen være synlig. Fossegrimen stemte luften. Draugen bar minnet tilbake til overflaten. Mare ga drømmen en stemme. Bergtrollet åpnet steinporten.</p>
       <p class="completion-blessing">Happy Pride. Du gikk gjennom parken med nysgjerrighet, omtanke og mot. Ta med deg den følelsen videre: du trenger ikke gjøre deg mindre for å høre til, og det finnes plass her til hver ærlige versjon av deg.</p>
     </section>
+    ${completionReadingSummaryHTML()}
     <section class="completion-coupon">
       <div>
         <div class="completion-badge">VIS DENNE I MERCH / INFO</div>
@@ -9554,11 +10484,11 @@ function getRegnbuenattArtistEntries() {
       performer:'Aftab',
       pronouns: isEn ? 'they/them' : 'de/dem',
       role: isEn ? 'Pole dancer and performance artist' : 'Pole dancer og performancekunstner',
-      note: isEn ? 'Teal waterfall body, pride strings, ripple rings from the bass.' : 'Teal fosskropp, pridestrenger, ripple-ringer fra bassen.',
+      note: isEn ? 'Teal waterfall body, pride strings, ripple rings from the bass.' : 'Turkis fosskropp, strenger i pridefarger og ringbølger fra bassen.',
       image:'assets/marinehagen/aftab.png',
       alt: isEn ? 'Aftab in the Fossegrimen manifestation for Regnbuenatt' : 'Aftab i Fossegrimen-manifestasjonen for Regnbuenatt',
       scene: isEn ? 'Fossegrimen / bass ripples' : 'Fossegrimen / bassringer',
-      showcaseText: isEn ? 'The bass behaves like water here. Aftab turns the stage into a teal current with every pulse.' : 'Her oppfører bassen seg som vann. Aftab gjør scenen om til en teal strøm for hvert pulsslag.'
+      showcaseText: isEn ? 'The bass behaves like water here. Aftab turns the stage into a teal current with every pulse.' : 'Her oppfører bassen seg som vann. Aftab gjør scenen om til en turkis strøm for hvert pulsslag.'
     },
     {
       showInCast:true,
@@ -9767,6 +10697,505 @@ function injectCreatureTabEchoes() {
 }
 
 injectCreatureTabEchoes();
+
+const CREATURE_READING_DATA = {
+  nokken: {
+    prompt: {
+      en: 'How does Nøkken stay with you when you leave the water?',
+      no: 'Hvordan blir Nøkken med deg når du forlater vannet?'
+    },
+    intro: {
+      en: 'Choose the trace you carry forward. The forest will remember your reading and answer differently at the end.',
+      no: 'Velg hvilket spor du tar med deg videre. Skogen husker hvordan du leser den, og svarer annerledes til slutt.'
+    },
+    options: {
+      mirror: {
+        label: { en: 'MIRROR', no: 'SPEIL' },
+        copy: {
+          en: 'You read the water as reflection: a place where hidden lives recognize themselves.',
+          no: 'Du leser vannet som refleksjon: et sted der skjulte liv kjenner seg selv igjen.'
+        },
+        ending: {
+          en: 'Nøkken kept the surface open, so reflection could become recognition.',
+          no: 'Nøkken holdt overflaten åpen, slik at refleksjon kunne bli til gjenkjenning.'
+        }
+      },
+      longing: {
+        label: { en: 'LONGING', no: 'LENGSEL' },
+        copy: {
+          en: 'You read the water as longing: desire pulling people toward what they were denied.',
+          no: 'Du leser vannet som lengsel: begjær som trekker mennesker mot det de ble nektet.'
+        },
+        ending: {
+          en: 'Nøkken held longing in the dark until it could speak in daylight.',
+          no: 'Nøkken holdt lengselen i mørket til den kunne tale i dagslys.'
+        }
+      }
+    }
+  },
+  huldra: {
+    prompt: {
+      en: 'What is the force inside Huldra for you?',
+      no: 'Hva er kraften i Huldra for deg?'
+    },
+    intro: {
+      en: 'Pick the version of her that the forest should carry into your ending.',
+      no: 'Velg hvilken versjon av henne skogen skal bære inn i avslutningen din.'
+    },
+    options: {
+      revelation: {
+        label: { en: 'REVELATION', no: 'AVLØRING' },
+        copy: {
+          en: 'You keep the tail visible and treat truth as a form of survival.',
+          no: 'Du lar halen være synlig og behandler sannhet som en form for overlevelse.'
+        },
+        ending: {
+          en: 'Huldra refused to disappear; revelation itself became shelter.',
+          no: 'Huldra nektet å forsvinne; selve avdekkingen ble et ly.'
+        }
+      },
+      refusal: {
+        label: { en: 'REFUSAL', no: 'NEKT' },
+        copy: {
+          en: 'You read her as refusal: no apology, no shrinking, no return to old demands.',
+          no: 'Du leser henne som nekt: ingen unnskyldning, ingen innskrenkning, ingen retur til gamle krav.'
+        },
+        ending: {
+          en: 'Huldra turned refusal into dignity and left no room for shame.',
+          no: 'Huldra gjorde nekt til verdighet og lot ingen plass stå igjen til skam.'
+        }
+      }
+    }
+  },
+  fossegren: {
+    prompt: {
+      en: 'What do you hear when Fossegrimen teaches?',
+      no: 'Hva hører du når Fossegrimen lærer bort?'
+    },
+    intro: {
+      en: 'Decide whether the sound should stay intimate or become collective.',
+      no: 'Bestem om lyden skal forbli intim eller bli kollektiv.'
+    },
+    options: {
+      craft: {
+        label: { en: 'CRAFT', no: 'HÅNDVERK' },
+        copy: {
+          en: 'You hear technique, discipline and the slow building of a voice.',
+          no: 'Du hører teknikk, disiplin og den langsomme byggingen av en stemme.'
+        },
+        ending: {
+          en: 'Fossegrimen tuned every fragile skill until it could hold a life together.',
+          no: 'Fossegrimen stemte hver skjøre ferdighet til den kunne holde et liv samlet.'
+        }
+      },
+      chorus: {
+        label: { en: 'CHORUS', no: 'KOR' },
+        copy: {
+          en: 'You hear community: one note becoming many until nobody has to sing alone.',
+          no: 'Du hører fellesskap: én tone som blir til mange, til ingen trenger å synge alene.'
+        },
+        ending: {
+          en: 'Fossegrimen widened the song until private need became a shared chorus.',
+          no: 'Fossegrimen utvidet sangen til privat behov ble et delt kor.'
+        }
+      }
+    }
+  },
+  draugen: {
+    prompt: {
+      en: 'How do you answer Draugen?',
+      no: 'Hvordan svarer du Draugen?'
+    },
+    intro: {
+      en: 'Choose what kind of memory the sea should return with you.',
+      no: 'Velg hva slags minne havet skal sende med deg tilbake.'
+    },
+    options: {
+      mourning: {
+        label: { en: 'MOURNING', no: 'SORG' },
+        copy: {
+          en: 'You stay with grief and let absence remain present instead of smoothing it away.',
+          no: 'Du blir i sorgen og lar fraværet forbli nærværende i stedet for å glatte det bort.'
+        },
+        ending: {
+          en: 'Draugen brought mourning back to the surface without asking it to become easier.',
+          no: 'Draugen bar sorgen tilbake til overflaten uten å kreve at den skulle bli enklere.'
+        }
+      },
+      witness: {
+        label: { en: 'WITNESS', no: 'VITNE' },
+        copy: {
+          en: 'You answer by witnessing: naming that someone was here even when history tried to erase them.',
+          no: 'Du svarer ved å bevitne: å si at noen var her selv når historien prøvde å slette dem.'
+        },
+        ending: {
+          en: 'Draugen turned witness into a tide that refused to forget the missing.',
+          no: 'Draugen gjorde vitnesbyrd til en tidevannskraft som nektet å glemme de savnede.'
+        }
+      }
+    }
+  },
+  mare: {
+    prompt: {
+      en: 'What remains after Mare passes through the room?',
+      no: 'Hva blir igjen etter at Mare har gått gjennom rommet?'
+    },
+    intro: {
+      en: 'Choose whether the night leaves pressure or possibility behind.',
+      no: 'Velg om natten etterlater trykk eller mulighet.'
+    },
+    options: {
+      pressure: {
+        label: { en: 'PRESSURE', no: 'TRYKK' },
+        copy: {
+          en: 'You keep the heaviness visible and read sleeplessness as the body refusing silence.',
+          no: 'Du lar tyngden være synlig og leser søvnløsheten som kroppens nekt mot stillhet.'
+        },
+        ending: {
+          en: 'Mare kept pressure in the chest until hidden fear finally had a shape.',
+          no: 'Mare holdt trykket i brystet til skjult frykt endelig fikk en form.'
+        }
+      },
+      dream: {
+        label: { en: 'DREAM', no: 'DRØM' },
+        copy: {
+          en: 'You read the night as dream-work: the place where futures rehearse before daylight allows them.',
+          no: 'Du leser natten som drømmearbeid: stedet der fremtider øves før dagslyset tillater dem.'
+        },
+        ending: {
+          en: 'Mare guarded the dream until it learned how to survive waking life.',
+          no: 'Mare voktet drømmen til den lærte hvordan den kunne overleve i våkent liv.'
+        }
+      }
+    }
+  },
+  bergtroll: {
+    prompt: {
+      en: 'What does Bergtrollet open for you?',
+      no: 'Hva åpner Bergtrollet for deg?'
+    },
+    intro: {
+      en: 'Decide whether the mountain answers as ancestry or endurance.',
+      no: 'Bestem om fjellet svarer som slektslinje eller utholdenhet.'
+    },
+    options: {
+      lineage: {
+        label: { en: 'LINEAGE', no: 'SLEKTSLINJE' },
+        copy: {
+          en: 'You treat the elders in the park as a living archive and the stone as ancestry.',
+          no: 'Du behandler de eldste i parken som et levende arkiv og steinen som slektslinje.'
+        },
+        ending: {
+          en: 'Bergtrollet opened the gate by reminding you that queer history already has ancestors.',
+          no: 'Bergtrollet åpnet porten ved å minne deg om at skeiv historie allerede har forfedre.'
+        }
+      },
+      endurance: {
+        label: { en: 'ENDURANCE', no: 'UTHOLDENHET' },
+        copy: {
+          en: 'You read the mountain as persistence: slow, stubborn presence that survives every season.',
+          no: 'Du leser fjellet som utholdenhet: langsomt, sta nærvær som overlever hver sesong.'
+        },
+        ending: {
+          en: 'Bergtrollet answered with endurance, teaching the forest to remain after every storm.',
+          no: 'Bergtrollet svarte med utholdenhet og lærte skogen å bli stående etter hver storm.'
+        }
+      }
+    }
+  }
+};
+
+function getCreatureReadingSelectionCount() {
+  return TRACKED_CREATURES.filter(id => !!state.readings[id]).length;
+}
+
+function getCreatureReadingMeta(creature, reading) {
+  const record = CREATURE_READING_DATA[creature];
+  return record && record.options ? record.options[reading] : null;
+}
+
+const CREATURE_ROUTE_TARGETS = {
+  nokken: {
+    mirror:   { target:'mare',       en:'The forest bends toward Mare. Reflection wants the dream next.', no:'Skogen bøyer seg mot Mare. Speilet vil inn i drømmen som neste spor.' },
+    longing:  { target:'huldra',     en:'The forest drifts toward Huldra. Longing wants a body and a tail.', no:'Skogen driver mot Huldra. Lengselen vil ha kropp og hale.' }
+  },
+  huldra: {
+    revelation:{ target:'fossegren', en:'The forest calls for Fossegrimen. What is visible wants to become chorus.', no:'Skogen kaller på Fossegrimen. Det synlige vil bli til kor.' },
+    refusal:   { target:'bergtroll', en:'The forest climbs toward Bergtrollet. Refusal wants mountain weight.', no:'Skogen klatrer mot Bergtrollet. Nektet vil ha fjelltyngde.' }
+  },
+  fossegren: {
+    craft:    { target:'bergtroll',  en:'The forest leans toward Bergtrollet. Craft wants endurance in stone.', no:'Skogen lener seg mot Bergtrollet. Håndverket vil ha utholdenhet i stein.' },
+    chorus:   { target:'huldra',     en:'The forest circles back to Huldra. A chorus wants someone unhidden.', no:'Skogen sirkler tilbake til Huldra. Et kor vil ha noen synlig.' }
+  },
+  draugen: {
+    mourning: { target:'mare',       en:'The forest descends toward Mare. Mourning wants the dream room next.', no:'Skogen synker mot Mare. Sorgen vil inn i drømmerommet som neste spor.' },
+    witness:  { target:'bergtroll',  en:'The forest turns to Bergtrollet. Witness wants elders and lineage.', no:'Skogen vender seg mot Bergtrollet. Vitnet vil ha eldste og slektslinje.' }
+  },
+  mare: {
+    pressure: { target:'draugen',    en:'The forest returns to Draugen. Pressure wants the missing named.', no:'Skogen vender tilbake til Draugen. Trykket vil at de savnede skal nevnes.' },
+    dream:    { target:'nokken',     en:'The forest folds back to Nøkken. The dream wants water and reflection.', no:'Skogen folder seg tilbake mot Nøkken. Drømmen vil ha vann og refleksjon.' }
+  },
+  bergtroll: {
+    lineage:  { target:'draugen',    en:'The forest answers through Draugen. Lineage wants the missing carried home.', no:'Skogen svarer gjennom Draugen. Slektslinjen vil bære de savnede hjem.' },
+    endurance:{ target:'fossegren',  en:'The forest listens for Fossegrimen. Endurance wants a rhythm that lasts.', no:'Skogen lytter etter Fossegrimen. Utholdenheten vil ha en rytme som varer.' }
+  }
+};
+
+const READING_COMBO_DATA = [
+  {
+    id:'moonwater-archive',
+    icon:'✦',
+    title:{ en:'MOONWATER ARCHIVE', no:'MÅNEVANNSARKIV' },
+    copy:{ en:'Reflection meets dream. Nøkken and Mare open a hidden archive between water and sleep.', no:'Refleksjon møter drøm. Nøkken og Mare åpner et skjult arkiv mellom vann og søvn.' },
+    requirements:[['nokken','mirror'],['mare','dream']]
+  },
+  {
+    id:'open-choir',
+    icon:'✧',
+    title:{ en:'OPEN CHOIR', no:'ÅPENT KOR' },
+    copy:{ en:'Tail visible, song collective. Huldra and Fossegrimen turn exposure into chorus.', no:'Halen synlig, sangen kollektiv. Huldra og Fossegrimen gjør avdekking til kor.' },
+    requirements:[['huldra','revelation'],['fossegren','chorus']]
+  },
+  {
+    id:'ancestor-tide',
+    icon:'🜂',
+    title:{ en:'ANCESTOR TIDE', no:'FORFEDRESTRØM' },
+    copy:{ en:'Witness meets lineage. Draugen and Bergtrollet tie the missing to the elders who stayed.', no:'Vitnet møter slektslinjen. Draugen og Bergtrollet binder de savnede til de eldste som ble værende.' },
+    requirements:[['draugen','witness'],['bergtroll','lineage']]
+  }
+];
+
+const CREATURE_READING_FEEDBACK = {
+  nokken:    { pattern:[18,12,34,18,48], weather:'water', level:3 },
+  huldra:    { pattern:[24,16,24,16,52], weather:'forest', level:3 },
+  fossegren: { pattern:[14,10,22,10,34,10,48], weather:'music', level:4 },
+  draugen:   { pattern:[36,18,62,20,82], weather:'water', level:4 },
+  mare:      { pattern:[28,24,56,18,28], weather:'dream', level:3 },
+  bergtroll: { pattern:[52,18,52,18,88], weather:'stone', level:4 }
+};
+
+function getCreatureDisplayName(id) {
+  const names = {
+    nokken:'NØKKEN',
+    huldra:'HULDRA',
+    fossegren:'FOSSEGRIMEN',
+    draugen:'DRAUGEN',
+    mare:'MARE',
+    bergtroll:'BERGTROLLET'
+  };
+  return names[id] || id;
+}
+
+function getUnlockedReadingCombos() {
+  return READING_COMBO_DATA.filter(combo => combo.requirements.every(([creature, reading]) => state.readings[creature] === reading));
+}
+
+function getReadingRouteHint() {
+  const orderedCreatures = state.lastReadingCreature
+    ? [state.lastReadingCreature, ...TRACKED_CREATURES.filter(id => id !== state.lastReadingCreature)]
+    : TRACKED_CREATURES;
+  for (const creature of orderedCreatures) {
+    const reading = state.readings[creature];
+    const route = reading && CREATURE_ROUTE_TARGETS[creature] ? CREATURE_ROUTE_TARGETS[creature][reading] : null;
+    if (route && !state.found[route.target]) return route;
+  }
+  const fallback = TRACKED_CREATURES.find(id => !state.found[id]);
+  if (!fallback) return null;
+  return {
+    target: fallback,
+    en: `One being still waits: ${getCreatureDisplayName(fallback)}.`,
+    no: `Ett vesen venter fortsatt: ${getCreatureDisplayName(fallback)}.`
+  };
+}
+
+function renderMapResonancePanel() {
+  const route = getReadingRouteHint();
+  const combos = getUnlockedReadingCombos();
+  if (!route && !combos.length) return '';
+  const routeText = route ? (LANG.current === 'en' ? route.en : route.no) : '';
+  return `
+    <div class="map-resonance-panel">
+      ${route ? `
+        <div class="map-resonance-route">
+          <strong>${LANG.current === 'en' ? 'FOREST ROUTE' : 'SKOGSRUTE'}</strong>
+          <p>${routeText}</p>
+        </div>
+      ` : ''}
+      ${combos.length ? `
+        <div class="map-combo-wrap">
+          <div class="map-combo-heading">${LANG.current === 'en' ? 'UNLOCKED RESONANCES' : 'LÅSTE OPP RESONANSER'}</div>
+          <div class="map-combo-grid">
+            ${combos.map(combo => `
+              <div class="map-combo-chip">
+                <strong>${LANG.current === 'en' ? combo.title.en : combo.title.no}</strong>
+                <p>${LANG.current === 'en' ? combo.copy.en : combo.copy.no}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function showReadingComboUnlock(combo) {
+  const box = document.getElementById('legendaryNotification');
+  if (!box) return;
+  box.style.setProperty('--ln-color', 'rgba(255,214,110,1)');
+  box.querySelector('.ln-icon').textContent = combo.icon;
+  box.querySelector('.ln-title').textContent = LANG.current === 'en' ? combo.title.en : combo.title.no;
+  box.querySelector('.ln-sub').textContent = LANG.current === 'en' ? combo.copy.en : combo.copy.no;
+  box.classList.remove('show');
+  void box.offsetWidth;
+  box.classList.add('show');
+  setTimeout(() => box.classList.remove('show'), 2600);
+}
+
+function applyCreatureReadingFeedback(creature, host) {
+  const config = CREATURE_READING_FEEDBACK[creature] || { pattern:[28,14,40], weather:'mist', level:3 };
+  haptic(config.pattern, host);
+  ritualFeedback(host, config.level);
+  if (TRACKED_CREATURES.includes(creature)) playCreatureSound(creature);
+  if (window.pulsePrideWeather) window.pulsePrideWeather(config.weather, 0.95);
+}
+
+function renderCreatureReadingRitual(creature) {
+  const record = CREATURE_READING_DATA[creature];
+  if (!record) return '';
+  const selected = state.readings[creature];
+  const optionsHTML = Object.entries(record.options).map(([value, option]) => `
+    <button class="reading-option${selected === value ? ' is-selected' : ''}" type="button" data-reading-select="${creature}:${value}" aria-pressed="${selected === value ? 'true' : 'false'}">
+      <span class="reading-option-label">${LANG.current === 'en' ? option.label.en : option.label.no}</span>
+      <span class="reading-option-copy">${LANG.current === 'en' ? option.copy.en : option.copy.no}</span>
+    </button>
+  `).join('');
+  const meta = selected ? getCreatureReadingMeta(creature, selected) : null;
+  const summaryCopy = meta
+    ? (LANG.current === 'en'
+      ? `The forest now carries ${meta.label.en.toLowerCase()} as your answer to this being.`
+      : `Skogen bærer nå ${meta.label.no.toLowerCase()} som svaret ditt på dette vesenet.`)
+    : (LANG.current === 'en'
+      ? 'Choose one reading. This does not change the facts of the archive, but it changes how the forest remembers your path.'
+      : 'Velg én lesning. Det endrer ikke arkivets fakta, men det endrer hvordan skogen husker stien din.');
+  return `
+    <section class="reading-ritual" data-reading-ritual="${creature}">
+      <span class="reading-ritual-kicker">${LANG.current === 'en' ? 'FOREST READING' : 'SKOGLESNING'}</span>
+      <h3 class="reading-ritual-title">${LANG.current === 'en' ? record.prompt.en : record.prompt.no}</h3>
+      <p class="reading-ritual-copy">${LANG.current === 'en' ? record.intro.en : record.intro.no}</p>
+      <div class="reading-ritual-grid">${optionsHTML}</div>
+      <div class="reading-summary" data-reading-summary="${creature}">
+        <span class="reading-summary-kicker">${LANG.current === 'en' ? 'CURRENT TRACE' : 'AKTUELT SPOR'}</span>
+        <p>${summaryCopy}</p>
+      </div>
+    </section>
+  `;
+}
+
+function updateCreatureReadingUI(creature) {
+  const host = document.querySelector(`[data-reading-ritual="${creature}"]`);
+  if (!host) return;
+  const selected = state.readings[creature];
+  host.querySelectorAll('[data-reading-select]').forEach(button => {
+    const [, value] = button.dataset.readingSelect.split(':');
+    const isSelected = value === selected;
+    button.classList.toggle('is-selected', isSelected);
+    button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+  });
+  const summary = host.querySelector(`[data-reading-summary="${creature}"] p`);
+  if (!summary) return;
+  const meta = selected ? getCreatureReadingMeta(creature, selected) : null;
+  if (meta) {
+    summary.textContent = LANG.current === 'en'
+      ? `The forest now carries ${meta.label.en.toLowerCase()} as your answer to this being.`
+      : `Skogen bærer nå ${meta.label.no.toLowerCase()} som svaret ditt på dette vesenet.`;
+  } else {
+    summary.textContent = LANG.current === 'en'
+      ? 'Choose one reading. This does not change the facts of the archive, but it changes how the forest remembers your path.'
+      : 'Velg én lesning. Det endrer ikke arkivets fakta, men det endrer hvordan skogen husker stien din.';
+  }
+}
+
+function selectCreatureReading(creature, reading) {
+  const meta = getCreatureReadingMeta(creature, reading);
+  if (!meta) return;
+  const beforeCombos = new Set(getUnlockedReadingCombos().map(combo => combo.id));
+  state.readings[creature] = reading;
+  state.lastReadingCreature = creature;
+  saveCreatureReadings();
+  updateCreatureReadingUI(creature);
+  const host = document.querySelector(`[data-reading-ritual="${creature}"]`) || document.getElementById('scroll') || document.body;
+  applyCreatureReadingFeedback(creature, host);
+  showHaptic(LANG.current === 'en' ? `${meta.label.en} RECORDED` : `${meta.label.no} REGISTRERT`);
+  const newCombo = getUnlockedReadingCombos().find(combo => !beforeCombos.has(combo.id));
+  if (newCombo) showReadingComboUnlock(newCombo);
+}
+
+function bindCreatureReadingChoices() {
+  document.querySelectorAll('[data-reading-select]').forEach(button => {
+    if (button.dataset.bound === '1') return;
+    button.dataset.bound = '1';
+    button.addEventListener('click', () => {
+      const [creature, reading] = button.dataset.readingSelect.split(':');
+      selectCreatureReading(creature, reading);
+    });
+  });
+}
+
+function completionReadingSummaryHTML() {
+  const selectedCount = getCreatureReadingSelectionCount();
+  const combos = getUnlockedReadingCombos();
+  const intro = LANG.current === 'en'
+    ? (selectedCount === TRACKED_CREATURES.length
+      ? 'The forest did not only watch you explore. It also learned how you chose to carry each being forward.'
+      : 'The forest remembers the readings you selected. Unchosen beings stay open, waiting for another return.')
+    : (selectedCount === TRACKED_CREATURES.length
+      ? 'Skogen så deg ikke bare utforske. Den lærte også hvordan du valgte å bære hvert vesen videre.'
+      : 'Skogen husker lesningene du valgte. Vesen du ikke har tolket ennå, står åpne og venter på at du vender tilbake.');
+  const items = TRACKED_CREATURES.map(creature => {
+    const reading = state.readings[creature];
+    const meta = reading ? getCreatureReadingMeta(creature, reading) : null;
+    const label = creature === 'nokken' ? 'NØKKEN'
+      : creature === 'huldra' ? 'HULDRA'
+      : creature === 'fossegren' ? 'FOSSEGRIMEN'
+      : creature === 'draugen' ? 'DRAUGEN'
+      : creature === 'mare' ? 'MARE'
+      : 'BERGTROLLET';
+    const line = meta
+      ? (LANG.current === 'en' ? meta.ending.en : meta.ending.no)
+      : (LANG.current === 'en'
+        ? 'This being remains unresolved in your archive. Return and choose what trace it leaves behind.'
+        : 'Dette vesenet står fortsatt uavklart i arkivet ditt. Gå tilbake og velg hvilket spor det etterlater.');
+    return `
+      <div class="completion-reading-item">
+        <div class="completion-reading-being">${label}</div>
+        <div class="completion-reading-line">${line}</div>
+      </div>
+    `;
+  }).join('');
+  return `
+    <section class="completion-reading">
+      <div class="completion-badge">${LANG.current === 'en' ? 'YOUR FOREST READING' : 'DIN SKOGLESNING'}</div>
+      <h2 class="completion-reading-title">${LANG.current === 'en' ? 'Your choices now shape the ending' : 'Valgene dine former nå avslutningen'}</h2>
+      <p class="completion-reading-copy">${intro}</p>
+      <div class="completion-status-grid">
+        <article class="completion-status-card"><strong>${LANG.current === 'en' ? 'READINGS' : 'LESNINGER'}</strong><span>${selectedCount}/${TRACKED_CREATURES.length} ${LANG.current === 'en' ? 'beings interpreted' : 'vesen tolket'}</span></article>
+        <article class="completion-status-card"><strong>${LANG.current === 'en' ? 'MODE' : 'MODUS'}</strong><span>${LANG.current === 'en' ? 'Interpretive ritual' : 'Tolkningsritual'}</span></article>
+        <article class="completion-status-card"><strong>${LANG.current === 'en' ? 'RESULT' : 'RESULTAT'}</strong><span>${LANG.current === 'en' ? 'The forest remembers your path' : 'Skogen husker stien din'}</span></article>
+      </div>
+      <div class="completion-reading-list">${items}</div>
+      ${combos.length ? `
+        <div class="completion-combo-list">
+          ${combos.map(combo => `
+            <div class="completion-combo-item">
+              <strong>${LANG.current === 'en' ? combo.title.en : combo.title.no}</strong>
+              <span>${LANG.current === 'en' ? combo.copy.en : combo.copy.no}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </section>
+  `;
+}
 
 function showTab(creature, tab) {
   const content = document.getElementById('tab-content');
