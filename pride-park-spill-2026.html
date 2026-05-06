@@ -1129,7 +1129,160 @@ body[data-passage="start"] #progress-wrap{
 }
 /* TRANSITION */
 .fade-in{animation:fadeIn 0.5s ease-in;}
+.fade-out{animation:fadeOut 0.18s ease-out forwards;}
+#scroll-inner{
+  transition:transform .3s ease, filter .3s ease, opacity .22s ease;
+  transform-origin:center top;
+}
+body.passage-transition-active #scroll-inner{
+  transform:translateY(10px) scale(.985);
+  filter:blur(1.5px) saturate(.92);
+  opacity:.16;
+}
+body.passage-transition-active #veil::before{
+  opacity:calc(.38 + (var(--forest-awake) * .34));
+  animation:veilRitualPulse .72s ease;
+}
+body.passage-transition-active #veil::after{
+  opacity:.94;
+}
+#passage-ritual{
+  --ritual-accent:rgba(120,255,215,.9);
+  --ritual-glow:rgba(120,255,215,.24);
+  position:fixed;
+  inset:0;
+  z-index:18;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .26s ease, visibility 0s linear .26s;
+}
+#passage-ritual.show{
+  opacity:1;
+  visibility:visible;
+  transition:opacity .32s ease;
+}
+#passage-ritual[data-mode="intro"]{
+  --ritual-accent:rgba(255,220,170,.92);
+  --ritual-glow:rgba(255,220,170,.22);
+}
+#passage-ritual[data-mode="map"]{
+  --ritual-accent:rgba(120,255,215,.92);
+  --ritual-glow:rgba(120,255,215,.24);
+}
+#passage-ritual[data-mode="return"]{
+  --ritual-accent:rgba(255,180,80,.94);
+  --ritual-glow:rgba(255,180,80,.22);
+}
+#passage-ritual[data-mode="being"]{
+  --ritual-accent:rgba(178,154,255,.92);
+  --ritual-glow:rgba(178,154,255,.22);
+}
+#passage-ritual[data-mode="festival"]{
+  --ritual-accent:rgba(110,205,255,.92);
+  --ritual-glow:rgba(110,205,255,.2);
+}
+#passage-ritual[data-mode="finale"]{
+  --ritual-accent:rgba(255,110,150,.92);
+  --ritual-glow:rgba(255,110,150,.22);
+}
+#passage-ritual .pr-backdrop{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 42%, var(--ritual-glow), transparent 32%),
+    linear-gradient(180deg, rgba(0,5,12,.08), rgba(0,4,12,.72) 42%, rgba(0,0,12,.9));
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+#passage-ritual .pr-copy{
+  position:relative;
+  width:min(100%, 520px);
+  text-align:center;
+  padding:28px 18px 8px;
+  animation:ritualCopyRise .48s cubic-bezier(.23,1,.32,1);
+}
+#passage-ritual .pr-kicker{
+  font-family:system-ui, sans-serif;
+  font-size:10px;
+  letter-spacing:.42em;
+  color:rgba(255,255,255,.64);
+  margin-bottom:18px;
+}
+#passage-ritual .pr-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(28px,5.8vw,54px);
+  line-height:1.08;
+  letter-spacing:.14em;
+  color:var(--ritual-accent);
+  text-transform:uppercase;
+  text-shadow:0 0 18px var(--ritual-glow), 0 0 36px rgba(0,0,0,.42);
+}
+#passage-ritual .pr-sub{
+  margin-top:12px;
+  font-size:clamp(16px,2.5vw,24px);
+  line-height:1.45;
+  color:rgba(255,255,255,.78);
+  font-style:italic;
+}
+#passage-ritual .pr-sigil{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:min(40vw, 240px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);
+  transform:translate(-50%,-54%) scale(.94);
+  box-shadow:0 0 34px var(--ritual-glow), inset 0 0 26px rgba(255,255,255,.06);
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.08), transparent 44%),
+    radial-gradient(circle at center, var(--ritual-glow), transparent 66%);
+  animation:ritualSigilSpin 1.2s linear infinite;
+}
+#passage-ritual .pr-sigil::before,
+#passage-ritual .pr-sigil::after{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+#passage-ritual .pr-sigil::before{
+  content:'ᚨ ᚱ ᛟ ᚲ ᛞ ᚨ';
+  width:140%;
+  text-align:center;
+  font-family:'Cinzel',serif;
+  font-size:clamp(12px,1.8vw,16px);
+  letter-spacing:.3em;
+  color:rgba(255,255,255,.52);
+  animation:ritualRuneSpin 1.5s linear infinite reverse;
+}
+#passage-ritual .pr-sigil::after{
+  content:'✦';
+  font-size:clamp(38px,7vw,72px);
+  color:var(--ritual-accent);
+  text-shadow:0 0 20px var(--ritual-glow);
+}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeOut{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(-4px);}}
+@keyframes veilRitualPulse{0%{filter:saturate(1) brightness(1);}50%{filter:saturate(1.16) brightness(1.08);}100%{filter:saturate(1) brightness(1);}}
+@keyframes ritualSigilSpin{from{transform:translate(-50%,-54%) scale(.94) rotate(0deg);}to{transform:translate(-50%,-54%) scale(1) rotate(360deg);}}
+@keyframes ritualRuneSpin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+@keyframes ritualCopyRise{from{opacity:0;transform:translateY(14px) scale(.985);}to{opacity:1;transform:translateY(0) scale(1);}}
+@media (prefers-reduced-motion: reduce) {
+  #passage-ritual .pr-copy,
+  #passage-ritual .pr-sigil,
+  #passage-ritual .pr-sigil::before,
+  body.passage-transition-active #veil::before,
+  body.passage-transition-active #scroll-inner {
+    animation:none !important;
+    transform:none !important;
+    filter:none !important;
+  }
+}
 
 /* PROGRAMME */
 .programme{border:1px solid var(--b);margin:20px 0;}
@@ -6185,11 +6338,53 @@ body.access-low-motion *::after {
   animation: epicScanSweep 4.8s ease-in-out infinite;
 }
 .epic-start-scan span {
+  position: relative;
   min-height: 34px;
+  overflow: hidden;
   border: 1px solid rgba(255,255,255,.07);
   border-radius: 8px;
   background: radial-gradient(circle, rgba(120,255,215,.12), rgba(0,0,0,.12) 64%);
   box-shadow: inset 0 0 22px rgba(120,255,215,.035);
+}
+.epic-start-scan span::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.42)),
+    var(--scan-image) center/cover no-repeat;
+  opacity: 0;
+  transform: scale(.9);
+  filter: saturate(.85) brightness(.88);
+  transition: opacity .28s ease, transform .28s ease, filter .28s ease;
+}
+.epic-start-scan span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(120,255,215,.18), transparent 68%);
+  opacity: .62;
+  transition: opacity .28s ease;
+}
+.epic-start-scan span.discovered,
+.epic-start-scan span.is-discovered,
+.epic-start-scan span.unlocked {
+  border-color: rgba(120,255,215,.32);
+  background: linear-gradient(180deg, rgba(120,255,215,.1), rgba(10,24,22,.26));
+  box-shadow: inset 0 0 26px rgba(120,255,215,.08), 0 0 18px rgba(120,255,215,.08);
+}
+.epic-start-scan span.discovered::before,
+.epic-start-scan span.is-discovered::before,
+.epic-start-scan span.unlocked::before {
+  opacity: .92;
+  transform: scale(1);
+  filter: saturate(1) brightness(.98);
+}
+.epic-start-scan span.discovered::after,
+.epic-start-scan span.is-discovered::after,
+.epic-start-scan span.unlocked::after {
+  opacity: .16;
 }
 @keyframes epicScanSweep {
   0%, 30% { transform: translateX(-100%); opacity: 0; }
@@ -6381,8 +6576,18 @@ body.access-low-motion *::after {
   </div>
 </div>
 
-<div id="legendaryNotification"><div class="ln-backdrop"></div><div class="ln-icon">✦</div><div class="ln-title">THE BEING AWAKENS</div><div class="ln-sub">The forest answers</div></div>
-<div id="hapticIndicator">RITUELL RESPONS AKTIV</div>
+  <div id="passage-ritual" aria-hidden="true" data-mode="map">
+    <div class="pr-backdrop"></div>
+    <div class="pr-sigil"></div>
+    <div class="pr-copy">
+      <div class="pr-kicker">SKOGPORT</div>
+      <div class="pr-title">Kartet svarer</div>
+      <div class="pr-sub">Stiene trekker seg til rette.</div>
+    </div>
+  </div>
+
+<div id="legendaryNotification" aria-hidden="true"><div class="ln-backdrop"></div><div class="ln-icon">✦</div><div class="ln-title">THE BEING AWAKENS</div><div class="ln-sub">The forest answers</div></div>
+<div id="hapticIndicator" aria-hidden="true">RITUELL RESPONS AKTIV</div>
 
 <script>
 // ============================================================
@@ -6980,6 +7185,77 @@ function bindEpicStartInteractions() {
   });
 }
 
+const PASSAGE_RITUAL_COPY = {
+  intro: {
+    no: { kicker:'SKOGKALL', title:'Skogen vekkes', sub:'Det mytiske laget trekker seg pa plass.' },
+    en: { kicker:'FOREST CALL', title:'The forest wakes', sub:'The mythic layer settles into place.' }
+  },
+  map: {
+    no: { kicker:'SKOGPORT', title:'Kartet svarer', sub:'Stiene trekker seg til rette under deg.' },
+    en: { kicker:'FOREST GATE', title:'The map answers', sub:'The paths draw themselves into place beneath you.' }
+  },
+  return: {
+    no: { kicker:'STIEN VENDER TILBAKE', title:'Kartet apner seg igjen', sub:'Skog og festival glir tilbake i samme rytme.' },
+    en: { kicker:'PATH RETURN', title:'The map opens again', sub:'Forest and festival slide back into the same rhythm.' }
+  },
+  being: {
+    no: { kicker:'VESEN I NARHETEN', title:'Skogen svarer', sub:'En mytisk stemme trekker deg narmere.' },
+    en: { kicker:'A BEING NEARBY', title:'The forest answers', sub:'A mythic voice draws you closer.' }
+  },
+  festival: {
+    no: { kicker:'PASSASJE', title:'Pride Park skifter form', sub:'Lys, minner og stier flyter videre.' },
+    en: { kicker:'PASSAGE', title:'Pride Park shifts form', sub:'Light, memory, and paths keep flowing.' }
+  },
+  finale: {
+    no: { kicker:'KRONINGSSTI', title:'Den siste resonansen', sub:'Hele skogen samler seg rundt deg.' },
+    en: { kicker:'CROWNING PATH', title:'The final resonance', sub:'The whole forest gathers around you.' }
+  }
+};
+
+let passageRitualTimeout = null;
+
+function prefersReducedPassageMotion() {
+  return document.body.classList.contains('access-low-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function getPassageRitualMode(fromPassage, toPassage) {
+  if (toPassage === 'alle_funnet') return 'finale';
+  if (toPassage === 'start') return 'intro';
+  if (toPassage === 'map') return fromPassage === 'start' ? 'map' : 'return';
+  if (TRACKED_CREATURES.includes(toPassage) || (typeof toPassage === 'string' && toPassage.includes('_'))) return 'being';
+  return 'festival';
+}
+
+function showPassageRitual(fromPassage, toPassage) {
+  const ritual = document.getElementById('passage-ritual');
+  if (!ritual) return { swapDelay: 0 };
+  const hasVisiblePassage = !!document.body?.dataset.passage;
+  if (!hasVisiblePassage && toPassage === 'start') {
+    ritual.classList.remove('show');
+    document.body.classList.remove('passage-transition-active');
+    return { swapDelay: 0 };
+  }
+  const lang = LANG.current === 'en' ? 'en' : 'no';
+  const mode = getPassageRitualMode(fromPassage, toPassage);
+  const copy = PASSAGE_RITUAL_COPY[mode][lang];
+  ritual.dataset.mode = mode;
+  ritual.querySelector('.pr-kicker').textContent = copy.kicker;
+  ritual.querySelector('.pr-title').textContent = copy.title;
+  ritual.querySelector('.pr-sub').textContent = copy.sub;
+  clearTimeout(passageRitualTimeout);
+  ritual.classList.remove('show');
+  document.body.classList.remove('passage-transition-active');
+  void ritual.offsetWidth;
+  document.body.classList.add('passage-transition-active');
+  ritual.classList.add('show');
+  const lowMotion = prefersReducedPassageMotion();
+  passageRitualTimeout = setTimeout(() => {
+    ritual.classList.remove('show');
+    document.body.classList.remove('passage-transition-active');
+  }, lowMotion ? 160 : 620);
+  return { swapDelay: lowMotion ? 30 : (mode === 'map' ? 180 : 140) };
+}
+
 // ============================================================
 // NAVIGATION
 // ============================================================
@@ -7051,6 +7327,8 @@ function go(passage, opts = {}) {
     showAgeGate(passage, opts);
     return;
   }
+  const fromPassage = document.body?.dataset.passage || state.current || '';
+  const transition = showPassageRitual(fromPassage, passage);
   haptic([50, 40, 80, 40, 50]);
   state.current = passage;
   setProgressVisibility(passage);
@@ -7062,8 +7340,11 @@ function go(passage, opts = {}) {
     scroll.classList.toggle('node-passage', passage !== 'start');
     scroll.dataset.passage = passage;
   }
-  si.style.opacity = 0;
+  const swapDelay = transition.swapDelay || 0;
   setTimeout(() => {
+    si.classList.remove('fade-in');
+    si.classList.add('fade-out');
+    si.style.opacity = 0;
     si.innerHTML = '';
     const content = PASSAGES[passage];
     if (typeof content === 'function') {
@@ -7072,6 +7353,7 @@ function go(passage, opts = {}) {
       si.innerHTML = content;
     }
     si.classList.remove('fade-in');
+    si.classList.remove('fade-out');
     void si.offsetWidth;
     si.classList.add('fade-in');
     si.style.opacity = 1;
@@ -7095,7 +7377,7 @@ function go(passage, opts = {}) {
     enhancePassageVisuals(passage, opts);
     syncDiscoveredCreatureDom();
     document.dispatchEvent(new CustomEvent('passage-change', { detail: { passage, opts } }));
-  }, 200);
+  }, swapDelay);
 }
 
 function resetAll() {
@@ -11497,18 +11779,26 @@ function showLegendary(key) {
   box.querySelector('.ln-title').textContent = data.title;
   box.querySelector('.ln-sub').textContent = data.sub;
   box.classList.remove('show');
+  box.setAttribute('aria-hidden', 'false');
   void box.offsetWidth;
   box.classList.add('show');
-  setTimeout(() => box.classList.remove('show'), 2200);
+  setTimeout(() => {
+    box.classList.remove('show');
+    box.setAttribute('aria-hidden', 'true');
+  }, 2200);
 }
 
 function showHaptic(text) {
   const el = document.getElementById('hapticIndicator');
   if (!el) return;
   el.textContent = text;
+  el.setAttribute('aria-hidden', 'false');
   el.classList.add('show');
   clearTimeout(hapticTimeout);
-  hapticTimeout = setTimeout(() => el.classList.remove('show'), 1400);
+  hapticTimeout = setTimeout(() => {
+    el.classList.remove('show');
+    el.setAttribute('aria-hidden', 'true');
+  }, 1400);
 }
 
 function draugenDiscoveryFeedback(host) {
@@ -12387,6 +12677,27 @@ markFound = function(c) {
   mapDiscoveryFlash = { id: c, t: 0 };
 };
 
+const EPIC_START_SCAN_META = {
+  nokken: { img:'assets/nokken.png', no:'N&oslash;kken', en:'Nokken' },
+  huldra: { img:'assets/huldra.png', no:'Huldra', en:'Huldra' },
+  fossegren: { img:'assets/fossegrimen.png', no:'Fossegrimen', en:'Fossegrimen' },
+  draugen: { img:'assets/draugen.png', no:'Draugen', en:'Draugen' },
+  mare: { img:'assets/mare.png', no:'Mare', en:'Mare' },
+  bergtroll: { img:'assets/bergtrollet.png', no:'Bergtrollet', en:'Mountain troll' }
+};
+
+function epicStartScanHTML() {
+  const isEn = LANG.current === 'en';
+  return TRACKED_CREATURES.map(id => {
+    const meta = EPIC_START_SCAN_META[id];
+    const discovered = !!state.found[id];
+    const status = discovered
+      ? (isEn ? `${meta.en} discovered` : `${meta.no} funnet`)
+      : (isEn ? 'Hidden being' : 'Skjult vesen');
+    return `<span class="${discovered ? 'discovered is-discovered unlocked' : ''}" data-creature="${id}" style="--scan-image:url('${meta.img}')" title="${status}"></span>`;
+  }).join('');
+}
+
 // Intro landing override: keeps the original passages intact, but makes the first step Eira's map briefing.
 PASSAGES.start = () => `
   <div class="intro-landing game-hero epic-start">
@@ -12404,7 +12715,7 @@ PASSAGES.start = () => `
           <div class="epic-start-metric"><strong>${LANG.current === 'en' ? 'WHOLE CITY' : 'HELE BYEN'}</strong><span>${LANG.current === 'en' ? 'Built for families, friends and first-timers' : 'Laget for familier, venner og nye spillere'}</span></div>
         </div>
         <div class="epic-start-scan" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
+          ${epicStartScanHTML()}
         </div>
       </div>
       <div class="epic-start-sigil-wrap">
