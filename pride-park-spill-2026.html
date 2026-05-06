@@ -6239,6 +6239,224 @@ body.access-low-motion *::after {
   }
 }
 
+#mobile-orientation-gate,
+#mobile-map-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 255, 220, 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(0, 6, 12, 0.86), rgba(0, 1, 5, 0.94));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#mobile-orientation-gate[hidden],
+#mobile-map-intro[hidden] {
+  display: none;
+}
+
+.mobile-map-overlay-card {
+  width: min(100%, 420px);
+  padding: 22px 18px 18px;
+  border: 1px solid rgba(111, 255, 229, 0.18);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at top left, rgba(0, 255, 220, 0.10), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(255, 44, 180, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(4, 16, 20, 0.94), rgba(0, 4, 8, 0.98));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 28px 70px rgba(0, 0, 0, 0.56),
+    0 0 34px rgba(0, 255, 220, 0.10);
+}
+
+.mobile-map-intro-card {
+  width: min(100%, 520px);
+}
+
+.mobile-map-overlay-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(111, 255, 229, 0.76);
+}
+
+.mobile-map-overlay-card h2 {
+  margin: 0 0 12px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.1rem, 4vw, 1.7rem);
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: rgba(248, 252, 250, 0.98);
+}
+
+.mobile-map-overlay-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(231, 246, 241, 0.78);
+}
+
+.mobile-map-overlay-note {
+  margin-top: 12px !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.74rem !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.05em;
+  color: rgba(216, 242, 234, 0.62) !important;
+}
+
+.mobile-map-overlay-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mobile-map-overlay-actions .choice {
+  margin-bottom: 0;
+}
+
+body.map-orientation-locked #scroll.info-game-map-mode,
+body.map-mobile-intro-open #scroll.info-game-map-mode {
+  pointer-events: none;
+  filter: saturate(0.76) blur(2px);
+}
+
+@media (max-width:960px) and (orientation:landscape) {
+  body.map-mobile-active #game {
+    align-items: stretch;
+    padding:
+      calc(max(10px, env(safe-area-inset-top)) + 54px)
+      max(10px, env(safe-area-inset-right))
+      calc(126px + env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+
+  body.map-mobile-active #scroll.info-game-map-mode {
+    width: min(100%, 1120px);
+    max-width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+
+  body.map-mobile-active #scroll.info-game-map-mode #scroll-inner {
+    padding: 10px 10px calc(148px + env(safe-area-inset-bottom));
+  }
+
+  body.map-mobile-active .map-priority-shell {
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.95fr);
+    gap: 10px;
+    align-items: start;
+  }
+
+  body.map-mobile-active .map-status-line {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  body.map-mobile-active #map-canvas-wrap.info-game-map,
+  body.map-mobile-active #map-canvas-wrap.map-stage {
+    grid-column: 1 / 2;
+    grid-row: 2 / span 2;
+    height: clamp(200px, 56vh, 320px);
+    min-height: 200px;
+    margin: 0;
+  }
+
+  body.map-mobile-active .map-game-intro {
+    grid-column: 2 / 3;
+    grid-row: 2;
+    margin: 0;
+    padding: 12px;
+  }
+
+  body.map-mobile-active .map-game-intro p {
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  body.map-mobile-active .map-archive {
+    grid-column: 2 / 3;
+    grid-row: 3;
+  }
+
+  body.map-mobile-active .map-archive-copy {
+    gap: 10px;
+    max-height: min(34dvh, 220px);
+    overflow: auto;
+  }
+
+  body.map-mobile-active .map-route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px auto 0;
+  }
+
+  body.map-mobile-active .map-route-grid .choice {
+    min-height: 48px;
+    padding: 12px 12px 11px;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body.map-mobile-active .map-route-grid .choice.back {
+    grid-column: 1 / -1;
+  }
+
+  body.map-mobile-active #progress-wrap {
+    padding:
+      6px
+      max(10px, env(safe-area-inset-right))
+      calc(8px + env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+
+  body.map-mobile-active #progress-shell {
+    gap: 8px;
+    max-width: min(100%, 980px);
+  }
+
+  body.map-mobile-active #progress-quest {
+    padding: 10px 12px 11px;
+  }
+
+  body.map-mobile-active #progress-subline {
+    font-size: 9px;
+  }
+
+  body.map-mobile-active #progress-dots {
+    gap: 6px;
+  }
+
+  body.map-mobile-active #top-controls {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    width: min(250px, calc(100vw - 110px));
+    gap: 8px;
+  }
+
+  body.map-mobile-active #bergen-pride-logo {
+    top: max(-2px, calc(env(safe-area-inset-top) - 2px));
+    left: max(8px, env(safe-area-inset-left));
+    width: clamp(40px, 8vw, 54px);
+  }
+}
+
 /* BACKGROUND LIFE: birds + mythic silhouettes */
 #ambient-life {
   position: fixed;
@@ -6535,6 +6753,31 @@ body.access-low-motion *::after {
   </div>
 </div>
 
+<div id="mobile-orientation-gate" hidden aria-hidden="true">
+  <div class="mobile-map-overlay-card" role="dialog" aria-modal="true" aria-labelledby="mobile-orientation-title">
+    <span class="mobile-map-overlay-kicker" id="mobile-orientation-kicker">MOBIL / LANDSKAP</span>
+    <h2 id="mobile-orientation-title">Snu mobilen for å åpne kartet</h2>
+    <p id="mobile-orientation-copy">Kartet bruker bredden først, så hotspots, rutevalg og hjelpepanel får plass uten å kollidere.</p>
+    <p class="mobile-map-overlay-note" id="mobile-orientation-note">Når skjermen er vannrett åpnes Pride Park automatisk.</p>
+    <div class="mobile-map-overlay-actions">
+      <button class="choice back" id="mobile-orientation-back" type="button">Tilbake til start</button>
+    </div>
+  </div>
+</div>
+
+<div id="mobile-map-intro" hidden aria-hidden="true">
+  <div class="mobile-map-overlay-card mobile-map-intro-card" role="dialog" aria-modal="true" aria-labelledby="mobile-map-intro-title">
+    <span class="mobile-map-overlay-kicker" id="mobile-map-intro-kicker">LIVE KART / KLAR</span>
+    <h2 id="mobile-map-intro-title">Start med de glødende punktene</h2>
+    <p id="mobile-map-intro-copy">Trykk på hotspots i kartet først. Ruteknappene under er snarveier til scene, Pride House, parade og nattspor uten at du mister kartflyten.</p>
+    <p class="mobile-map-overlay-note" id="mobile-map-intro-note">Hjelp og parkhistorier kan åpnes når som helst.</p>
+    <div class="mobile-map-overlay-actions">
+      <button class="choice gold-choice" id="mobile-map-intro-continue" type="button">FORTSETT I KARTET</button>
+      <button class="choice back" id="mobile-map-intro-help" type="button">ÅPNE HJELP</button>
+    </div>
+  </div>
+</div>
+
 
 <div id="cursor"></div>
 <canvas id="c-bg"></canvas>
@@ -6683,6 +6926,17 @@ const TRANSLATIONS = {
   'intro-enter-map': { no: 'G&Aring; INN I KARTET', en: 'ENTER THE MAP' },
   'map-eira-says': { no: 'SKOGENS STEMME', en: 'THE FOREST VOICE' },
   'map-summary': { no: 'Pride Park åpner seg her. MARINEHAGEN (18+) er Regnbuenatt-scenen. Inngang fra Høyden (nord), Marinen (vest) og Florida (øst).', en: 'Pride Park opens here. MARINEHAGEN (18+) is the Regnbuenatt stage. Entrances from Høyden (north), Marinen (west), and Florida (east).' },
+  'mobile-orientation-kicker': { no: 'MOBIL / LANDSKAP', en: 'MOBILE / LANDSCAPE' },
+  'mobile-orientation-title': { no: 'Snu mobilen for å åpne kartet', en: 'Rotate your phone to open the map' },
+  'mobile-orientation-copy': { no: 'Kartet bruker bredden først, så hotspots, rutevalg og hjelpepanel får plass uten å kollidere.', en: 'The map is laid out landscape-first so hotspots, route choices, and the help panel can stay readable without colliding.' },
+  'mobile-orientation-note': { no: 'Når skjermen er vannrett åpnes Pride Park automatisk.', en: 'As soon as the screen is landscape, Pride Park opens automatically.' },
+  'mobile-orientation-back': { no: 'Tilbake til start', en: 'Back to start' },
+  'mobile-map-intro-kicker': { no: 'LIVE KART / KLAR', en: 'LIVE MAP / READY' },
+  'mobile-map-intro-title': { no: 'Start med de glødende punktene', en: 'Start with the glowing points' },
+  'mobile-map-intro-copy': { no: 'Trykk på hotspots i kartet først. Ruteknappene under er snarveier til scene, Pride House, parade og nattspor uten at du mister kartflyten.', en: 'Tap the hotspots in the map first. The route buttons below are shortcuts to Main Stage, Pride House, parade, and the night path without breaking map flow.' },
+  'mobile-map-intro-note': { no: 'Hjelp og parkhistorier kan åpnes når som helst.', en: 'Help and park stories can be opened at any time.' },
+  'mobile-map-intro-continue': { no: 'FORTSETT I KARTET', en: 'CONTINUE TO MAP' },
+  'mobile-map-intro-help': { no: 'ÅPNE HJELP', en: 'OPEN HELP' },
   'map-pridehouse': { no: 'PRIDE HOUSE / det akademiske kvarter 30. mai-2. juni', en: 'PRIDE HOUSE / Det Akademiske Kvarter, 30 May - 2 June' },
   'map-parade': { no: 'PARADEN / 6. juni kl 13:00', en: 'PARADEN / 6 June at 13:00' },
   'map-regnbuenatt': { no: 'REGNBUENATT / marinehagen 18+ kl 22:00', en: 'REGNBUENATT / Marinehagen 18+ at 22:00' },
@@ -6763,6 +7017,7 @@ function initLanguageSystem() {
       if (el) el.textContent = t(id);
     });
     updateAccessibilityMenuLanguage();
+    updateMobileMapOverlayCopy();
   }
   
   btn.addEventListener('click', () => {
@@ -6798,6 +7053,7 @@ function refreshPageText() {
       bindCreatureReadingChoices();
       enhancePassageVisuals(state.current);
       syncDiscoveredCreatureDom();
+      queueMobileMapExperienceSync();
     }
   }
   // Update spirit grid translations if present
@@ -6879,7 +7135,11 @@ function updateAccessibilityMenuLanguage() {
 function syncRuntimeEnvironmentClasses() {
   if (!document.body) return;
   const touchOptimized = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
+  const compactMobile = isCompactMobileViewport();
   document.body.classList.toggle('touch-optimized', touchOptimized);
+  document.body.classList.toggle('compact-mobile', compactMobile);
+  document.body.classList.toggle('mobile-landscape', compactMobile && window.innerWidth > window.innerHeight);
+  document.body.classList.toggle('mobile-portrait', compactMobile && window.innerHeight >= window.innerWidth);
 }
 
 function applyAccessibilitySettings() {
@@ -6914,6 +7174,159 @@ function setAccessibilitySetting(key, value) {
 
 window.addEventListener('resize', syncRuntimeEnvironmentClasses, { passive: true });
 window.addEventListener('orientationchange', syncRuntimeEnvironmentClasses);
+
+const MOBILE_MAP_INTRO_SESSION_KEY = 'prideParkMobileMapIntroSeen_v1';
+let mobileMapExperienceTimer = null;
+
+function isCompactMobileViewport() {
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  return coarsePointer && Math.max(window.innerWidth, window.innerHeight) <= 960;
+}
+
+function isCompactLandscapeViewport() {
+  return isCompactMobileViewport() && window.innerWidth > window.innerHeight;
+}
+
+function closeAccessibilityMenu() {
+  const menu = document.getElementById('accessibility-menu');
+  if (menu) menu.open = false;
+}
+
+function hasSeenMobileMapIntro() {
+  try {
+    return sessionStorage.getItem(MOBILE_MAP_INTRO_SESSION_KEY) === '1';
+  } catch (error) {
+    return document.body?.dataset.mobileMapIntroSeen === '1';
+  }
+}
+
+function markMobileMapIntroSeen() {
+  try {
+    sessionStorage.setItem(MOBILE_MAP_INTRO_SESSION_KEY, '1');
+  } catch (error) {
+    if (document.body) document.body.dataset.mobileMapIntroSeen = '1';
+  }
+}
+
+function updateMobileMapOverlayCopy() {
+  const copyTargets = [
+    ['mobile-orientation-kicker', 'mobile-orientation-kicker'],
+    ['mobile-orientation-title', 'mobile-orientation-title'],
+    ['mobile-orientation-copy', 'mobile-orientation-copy'],
+    ['mobile-orientation-note', 'mobile-orientation-note'],
+    ['mobile-orientation-back', 'mobile-orientation-back'],
+    ['mobile-map-intro-kicker', 'mobile-map-intro-kicker'],
+    ['mobile-map-intro-title', 'mobile-map-intro-title'],
+    ['mobile-map-intro-copy', 'mobile-map-intro-copy'],
+    ['mobile-map-intro-note', 'mobile-map-intro-note'],
+    ['mobile-map-intro-continue', 'mobile-map-intro-continue'],
+    ['mobile-map-intro-help', 'mobile-map-intro-help']
+  ];
+  copyTargets.forEach(([id, key]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = t(key);
+  });
+}
+
+function shouldLockMapOrientation() {
+  return state.current === 'map' && isCompactMobileViewport() && window.innerHeight >= window.innerWidth;
+}
+
+function shouldShowMobileMapIntro() {
+  return state.current === 'map' && isCompactLandscapeViewport() && !hasSeenMobileMapIntro();
+}
+
+function blurOverlayFocus(element) {
+  const active = document.activeElement;
+  if (element && active instanceof HTMLElement && element.contains(active)) {
+    active.blur();
+  }
+}
+
+function setMobileOverlayVisibility(element, visible) {
+  if (!element) return false;
+  const openedNow = element.hidden && visible;
+  if (!visible) blurOverlayFocus(element);
+  element.hidden = !visible;
+  element.setAttribute('aria-hidden', visible ? 'false' : 'true');
+  return openedNow;
+}
+
+function dismissMobileMapIntro(options = {}) {
+  markMobileMapIntroSeen();
+  const intro = document.getElementById('mobile-map-intro');
+  if (intro) {
+    blurOverlayFocus(intro);
+    intro.hidden = true;
+    intro.setAttribute('aria-hidden', 'true');
+  }
+  if (document.body) document.body.classList.remove('map-mobile-intro-open');
+  if (options.openHelp) {
+    const archive = document.querySelector('.map-archive');
+    if (archive) archive.open = true;
+  }
+}
+
+function updateMobileMapExperience() {
+  updateMobileMapOverlayCopy();
+  syncRuntimeEnvironmentClasses();
+  if (!document.body) return;
+
+  const mapActive = state.current === 'map' && isCompactMobileViewport();
+  const showOrientationGate = shouldLockMapOrientation();
+  const showMapIntro = !showOrientationGate && shouldShowMobileMapIntro();
+  const orientationGate = document.getElementById('mobile-orientation-gate');
+  const intro = document.getElementById('mobile-map-intro');
+
+  document.body.classList.toggle('map-mobile-active', mapActive);
+  document.body.classList.toggle('map-orientation-locked', showOrientationGate);
+  document.body.classList.toggle('map-mobile-intro-open', showMapIntro);
+
+  const gateOpenedNow = setMobileOverlayVisibility(orientationGate, showOrientationGate);
+  const introOpenedNow = setMobileOverlayVisibility(intro, showMapIntro);
+
+  if (showOrientationGate || showMapIntro) closeAccessibilityMenu();
+  if (showOrientationGate && gateOpenedNow) {
+    document.getElementById('mobile-orientation-back')?.focus();
+    return;
+  }
+  if (showMapIntro && introOpenedNow) {
+    document.getElementById('mobile-map-intro-continue')?.focus();
+  }
+}
+
+function queueMobileMapExperienceSync() {
+  if (mobileMapExperienceTimer) clearTimeout(mobileMapExperienceTimer);
+  mobileMapExperienceTimer = setTimeout(() => {
+    mobileMapExperienceTimer = null;
+    updateMobileMapExperience();
+  }, 80);
+}
+
+function bindMobileMapOverlays() {
+  const back = document.getElementById('mobile-orientation-back');
+  if (back && back.dataset.bound !== '1') {
+    back.dataset.bound = '1';
+    back.addEventListener('click', () => {
+      go('start');
+    });
+  }
+
+  const continueButton = document.getElementById('mobile-map-intro-continue');
+  if (continueButton && continueButton.dataset.bound !== '1') {
+    continueButton.dataset.bound = '1';
+    continueButton.addEventListener('click', () => dismissMobileMapIntro());
+  }
+
+  const helpButton = document.getElementById('mobile-map-intro-help');
+  if (helpButton && helpButton.dataset.bound !== '1') {
+    helpButton.dataset.bound = '1';
+    helpButton.addEventListener('click', () => dismissMobileMapIntro({ openHelp: true }));
+  }
+}
+
+window.addEventListener('resize', queueMobileMapExperienceSync, { passive: true });
+window.addEventListener('orientationchange', queueMobileMapExperienceSync);
 
 function creatureDiscoveryElements(id) {
   const selectors = [
@@ -7122,7 +7535,7 @@ function allCreaturesFound() {
 }
 
 function shouldShowProgress(passage = state.current) {
-  return passage === 'map' || passage === 'alle_funnet' || TRACKED_CREATURES.includes(passage);
+  return passage === 'map' || TRACKED_CREATURES.includes(passage);
 }
 
 function setProgressVisibility(passage = state.current) {
@@ -7410,6 +7823,7 @@ function go(passage, opts = {}) {
     enhancePassageVisuals(passage, opts);
     syncDiscoveredCreatureDom();
     document.dispatchEvent(new CustomEvent('passage-change', { detail: { passage, opts } }));
+    queueMobileMapExperienceSync();
   }, swapDelay);
 }
 
@@ -9778,7 +10192,7 @@ Apple Podcasts og andre plattformer.
       </details>
     </div>
   </div>
-  <div class="choices">
+  <div class="choices map-route-grid">
     <button class="choice gold-choice" data-go="scene"><span class="arr">→</span>${LANG.current==='en'?'MAIN STAGE / programme':'HOVEDSCENE / program'}</button>
     <button class="choice" data-go="pridehouse"><span class="arr">→</span>${t('map-pridehouse')}</button>
     <button class="choice" data-go="parade"><span class="arr">→</span>${t('map-parade')}</button>
@@ -12826,8 +13240,10 @@ PASSAGES.start = () => `
 // Init - Language System
 initLanguageSystem();
 bindCompletionRewardAccess();
+bindMobileMapOverlays();
 go('start');
 bindAccessibilityMenu();
+queueMobileMapExperienceSync();
 
 // SMALL STARTUP SONG CONTROL - ADDED ONLY
 (function(){
