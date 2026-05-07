@@ -6273,6 +6273,8 @@ body.access-low-motion *::after {
 #mobile-orientation-gate[hidden],
 #mobile-map-intro[hidden] {
   display: none;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .mobile-map-overlay-card {
@@ -7364,7 +7366,7 @@ html, body {
   }
 
   /* ── KART: fjern negative marger, full bredde ──────────── */
-  body:not(.map-mobile-active) #map-canvas-wrap {
+  body.compact-mobile:not(.map-mobile-active) #map-canvas-wrap {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -7378,7 +7380,7 @@ html, body {
     border: 1px solid rgba(255,180,80,0.14) !important;
   }
 
-  body:not(.map-mobile-active) #map-canvas {
+  body.compact-mobile:not(.map-mobile-active) #map-canvas {
     width: 100% !important;
     height: 100% !important;
     display: block !important;
@@ -7472,14 +7474,31 @@ html, body {
     max-width: 100% !important;
     min-width: 0 !important;
     margin: 0 !important;
-    height: 58vw !important;
-    min-height: 220px !important;
-    max-height: 340px !important;
+    height: clamp(320px, 60vw, 420px) !important;
+    min-height: 320px !important;
+    max-height: 420px !important;
     border-radius: 12px !important;
     overflow: hidden !important;
+    position: relative !important;
+  }
+  body.map-mobile-active.mobile-portrait #map-canvas-wrap.info-game-map,
+  body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage {
+    height: clamp(360px, 68dvh, 560px) !important;
+    min-height: 360px !important;
+    max-height: calc(100dvh - 182px) !important;
+  }
+  body.map-mobile-active.mobile-portrait #map-canvas-wrap.info-game-map #map-canvas,
+  body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage #map-canvas {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    max-width: none !important;
+    max-height: none !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+    transform-origin: center center !important;
   }
   body.map-mobile-active #game {
-    padding: calc(env(safe-area-inset-top, 0px) + 54px) 0 calc(76px + env(safe-area-inset-bottom, 0px)) 0 !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 64px) 0 calc(88px + env(safe-area-inset-bottom, 0px)) 0 !important;
     align-items: flex-start !important;
   }
   body.map-mobile-active #scroll.info-game-map-mode {
@@ -7510,6 +7529,96 @@ html, body {
   }
   body.map-mobile-active .map-status-line {
     grid-column: 1 / -1 !important;
+  }
+  body.mobile-node-passage #game {
+    align-items: flex-end !important;
+    padding: calc(max(10px, env(safe-area-inset-top, 0px)) + 64px) 0 0 0 !important;
+  }
+  body.mobile-node-passage #scroll.node-passage:not(.info-game-map-mode) {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: min(82dvh, calc(100dvh - 86px)) !important;
+    margin: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-radius: 22px 22px 0 0 !important;
+    box-shadow:
+      0 -12px 42px rgba(0, 0, 0, 0.56),
+      0 0 32px rgba(0, 255, 220, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  }
+  body.mobile-node-passage #scroll.node-passage:not(.info-game-map-mode)::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 12px !important;
+    left: 50% !important;
+    width: 52px !important;
+    height: 4px !important;
+    border-radius: 999px !important;
+    transform: translateX(-50%) !important;
+    background: rgba(111, 255, 229, 0.34) !important;
+    box-shadow: 0 0 12px rgba(111, 255, 229, 0.18) !important;
+    pointer-events: none !important;
+  }
+  body.mobile-node-passage #scroll.node-passage:not(.info-game-map-mode) #scroll-inner {
+    padding-top: 86px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.compact-mobile #progress-wrap {
+    padding:
+      6px
+      max(10px, env(safe-area-inset-right))
+      calc(8px + env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left)) !important;
+  }
+  body.compact-mobile #progress-shell {
+    gap: 6px !important;
+    width: min(100%, 540px) !important;
+    max-width: min(100%, 540px) !important;
+  }
+  body.compact-mobile #progress-quest {
+    padding: 10px 12px 11px !important;
+    border-radius: 18px !important;
+  }
+  body.compact-mobile #progress-head {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 10px !important;
+    align-items: start !important;
+  }
+  body.compact-mobile #progress-meta {
+    margin-bottom: 8px !important;
+    gap: 2px !important;
+  }
+  body.compact-mobile #progress-label {
+    font-size: clamp(9px, 2.5vw, 10px) !important;
+    letter-spacing: 0.18em !important;
+  }
+  body.compact-mobile #progress-subline {
+    font-size: clamp(11px, 3vw, 12px) !important;
+    line-height: 1.3 !important;
+  }
+  body.compact-mobile #progress-count {
+    min-width: 72px !important;
+    padding: 8px 11px 9px !important;
+    font-size: clamp(14px, 3.8vw, 16px) !important;
+    letter-spacing: 0.10em !important;
+  }
+  body.compact-mobile #progress-dots {
+    gap: 5px !important;
+    padding: 0 4px 2px !important;
+  }
+  body.compact-mobile .prog-dot {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  body.compact-mobile[data-found-count="0"] #progress-wrap {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px))) !important;
   }
 }
 
@@ -8006,10 +8115,12 @@ function syncRuntimeEnvironmentClasses() {
   if (!document.body) return;
   const touchOptimized = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
   const compactMobile = isCompactMobileViewport();
+  const activePassage = typeof state === 'object' && state ? state.current : '';
   document.body.classList.toggle('touch-optimized', touchOptimized);
   document.body.classList.toggle('compact-mobile', compactMobile);
   document.body.classList.toggle('mobile-landscape', compactMobile && window.innerWidth > window.innerHeight);
   document.body.classList.toggle('mobile-portrait', compactMobile && window.innerHeight >= window.innerWidth);
+  document.body.classList.toggle('mobile-node-passage', compactMobile && !!activePassage && activePassage !== 'start' && activePassage !== 'map');
 }
 
 function applyAccessibilitySettings() {
@@ -8103,7 +8214,7 @@ function shouldLockMapOrientation() {
 }
 
 function shouldShowMobileMapIntro() {
-  return state.current === 'map' && isCompactLandscapeViewport() && !hasSeenMobileMapIntro();
+  return false;
 }
 
 function blurOverlayFocus(element) {
@@ -9091,6 +9202,52 @@ function initMap() {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const tooltip = document.getElementById('map-tooltip');
 
+  function isPortraitRotatedMapMode() {
+    return document.body?.classList.contains('map-mobile-active') &&
+      document.body?.classList.contains('mobile-portrait');
+  }
+
+  function getMapInteractionRect() {
+    return (isPortraitRotatedMapMode() ? wrap : canvas).getBoundingClientRect();
+  }
+
+  function getMapHitPad(pad = 0) {
+    if (!pad) return 0;
+    if (!isPortraitRotatedMapMode()) return pad;
+    return Math.max(4, Math.round(pad * 0.5));
+  }
+
+  function getMapButtonSlop() {
+    return isPortraitRotatedMapMode() ? 10 : 4;
+  }
+
+  function mapPointFromClient(clientX, clientY) {
+    const rect = getMapInteractionRect();
+    const dpr = devicePixelRatio || 1;
+    const W = canvas.width / dpr;
+    const H = canvas.height / dpr;
+    const rawX = clientX - rect.left;
+    const rawY = clientY - rect.top;
+    if (!isPortraitRotatedMapMode()) {
+      return {
+        rect,
+        W,
+        H,
+        x: rawX * (W / rect.width),
+        y: rawY * (H / rect.height)
+      };
+    }
+    const x = rawY * (W / rect.height);
+    const y = H - rawX * (H / rect.width);
+    return {
+      rect,
+      W,
+      H,
+      x: Math.max(0, Math.min(W, x)),
+      y: Math.max(0, Math.min(H, y))
+    };
+  }
+
   function resize() {
     const rect = wrap.getBoundingClientRect();
     let measuredWidth = rect.width;
@@ -9101,8 +9258,11 @@ function initMap() {
       measuredHeight = wrap.offsetHeight || wrap.clientHeight || 340;
     }
     
-    const W = Math.max(320, Math.min(Math.round(measuredWidth), window.innerWidth - 32));
-    const H = Math.max(320, Math.min(Math.round(measuredHeight), Math.round(window.innerHeight * 0.78)));
+    const displayW = Math.max(320, Math.min(Math.round(measuredWidth), window.innerWidth - 32));
+    const displayH = Math.max(320, Math.min(Math.round(measuredHeight), Math.round(window.innerHeight * 0.78)));
+    const portraitMapMode = isPortraitRotatedMapMode();
+    const W = portraitMapMode ? displayH : displayW;
+    const H = portraitMapMode ? displayW : displayH;
     
     if (W <= 0 || H <= 0) {
       setTimeout(resize, 80);
@@ -9115,7 +9275,7 @@ function initMap() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
-    wrap.style.height = H + 'px';
+    wrap.style.height = displayH + 'px';
     canvas.style.touchAction = 'none';
     
     // Redraw after resize
@@ -9866,14 +10026,13 @@ function initMap() {
   }
 
   function hitTest(mx,my, extraPad=0) {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = devicePixelRatio||1;
-    const W = canvas.width/dpr, H = canvas.height/dpr;
-    const x=(mx-rect.left)*(W/rect.width), y=(my-rect.top)*(H/rect.height);
+    const { W, H, x, y } = mapPointFromClient(mx, my);
     return MAP_ZONES.find(z=>{
       const zx = z.fx*W, zy = z.fy*H, zw = z.fw*W, zh = z.fh*H;
-      const autoPad = Math.min(Math.max(Math.min(zw, zh) * 0.18, 10), 26);
-      const pad = extraPad || autoPad;
+      const autoPad = isPortraitRotatedMapMode()
+        ? Math.min(Math.max(Math.min(zw, zh) * 0.10, 6), 14)
+        : Math.min(Math.max(Math.min(zw, zh) * 0.18, 10), 26);
+      const pad = extraPad ? getMapHitPad(extraPad) : autoPad;
       const yMin = z.hitClipTop    !== undefined ? z.hitClipTop*H    : zy-pad;
       const yMax = z.hitClipBottom !== undefined ? z.hitClipBottom*H : zy+zh+pad;
       return x >= zx-pad && x <= zx+zw+pad && y >= yMin && y <= yMax;
@@ -9881,7 +10040,7 @@ function initMap() {
   }
 
   function showTooltip(e, z) {
-    const rect = canvas.getBoundingClientRect();
+    const rect = getMapInteractionRect();
     const isUndiscoveredCreature = TRACKED_CREATURES.includes(z.id) && !state.found[z.id];
     tooltip.querySelector('.tt-n').textContent = isUndiscoveredCreature
       ? (LANG.current==='en' ? '⬡  HIDDEN BEING' : '⬡  SKJULT VESEN')
@@ -9908,19 +10067,18 @@ function initMap() {
 
   canvas.addEventListener('touchmove', e => {
     const t = e.touches[0];
-    const z = hitTest(t.clientX, t.clientY, 18);
+    if (!t) return;
+    const z = hitTest(t.clientX, t.clientY, 12);
     mapHov = z;
     if(z) showTooltip(t,z); else tooltip.classList.remove('show');
   }, {passive:true});
 
   canvas.addEventListener('click', e => {
     if (Date.now() - mapLastTouchTime < 450) return;
-    const rect=canvas.getBoundingClientRect();
-    const dpr=devicePixelRatio||1;
-    const W=canvas.width/dpr,H=canvas.height/dpr;
-    const cx=(e.clientX-rect.left)*(W/rect.width), cy=(e.clientY-rect.top)*(H/rect.height);
+    const { x: cx, y: cy } = mapPointFromClient(e.clientX, e.clientY);
     const btn=canvas._dayNightBtn;
-    if(btn && cx>=btn.x && cx<=btn.x+btn.w && cy>=btn.y && cy<=btn.y+btn.h){
+    const btnSlop = getMapButtonSlop();
+    if(btn && cx>=btn.x-btnSlop && cx<=btn.x+btn.w+btnSlop && cy>=btn.y-btnSlop && cy<=btn.y+btn.h+btnSlop){
       state.mapNight = !state.mapNight;
       mapHov = null;
       tooltip.classList.remove('show');
@@ -9929,7 +10087,7 @@ function initMap() {
       draw();
       return;
     }
-    const z = hitTest(e.clientX, e.clientY, 8);
+    const z = hitTest(e.clientX, e.clientY, 6);
     if(!z) return;
     const colsRaw=z?z.col.replace('rgba(','').replace(',','').split(',').slice(0,3).join(','):'255,180,80';
     const cols=['255,180,80','160,60,220','0,200,110','255,20,147','0,200,180','255,237,0'];
@@ -9965,12 +10123,11 @@ function initMap() {
   canvas.addEventListener('touchend', e => {
     mapLastTouchTime = Date.now();
     const t = e.changedTouches[0];
-    const rect=canvas.getBoundingClientRect();
-    const dpr=devicePixelRatio||1;
-    const W=canvas.width/dpr,H=canvas.height/dpr;
-    const cx=(t.clientX-rect.left)*(W/rect.width), cy=(t.clientY-rect.top)*(H/rect.height);
+    if (!t) return;
+    const { x: cx, y: cy } = mapPointFromClient(t.clientX, t.clientY);
     const btn=canvas._dayNightBtn;
-    if(btn && cx>=btn.x && cx<=btn.x+btn.w && cy>=btn.y && cy<=btn.y+btn.h){
+    const btnSlop = getMapButtonSlop();
+    if(btn && cx>=btn.x-btnSlop && cx<=btn.x+btn.w+btnSlop && cy>=btn.y-btnSlop && cy<=btn.y+btn.h+btnSlop){
       state.mapNight = !state.mapNight;
       mapHov = null;
       tooltip.classList.remove('show');
@@ -9979,7 +10136,7 @@ function initMap() {
       draw();
       return;
     }
-    const z = hitTest(t.clientX, t.clientY, 18);
+    const z = hitTest(t.clientX, t.clientY, 12);
     if(!z) return;
     haptic(TRACKED_CREATURES.includes(z.id)
       ? (state.found[z.id] ? [42,18,52,18,42] : [12,10,12,10,12])
