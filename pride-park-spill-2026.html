@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00000a">
 <title>Pride Park 2026 - The Mythic Forest</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -6884,6 +6884,582 @@ html, body {
   100% { opacity: 0; transform: scale(1);    filter: brightness(1); }
 }
 
+/* ================================================================
+   PRIDE PARK — TARGETED MOBILE PATCH (actual element IDs)
+   Corrects the generic patch above. Appended last → wins specificity.
+   ================================================================ */
+
+/* 1. Viewport geometry: dvh + safe-area padding on #game, #scroll */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  #game {
+    padding-left:  max(14px, env(safe-area-inset-left))  !important;
+    padding-right: max(14px, env(safe-area-inset-right)) !important;
+    overflow: hidden;
+  }
+  #scroll {
+    max-width: min(680px, calc(100vw - 24px));
+    max-height: calc(100dvh - 28px);
+    overflow-x: hidden;
+  }
+  /* Reserve space for #progress-wrap when a passage is active */
+  body[data-passage]:not([data-passage="start"]) #scroll {
+    max-height: calc(100dvh - 150px - env(safe-area-inset-bottom));
+  }
+  /* Progress bar: safe-area at bottom so it clears iPhone home bar */
+  #progress-wrap {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+    padding-left:   max(20px, env(safe-area-inset-left))     !important;
+    padding-right:  max(20px, env(safe-area-inset-right))    !important;
+  }
+}
+
+/* 2. Top-controls safe-area */
+@media (max-width: 680px), (pointer: coarse) {
+  #top-controls {
+    top:   max(10px, env(safe-area-inset-top))   !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+  }
+}
+
+/* 3. Accessibility hub: keep <details> in flow; open body → bottom sheet */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* Undo the wrong position:fixed that the generic patch put on the element */
+  #top-controls #accessibility-menu {
+    position:   relative !important;
+    top:        auto     !important;
+    left:       auto     !important;
+    right:      auto     !important;
+    width:      auto     !important;
+    max-height: none     !important;
+    overflow:   visible  !important;
+  }
+  /* .access-menu-body slides up from the safe bottom edge */
+  #accessibility-menu[open] .access-menu-body {
+    position:   fixed                                        !important;
+    left:       max(10px, env(safe-area-inset-left))         !important;
+    right:      max(10px, env(safe-area-inset-right))        !important;
+    bottom:     max(10px, env(safe-area-inset-bottom))       !important;
+    top:        auto                                         !important;
+    max-height: min(82dvh, calc(100dvh - 80px))             !important;
+    overflow-y: auto                                         !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    z-index:    9999                                         !important;
+    border-radius: 20px                                      !important;
+    width:      auto                                         !important;
+  }
+}
+
+/* 4. Intro / heading letter-spacing — prevent character-level line breaks */
+@media (max-width: 600px) {
+  .title-main  { letter-spacing: 0.08em !important; overflow-wrap: anywhere; }
+  .intro-title { letter-spacing: 0.06em !important; overflow-wrap: anywhere; }
+  .title-sub   { letter-spacing: 0.18em !important; }
+  .p-title     { letter-spacing: 0.06em !important; overflow-wrap: anywhere; }
+  .c-name      { letter-spacing: 0.10em !important; overflow-wrap: anywhere; }
+}
+
+/* 5. Creature tabs: horizontal scroll instead of squish */
+@media (max-width: 600px) {
+  .c-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+  }
+  .c-tabs::-webkit-scrollbar { display: none; }
+  .c-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+  }
+}
+
+/* 6. Map canvas containment + being-grid 2-column on small screens */
+@media (max-width: 480px) {
+  #map-canvas-wrap { max-width: 100% !important; overflow: hidden; }
+  .map-being-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ================================================================
+   PRIDE PARK — COMPREHENSIVE 390px VIEWPORT PASS v2
+   Addresses: top-ctrl overlap, letter-spacing, grids, touch targets,
+   creature cards, progress wrap, intro cards, bottom overflow.
+   ================================================================ */
+
+/* A. Global: no horizontal scroll, safe box model */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+/* B. Scroll-inner: INCREASE top padding on mobile to clear #top-controls
+      The controls are ~110-130px tall when they wrap on small screens.
+      This is the ROOT CAUSE of "controls cover text". */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  #scroll-inner {
+    padding-top: max(120px, calc(env(safe-area-inset-top) + 110px)) !important;
+    padding-left:  max(16px, env(safe-area-inset-left))  !important;
+    padding-right: max(16px, env(safe-area-inset-right)) !important;
+  }
+  /* Give bottom clearance so progress wrap doesn't hide last content line */
+  #scroll-inner {
+    padding-bottom: 100px !important;
+  }
+}
+
+/* C. 480px: tighter horizontal padding, single-col grids */
+@media (max-width: 480px) {
+  #scroll-inner {
+    padding-left:  14px !important;
+    padding-right: 14px !important;
+  }
+
+  /* Night-cast and intro-control grids: 1-column */
+  .night-cast-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .intro-control-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Reduce extreme letter-spacing that causes char-wrapping */
+  .p-tag           { letter-spacing: 0.22em !important; }
+  .intro-kicker    { letter-spacing: 0.18em !important; }
+  .title-sub       { letter-spacing: 0.12em !important; }
+  .c-tab           { letter-spacing: 0.06em !important; }
+  .info-label      { letter-spacing: 0.18em !important; }
+  .night-cast-kicker { letter-spacing: 0.12em !important; }
+
+  /* Choice buttons: proper touch targets, wrap safely */
+  .choice {
+    min-height: 48px !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    padding: 12px 14px !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  /* Creature reveal: ensure it stays in viewport */
+  .creature-reveal-scene {
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  .creature-reveal-media img {
+    max-width: 100% !important;
+  }
+
+  /* Progress wrap: compact on small screens */
+  #progress-wrap {
+    padding-left:  14px !important;
+    padding-right: 14px !important;
+  }
+  #progress-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Intro landing: single column orbit */
+  .intro-orbit {
+    grid-template-columns: 1fr !important;
+  }
+  .intro-eira-mark {
+    width: 80px  !important;
+    height: 80px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Bergen pride logo: a tiny bit smaller to avoid overlap with controls */
+  #bergen-pride-logo {
+    width: 38px !important;
+    top: -4px  !important;
+  }
+
+  /* Top controls: slightly smaller font/padding on 390px */
+  #language-toggle {
+    font-size: 9px  !important;
+    padding:   7px 10px !important;
+    letter-spacing: 0.1em !important;
+  }
+  #accessibility-menu > summary {
+    font-size: 9px !important;
+    padding:   7px 10px !important;
+    letter-spacing: 0.05em !important;
+  }
+  #top-controls {
+    gap: 6px !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+  }
+}
+
+/* D. 390px and narrower: squeeze a bit more */
+@media (max-width: 400px) {
+  #scroll-inner {
+    padding-left: 12px  !important;
+    padding-right: 12px !important;
+  }
+  .p-title {
+    letter-spacing: 0.08em !important;
+  }
+  .title-main {
+    font-size: clamp(20px, 5.5vw, 28px) !important;
+    letter-spacing: 0.06em !important;
+  }
+  .intro-title {
+    font-size: clamp(22px, 5.5vw, 30px) !important;
+    letter-spacing: 0.05em !important;
+  }
+  /* Prevent progress icons from causing hscroll */
+  .prog-dots {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .prog-dot {
+    min-width: 28px !important;
+  }
+}
+
+/* E. All mobile: override the 500px rule that REDUCES top padding
+      (that old rule was making the overlap WORSE) */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* Force touch-friendly min sizes on all interactive elements */
+  button, [role="button"], summary, input[type="range"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* No element wider than viewport */
+  img, video, canvas, iframe, svg {
+    max-width: 100% !important;
+  }
+  /* Fix any element with hard min-width that could cause hscroll */
+  .night-cast-card,
+  .info-card,
+  .meta-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  /* Ritual toast safe area */
+  #haptic-toast, .ritual-toast, .toast {
+    bottom: max(16px, calc(env(safe-area-inset-bottom) + 80px)) !important;
+    left:  max(12px, env(safe-area-inset-left))  !important;
+    right: max(12px, env(safe-area-inset-right)) !important;
+    max-width: calc(100vw - 24px) !important;
+    width: auto !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRIDE PARK — REAL MOBILE LAYOUT v4
+   Ekte én-kolonne mobil-app-opplevelse. Overskriver alle tidligere
+   mobilpatcher. Breakpoint: ≤ 760px. map-mobile-active beskyttes.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Safari fill-available height fallback */
+@supports (-webkit-touch-callout: none) {
+  body { min-height: -webkit-fill-available; }
+}
+
+@media (max-width: 760px) {
+
+  /* ── TOPBAR: logo venstre, kontroller høyre, full bredde ─── */
+  #bergen-pride-logo {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    left: 14px !important;
+    width: 40px !important;
+    height: auto !important;
+    z-index: 1101 !important;
+    pointer-events: none !important;
+  }
+
+  body:not(.map-mobile-active) #top-controls {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    background: rgba(0,0,8,0.84) !important;
+    backdrop-filter: blur(14px) saturate(1.15) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.15) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.055) !important;
+    z-index: 1100 !important;
+    pointer-events: none !important;
+    box-sizing: border-box !important;
+  }
+
+  body:not(.map-mobile-active) #top-controls > * {
+    pointer-events: auto !important;
+  }
+
+  /* Språkknapp: kompakt, ikke-wrappende */
+  #language-control {
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+  }
+
+  #language-toggle {
+    font-size: 10px !important;
+    letter-spacing: 0.08em !important;
+    padding: 8px 12px !important;
+    min-height: 36px !important;
+    white-space: nowrap !important;
+  }
+
+  /* A11y-element: i normal flyt i topbar, ikke fixed overlay */
+  #top-controls #accessibility-menu {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  #accessibility-menu > summary {
+    font-size: 10px !important;
+    padding: 8px 12px !important;
+    letter-spacing: 0.04em !important;
+    min-height: 36px !important;
+    white-space: nowrap !important;
+  }
+
+  /* A11y panel åpner som bottom sheet */
+  .access-menu-body {
+    position: fixed !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 74svh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    border-radius: 22px 22px 0 0 !important;
+    z-index: 9999 !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Lydkontroll: plasser under topbar til venstre */
+  #startup-audio-control {
+    top: calc(env(safe-area-inset-top, 0px) + 60px) !important;
+    left: 10px !important;
+    z-index: 129 !important;
+  }
+
+  /* ── GAME SHELL ────────────────────────────────────────────── */
+  body:not(.map-mobile-active) #game {
+    padding: 0 !important;
+    align-items: flex-start !important;
+    overflow: hidden !important;
+  }
+
+  body:not(.map-mobile-active) #scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-sizing: border-box !important;
+  }
+
+  body:not(.map-mobile-active) #scroll-inner {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-top: max(80px, calc(env(safe-area-inset-top, 0px) + 60px)) !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-bottom: 110px !important;
+  }
+
+  /* ── STARTSIDE: epic-start-layout én kolonne ────────────── */
+  #scroll[data-passage="start"] .epic-start-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  #scroll[data-passage="start"] .epic-start-metrics,
+  #scroll[data-passage="start"] .epic-start-paths,
+  #scroll[data-passage="start"] .completion-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* ── INTRO TITLE ─────────────────────────────────────────── */
+  #scroll .intro-title {
+    font-size: clamp(22px, 6.5vw, 36px) !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.08 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    max-width: 100% !important;
+  }
+
+  #scroll .intro-title span {
+    display: inline !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+
+  .title-main {
+    font-size: clamp(18px, 6vw, 30px) !important;
+    letter-spacing: 0.06em !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    line-height: 1.1 !important;
+  }
+
+  .p-title {
+    font-size: clamp(15px, 4.5vw, 26px) !important;
+    letter-spacing: 0.05em !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  .c-name {
+    letter-spacing: 0.08em !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  /* Mikro-etikett bokstavmellomrom: dempes for smale skjermer */
+  .p-tag, .intro-kicker, .title-sub, .c-myth, .info-label,
+  .eira-name, .age-gate-tag, .night-cast-kicker, .night-cast-performer,
+  .access-menu-section > span, .reading-ritual-kicker {
+    letter-spacing: 0.10em !important;
+  }
+
+  .c-tab { letter-spacing: 0.05em !important; }
+
+  /* Brødtekst */
+  .p-body p {
+    font-size: clamp(15px, 4.2vw, 18px) !important;
+    line-height: 1.65 !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    max-width: 100% !important;
+  }
+
+  /* ── KART: fjern negative marger, full bredde ──────────── */
+  body:not(.map-mobile-active) #map-canvas-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 16px 0 !important;
+    border-radius: 14px !important;
+    height: 56vw !important;
+    min-height: 220px !important;
+    max-height: 360px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(255,180,80,0.14) !important;
+  }
+
+  body:not(.map-mobile-active) #map-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+  }
+
+  .map-legend { flex-wrap: wrap !important; }
+
+  /* ── PROGRESS PANEL ────────────────────────────────────── */
+  #progress-wrap {
+    padding-left: max(14px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(14px, env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #progress-shell { width: 100% !important; max-width: 100% !important; }
+  #progress-dots { gap: 6px !important; }
+  .prog-dot {
+    width: clamp(18px, 5vw, 24px) !important;
+    height: clamp(18px, 5vw, 24px) !important;
+  }
+
+  /* ── VALG-KNAPPER ───────────────────────────────────────── */
+  .choice {
+    min-height: 48px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    letter-spacing: 0.12em !important;
+    padding: 13px 16px !important;
+  }
+
+  /* ── GRIDS ─────────────────────────────────────────────── */
+  .night-cast-grid, .reading-ritual-grid, .info-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .intro-orbit { grid-template-columns: 1fr !important; }
+  .intro-eira-mark {
+    width: 80px !important;
+    height: 80px !important;
+    margin: 0 auto !important;
+  }
+  .intro-control-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* ── CREATURE TABS: horisontal scroll ───────────────────── */
+  .c-tabs {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none !important;
+  }
+  .c-tabs::-webkit-scrollbar { display: none !important; }
+  .c-tab { flex: 0 0 auto !important; white-space: nowrap !important; }
+
+  /* ── NIGHT SHOWCASE ────────────────────────────────────── */
+  .night-showcase-slides { min-height: 64vw !important; }
+  .night-showcase-overlay { max-width: 100% !important; padding: 16px !important; }
+  .night-showcase-nav { grid-template-columns: 1fr 1fr !important; }
+
+  /* ── DIVERSE ────────────────────────────────────────────── */
+  img, video, svg { max-width: 100% !important; }
+
+  #eira-wrap { flex-direction: column !important; gap: 12px !important; }
+
+  #haptic-toast, .ritual-toast, .toast {
+    bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 80px)) !important;
+    left: max(14px, env(safe-area-inset-left, 0px)) !important;
+    right: max(14px, env(safe-area-inset-right, 0px)) !important;
+    max-width: calc(100vw - 28px) !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #hapticIndicator {
+    bottom: max(88px, calc(env(safe-area-inset-bottom, 0px) + 80px)) !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7211,8 +7787,8 @@ const TRANSLATIONS = {
   'access-low-motion-label': { no: 'Mindre bevegelse', en: 'Reduce motion' },
   'access-haptics-label': { no: 'Haptikk aktiv', en: 'Haptics on' },
   'access-settings-note': { no: 'Innstillingene lagres på denne enheten.', en: 'These settings are stored on this device.' },
-  'haptic-vibration': { no: 'RITUELL HAPTIKK · VIBRASJON', en: 'RITUAL HAPTICS · VIBRATION' },
-  'haptic-sound': { no: 'RITUELL HAPTIKK · LYD + RISTING', en: 'RITUAL HAPTICS · SOUND + SHAKE' },
+  'haptic-vibration': { no: 'RITUELL FEEDBACK · PULS', en: 'RITUAL FEEDBACK · PULSE' },
+  'haptic-sound': { no: 'RITUELL FEEDBACK · LYD + PULS', en: 'RITUAL FEEDBACK · SOUND + PULSE' },
   'age-gate-tag': { no: 'MARINEHAGEN / 18+', en: 'MARINEHAGEN / 18+' },
   'age-gate-title': { no: 'Er du 18 år eller eldre?', en: 'Are you 18 years or older?' },
   'age-gate-text': { no: 'Regnbuenatt i Marinehagen er en voksenarena med 18-årsgrense og billettkrav. Bekreft alder for å gå videre.', en: 'Regnbuenatt in Marinehagen is an adult venue with an 18+ age limit and ticket requirement. Confirm your age to continue.' },
