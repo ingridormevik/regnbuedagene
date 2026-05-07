@@ -7458,6 +7458,59 @@ html, body {
   #hapticIndicator {
     bottom: max(88px, calc(env(safe-area-inset-bottom, 0px) + 80px)) !important;
   }
+
+  /* ── map portrait layout: single-column, no orientation gate ── */
+  body.map-mobile-active .map-priority-shell {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  body.map-mobile-active #map-canvas-wrap.info-game-map,
+  body.map-mobile-active #map-canvas-wrap.map-stage {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    height: 58vw !important;
+    min-height: 220px !important;
+    max-height: 340px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+  body.map-mobile-active #game {
+    padding: calc(env(safe-area-inset-top, 0px) + 54px) 0 calc(76px + env(safe-area-inset-bottom, 0px)) 0 !important;
+    align-items: flex-start !important;
+  }
+  body.map-mobile-active #scroll.info-game-map-mode {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  body.map-mobile-active #scroll.info-game-map-mode #scroll-inner {
+    padding-top: 8px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.map-mobile-active .map-game-intro {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+  body.map-mobile-active .map-archive {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+  body.map-mobile-active .map-route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.map-mobile-active .map-status-line {
+    grid-column: 1 / -1 !important;
+  }
 }
 
 </style>
@@ -8046,7 +8099,7 @@ function updateMobileMapOverlayCopy() {
 }
 
 function shouldLockMapOrientation() {
-  return state.current === 'map' && isCompactMobileViewport() && window.innerHeight >= window.innerWidth;
+  return false; // Portrait map handled by responsive CSS layout
 }
 
 function shouldShowMobileMapIntro() {
