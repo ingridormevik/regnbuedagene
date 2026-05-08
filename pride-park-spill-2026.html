@@ -13899,8 +13899,14 @@ function spawnCdnCodeActivation(host, clientX, clientY) {
 
 
 function insertCDNStage() {
-  const title = Array.from(document.querySelectorAll('.p-body h2')).find(el => /Center for Digital Narrative/i.test(el.textContent));
-  if (!title || document.querySelector('.cdn-stage')) return;
+  const passageRoot =
+    document.querySelector('#scroll[data-passage="cdn"] .cdn-passage') ||
+    document.querySelector('.cdn-passage');
+  if (!passageRoot || passageRoot.querySelector('.cdn-stage')) return;
+  const anchor =
+    passageRoot.querySelector('.cdn-hero-node') ||
+    Array.from(passageRoot.querySelectorAll('h2')).find(el => /Center for Digital Narrative|Senter for digitale fortellinger|CDN/i.test(el.textContent));
+  if (!anchor) return;
 
   const data = CREATURE_STAGE.cdn;
   const isEn = LANG.current === 'en';
@@ -13947,7 +13953,7 @@ function insertCDNStage() {
       </div>
     </div>
   `;
-  title.insertAdjacentElement('afterend', stage);
+  anchor.insertAdjacentElement('afterend', stage);
 
   const frame = stage.querySelector('.creature-image-frame');
   const logoTrigger = stage.querySelector('.cdn-logo-trigger');
