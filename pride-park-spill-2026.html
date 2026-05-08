@@ -4083,6 +4083,187 @@ body::after{
   }
 }
 
+/* CDN PASSAGE IMMERSION REPAIR */
+#scroll[data-passage="cdn"] .creature-header {
+  position: relative;
+  overflow: hidden;
+}
+
+#scroll[data-passage="cdn"] .creature-header::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    linear-gradient(112deg, transparent 0 30%, rgba(120,255,215,0.10) 44%, transparent 58%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.026) 0 1px, transparent 1px 7px);
+  mix-blend-mode: screen;
+  transform: translateX(-48%);
+  animation: creatureNodeScan 6.2s ease-in-out infinite;
+}
+
+#scroll[data-passage="cdn"] .creature-image-stage {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#scroll[data-passage="cdn"] .creature-image-stage::before,
+#scroll[data-passage="cdn"] .creature-image-stage::after {
+  display: none;
+}
+
+#scroll[data-passage="cdn"] .creature-image-frame {
+  overflow: hidden;
+  border-radius: 50% 50% 22% 22% / 54% 54% 18% 18%;
+  border: 1px solid rgba(120, 255, 215, 0.11);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(120,255,215,0.26), rgba(2,14,22,0.56) 43%, transparent 70%),
+    radial-gradient(circle at 50% 26%, rgba(255,255,255,0.08), transparent 34%),
+    linear-gradient(180deg, rgba(0,18,26,0.74), rgba(0,2,8,0.94)) !important;
+  box-shadow:
+    0 24px 80px rgba(0,0,0,0.38),
+    inset 0 0 70px rgba(120,255,215,0.055);
+}
+
+#scroll[data-passage="cdn"] .creature-image-frame::before,
+#scroll[data-passage="cdn"] .creature-image-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#scroll[data-passage="cdn"] .creature-image-frame::before {
+  width: min(78vw, 520px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(120,255,215,0.22);
+  box-shadow:
+    0 0 50px rgba(120,255,215,0.12),
+    inset 0 0 46px rgba(120,255,215,0.055);
+  animation: creatureNodePulse 5s ease-in-out infinite;
+}
+
+#scroll[data-passage="cdn"] .creature-image-frame::after {
+  width: min(66vw, 420px);
+  aspect-ratio: 1;
+  opacity: 0.32;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(120,255,215,0.30) 0 2deg, transparent 2deg 12deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 49%, #000 50% 51%, transparent 52%);
+  mask: radial-gradient(circle, transparent 0 49%, #000 50% 51%, transparent 52%);
+  animation: cdnRingSpin 24s linear infinite;
+}
+
+#scroll[data-passage="cdn"] .cdn-sigil {
+  filter: drop-shadow(0 18px 54px rgba(0,0,0,0.28));
+}
+
+#scroll[data-passage="cdn"] .cdn-logo-bg {
+  opacity: 0.23 !important;
+  mix-blend-mode: screen;
+  filter:
+    grayscale(1)
+    brightness(1.26)
+    contrast(1.12)
+    blur(0.15px)
+    drop-shadow(0 0 32px rgba(120,255,215,0.18)) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-core {
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+#scroll[data-passage="cdn"] .cdn-core-logo {
+  display: block;
+}
+
+#scroll[data-passage="cdn"] .cdn-reveal-copy {
+  border-color: rgba(120,255,215,0.20);
+  background:
+    radial-gradient(circle at top left, rgba(120,255,215,0.12), transparent 34%),
+    linear-gradient(180deg, rgba(0,16,22,0.82), rgba(0,5,10,0.92));
+}
+
+@media (max-width: 760px) {
+  #scroll[data-passage="cdn"] .creature-image-stage {
+    margin: 14px -4px 18px;
+  }
+
+  #scroll[data-passage="cdn"] .creature-image-frame {
+    min-height: min(62svh, 430px) !important;
+    height: clamp(330px, 58svh, 460px);
+    border-radius: 42% 42% 20% 20% / 48% 48% 16% 16%;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-sigil {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 320px;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-logo-bg {
+    width: min(112%, 430px) !important;
+    opacity: 0.25 !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-core {
+    width: min(278px, 76vw) !important;
+    height: min(176px, 42vw) !important;
+    border-radius: 30px !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-core-logo {
+    width: 84%;
+    max-height: 92px;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-core .cdn-mark {
+    right: 14px;
+    bottom: 10px;
+    font-size: 12px;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-gridline {
+    width: min(180px, 44vw) !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-sigil-word {
+    max-width: 30vw;
+    font-size: 7px !important;
+    transform: translate(-50%,-50%) rotate(var(--angle)) translateX(calc(var(--dist) * .58)) rotate(calc(var(--angle) * -1));
+    animation-name: cdnWordOrbitPhone;
+  }
+
+  #scroll[data-passage="cdn"] .creature-stage-meta {
+    gap: 10px;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-reveal-copy {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+}
+
+@keyframes cdnWordOrbitPhone {
+  0%,100% { opacity:.52; filter:blur(.2px); transform:translate(-50%,-50%) rotate(var(--angle)) translateX(calc(var(--dist) * .58)) rotate(calc(var(--angle) * -1)) scale(.96); }
+  45% { opacity:1; filter:blur(0); transform:translate(-50%,-50%) rotate(var(--angle)) translateX(calc((var(--dist) + 10px) * .58)) rotate(calc(var(--angle) * -1)) scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scroll[data-passage="cdn"] .creature-header::after,
+  #scroll[data-passage="cdn"] .creature-image-frame::before,
+  #scroll[data-passage="cdn"] .creature-image-frame::after,
+  #scroll[data-passage="cdn"] .cdn-sigil-word {
+    animation: none !important;
+  }
+}
+
 /* START, MINI PRIDE MEDIA, AND PRIDE HOUSE PROGRAM REPAIRS */
 #scroll[data-passage="start"] {
   width: min(860px, calc(100vw - 20px));
