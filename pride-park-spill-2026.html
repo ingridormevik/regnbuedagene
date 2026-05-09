@@ -7962,10 +7962,6 @@ body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage #map-canvas {
         </div>
         <p class="access-settings-note" id="access-settings-note">Innstillingene lagres på denne enheten.</p>
       </section>
-      <section class="access-menu-section">
-        <span>Kreditering</span>
-        <p class="access-credits">Musikk: <strong>Mount Media</strong> · Folkemusikk: Sinikka Langeland, Ivar Medaas · Klassisk: Edvard Grieg (Nicolò Foron &amp; LSO)<br>Marinehagen: <strong>WitchPrincess</strong> — <em>Snow Raven</em><br>Spill: Ingrid Ormevik</p>
-      </section>
     </div>
   </details>
 </div>
@@ -8304,8 +8300,28 @@ function refreshPageText() {
 
 const TRACKED_CREATURES = ['nokken','huldra','fossegren','draugen','mare','bergtroll'];
 const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v5_hotspotStart';
+const PUBLIC_DISCOVERED_CREATURES_STORAGE_KEY = 'skogen_funnet';
 const CREATURE_READING_STORAGE_KEY = 'prideParkCreatureReadings_v1';
 const ACCESSIBILITY_SETTINGS_STORAGE_KEY = 'prideParkAccessibilitySettings_v1';
+const PUBLIC_CREATURE_IDS = {
+  nokken: 'nokken',
+  huldra: 'huldra',
+  fossegren: 'fossegrimen',
+  draugen: 'draugen',
+  mare: 'mare',
+  bergtroll: 'bergtrollet'
+};
+const CREATURE_QR_ALIASES = {
+  nokken: 'nokken',
+  'nøkken': 'nokken',
+  huldra: 'huldra',
+  fossegren: 'fossegren',
+  fossegrimen: 'fossegren',
+  draugen: 'draugen',
+  mare: 'mare',
+  bergtroll: 'bergtroll',
+  bergtrollet: 'bergtroll'
+};
 const ACCESSIBILITY_DEFAULTS = Object.freeze({
   textScale: 1,
   readableFont: false,
@@ -8598,6 +8614,7 @@ function saveDiscoveredCreatures() {
   try {
     const discovered = TRACKED_CREATURES.filter(id => state.found[id]);
     localStorage.setItem(DISCOVERED_CREATURES_STORAGE_KEY, JSON.stringify(discovered));
+    localStorage.setItem(PUBLIC_DISCOVERED_CREATURES_STORAGE_KEY, JSON.stringify(discovered.map(id => PUBLIC_CREATURE_IDS[id] || id)));
   } catch (e) {}
 }
 
@@ -8610,11 +8627,13 @@ function saveCreatureReadings() {
 function restoreDiscoveredCreatures() {
   try {
     LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
-    const raw = localStorage.getItem(DISCOVERED_CREATURES_STORAGE_KEY);
+    const raw = localStorage.getItem(DISCOVERED_CREATURES_STORAGE_KEY) || localStorage.getItem(PUBLIC_DISCOVERED_CREATURES_STORAGE_KEY);
     if (!raw) return;
     const saved = JSON.parse(raw);
     TRACKED_CREATURES.forEach(id => {
-      state.found[id] = Array.isArray(saved) ? saved.includes(id) : saved && saved[id] === true;
+      state.found[id] = Array.isArray(saved)
+        ? saved.includes(id) || saved.includes(PUBLIC_CREATURE_IDS[id])
+        : saved && (saved[id] === true || saved[PUBLIC_CREATURE_IDS[id]] === true);
     });
   } catch (e) {}
 }
@@ -9068,6 +9087,7 @@ function resetAll() {
   });
   try {
     localStorage.removeItem(DISCOVERED_CREATURES_STORAGE_KEY);
+    localStorage.removeItem(PUBLIC_DISCOVERED_CREATURES_STORAGE_KEY);
     localStorage.removeItem(CREATURE_READING_STORAGE_KEY);
     LEGACY_DISCOVERED_CREATURES_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
   } catch (e) {}
@@ -14458,6 +14478,36 @@ function epicStartScanHTML() {
   }).join('');
 }
 
+function normalizeCreatureQrId(value) {
+  return CREATURE_QR_ALIASES[String(value || '').trim().toLowerCase()] || null;
+}
+
+function clearCreatureQrParameter() {
+  try {
+    const url = new URL(window.location.href);
+    ['vesen', 'creature', 'being'].forEach(key => url.searchParams.delete(key));
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState({}, document.title, next || url.pathname);
+  } catch (e) {}
+}
+
+function handleCreatureQrDeepLink() {
+  let creature = null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    creature = normalizeCreatureQrId(params.get('vesen') || params.get('creature') || params.get('being'));
+  } catch (e) {
+    creature = null;
+  }
+  if (!creature || !TRACKED_CREATURES.includes(creature)) return false;
+  const alreadyFound = !!state.found[creature];
+  if (!alreadyFound) markFound(creature);
+  saveDiscoveredCreatures();
+  clearCreatureQrParameter();
+  setTimeout(() => go(creature), alreadyFound ? 120 : 520);
+  return true;
+}
+
 // Intro landing override: keeps the original passages intact, but makes the first step Eira's map briefing.
 PASSAGES.start = () => `
   <div class="intro-landing game-hero epic-start">
@@ -14525,6 +14575,7 @@ PASSAGES.start = () => `
         <div class="intro-control"><strong>${t('intro-control-sound')}</strong><span>${t('intro-control-sound-text')}</span></div>
         <div class="intro-control"><strong>${t('intro-control-language')}</strong><span>${t('intro-control-language-text')}</span></div>
       </div>
+      <p class="access-credits intro-credits">Musikk: <strong>Mount Media</strong> &middot; Folkemusikk: Sinikka Langeland, Ivar Medaas &middot; Klassisk: Edvard Grieg (Nicol&ograve; Foron &amp; LSO)<br>Marinehagen: <strong>WitchPrincess</strong> &mdash; <em>Snow Raven</em><br>Spill: Ingrid Ormevik</p>
       </div>
     </details>
   </div>
@@ -14538,6 +14589,7 @@ bindMobileMapOverlays();
 go('start');
 bindAccessibilityMenu();
 queueMobileMapExperienceSync();
+handleCreatureQrDeepLink();
 
 // SMALL STARTUP SONG CONTROL - ADDED ONLY
 (function(){
@@ -14605,13 +14657,28 @@ queueMobileMapExperienceSync();
   if (!audio || !control || !toggle || !next || !label || !trackName) return;
 
   const DEFAULT_PLAYLIST_KEY = 'map';
+  const AUDIO_MANIFEST_URL = 'audio/manifest.json';
+  const ALL_AUDIO_ASSET_TRACKS = [
+    'audio/Der Kjem Systemet.mp3',
+    'audio/Epic Systems Ascend (Remastered) (1).mp3',
+    'audio/Epic Systems Ascend (Remastered x2).mp3',
+    'audio/Epic Systems Ascend (Remastered).mp3',
+    'audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3',
+    'audio/Fjord and Fiber  (Remastered).mp3',
+    'audio/Grått Spasérskjørt (Remastered).mp3',
+    'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3',
+    'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3',
+    'audio/Lio Fjello (Remastered).mp3',
+    'audio/Server Communion.mp3',
+    'audio/Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered).mp3',
+    'audio/Vinterflat Politikarer.mp3',
+    'audio/WitchPrincess-Snow Raven.mp3'
+  ];
   const PASSAGE_PLAYLISTS = {
     start: [
       'audio/Server Communion.mp3'
     ],
-    map: [
-      'audio/Lio Fjello (Remastered).mp3'
-    ],
+    map: ALL_AUDIO_ASSET_TRACKS,
     cdn: [
       'audio/Der Kjem Systemet.mp3'
     ],
@@ -14693,6 +14760,27 @@ queueMobileMapExperienceSync();
     return list.map(src => ({ title: deriveTrackTitle(src), src }));
   }
 
+  function normalizeManifestTracks(data) {
+    const source = Array.isArray(data) ? data : Array.isArray(data?.tracks) ? data.tracks : [];
+    return source
+      .map(item => typeof item === 'string' ? item : item?.src || item?.path || item?.file || '')
+      .map(src => String(src || '').trim())
+      .filter(Boolean)
+      .map(src => src.startsWith('audio/') ? src : `audio/${src}`);
+  }
+
+  async function loadAudioManifest() {
+    if (!window.fetch) return;
+    try {
+      const response = await fetch(AUDIO_MANIFEST_URL, { cache: 'no-store' });
+      if (!response.ok) return;
+      const manifestTracks = normalizeManifestTracks(await response.json());
+      if (!manifestTracks.length) return;
+      PASSAGE_PLAYLISTS.map = manifestTracks;
+      PASSAGE_PLAYLISTS.alle = manifestTracks;
+    } catch (e) {}
+  }
+
   function getSavedIndex(key, length) {
     const saved = Number(savedIndices[key]);
     return Number.isFinite(saved) && saved >= 0 && saved < length ? saved : 0;
@@ -14752,7 +14840,13 @@ queueMobileMapExperienceSync();
     loadTrack(shouldPlay);
   }
 
-  setPlaylistForPassage(state.current, { force: true });
+  async function initPlaylist() {
+    setPlaylistForPassage(state.current, { force: true });
+    await loadAudioManifest();
+    setPlaylistForPassage(state.current, { force: true });
+  }
+
+  initPlaylist();
 
   toggle.addEventListener('click', async (event) => {
     event.preventDefault();
