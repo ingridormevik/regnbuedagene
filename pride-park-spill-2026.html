@@ -8398,6 +8398,25 @@ body.map-mode-night .map-shell::before {
   z-index: 2;
 }
 
+/* ── DAG/NATT OVERLAY BUTTON ── */
+#mapModeToggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 27%;
+  height: max(8%, 36px);
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 5000;
+  outline: none;
+}
+
 body.terrain-mode .map-shell {
   position: relative;
   transform-style: preserve-3d;
@@ -9528,10 +9547,32 @@ function setMapMode(mode) {
     localStorage.setItem(MAP_MODE_STORAGE_KEY, state.mapMode);
   } catch (e) {}
   syncMapModeClass();
+  updateMapModeButton();
 }
 
 function toggleMapMode() {
   setMapMode(state.mapMode === 'day' ? 'night' : 'day');
+}
+
+function updateMapModeButton() {
+  const btn = document.getElementById('mapModeToggle');
+  if (!btn) return;
+  btn.setAttribute('aria-label', state.mapMode === 'night' ? t('night-mode') : t('day-mode'));
+  btn.setAttribute('aria-pressed', state.mapMode === 'night' ? 'true' : 'false');
+}
+
+function bindMapModeToggle() {
+  const btn = document.getElementById('mapModeToggle');
+  if (!btn || btn._bound) return;
+  btn._bound = true;
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    toggleMapMode();
+    haptic([20, 10, 20]);
+    if (window.pulsePrideWeather) window.pulsePrideWeather(state.mapNight ? 'mist' : 'sun', 0.8);
+    updateMapModeButton();
+  });
+  updateMapModeButton();
 }
 
 window.addEventListener('resize', syncRuntimeEnvironmentClasses, { passive: true });
@@ -10168,6 +10209,7 @@ function go(passage, opts = {}) {
     if (passage === 'map') {
       requestAnimationFrame(() => {
         initMap();
+        bindMapModeToggle();
         const wrap = document.getElementById('map-canvas-wrap');
         if (wrap) {
           wrap.classList.remove('mythic-entry');
@@ -12720,6 +12762,7 @@ Apple Podcasts og andre plattformer.
       </div>
       <div id="map-canvas-wrap" class="info-game-map map-stage map-shell">
         <canvas id="map-canvas"></canvas>
+        <button id="mapModeToggle" type="button" aria-label="Dag/natt-modus" aria-pressed="false" tabindex="0"></button>
         <div class="map-topo-layer" aria-hidden="true"></div>
         <div class="map-scanner-layer terrain-sweep" aria-hidden="true"></div>
         <div id="map-tooltip">
