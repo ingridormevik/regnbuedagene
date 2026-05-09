@@ -4191,6 +4191,151 @@ body::after{
 }
 
 @media (max-width: 760px) {
+  #scroll[data-passage="cdn"] {
+    width: min(100%, calc(100vw - 18px)) !important;
+    max-width: calc(100vw - 18px) !important;
+    overflow-x: hidden !important;
+  }
+
+  #scroll[data-passage="cdn"] #scroll-inner,
+  #scroll[data-passage="cdn"] .p-body,
+  #scroll[data-passage="cdn"] .cdn-passage,
+  #scroll[data-passage="cdn"] .cdn-hero-node,
+  #scroll[data-passage="cdn"] .cdn-module,
+  #scroll[data-passage="cdn"] .cdn-learning-game,
+  #scroll[data-passage="cdn"] .cdn-feature-card {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    margin: 0 auto 18px !important;
+    padding: 18px 16px !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-top-rail {
+    position: relative !important;
+    top: auto !important;
+    z-index: 2 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto 18px !important;
+    padding: 12px !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-top-rail .choice,
+  #scroll[data-passage="cdn"] .cdn-spotify-link,
+  #scroll[data-passage="cdn"] .cdn-cta {
+    width: 100% !important;
+    min-height: 52px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 14px 16px !important;
+    font-size: 0.86rem !important;
+    letter-spacing: 0.12em !important;
+    white-space: normal !important;
+    text-align: center !important;
+    transform: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .creature-image-stage,
+  #scroll[data-passage="cdn"] .creature-image-frame {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 260px !important;
+    height: auto !important;
+    max-height: 420px !important;
+    margin: 18px auto !important;
+    overflow: hidden !important;
+    transform: none !important;
+    opacity: 0.95 !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-sigil {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 360px !important;
+    min-height: 260px !important;
+    max-height: 420px !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+    transform: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-logo-bg,
+  #scroll[data-passage="cdn"] .cdn-core-logo,
+  #scroll[data-passage="cdn"] .cdn-podcast-module iframe {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-core {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    max-width: calc(100% - 40px) !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-hero-node h2,
+  #scroll[data-passage="cdn"] .cdn-module h3,
+  #scroll[data-passage="cdn"] .cdn-learning-game strong {
+    font-size: clamp(1.45rem, 8vw, 2.25rem) !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.05em !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    text-align: left !important;
+  }
+
+  #scroll[data-passage="cdn"] p,
+  #scroll[data-passage="cdn"] blockquote,
+  #scroll[data-passage="cdn"] .cdn-tagline,
+  #scroll[data-passage="cdn"] .cdn-feature-card span,
+  #scroll[data-passage="cdn"] .cdn-learning-game span {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    max-width: 100% !important;
+    text-align: left !important;
+    letter-spacing: 0.02em !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-feature-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 18px auto !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-research-groups {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-podcast-module::before,
+  #scroll[data-passage="cdn"] .cdn-activation-burst,
+  #scroll[data-passage="cdn"] .cdn-activation-core {
+    display: none !important;
+  }
+
   #scroll[data-passage="cdn"] .creature-image-stage {
     margin: 14px -4px 18px;
   }
@@ -4247,6 +4392,21 @@ body::after{
   #scroll[data-passage="cdn"] .cdn-reveal-copy {
     font-size: 0.94rem;
     line-height: 1.55;
+  }
+
+  #scroll[data-passage="cdn"] .creature-image-stage,
+  #scroll[data-passage="cdn"] .creature-image-frame,
+  #scroll[data-passage="cdn"] .cdn-sigil {
+    max-height: 420px !important;
+    overflow: hidden !important;
+    margin-bottom: 18px !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-top-rail,
+  #scroll[data-passage="cdn"] .cdn-hero-node,
+  #scroll[data-passage="cdn"] .cdn-module,
+  #scroll[data-passage="cdn"] .cdn-learning-game {
+    clear: both !important;
   }
 }
 
@@ -7873,6 +8033,155 @@ body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage #map-canvas {
   }
 }
 
+.start-overlay.is-closed,
+.intro-overlay.is-closed,
+.start-screen.is-closed,
+#startOverlay.is-closed,
+#scroll[data-passage="start"] .epic-start.is-closed {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  #scroll[data-passage="start"] .epic-start {
+    position: relative !important;
+    width: 100% !important;
+    max-width: calc(100vw - 28px) !important;
+    margin: 0 auto 20px !important;
+    padding: 18px 16px !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  #scroll[data-passage="start"] .epic-start .intro-title {
+    font-size: clamp(2rem, 12vw, 3.4rem) !important;
+    line-height: 0.92 !important;
+    max-width: 9ch !important;
+    overflow-wrap: normal !important;
+  }
+
+  #scroll[data-passage="start"] .epic-start p {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    max-width: 32ch !important;
+  }
+
+  #scroll[data-passage="start"] .epic-start-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  #scroll[data-passage="start"] .epic-start-actions button,
+  #scroll[data-passage="start"] .epic-start-actions a {
+    width: 100% !important;
+    min-height: 52px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+/* FINAL ACCESSIBILITY HUB STATE OVERRIDE */
+.a11y-backdrop[hidden] {
+  display: none !important;
+}
+
+.a11y-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 8990 !important;
+  background: rgba(0, 0, 0, 0.56) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+body.a11y-open {
+  overflow: hidden !important;
+  touch-action: none !important;
+}
+
+#accessibility-menu:not(.is-open) .access-menu-body {
+  display: none !important;
+}
+
+#accessibility-menu.is-open .access-menu-body {
+  position: fixed !important;
+  z-index: 9000 !important;
+  left: max(14px, env(safe-area-inset-left)) !important;
+  right: max(14px, env(safe-area-inset-right)) !important;
+  top: max(78px, calc(env(safe-area-inset-top) + 58px)) !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(130, 255, 218, 0.10), transparent 36%),
+    linear-gradient(180deg, rgba(6, 20, 18, 0.97), rgba(4, 8, 14, 0.98)) !important;
+  border: 1px solid rgba(139, 255, 220, 0.28) !important;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.035) !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+#accessibility-menu > summary::after {
+  content: none !important;
+}
+
+.a11y-close {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+  display: flex !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 0 14px !important;
+  padding: 12px 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(139, 255, 220, 0.28) !important;
+  background: rgba(2, 8, 12, 0.9) !important;
+  color: #d9fff4 !important;
+  font: inherit !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+@media (min-width: 840px) {
+  #accessibility-menu.is-open .access-menu-body {
+    left: auto !important;
+    right: max(22px, env(safe-area-inset-right)) !important;
+    top: max(82px, calc(env(safe-area-inset-top) + 62px)) !important;
+    bottom: auto !important;
+    width: min(460px, calc(100vw - 44px)) !important;
+    max-height: calc(100dvh - 120px) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #accessibility-menu.is-open .access-menu-body {
+    top: max(96px, calc(env(safe-area-inset-top) + 72px)) !important;
+    bottom: max(18px, env(safe-area-inset-bottom)) !important;
+    padding: 16px !important;
+    border-radius: 22px !important;
+  }
+
+  #accessibility-menu.is-open .access-menu-body * {
+    max-width: 100% !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7893,11 +8202,12 @@ body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage #map-canvas {
 <img id="bergen-pride-logo" src="assets/logo.png" alt="Bergen Pride">
 <div id="top-controls">
   <div id="language-control">
-    <button id="language-toggle" type="button" aria-label="Toggle language">NOR / ENG</button>
+    <button id="language-toggle" type="button" aria-label="Toggle language" data-language-toggle>NOR / ENG</button>
   </div>
   <details id="accessibility-menu">
-    <summary id="access-menu-title">Tilgjengelighet</summary>
+    <summary id="access-menu-title" data-a11y-toggle aria-expanded="false">Tilgjengelighet +</summary>
     <div class="access-menu-body">
+      <button class="a11y-close" type="button" data-a11y-close><span data-i18n="a11y-close">Lukk</span></button>
       <section class="access-menu-section">
         <span id="access-menu-sound">Lydspor</span>
         <div id="playlist-control" aria-label="Eira playlist player">
@@ -8184,6 +8494,7 @@ const TRANSLATIONS = {
   'day-mode': { no: 'DAGMODUS', en: 'DAY MODE' },
   'night-mode': { no: 'NATTMODUS', en: 'NIGHT MODE' },
   'access-menu-title': { no: 'Tilgjengelighet', en: 'Accessibility' },
+  'a11y-close': { no: 'Lukk', en: 'Close' },
   'access-menu-sound': { no: 'Lydspor', en: 'Soundtrack' },
   'access-menu-volume': { no: 'Volum', en: 'Volume' },
   'access-menu-language-storage': { no: 'Lagring', en: 'Storage' },
@@ -8218,11 +8529,193 @@ function t(key) {
   return trans ? (trans[LANG.current] || trans.no) : key;
 }
 
+const a11yState = { open: false };
+
+function getA11yPanel() {
+  return document.getElementById('accessibility-menu');
+}
+
+function getA11yPanelBody() {
+  return document.querySelector('#accessibility-menu .access-menu-body');
+}
+
+function getA11yToggle() {
+  return document.querySelector('#access-menu-title, [data-a11y-toggle]');
+}
+
+function getA11yBackdrop() {
+  let backdrop = document.querySelector('.a11y-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'a11y-backdrop';
+    backdrop.setAttribute('data-a11y-close', '');
+    backdrop.hidden = true;
+    document.body.appendChild(backdrop);
+  }
+  return backdrop;
+}
+
+function updateA11yToggleText() {
+  const toggle = getA11yToggle();
+  if (!toggle) return;
+  const base = t('access-menu-title');
+  toggle.textContent = `${base} ${a11yState.open ? '−' : '+'}`;
+  toggle.setAttribute('aria-expanded', a11yState.open ? 'true' : 'false');
+}
+
+function setA11yOpen(nextOpen) {
+  const menu = getA11yPanel();
+  const panel = getA11yPanelBody();
+  const backdrop = getA11yBackdrop();
+  a11yState.open = !!nextOpen;
+  document.body.classList.toggle('a11y-open', a11yState.open);
+  if (menu) {
+    menu.open = a11yState.open;
+    menu.classList.toggle('is-open', a11yState.open);
+    menu.setAttribute('aria-expanded', a11yState.open ? 'true' : 'false');
+  }
+  if (panel) {
+    panel.classList.toggle('is-open', a11yState.open);
+    panel.setAttribute('aria-hidden', a11yState.open ? 'false' : 'true');
+    if (a11yState.open) {
+      panel.removeAttribute('hidden');
+      requestAnimationFrame(() => {
+        const firstControl = panel.querySelector('.a11y-close, button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])');
+        if (firstControl) firstControl.focus({ preventScroll: true });
+      });
+    } else {
+      panel.setAttribute('hidden', '');
+    }
+  }
+  if (backdrop) backdrop.hidden = !a11yState.open;
+  updateA11yToggleText();
+}
+
+function applyDataI18n() {
+  document.documentElement.lang = LANG.current === 'en' ? 'en' : 'no';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+  });
+}
+
+function initA11yHub() {
+  const menu = getA11yPanel();
+  const toggle = getA11yToggle();
+  const panel = getA11yPanelBody();
+  const backdrop = getA11yBackdrop();
+  if (panel && !panel.querySelector('.a11y-close')) {
+    panel.insertAdjacentHTML('afterbegin', '<button class="a11y-close" type="button" data-a11y-close><span data-i18n="a11y-close">Lukk</span></button>');
+  }
+  if (menu) {
+    menu.open = false;
+    menu.classList.remove('is-open');
+  }
+  if (panel) {
+    panel.classList.remove('is-open');
+    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('hidden', '');
+  }
+  if (toggle && toggle.dataset.a11yBound !== '1') {
+    toggle.dataset.a11yBound = '1';
+    toggle.addEventListener('click', event => {
+      event.preventDefault();
+      setA11yOpen(!a11yState.open);
+    });
+  }
+  if (backdrop && backdrop.dataset.a11yBound !== '1') {
+    backdrop.dataset.a11yBound = '1';
+    backdrop.addEventListener('click', () => setA11yOpen(false));
+  }
+  document.querySelectorAll('[data-a11y-close], .a11y-close').forEach(button => {
+    if (button.dataset.a11yBound === '1') return;
+    button.dataset.a11yBound = '1';
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      setA11yOpen(false);
+    });
+  });
+  if (document.documentElement.dataset.a11yEscapeBound !== '1') {
+    document.documentElement.dataset.a11yEscapeBound = '1';
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && a11yState.open) setA11yOpen(false);
+    });
+  }
+  setA11yOpen(false);
+  applyDataI18n();
+}
+
+const START_SEEN_KEY = 'prideParkStartSeen';
+
+function getStartOverlay() {
+  return document.querySelector('#scroll[data-passage="start"] .epic-start, #startOverlay, .start-overlay, .intro-overlay, .start-screen');
+}
+
+function closeStartOverlay() {
+  const overlay = getStartOverlay();
+  if (overlay) {
+    overlay.classList.add('is-closed');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+  try {
+    sessionStorage.setItem(START_SEEN_KEY, '1');
+  } catch (e) {}
+}
+
+function openStartOverlay() {
+  const overlay = getStartOverlay();
+  if (!overlay) return;
+  overlay.classList.remove('is-closed');
+  overlay.setAttribute('aria-hidden', 'false');
+}
+
+function initStartOverlay() {
+  const overlay = getStartOverlay();
+  if (!overlay) return;
+  const shouldShow = (() => {
+    try {
+      return sessionStorage.getItem(START_SEEN_KEY) !== '1';
+    } catch (e) {
+      return true;
+    }
+  })();
+  if (!shouldShow && state.current === 'start') {
+    closeStartOverlay();
+    requestAnimationFrame(() => go('map'));
+    return;
+  }
+  openStartOverlay();
+  overlay.querySelectorAll('[data-start-close], .start-enter, .enter-map-btn').forEach(button => {
+    if (button.dataset.startBound === '1') return;
+    button.dataset.startBound = '1';
+    button.addEventListener('click', () => {
+      closeStartOverlay();
+    });
+  });
+  overlay.querySelectorAll('[data-start-help], .hero-lore-link').forEach(button => {
+    if (button.dataset.helpBound === '1') return;
+    button.dataset.helpBound = '1';
+    button.addEventListener('click', () => {
+      const guide = document.getElementById('intro-guide');
+      if (guide) guide.open = true;
+    });
+  });
+}
+
 function initLanguageSystem() {
   const btn = document.getElementById('language-toggle');
   
   function updateLangUI() {
     btn.textContent = t('toggle-btn');
+    btn.setAttribute('aria-label', LANG.current === 'en' ? 'Switch to Norwegian' : 'Bytt til engelsk');
     document.title = t('document-title');
     [
       'access-menu-title',
@@ -8242,7 +8735,9 @@ function initLanguageSystem() {
       const el = document.getElementById(id);
       if (el) el.textContent = t(id);
     });
+    applyDataI18n();
     updateAccessibilityMenuLanguage();
+    updateA11yToggleText();
     updateMobileMapOverlayCopy();
   }
   
@@ -8276,9 +8771,11 @@ function refreshPageText() {
         initTabs(state.current, activeTab);
       }
       bindChoices();
+      if (state.current === 'start') initStartOverlay();
       bindCreatureReadingChoices();
       enhancePassageVisuals(state.current);
       syncDiscoveredCreatureDom();
+      applyDataI18n();
       queueMobileMapExperienceSync();
     }
   }
@@ -8436,8 +8933,7 @@ function isCompactLandscapeViewport() {
 }
 
 function closeAccessibilityMenu() {
-  const menu = document.getElementById('accessibility-menu');
-  if (menu) menu.open = false;
+  setA11yOpen(false);
 }
 
 function hasSeenMobileMapIntro() {
@@ -9067,6 +9563,7 @@ function go(passage, opts = {}) {
       });
     }
     bindChoices();
+    if (passage === 'start') initStartOverlay();
     bindCreatureReadingChoices();
     if (opts.tab) initTabs(opts.creature, opts.tab);
     else if (TRACKED_CREATURES.includes(passage)) initTabs(passage, state.creatureTab[passage] || 'folklore');
@@ -9133,6 +9630,7 @@ function bindAccessibilityMenu() {
 
   updateAccessibilityMenuLanguage();
   applyAccessibilitySettings();
+  initA11yHub();
 }
 
 function spawnChoiceParticles(el) {
@@ -14555,8 +15053,8 @@ PASSAGES.start = () => `
       <button class="epic-start-step" type="button"><strong>${LANG.current === 'en' ? '3 / CLAIM THE REWARD' : '3 / HENT PREMIEN'}</strong><span>${LANG.current === 'en' ? 'When the forest is complete, Pride Store gives the prize.' : 'N&aring;r skogen er fullf&oslash;rt, venter premien i Pride Store.'}</span></button>
     </div>
     <div class="hero-actions epic-start-actions">
-      <button class="choice gold-choice enter-map-btn" data-go="map"><span class="arr">></span>${t('intro-enter-map')}</button>
-      <a class="hero-lore-link" href="#intro-guide" onclick="document.getElementById('intro-guide')?.setAttribute('open','open')">${LANG.current === 'en' ? 'Need help?' : 'Trenger du hjelp?'}</a>
+      <button class="choice gold-choice enter-map-btn start-enter" data-start-close data-go="map"><span class="arr">></span>${t('intro-enter-map')}</button>
+      <a class="hero-lore-link" data-start-help href="#intro-guide" onclick="document.getElementById('intro-guide')?.setAttribute('open','open')">${LANG.current === 'en' ? 'Need help?' : 'Trenger du hjelp?'}</a>
     </div>
     <details id="intro-guide" class="hero-lore map-guide-details">
       <summary>${LANG.current === 'en' ? 'How to play and what the story means' : 'Slik spiller du og forst&aring;r historien'}</summary>
