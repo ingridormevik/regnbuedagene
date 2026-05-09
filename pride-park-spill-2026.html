@@ -8177,8 +8177,203 @@ body.a11y-open {
     border-radius: 22px !important;
   }
 
-  #accessibility-menu.is-open .access-menu-body * {
+#accessibility-menu.is-open .access-menu-body * {
     max-width: 100% !important;
+  }
+}
+
+.audio-meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 6px;
+}
+
+.audio-meta strong,
+[data-audio-title] {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  color: rgba(245, 255, 246, 0.95);
+}
+
+.audio-meta small,
+[data-audio-artist],
+[data-audio-context],
+.audio-status,
+.audio-credits {
+  max-width: 100%;
+  opacity: 0.78;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+[data-audio-context] {
+  margin: 0;
+}
+
+/* TERRAIN MODE - SAFE FAKE 3D MAP LAYER */
+.map-terrain-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 10px;
+  max-width: 100%;
+  font-family: system-ui, sans-serif;
+}
+
+.map-terrain-toggle {
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 1px solid rgba(139, 255, 220, 0.32);
+  border-radius: 999px;
+  background: rgba(4, 15, 18, 0.82);
+  color: rgba(222, 255, 244, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.035);
+  font: 800 0.72rem/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.map-terrain-toggle.is-active {
+  background: rgba(95, 255, 205, 0.16);
+  border-color: rgba(139, 255, 220, 0.62);
+  color: #eafff6;
+  box-shadow: 0 0 18px rgba(107, 255, 218, 0.16), inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.map-terrain-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+[data-terrain-help] {
+  max-width: min(42ch, 100%);
+  color: rgba(220, 255, 245, 0.62);
+  font-size: 0.76rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.map-topo-layer,
+.map-scanner-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.map-topo-layer {
+  z-index: 5;
+  background:
+    repeating-radial-gradient(
+      ellipse at 45% 55%,
+      rgba(160,255,220,0.28) 0 1px,
+      transparent 2px 18px
+    ),
+    repeating-radial-gradient(
+      ellipse at 72% 24%,
+      rgba(100,210,255,0.18) 0 1px,
+      transparent 2px 24px
+    );
+  mix-blend-mode: screen;
+}
+
+.map-scanner-layer {
+  z-index: 6;
+  background: linear-gradient(
+    100deg,
+    transparent 0 42%,
+    rgba(138, 255, 226, 0.00) 44%,
+    rgba(138, 255, 226, 0.34) 50%,
+    rgba(255, 226, 165, 0.10) 53%,
+    transparent 58% 100%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(-125%);
+}
+
+body.terrain-mode #map-canvas-wrap.info-game-map,
+body.terrain-mode #map-canvas-wrap.map-stage {
+  max-width: 100%;
+  overflow: hidden;
+  transform: perspective(1200px) rotateX(5deg) rotateZ(-0.4deg) scale(0.985);
+  transform-origin: center bottom;
+  transition: transform 420ms ease, box-shadow 420ms ease, filter 420ms ease;
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.38),
+    0 0 34px rgba(96, 255, 218, 0.10);
+  filter: saturate(1.08) contrast(1.05);
+}
+
+body.terrain-mode .map-topo-layer {
+  opacity: 0.16;
+}
+
+body.terrain-mode .map-scanner-layer {
+  opacity: 0.42;
+  animation: terrain-sweep 7s linear infinite;
+}
+
+@keyframes terrain-sweep {
+  from { transform: translateX(-125%); }
+  to { transform: translateX(125%); }
+}
+
+body.access-low-motion.terrain-mode #map-canvas-wrap.info-game-map,
+body.access-low-motion.terrain-mode #map-canvas-wrap.map-stage,
+body.access-low-stimulus.terrain-mode #map-canvas-wrap.info-game-map,
+body.access-low-stimulus.terrain-mode #map-canvas-wrap.map-stage,
+body.terrain-motion-blocked #map-canvas-wrap.info-game-map,
+body.terrain-motion-blocked #map-canvas-wrap.map-stage {
+  transform: none !important;
+  filter: none !important;
+}
+
+body.access-low-motion .map-scanner-layer,
+body.access-low-stimulus .map-scanner-layer,
+body.terrain-motion-blocked .map-scanner-layer {
+  display: none !important;
+  animation: none !important;
+}
+
+@media (max-width: 760px) {
+  .map-terrain-control {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .map-terrain-toggle {
+    width: 100%;
+    min-height: 42px;
+    justify-content: center;
+  }
+
+  body.terrain-mode #map-canvas-wrap.info-game-map,
+  body.terrain-mode #map-canvas-wrap.map-stage {
+    transform: perspective(1200px) rotateX(2deg) scale(0.99);
+    transform-origin: center bottom;
+  }
+
+  body.terrain-mode .map-topo-layer {
+    opacity: 0.13;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.terrain-mode #map-canvas-wrap.info-game-map,
+  body.terrain-mode #map-canvas-wrap.map-stage {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  body.terrain-mode .map-scanner-layer {
+    display: none !important;
+    animation: none !important;
   }
 }
 
@@ -8215,6 +8410,13 @@ body.a11y-open {
           <div class="playlist-meta">
             <span id="playlist-label" class="playlist-label">SPILLELISTE</span>
             <span id="playlist-track" class="playlist-track">Eiras lydspor</span>
+            <div class="audio-meta">
+              <span class="audio-status" data-audio-status>Paused</span>
+              <strong data-audio-title></strong>
+              <small data-audio-artist></small>
+              <p data-audio-context></p>
+              <small class="audio-credits" data-audio-credits></small>
+            </div>
           </div>
           <button id="playlist-next" class="playlist-button" type="button" aria-label="Next track">&gt;&gt;</button>
         </div>
@@ -8739,6 +8941,8 @@ function initLanguageSystem() {
     updateAccessibilityMenuLanguage();
     updateA11yToggleText();
     updateMobileMapOverlayCopy();
+    if (typeof window.updatePassageAudioUI === 'function') window.updatePassageAudioUI();
+    applyTerrainMode();
   }
   
   btn.addEventListener('click', () => {
@@ -8800,6 +9004,7 @@ const DISCOVERED_CREATURES_STORAGE_KEY = 'prideParkDiscoveredCreatures_v5_hotspo
 const PUBLIC_DISCOVERED_CREATURES_STORAGE_KEY = 'skogen_funnet';
 const CREATURE_READING_STORAGE_KEY = 'prideParkCreatureReadings_v1';
 const ACCESSIBILITY_SETTINGS_STORAGE_KEY = 'prideParkAccessibilitySettings_v1';
+const TERRAIN_MODE_STORAGE_KEY = 'prideParkTerrainMode';
 const PUBLIC_CREATURE_IDS = {
   nokken: 'nokken',
   huldra: 'huldra',
@@ -8909,12 +9114,70 @@ function applyAccessibilitySettings() {
     if (control) control.checked = !!value;
   });
   updateAccessibilityMenuLanguage();
+  applyTerrainMode();
 }
 
 function setAccessibilitySetting(key, value) {
   state.accessibility = { ...ACCESSIBILITY_DEFAULTS, ...(state.accessibility || {}), [key]: value };
   saveAccessibilitySettings();
   applyAccessibilitySettings();
+}
+
+function terrainMotionBlocked() {
+  return !!state.accessibility?.lowMotion
+    || !!state.accessibility?.lowStimulus
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function isTerrainModeRequested() {
+  try {
+    return localStorage.getItem(TERRAIN_MODE_STORAGE_KEY) === '1';
+  } catch (e) {
+    return document.body?.dataset.terrainMode === '1';
+  }
+}
+
+function setTerrainModeRequested(enabled) {
+  try {
+    localStorage.setItem(TERRAIN_MODE_STORAGE_KEY, enabled ? '1' : '0');
+  } catch (e) {
+    if (document.body) document.body.dataset.terrainMode = enabled ? '1' : '0';
+  }
+}
+
+function terrainModeActive() {
+  return isTerrainModeRequested() && !terrainMotionBlocked();
+}
+
+function updateTerrainToggleUI() {
+  const toggle = document.querySelector('[data-terrain-toggle]');
+  if (!toggle) return;
+  const blocked = terrainMotionBlocked();
+  const requested = isTerrainModeRequested();
+  const active = requested && !blocked;
+  toggle.setAttribute('aria-pressed', active ? 'true' : 'false');
+  toggle.classList.toggle('is-active', active);
+  toggle.disabled = false;
+  toggle.textContent = LANG.current === 'en' ? 'Terrain mode' : 'Terrengmodus';
+  const help = document.querySelector('[data-terrain-help]');
+  if (help) {
+    help.textContent = blocked
+      ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
+      : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.');
+  }
+}
+
+function applyTerrainMode() {
+  const active = terrainModeActive();
+  document.body?.classList.toggle('terrain-mode', active);
+  document.body?.classList.toggle('terrain-motion-blocked', isTerrainModeRequested() && !active);
+  updateTerrainToggleUI();
+}
+
+function toggleTerrainMode() {
+  setTerrainModeRequested(!isTerrainModeRequested());
+  applyTerrainMode();
+  haptic([18, 12, 28]);
 }
 
 window.addEventListener('resize', syncRuntimeEnvironmentClasses, { passive: true });
@@ -9919,6 +10182,26 @@ function playCreatureSound(creature) {
 // MAP ENGINE
 // ============================================================
 let mapAnimT = 0, mapHov = null, mapParticles = [], mapDiscoveryFlash = null;
+const DEBUG_HOTSPOTS = new URLSearchParams(location.search).get('debugHotspots') === 'true';
+const MOBILE_HOTSPOT_RADII = {
+  bergtroll: 24,
+  huldra: 24,
+  fossegren: 22,
+  nokken: 24,
+  draugen: 24,
+  mare: 24,
+  minipride: 22,
+  scene: 22,
+  scene2: 22,
+  cdn: 24,
+  pridehouse: 24,
+  marinehagen: 26,
+  regnbuenatt: 26,
+  bar: 22,
+  merch: 22,
+  parade: 24,
+  ladestasjon: 20
+};
 
 // Accurate Nygårdsparken hotspots based on official Pride Park 2026 map
 // Coordinates are fractions of canvas W/H
@@ -9970,6 +10253,15 @@ function initMap() {
   if (!canvas) return;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const tooltip = document.getElementById('map-tooltip');
+  const terrainToggle = document.querySelector('[data-terrain-toggle]');
+  if (terrainToggle && terrainToggle.dataset.boundTerrain !== '1') {
+    terrainToggle.dataset.boundTerrain = '1';
+    terrainToggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      toggleTerrainMode();
+    });
+  }
+  applyTerrainMode();
 
   function isPortraitRotatedMapMode() {
     return false;
@@ -10014,6 +10306,60 @@ function initMap() {
       x: Math.max(0, Math.min(W, x)),
       y: Math.max(0, Math.min(H, y))
     };
+  }
+
+  function isMobileMapInput() {
+    return window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760;
+  }
+
+  function getHotspotCenter(hotspot, W, H) {
+    return {
+      x: (hotspot.fx + hotspot.fw / 2) * W,
+      y: (hotspot.fy + hotspot.fh / 2) * H
+    };
+  }
+
+  function getHotspotTouchRadius(hotspot) {
+    if (isMobileMapInput() && MOBILE_HOTSPOT_RADII[hotspot.id]) {
+      return MOBILE_HOTSPOT_RADII[hotspot.id];
+    }
+    if (isMobileMapInput()) {
+      return hotspot.touchRadiusMobile
+        || hotspot.mobileRadius
+        || Math.max(18, Math.min(28, (hotspot.radius || 36) * 0.55));
+    }
+    return hotspot.touchRadiusDesktop
+      || hotspot.touchRadius
+      || Math.max(26, Math.min(44, hotspot.radius || 38));
+  }
+
+  function getHotspotVisualRadius(hotspot) {
+    const isCreature = TRACKED_CREATURES.includes(hotspot.id);
+    const found = !!state.found[hotspot.id];
+    const routeHint = getReadingRouteHint();
+    const isNext = routeHint?.target === hotspot.id && isCreature && !found;
+    if (isNext) return isMobileMapInput() ? 50 : 58;
+    if (found) return isMobileMapInput() ? 32 : 40;
+    return isMobileMapInput() ? 34 : 44;
+  }
+
+  function getNearestHotspotAtPoint(point, hotspots = MAP_ZONES, extraPad = 0) {
+    let best = null;
+    const mobilePad = isMobileMapInput() ? Math.min(4, Math.max(0, extraPad * 0.25)) : Math.max(0, extraPad);
+    hotspots.forEach(hotspot => {
+      const center = getHotspotCenter(hotspot, point.W, point.H);
+      const dx = point.x - center.x;
+      const dy = point.y - center.y;
+      const distance = Math.hypot(dx, dy);
+      const touchRadius = getHotspotTouchRadius(hotspot) + mobilePad;
+      if (distance <= touchRadius) {
+        const score = distance / touchRadius;
+        if (!best || score < best.score) {
+          best = { hotspot, score, distance };
+        }
+      }
+    });
+    return best ? best.hotspot : null;
   }
 
   function resize() {
@@ -10224,6 +10570,7 @@ function initMap() {
     const CREATURE_IDS = new Set(TRACKED_CREATURES);
     const routeHint = getReadingRouteHint();
     const routeTargetId = routeHint ? routeHint.target : null;
+    const terrainActive = document.body.classList.contains('terrain-mode');
     MAP_ZONES.forEach(z => {
       const x=z.fx*W, y=z.fy*H, w=z.fw*W, h=z.fh*H;
       const cx2=x+w/2, cy2=y+h/2;
@@ -10243,8 +10590,13 @@ function initMap() {
 
       {
       const nodeUndiscovered = isCreature && !found;
-      const nodeR = Math.max(11, Math.min(Math.min(w, h) * 0.30, isHov ? 22 : 17));
-      const haloR = Math.max(w, h) * (isHov ? 0.72 : isCreature ? 0.58 : 0.44) + pulse * 7;
+      let nodeR = Math.max(11, Math.min(Math.min(w, h) * 0.30, isHov ? 22 : 17));
+      if (terrainActive && found) nodeR = Math.max(8, nodeR * 0.78);
+      if (terrainActive && isRecommended) nodeR = Math.min(24, nodeR * 1.12);
+      const visualR = getHotspotVisualRadius(z);
+      const rawHaloR = Math.max(w, h) * (isHov ? 0.72 : isRecommended ? 0.56 : isCreature ? 0.42 : 0.34);
+      const terrainHaloLift = terrainActive ? (isRecommended ? 8 : found ? -2 : 2) : 0;
+      const haloR = (isMobileMapInput() ? visualR : Math.max(visualR, rawHaloR)) + pulse * (isRecommended ? 8 : 5) + terrainHaloLift;
       const label = nodeUndiscovered
         ? (LANG.current === 'en' ? 'HIDDEN BEING' : 'SKJULT VESEN')
         : z.label;
@@ -10320,6 +10672,19 @@ function initMap() {
       ctx.lineWidth = isHov ? 2.4 : 1.55;
       ctx.stroke();
 
+      if (terrainActive) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.beginPath();
+        ctx.arc(cx2, cy2, nodeR * (isRecommended ? 1.92 : found ? 1.38 : 1.58), 0, Math.PI * 2);
+        ctx.strokeStyle = z.col + (isRecommended ? '0.58)' : found ? '0.30)' : '0.38)');
+        ctx.lineWidth = isRecommended ? 2.2 : 1.2;
+        ctx.shadowBlur = isRecommended ? 18 : 10;
+        ctx.shadowColor = z.col + '0.72)';
+        ctx.stroke();
+        ctx.restore();
+      }
+
       ctx.save();
       ctx.strokeStyle = z.col + (isHov ? '0.88)' : '0.56)');
       ctx.lineWidth = isHov ? 1.45 : 1;
@@ -10387,6 +10752,27 @@ function initMap() {
         ctx.fill();
         mapDiscoveryFlash.t = Math.min(1.0, mapDiscoveryFlash.t + 0.018);
         if (mapDiscoveryFlash.t >= 1.0) mapDiscoveryFlash = null;
+      }
+
+      if (DEBUG_HOTSPOTS) {
+        const touchRadius = getHotspotTouchRadius(z);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx2, cy2, visualR, 0, Math.PI * 2);
+        ctx.strokeStyle = z.col + '0.22)';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx2, cy2, touchRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.font = '12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${z.id} / ${touchRadius}px`, cx2 + 8, cy2 - 8);
+        ctx.restore();
       }
 
       ctx.restore();
@@ -10794,17 +11180,8 @@ function initMap() {
   }
 
   function hitTest(mx,my, extraPad=0) {
-    const { W, H, x, y } = mapPointFromClient(mx, my);
-    return MAP_ZONES.find(z=>{
-      const zx = z.fx*W, zy = z.fy*H, zw = z.fw*W, zh = z.fh*H;
-      const autoPad = isPortraitRotatedMapMode()
-        ? Math.min(Math.max(Math.min(zw, zh) * 0.10, 6), 14)
-        : Math.min(Math.max(Math.min(zw, zh) * 0.18, 10), 26);
-      const pad = extraPad ? getMapHitPad(extraPad) : autoPad;
-      const yMin = z.hitClipTop    !== undefined ? z.hitClipTop*H    : zy-pad;
-      const yMax = z.hitClipBottom !== undefined ? z.hitClipBottom*H : zy+zh+pad;
-      return x >= zx-pad && x <= zx+zw+pad && y >= yMin && y <= yMax;
-    }) || null;
+    const point = mapPointFromClient(mx, my);
+    return getNearestHotspotAtPoint(point, MAP_ZONES, getMapHitPad(extraPad));
   }
 
   function showTooltip(e, z) {
@@ -10840,6 +11217,12 @@ function initMap() {
     mapHov = z;
     if(z) showTooltip(t,z); else tooltip.classList.remove('show');
   }, {passive:true});
+
+  let mapPointerStart = null;
+  canvas.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    mapPointerStart = t ? { x: t.clientX, y: t.clientY } : null;
+  }, { passive: true });
 
   canvas.addEventListener('click', e => {
     if (Date.now() - mapLastTouchTime < 450) return;
@@ -10892,6 +11275,15 @@ function initMap() {
     mapLastTouchTime = Date.now();
     const t = e.changedTouches[0];
     if (!t) return;
+    if (mapPointerStart) {
+      const moved = Math.hypot(t.clientX - mapPointerStart.x, t.clientY - mapPointerStart.y);
+      mapPointerStart = null;
+      if (moved > 10) {
+        mapHov = null;
+        tooltip.classList.remove('show');
+        return;
+      }
+    }
     const { x: cx, y: cy } = mapPointFromClient(t.clientX, t.clientY);
     const btn=canvas._dayNightBtn;
     const btnSlop = getMapButtonSlop();
@@ -11969,8 +12361,16 @@ Apple Podcasts og andre plattformer.
         const route = getReadingRouteHint();
         return route ? (LANG.current === 'en' ? route.en : route.no) : (LANG.current==='en'?'Tap a hotspot, or use the creature scan below.':'Trykk på en hotspot, eller bruk vesenscanen under.');
       })()}</div>
+      <div class="map-terrain-control">
+        <button class="map-terrain-toggle" type="button" data-terrain-toggle aria-pressed="${terrainModeActive() ? 'true' : 'false'}">${LANG.current === 'en' ? 'Terrain mode' : 'Terrengmodus'}</button>
+        <span data-terrain-help>${terrainMotionBlocked()
+          ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
+          : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.')}</span>
+      </div>
       <div id="map-canvas-wrap" class="info-game-map map-stage">
         <canvas id="map-canvas"></canvas>
+        <div class="map-topo-layer" aria-hidden="true"></div>
+        <div class="map-scanner-layer" aria-hidden="true"></div>
         <div id="map-tooltip">
           <div class="tt-n"></div>
           <div class="tt-d"></div>
@@ -15172,6 +15572,22 @@ handleCreatureQrDeepLink();
     'audio/Vinterflat Politikarer.mp3',
     'audio/WitchPrincess-Snow Raven.mp3'
   ];
+  const PASSAGE_AUDIO = {
+    start: { src: 'audio/Server Communion.mp3', title: 'Server Communion', artist: 'Mount Media', contextNo: 'Åpningsspor for inngangen til Pride Park.', contextEn: 'Opening track for entering Pride Park.' },
+    map: { src: 'audio/Lio Fjello (Remastered).mp3', title: 'Lio Fjello (Remastered)', artist: 'Mount Media', contextNo: 'Hovedkartets lydspor. Fjell, skog og digital orientering.', contextEn: 'Main map soundtrack. Mountain, forest and digital orientation.' },
+    huldra: { src: 'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3', title: 'Guten og Huldra (Norwegian folk song) (Remastered)', artist: 'Norwegian folk song / remastered', contextNo: 'Huldra-passasjens folkemusikalske spor.', contextEn: 'Folk music track for the Huldra passage.' },
+    nokken: { src: 'audio/Sinikka Langeland - NÃ¸kken (Norwegian folk song) (Remastered).mp3', title: 'Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered)', artist: 'Sinikka Langeland', contextNo: 'Nøkken-passasjens vann- og lengselsspor.', contextEn: 'Water and longing track for the Nøkken passage.' },
+    fossegren: { src: 'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3', title: 'Ivar Medaas - Leksjon i norsk folkemusikk I: Knepphalling (Remastered)', artist: 'Ivar Medaas', contextNo: 'Fossegrimen-passasjens slått, håndverk og rytme.', contextEn: 'Fossegrimen track for craft, folk rhythm and musical inheritance.' },
+    draugen: { src: 'audio/Lio Fjello (Remastered).mp3', title: 'Lio Fjello (Remastered)', artist: 'Mount Media', contextNo: 'Draugen-passasjens fjord, minne og spøkelsesgeografi.', contextEn: 'Draugen track for fjord, memory and ghost geography.' },
+    mare: { src: 'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3', title: 'Guten og Huldra (Norwegian folk song) (Remastered)', artist: 'Norwegian folk song / remastered', contextNo: 'Mares nattlige trykk, drøm og uro.', contextEn: 'Mare’s night pressure, dream and unrest.' },
+    bergtroll: { src: 'audio/Edvard Grieg_ In the Hall of the Mountain King  NicoloÌ€ Foron & London Symphony Orchestra.mp3', title: 'In the Hall of the Mountain King', artist: 'Edvard Grieg / London Symphony Orchestra / Nicolò Foron', contextNo: 'Bergtrollets fjellrom og norsk kulturarv.', contextEn: 'The mountain troll’s landscape and Norwegian cultural memory.' },
+    cdn: { src: 'audio/Der Kjem Systemet.mp3', title: 'Der Kjem Systemet', artist: 'Mount Media', contextNo: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', contextEn: 'CDN passage track about data traces, systems and digital narrative.' },
+    pridehouse: { src: 'audio/GrÃ¥tt SpasÃ©rskjÃ¸rt (Remastered).mp3', title: 'Grått Spasérskjørt (Remastered)', artist: 'Mount Media', contextNo: 'Pride House-passasjens byrom og samtalespor.', contextEn: 'Pride House passage track for urban space and conversation.' },
+    minipride: { src: 'audio/Epic Systems Ascend (Remastered).mp3', title: 'Epic Systems Ascend (Remastered)', artist: 'Mount Media', contextNo: 'Mini Pride-laget med lysere teknologisk energi.', contextEn: 'Mini Pride layer with brighter technological energy.' },
+    regnbuenatt: { src: 'audio/WitchPrincess-Snow Raven.mp3', title: 'Snow Raven', artist: 'Witch Princess', contextNo: 'Regnbuenatt-passasjens overgang inn i Den Mytiske Skogen.', contextEn: 'Regnbuenatt passage track for entering The Mystical Forest.' }
+  };
+  PASSAGE_AUDIO.fossegrimen = PASSAGE_AUDIO.fossegren;
+  PASSAGE_AUDIO.marinehagen = PASSAGE_AUDIO.regnbuenatt;
   const PASSAGE_PLAYLISTS = {
     start: [
       'audio/Server Communion.mp3'
@@ -15222,6 +15638,43 @@ handleCreatureQrDeepLink();
     alle: 'map'
   };
 
+  PASSAGE_AUDIO.nokken.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Sinikka')) || PASSAGE_AUDIO.nokken.src;
+  PASSAGE_AUDIO.pridehouse.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Spas')) || PASSAGE_AUDIO.pridehouse.src;
+  PASSAGE_AUDIO.bergtroll.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Mountain King')) || PASSAGE_AUDIO.bergtroll.src;
+  Object.assign(PASSAGE_PLAYLISTS, {
+    start: [PASSAGE_AUDIO.start],
+    map: [PASSAGE_AUDIO.map],
+    alle: ALL_AUDIO_ASSET_TRACKS,
+    cdn: [PASSAGE_AUDIO.cdn],
+    nokken: [PASSAGE_AUDIO.nokken],
+    huldra: [PASSAGE_AUDIO.huldra],
+    fossegren: [PASSAGE_AUDIO.fossegren],
+    fossegrimen: [PASSAGE_AUDIO.fossegren],
+    draugen: [PASSAGE_AUDIO.draugen],
+    mare: [PASSAGE_AUDIO.mare],
+    bergtroll: [PASSAGE_AUDIO.bergtroll],
+    pridehouse: [PASSAGE_AUDIO.pridehouse],
+    minipride: [PASSAGE_AUDIO.minipride],
+    regnbuenatt: [PASSAGE_AUDIO.regnbuenatt],
+    marinehagen: [PASSAGE_AUDIO.regnbuenatt]
+  });
+  Object.assign(PASSAGE_PLAYLIST_ALIASES, {
+    map: 'map',
+    alle: 'alle',
+    nokken: 'nokken',
+    huldra: 'huldra',
+    fossegren: 'fossegren',
+    fossegrimen: 'fossegren',
+    draugen: 'draugen',
+    mare: 'mare',
+    bergtroll: 'bergtroll',
+    pridehouse: 'pridehouse',
+    minipride: 'minipride',
+    cdn: 'cdn',
+    regnbuenatt: 'regnbuenatt',
+    marinehagen: 'regnbuenatt'
+  });
+
   let playlistKey = DEFAULT_PLAYLIST_KEY;
   let tracks = [];
   let index = 0;
@@ -15255,7 +15708,33 @@ handleCreatureQrDeepLink();
 
   function getTracksForKey(key) {
     const list = PASSAGE_PLAYLISTS[key] || PASSAGE_PLAYLISTS[DEFAULT_PLAYLIST_KEY] || [];
-    return list.map(src => ({ title: deriveTrackTitle(src), src }));
+    return list.map(item => {
+      if (item && typeof item === 'object') {
+        return { ...item, title: item.title || deriveTrackTitle(item.src || '') };
+      }
+      const src = String(item || '');
+      const meta = Object.values(PASSAGE_AUDIO).find(track => track?.src === src);
+      return meta ? { ...meta } : { title: deriveTrackTitle(src), src };
+    });
+  }
+
+  function updateAudioUI(track) {
+    state.currentPassageAudio = track || null;
+    const statusEl = document.querySelector('[data-audio-status], .audio-status, #audioStatus');
+    const titleEl = document.querySelector('[data-audio-title], .audio-title, #audioTitle');
+    const artistEl = document.querySelector('[data-audio-artist], .audio-artist, #audioArtist');
+    const contextEl = document.querySelector('[data-audio-context], .audio-context, #audioContext');
+    const creditsEl = document.querySelector('[data-audio-credits], .audio-credits');
+    const playing = !audio.paused && !audio.ended && audio.currentTime > 0;
+    if (statusEl) statusEl.textContent = LANG.current === 'en' ? (playing ? 'Playing' : 'Paused') : (playing ? 'Spiller' : 'Paused');
+    if (titleEl) titleEl.textContent = track?.title || '';
+    if (artistEl) artistEl.textContent = track?.artist || '';
+    if (contextEl) contextEl.textContent = LANG.current === 'en' ? (track?.contextEn || '') : (track?.contextNo || '');
+    if (creditsEl) {
+      creditsEl.textContent = LANG.current === 'en'
+        ? 'Selected audio tracks: Mount Media, Witch Princess, Norwegian folk music and Edvard Grieg.'
+        : 'Utvalgte lydspor: Mount Media, Witch Princess, norsk folkemusikk og Edvard Grieg.';
+    }
   }
 
   function normalizeManifestTracks(data) {
@@ -15274,7 +15753,6 @@ handleCreatureQrDeepLink();
       if (!response.ok) return;
       const manifestTracks = normalizeManifestTracks(await response.json());
       if (!manifestTracks.length) return;
-      PASSAGE_PLAYLISTS.map = manifestTracks;
       PASSAGE_PLAYLISTS.alle = manifestTracks;
     } catch (e) {}
   }
@@ -15297,7 +15775,10 @@ handleCreatureQrDeepLink();
     control.classList.toggle('is-playing', isPlaying);
     toggle.textContent = isPlaying ? '||' : '>';
     toggle.setAttribute('aria-label', isPlaying ? 'Pause playlist' : 'Play playlist');
-    label.textContent = isPlaying ? 'SPILLER' : 'SPILLELISTE';
+    label.textContent = LANG.current === 'en'
+      ? (isPlaying ? 'PLAYING' : 'PLAYLIST')
+      : (isPlaying ? 'SPILLER' : 'SPILLELISTE');
+    updateAudioUI(tracks[index] || state.currentPassageAudio || null);
   }
 
   function loadTrack(shouldPlay){
@@ -15312,6 +15793,7 @@ handleCreatureQrDeepLink();
     audio.src = track.src;
     audio.load();
     trackName.textContent = track.title;
+    updateAudioUI(track);
     persistState();
     if (shouldPlay && userInitiatedPlayback) {
       audio.play().then(() => setState(true)).catch(() => setState(false));
@@ -15337,6 +15819,14 @@ handleCreatureQrDeepLink();
     loadErrorCount = 0;
     loadTrack(shouldPlay);
   }
+
+  function setPassageAudio(passageId, options = {}) {
+    setPlaylistForPassage(passageId || state.current, { force: !!options.force });
+    updateAudioUI(tracks[index] || state.currentPassageAudio || null);
+  }
+
+  window.setPassageAudio = setPassageAudio;
+  window.updatePassageAudioUI = () => updateAudioUI(state.currentPassageAudio || tracks[index] || null);
 
   async function initPlaylist() {
     setPlaylistForPassage(state.current, { force: true });
