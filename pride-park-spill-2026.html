@@ -7803,6 +7803,76 @@ html, body {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE MAP ORIENTATION FIX
+   Override the portrait-rotated-canvas rule so the map never
+   rotates 90 deg. Same selector + !important + later cascade wins.
+   isPortraitRotatedMapMode() also returns false (JS change above).
+   ═══════════════════════════════════════════════════════════════ */
+body.map-mobile-active.mobile-portrait #map-canvas-wrap.info-game-map #map-canvas,
+body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage #map-canvas {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  transform: none !important;
+  transform-origin: center center !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NIGHT-SHOWCASE OVERLAY — fix text stacking / line-height on mobile
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 560px) {
+  .night-showcase-overlay {
+    gap: 8px !important;
+    padding: 14px 14px 20px !important;
+  }
+
+  .night-showcase-overlay h3 {
+    font-size: clamp(18px, 7vw, 26px) !important;
+    line-height: 1.18 !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .night-showcase-meta {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.55 !important;
+    font-size: 11px !important;
+  }
+
+  .night-showcase-note {
+    font-size: 14px !important;
+    line-height: 1.52 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .night-showcase-scene {
+    padding: 5px 10px !important;
+    font-size: 9px !important;
+  }
+
+  .night-showcase-slides {
+    min-height: min(72vh, 520px) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .night-showcase-slides {
+    min-height: min(66vh, 440px) !important;
+  }
+
+  .night-showcase-note {
+    -webkit-line-clamp: 2 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -9384,8 +9454,7 @@ function initMap() {
   const tooltip = document.getElementById('map-tooltip');
 
   function isPortraitRotatedMapMode() {
-    return document.body?.classList.contains('map-mobile-active') &&
-      document.body?.classList.contains('mobile-portrait');
+    return false;
   }
 
   function getMapInteractionRect() {
