@@ -8371,7 +8371,48 @@ body.map-mode-day #map-canvas-wrap.map-stage {
 
 body.map-mode-night #map-canvas-wrap.info-game-map,
 body.map-mode-night #map-canvas-wrap.map-stage {
-  filter: brightness(0.72) contrast(1.12) saturate(0.9);
+  filter: brightness(0.58) contrast(1.16) saturate(0.86) hue-rotate(185deg);
+}
+
+body.map-mode-night .map-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(90, 255, 220, 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(4, 8, 16, 0.16), rgba(0, 0, 0, 0.34));
+  mix-blend-mode: screen;
+  z-index: 2;
+}
+
+body.terrain-mode .map-shell {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+body.terrain-mode .map-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.18;
+  background:
+    repeating-radial-gradient(
+      ellipse at 48% 52%,
+      rgba(155,255,220,0.34) 0 1px,
+      transparent 2px 18px
+    );
+  mix-blend-mode: screen;
+}
+
+.terrain-sweep {
+  display: none;
+}
+
+body.terrain-mode .map-shell .terrain-sweep {
+  display: block;
 }
 
 @media (max-width: 760px) {
@@ -8677,6 +8718,21 @@ body.map-mode-night #map-canvas-wrap.map-stage {
 const LANG = {
   current: localStorage.getItem('gameLanguage') || 'no',
 };
+
+function isMobileViewport() {
+  return window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+}
+
+function syncDeviceClasses() {
+  if (!document.body) return;
+  document.body.classList.toggle('is-mobile-view', isMobileViewport());
+  document.body.classList.toggle('is-landscape-view', window.innerWidth > window.innerHeight);
+  document.body.classList.toggle('is-portrait-view', window.innerHeight >= window.innerWidth);
+}
+
+syncDeviceClasses();
+window.addEventListener('resize', syncDeviceClasses, { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(syncDeviceClasses, 250), { passive: true });
 
 const TRANSLATIONS = {
   'toggle-btn': { no: 'NOR / ENG', en: 'NOR / ENG' },
@@ -9162,6 +9218,7 @@ const state = {
   creatureTab: {},
   readings: { nokken:null, huldra:null, fossegren:null, draugen:null, mare:null, bergtroll:null },
   lastReadingCreature: null,
+  mapMode: getInitialMapMode(),
   mapNight: getInitialMapMode() === 'night',
 };
 
@@ -9194,6 +9251,7 @@ function updateAccessibilityMenuLanguage() {
 
 function syncRuntimeEnvironmentClasses() {
   if (!document.body) return;
+  syncDeviceClasses();
   const touchOptimized = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
   const compactMobile = isCompactMobileViewport();
   const activePassage = typeof state === 'object' && state ? state.current : '';
@@ -9304,21 +9362,23 @@ function getInitialMapMode() {
 }
 
 function syncMapModeClass() {
-  const isNight = !!state.mapNight;
-  document.body?.classList.toggle('map-mode-night', isNight);
-  document.body?.classList.toggle('map-mode-day', !isNight);
+  state.mapMode = state.mapMode === 'night' ? 'night' : 'day';
+  state.mapNight = state.mapMode === 'night';
+  document.body?.classList.toggle('map-mode-night', state.mapMode === 'night');
+  document.body?.classList.toggle('map-mode-day', state.mapMode === 'day');
 }
 
 function setMapMode(mode) {
-  state.mapNight = mode === 'night';
+  state.mapMode = mode === 'night' ? 'night' : 'day';
+  state.mapNight = state.mapMode === 'night';
   try {
-    localStorage.setItem(MAP_MODE_STORAGE_KEY, state.mapNight ? 'night' : 'day');
+    localStorage.setItem(MAP_MODE_STORAGE_KEY, state.mapMode);
   } catch (e) {}
   syncMapModeClass();
 }
 
 function toggleMapMode() {
-  setMapMode(state.mapNight ? 'day' : 'night');
+  setMapMode(state.mapMode === 'day' ? 'night' : 'day');
 }
 
 window.addEventListener('resize', syncRuntimeEnvironmentClasses, { passive: true });
@@ -12508,10 +12568,10 @@ Apple Podcasts og andre plattformer.
           ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
           : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.')}</span>
       </div>
-      <div id="map-canvas-wrap" class="info-game-map map-stage">
+      <div id="map-canvas-wrap" class="info-game-map map-stage map-shell">
         <canvas id="map-canvas"></canvas>
         <div class="map-topo-layer" aria-hidden="true"></div>
-        <div class="map-scanner-layer" aria-hidden="true"></div>
+        <div class="map-scanner-layer terrain-sweep" aria-hidden="true"></div>
         <div id="map-tooltip">
           <div class="tt-n"></div>
           <div class="tt-d"></div>
