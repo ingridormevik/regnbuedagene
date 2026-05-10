@@ -9557,9 +9557,44 @@ img, video, iframe, svg {
   }
 }
 
+/* Nøkken: real height reduction instead of layout-neutral scale */
 .mythic-pow-card[data-being="nokken"] img {
   object-fit: contain !important;
-  transform: scale(0.88) !important;
+  object-position: center top !important;
+  height: 124px !important;
+  transform: none !important;
+}
+@media (max-width: 520px) {
+  .mythic-pow-card[data-being="nokken"] img {
+    height: 144px !important;
+  }
+}
+
+/* Mobile a11y hub: hide top-controls duplicates — mobile-safe-controls handles them */
+@media (max-width: 760px), (pointer: coarse) {
+  #top-controls #language-control {
+    display: none !important;
+  }
+  #top-controls #accessibility-menu > summary {
+    display: none !important;
+  }
+  /* CDN feedback pill: always block, never overlay text */
+  .cdn-feedback-inline {
+    display: block !important;
+    position: relative !important;
+    width: min(92vw, 420px) !important;
+    margin: 10px auto 14px !important;
+    padding: 9px 14px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255,180,80,.22) !important;
+    background: rgba(0,0,12,.62) !important;
+    color: rgba(255,255,255,.82) !important;
+    font-size: 0.68rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    text-align: center !important;
+    z-index: 2 !important;
+  }
 }
 
 @media (min-width: 761px) {
@@ -14402,6 +14437,7 @@ Apple Podcasts og andre plattformer.
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>RETURN TO MAP / FIND MERCH / INFO</button>
+    <button class="choice" data-go="kilder"><span class="arr">&#8594;</span>Sources &amp; References</button>
     <button class="choice" data-go="regnbuenatt"><span class="arr">→</span>${t('event-regnbuenatt-party')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
@@ -17075,7 +17111,11 @@ document.addEventListener('passage-change', function(event) {
     ],
     map: ALL_AUDIO_ASSET_TRACKS,
     cdn: [
-      'audio/Der Kjem Systemet.mp3'
+      'audio/Der Kjem Systemet.mp3',
+      'audio/Fjord and Fiber  (Remastered).mp3',
+      'audio/Epic Systems Ascend (Remastered).mp3',
+      'audio/Vinterflat Politikarer.mp3',
+      'audio/Server Communion.mp3'
     ],
     draugen: [
       'audio/Lio Fjello (Remastered).mp3'
