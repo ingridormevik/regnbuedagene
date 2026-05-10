@@ -3154,11 +3154,7 @@ body::after{
 }
 .mythic-pow-card[data-being="nokken"] img {
   object-fit:cover;
-  object-position:center center;
-  inset:0;
-  width:100%;
-  height:100%;
-  opacity:0.92;
+  object-position:center 40%;
 }
 .mythic-pow-card {
   cursor:pointer;
@@ -10163,14 +10159,29 @@ function spawnForestComplete() {
 
   // Text reveal
   requestAnimationFrame(() => { ov.style.background = 'rgba(0,0,8,0.86)'; });
+  const dismiss = () => {
+    ov.style.transition = 'opacity 0.7s ease';
+    ov.style.opacity = '0';
+    setTimeout(() => ov.remove(), 750);
+  };
+
   setTimeout(() => {
+    const isEn = typeof LANG !== 'undefined' && LANG.current === 'en';
     ov.innerHTML = `
-      <div style="text-align:center;animation:fc-rise 0.9s cubic-bezier(.2,.8,.2,1) forwards;">
-        <div style="font-family:'Cinzel',serif;font-size:clamp(10px,2.2vw,13px);letter-spacing:0.55em;color:rgba(255,180,80,0.7);margin-bottom:18px;">SKOGEN ER VEKKET</div>
-        <div style="font-family:'Cinzel',serif;font-size:clamp(26px,6vw,58px);font-weight:300;letter-spacing:0.18em;color:#fff;text-shadow:0 0 40px rgba(255,180,80,0.5),0 0 80px rgba(180,100,255,0.3);line-height:1.15;margin-bottom:24px;">Alle seks vesener<br>har funnet deg.</div>
-        <div style="display:flex;gap:10px;justify-content:center;margin-bottom:28px;">${PC.map(c=>`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};box-shadow:0 0 14px ${c};animation:fc-dot 1.4s ease-in-out infinite alternate;"></span>`).join('')}</div>
-        <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(15px,2.2vw,19px);color:rgba(255,255,255,0.62);max-width:420px;line-height:1.75;">Ditt skogvokterbrev venter.<br>Ta det med til MERCH / INFO.</div>
+      <div style="text-align:center;animation:fc-rise 0.9s cubic-bezier(.2,.8,.2,1) forwards;padding:0 24px;max-width:520px;">
+        <div style="font-family:'Cinzel',serif;font-size:clamp(10px,2.2vw,13px);letter-spacing:0.55em;color:rgba(255,180,80,0.7);margin-bottom:18px;">${isEn ? 'THE FOREST IS AWAKE' : 'SKOGEN ER VEKKET'}</div>
+        <div style="font-family:'Cinzel',serif;font-size:clamp(26px,6vw,52px);font-weight:300;letter-spacing:0.18em;color:#fff;text-shadow:0 0 40px rgba(255,180,80,0.5),0 0 80px rgba(180,100,255,0.3);line-height:1.15;margin-bottom:20px;">${isEn ? 'All six beings<br>have found you.' : 'Alle seks vesener<br>har funnet deg.'}</div>
+        <div style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;">${PC.map(c=>`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};box-shadow:0 0 14px ${c};animation:fc-dot 1.4s ease-in-out infinite alternate;"></span>`).join('')}</div>
+        <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(14px,2vw,18px);color:rgba(255,255,255,0.62);line-height:1.7;margin-bottom:32px;">${isEn ? 'Your forest keeper letter awaits.<br>Show it at MERCH / INFO.' : 'Ditt skogvokterbrev venter.<br>Ta det med til MERCH / INFO.'}</div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+          <button id="fc-reward-btn" style="font-family:'Cinzel',serif;font-size:clamp(12px,1.8vw,15px);letter-spacing:0.12em;padding:14px 32px;background:linear-gradient(135deg,rgba(196,160,92,0.96),rgba(255,200,80,0.88));color:#1a0f00;border:none;border-radius:8px;cursor:pointer;touch-action:manipulation;pointer-events:auto;">${isEn ? 'SEE REWARD SCREEN →' : 'SE BELØNNINGSSKJERMEN →'}</button>
+          <button id="fc-back-btn" style="font-family:'EB Garamond',serif;font-size:clamp(13px,1.8vw,16px);padding:10px 24px;background:transparent;color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.2);border-radius:8px;cursor:pointer;touch-action:manipulation;pointer-events:auto;">${isEn ? '← Back to the being' : '← Tilbake til vesenet'}</button>
+        </div>
       </div>`;
+    const rewardBtn = document.getElementById('fc-reward-btn');
+    const backBtn = document.getElementById('fc-back-btn');
+    if (rewardBtn) rewardBtn.addEventListener('click', () => { dismiss(); setTimeout(() => go('alle_funnet'), 760); });
+    if (backBtn) backBtn.addEventListener('click', dismiss);
   }, 500);
 
   // Haptic sequence: escalating pride rhythm
@@ -10178,13 +10189,6 @@ function spawnForestComplete() {
   hapticSeq.forEach((pat, i) => {
     if (i % 2 === 0) setTimeout(() => haptic(pat), i * 180);
   });
-
-  // Auto-proceed after 4.2 seconds
-  setTimeout(() => {
-    ov.style.transition = 'opacity 0.9s ease';
-    ov.style.opacity = '0';
-    setTimeout(() => { ov.remove(); go('alle_funnet'); }, 900);
-  }, 4200);
 }
 
 function go(passage, opts = {}) {
