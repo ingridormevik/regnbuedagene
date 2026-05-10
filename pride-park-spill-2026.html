@@ -16417,6 +16417,7 @@ function insertCDNStage() {
     </div>
   `;
   anchor.insertAdjacentElement('afterend', stage);
+  setTimeout(fixCdnFeedbackPlacement, 0);
 
   const frame = stage.querySelector('.creature-image-frame');
   const logoTrigger = stage.querySelector('.cdn-logo-trigger');
@@ -16475,6 +16476,20 @@ function insertCDNStage() {
     const t = e.changedTouches && e.changedTouches[0];
     awaken(t || null);
   }, { passive:true });
+}
+
+function fixCdnFeedbackPlacement() {
+  const passage =
+    document.querySelector('#scroll[data-passage="cdn"] .cdn-passage') ||
+    document.querySelector('.cdn-passage');
+  if (!passage) return;
+  const stage = passage.querySelector('.cdn-stage');
+  const pill = passage.querySelector('.cdn-feedback-inline');
+  if (!stage || !pill) return;
+  // If pill appears before stage in the DOM, move it immediately after stage
+  if (stage.compareDocumentPosition(pill) & Node.DOCUMENT_POSITION_PRECEDING) {
+    stage.insertAdjacentElement('afterend', pill);
+  }
 }
 
 let regnbuenattShowcaseTimer = null;
@@ -16636,6 +16651,7 @@ function enhancePassageVisuals(passage, opts={}) {
   }
   if (passage === 'cdn') {
     insertCDNStage();
+    setTimeout(fixCdnFeedbackPlacement, 60);
   }
   if (passage === 'scene') {
     bindStageInteractions();
