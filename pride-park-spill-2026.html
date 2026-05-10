@@ -9623,6 +9623,56 @@ img, video, iframe, svg {
 }
 
 /* END SURGICAL FIXES */
+
+/* ═══ PRIDE PARK A11Y TELEPORT MODAL ═══════════════════════════════════════ */
+#a11y-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(64px, calc(56px + env(safe-area-inset-top,0px))) 10px max(24px, env(safe-area-inset-bottom,0px));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(0,0,0,0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#a11y-modal-root.is-open { display: flex; }
+#a11y-modal-root .access-menu-body {
+  position: relative !important;
+  inset: auto !important; top: auto !important; bottom: auto !important;
+  left: auto !important; right: auto !important;
+  z-index: 1 !important;
+  width: min(92vw, 480px) !important;
+  max-width: min(92vw, 480px) !important;
+  max-height: calc(var(--app-height, 100dvh) - 100px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important;
+  overflow-y: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+.a11y-close-teleport {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  background: #b45309;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.a11y-close-teleport:hover { background: #92400e; }
+/* ═══ END A11Y TELEPORT MODAL ═══════════════════════════════════════════════ */
 </style>
 </head>
 <body>
@@ -18373,6 +18423,97 @@ requestAnimationFrame(drawDust);
 })();
 </script>
 
+<div id="a11y-modal-root" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Tilgjengelighetsinnstillinger"></div>
+
+<script>
+(function(){
+  var rootId='a11y-modal-root';
+  var origParent=null;
+
+  function getRoot(){ return document.getElementById(rootId); }
+
+  function isMobile(){
+    try{ return window.innerWidth<=900||window.matchMedia('(pointer:coarse)').matches; }
+    catch(e){ return false; }
+  }
+
+  function teleportPanel(){
+    var root=getRoot();
+    var panel=document.querySelector('#accessibility-menu .access-menu-body');
+    if(!root||!panel||root.contains(panel))return;
+    origParent=panel.parentElement;
+    root.appendChild(panel);
+    root.classList.add('is-open');
+    root.hidden=false;
+    root.setAttribute('aria-hidden','false');
+    if(!panel.querySelector('.a11y-close-teleport')){
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='a11y-close-teleport';
+      btn.textContent='Lukk / Close ×';
+      btn.addEventListener('click',function(){
+        if(typeof setA11yOpen==='function') setA11yOpen(false);
+      });
+      panel.prepend(btn);
+    }
+  }
+
+  function restorePanel(){
+    var root=getRoot();
+    var panel=root&&root.querySelector('.access-menu-body');
+    if(!root||!panel)return;
+    var dest=origParent||document.getElementById('accessibility-menu');
+    if(dest) dest.appendChild(panel);
+    root.classList.remove('is-open');
+    root.hidden=true;
+    root.setAttribute('aria-hidden','true');
+    origParent=null;
+  }
+
+  function setup(){
+    if(typeof setA11yOpen!=='function') return;
+    if(setA11yOpen._prideA11yPatched) return;
+
+    /* patch getA11yPanelBody so orig setA11yOpen can still find the panel */
+    if(typeof getA11yPanelBody==='function'&&!getA11yPanelBody._pridePatched){
+      var origGet=getA11yPanelBody;
+      getA11yPanelBody=function(){
+        return document.querySelector('#accessibility-menu .access-menu-body')||
+               document.querySelector('#'+rootId+' .access-menu-body');
+      };
+      getA11yPanelBody._pridePatched=true;
+    }
+
+    var orig=setA11yOpen;
+    setA11yOpen=function(nextOpen){
+      var mobile=isMobile();
+      if(mobile&&!nextOpen) restorePanel();   /* restore BEFORE orig so orig can find panel */
+      orig.call(this,nextOpen);
+      if(mobile&&nextOpen) teleportPanel();   /* teleport AFTER orig so orig removes hidden first */
+    };
+    setA11yOpen._prideA11yPatched=true;
+
+    var root=getRoot();
+    if(root&&!root.dataset.a11yBound){
+      root.dataset.a11yBound='1';
+      root.addEventListener('click',function(e){
+        if(e.target===root&&typeof setA11yOpen==='function') setA11yOpen(false);
+      });
+    }
+
+    document.addEventListener('keydown',function(e){
+      var root=getRoot();
+      if(e.key==='Escape'&&root&&root.classList.contains('is-open')&&typeof setA11yOpen==='function'){
+        setA11yOpen(false);
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded',setup);
+  window.addEventListener('load',setup);
+  window.addEventListener('pageshow',setup);
+})();
+</script>
 
 
 </body>
