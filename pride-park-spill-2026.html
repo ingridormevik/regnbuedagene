@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8688,6 +8688,85 @@ body.terrain-mode .map-shell .terrain-sweep {
     border-radius: 14px !important;
   }
 }
+/* -- creature-lede ---------------------------------------- */
+.creature-lede {
+  font-style: italic;
+  font-size: 0.95em;
+  color: rgba(255,255,255,0.82);
+  border-left: 3px solid var(--pride-p, #b86bff);
+  padding: 10px 14px;
+  margin: 0 0 18px 0;
+  background: rgba(255,255,255,0.04);
+  border-radius: 0 10px 10px 0;
+  line-height: 1.6;
+}
+.creature-lede em {
+  font-style: normal;
+  opacity: 0.7;
+  font-size: 0.88em;
+}
+/* -- kilder page ------------------------------------------ */
+.kilder-intro {
+  font-style: italic;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+.kilder-body { padding-bottom: 32px; }
+.kilder-section {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.kilder-section summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95em;
+  background: rgba(255,255,255,0.05);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.kilder-section summary::-webkit-details-marker { display: none; }
+.kilder-section summary::after {
+  content: '\25B8';
+  font-size: 0.85em;
+  opacity: 0.6;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.kilder-section[open] summary::after { transform: rotate(90deg); }
+.kilder-list {
+  list-style: none;
+  padding: 12px 16px 16px;
+  margin: 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.kilder-list li {
+  padding: 8px 0;
+  font-size: 0.875em;
+  line-height: 1.55;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.85);
+}
+.kilder-list li:last-child { border-bottom: none; }
+.kilder-list a {
+  color: var(--pride-g, #4fc);
+  text-decoration: underline;
+}
+.kilder-footer {
+  margin-top: 24px;
+  font-size: 0.82em;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+  text-align: center;
+}
 </style>
 </head>
 <body>
@@ -12762,6 +12841,7 @@ Apple Podcasts og andre plattformer.
     <button class="choice family-choice" data-go="minipride"><span class="arr">→</span>${t('start-minipride')}</button>
     <button class="choice" data-go="pridehouse"><span class="arr">→</span>${t('start-pridehouse')}</button>
     <button class="choice" data-go="parade"><span class="arr">→</span>${t('start-parade')}</button>
+    <button class="choice" data-go="kilder" style="opacity:0.7;font-size:0.85em;"><span class="arr">&#8594;</span>${LANG.current === 'en' ? 'Sources &#38; References' : 'Kilder og referanser'}</button>
   </div>
 `,
 
@@ -13508,8 +13588,76 @@ Apple Podcasts og andre plattformer.
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>TILBAKE TIL KARTET / FINN MERCH / INFO</button>
+    <button class="choice" data-go="kilder"><span class="arr">&#8594;</span>${LANG.current === 'en' ? 'Sources &#38; References' : 'Kilder og referanser'}</button>
     <button class="choice" data-go="regnbuenatt"><span class="arr">→</span>${t('event-regnbuenatt-party')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
+  </div>
+`,
+
+// --------------------------------------------------------
+'kilder': () => `
+  <span class="p-tag">${LANG.current === 'en' ? 'SOURCES' : 'KILDER'} &nbsp;/&nbsp; PRIDE PARK 2026</span>
+  <h1 class="p-title">${LANG.current === 'en' ? 'Sources' : 'Kilder'} <span class="creature-col">${LANG.current === 'en' ? '&amp; References' : 'og referanser'}</span></h1>
+  <div class="p-body kilder-body">
+    <p class="kilder-intro">${LANG.current === 'en'
+      ? 'This game is rooted in Norwegian queer history and archival research. The sources below are the backbone of the narratives you have encountered in the forest.'
+      : 'Dette spillet er forankret i norsk skeiv historie og arkivforskning. Kildene nedenfor er ryggraden i de fortellingene du har m&#248;tt i skogen.'
+    }</p>
+
+    <details class="kilder-section">
+      <summary>${LANG.current === 'en' ? 'Primary Archives' : 'Prim&#230;rarkiv'}</summary>
+      <ul class="kilder-list">
+        <li><strong>Skeivt arkiv, Universitetsbiblioteket i Bergen</strong> &#8212; ${LANG.current === 'en' ? "Norway's national archive for LGBTQ+ history. All archival references in the creature texts point here." : 'Norges nasjonale arkiv for LHBT+-historie. Alle arkivhenvisninger i vesentekstene peker hit.'} <a href="https://skeivtarkiv.no" target="_blank" rel="noopener noreferrer">skeivtarkiv.no</a></li>
+        <li><strong>Karen-Christine Friele-arkivet</strong> &#8212; ${LANG.current === 'en' ? "Documents from Norway's most prominent LGBTQ+ rights activist, preserved at Skeivt arkiv." : 'Dokumenter fra Norges fremste skeive rettighetsforkjemper, bevart ved Skeivt arkiv.'}</li>
+        <li><strong>DNF-48 / FHO Bergen, 1970&#8211;</strong> &#8212; ${LANG.current === 'en' ? 'The Bergen chapter of the Norwegian Association of 1948, founded by Kenneth Brophy in Byparken, November 1970.' : 'Bergensavdelingen av Det Norske Forbundet av 1948, stiftet av Kenneth Brophy i Byparken, november 1970.'}</li>
+      </ul>
+    </details>
+
+    <details class="kilder-section">
+      <summary>${LANG.current === 'en' ? 'Norwegian Queer History' : 'Norsk skeiv historie'}</summary>
+      <ul class="kilder-list">
+        <li>Halsos, M. S. (2001). <em>Kj&#230;rlighet og frigj&#248;ring</em>. Bergen: Alma Mater.</li>
+        <li>Jord&#229;en, R. (2010). <em>Fr&#229; synd til identitet</em>. PhD-avhandling, Universitetet i Bergen.</li>
+        <li>Kristiansen, H. W. (2008). <em>Masker og motstand</em>. Oslo: Unipax.</li>
+        <li>Skeivopedia &#8212; <a href="https://skeivopedia.no" target="_blank" rel="noopener noreferrer">skeivopedia.no</a></li>
+      </ul>
+    </details>
+
+    <details class="kilder-section">
+      <summary>${LANG.current === 'en' ? 'Theoretical Framework' : 'Teoretisk rammeverk'}</summary>
+      <ul class="kilder-list">
+        <li>Ahmed, S. (2006). <em>Queer Phenomenology</em>. Durham: Duke University Press.</li>
+        <li>Mu&#241;oz, J. E. (1999). <em>Disidentifications</em>. Minneapolis: University of Minnesota Press.</li>
+        <li>Mu&#241;oz, J. E. (2009). <em>Cruising Utopia</em>. New York: NYU Press.</li>
+        <li>Butler, J. (1990). <em>Gender Trouble</em>. New York: Routledge.</li>
+      </ul>
+    </details>
+
+    <details class="kilder-section">
+      <summary>${LANG.current === 'en' ? 'Game Design &amp; Digital Narrative' : 'Spillteori og digital fortelling'}</summary>
+      <ul class="kilder-list">
+        <li>Murray, J. (1997). <em>Hamlet on the Holodeck</em>. Cambridge: MIT Press.</li>
+        <li>Flanagan, M. (2009). <em>Critical Play</em>. Cambridge: MIT Press.</li>
+        <li>Ruberg, B. (2019). <em>Video Games Have Always Been Queer</em>. New York: NYU Press.</li>
+      </ul>
+    </details>
+
+    <details class="kilder-section">
+      <summary>${LANG.current === 'en' ? 'Acknowledgements' : 'Takk til'}</summary>
+      <ul class="kilder-list">
+        <li>${LANG.current === 'en' ? 'Bergen Pride &#8212; for the space and the collaboration.' : 'Bergen Pride &#8212; for rommet og samarbeidet.'}</li>
+        <li>${LANG.current === 'en' ? 'Skeivt arkiv, UiB &#8212; for access to the archive and invaluable guidance.' : 'Skeivt arkiv, UiB &#8212; for tilgang til arkivet og uvurderlig veiledning.'}</li>
+        <li>${LANG.current === 'en' ? 'All the beings who kept their stories alive.' : 'Alle vesene som holdt historiene sine i live.'}</li>
+      </ul>
+    </details>
+
+    <p class="kilder-footer">${LANG.current === 'en'
+      ? 'Pride Park 2026 was created as part of the course DIKULT216 at the University of Bergen. All historical references are based on documented sources. Creative interpretation has been used where the archival record is silent.'
+      : 'Pride Park 2026 ble laget som del av kurset DIKULT216 ved Universitetet i Bergen. Alle historiske henvisninger er basert p&#229; dokumenterte kilder. Kreativ tolkning er brukt der arkivmaterialet er taust.'
+    }</p>
+  </div>
+  <div class="choices">
+    <button class="choice back" data-go="start"><span class="arr">&#8592;</span>${LANG.current === 'en' ? 'Back to start' : 'Tilbake til start'}</button>
   </div>
 `,
 };
@@ -13540,6 +13688,7 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
+        <p class="creature-lede">Nøkken lytter under vannet. I norsk folketro lokker han dem som våger seg for nær. I denne skogen vokter han et minne om skjulte møter. Frem til 1972 var seksuelle handlinger mellom menn straffbart i Norge under straffelovens §213, og parker som Byparken i Bergen var dokumenterte rom for diskré liv. Nøkken bærer disse stillhetene videre. <em>(Skeivt arkiv, UiB)</em></p>
         <p class="history">Paragraf 213 i den norske straffeloven gjorde sex mellom menn ulovlig fra 1902 til 1972. I sytti år var kjærligheten kriminell. Nygårdsvannet ligger der det ligger — sentralt, åpent, men omgitt av trær. Om natten var det mørkt nok. Mennene som møttes her hadde ikke andre steder å gå. De møttes ikke fordi parken var romantisk. De møttes fordi den var den eneste muligheten.</p>
         <p>Nøkken så dem. Han har sett alle som har kommet hit, hver natt i hundre år. Han har aldri sagt et ord til noen.</p>
         <p>I 1972 ble paragrafen opphevet. Vannet er fortsatt det samme vannet.</p>
@@ -13592,6 +13741,7 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
+        <p class="creature-lede">Huldra speider mellom trærne. Hun skjuler halen under stakken og bærer skogens stillhet i kroppen. Hennes skjul er ikke svik. Det er overlevelse. Norsk transhistorie er full av slike skjul, av skjær mellom å vise og å beskytte. Huldra peker tilbake til alle de halene som ble pakket bort i en tid da kjønn ikke fikk være sitt eget. <em>(Kristiansen 2008; Jordåen 2010)</em></p>
         <p class="history">Transpersoner i Norge fikk juridisk anerkjennelse av kjønn uten kirurgi først i 2016. Før det måtte du steriliseres for å bli den du var. Tenk på det. Du måtte gi opp én ting for å få lov til å være en annen.</p>
         <p>Bergen har hatt skeive kvinner og transpersoner som har brukt Nygårdsparken siden 1970-tallet. De møttes her fordi de kunne være seg selv her. De gikk hjem og var noen andre.</p>
         <p>Huldra forsto det. Hun har forstått det hele tiden. Forskjellen er at i parken nå, denne uken i juni, trenger ingen å skjule halen.</p>
@@ -13644,6 +13794,7 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
+        <p class="creature-lede">Fossegrimen spiller for den som lytter. Han bytter sanger mot blod og brennevin, men aldri mot regler. I denne skogen er han kunstneren som har vandret i skeive miljøer i over hundre år, fra hemmelige sammenkomster til klubber som Fincken. Tonen hans bærer det som aldri fikk skrives ned. <em>(Skeivopedia; Skeivt arkiv, UiB)</em></p>
         <p>Musikk har alltid vært et rom hvor skeive kunne være. Cabaret. Drag. Visesang. Korsang. Når ord ikke gikk, gikk tonen. Når man ikke fikk lov å si «jeg elsker ham», kunne man synge det, og ingen kunne ta deg.</p>
         <p class="history">I Bergen finnes det en linje fra Grieg til scenen i dag. Fra Den Nationale Scene til Fincken. Fra korsalene til Pride Park. Det er den samme linjen. Den har bare vært skjult under andre navn.</p>
         <p>Fossegrimen lærte aldri bort til de største. Han lærte bort til dem som trengte det mest.</p>
@@ -13694,6 +13845,7 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
+        <p class="creature-lede">Draugen stiger fra dypet. Han er den glemte sjømannen, det navnet ingen sa høyt. I denne skogen bærer han AIDS-krisens tap, alle de unge mennene Norge mistet på 1980-tallet. Karen-Christine Friele kjempet for at de skulle få navn igjen. Draugen bærer dem videre. <em>(Karen-Christine Friele-arkivet, Skeivt arkiv)</em></p>
         <p class="history">Aidsepidemen rammet Bergen på 1980- og 90-tallet. Menn døde. De var unge. Mange av dem hadde ikke fortalt familien sin hvem de var, og familien tok dem hjem og begravet dem under et navn som ikke var hele dem. Noen ble ikke begravet i det hele tatt — andre tok hånd om det.</p>
         <p>Vi vet ikke alle navnene. Det er det som er saken.</p>
         <p>Draugen er for dem. Ikke som spøkelse. Som påminnelse. Den parken du står i nå, er parken de gikk i. Den er deres også, fortsatt.</p>
@@ -13746,6 +13898,7 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
+        <p class="creature-lede">Bergtrollet sover i fjellet. Det har sett alt og glemt lite. I denne skogen er det fellesskapets eldste vitne. Det husker den dagen i november 1970 da Kenneth Brophy delte ut løpesedler i Byparken og stiftet Bergens avdeling av DNF-48. Bergtrollet bærer både årene som var og årene som kommer. <em>(Skeivt arkiv, UiB; Halsos 2001)</em></p>
         <p class="history">Den første norske skeive organiseringen var DF-48, Den Norske Forening 48, som ble Det Norske Forbundet av 1948 (DNF-48). I Vestland lever denne historien videre i dag gjennom FRI Vestland. Det betyr at det har vært skeiv organisering i denne byen i over femti år.</p>
         <p>Det betyr også at det finnes skeive bergensere som husker da det var ulovlig. Som husker det første prideparadet i Norge. Som husker da aids kom. Som husker da de fikk gifte seg. De er fortsatt her. Mange av dem skal være i parken den helgen.</p>
         <p>Bergtrollet har sett alt. Det husker fra før. Hvis du vil vite noe, spør de eldste i parken. De er trollets folk.</p>
@@ -13799,6 +13952,7 @@ TAB_CONTENT.mare = {
     </div>
   ` : `
     <div class="p-body">
+      <p class="creature-lede">Mare rir i drømmer. Hun setter seg på brystet om natten og legger en vekt mellom deg og det du ikke vil huske. Skeiv historie ligger i kroppen før den ligger i bok. Mare er hukommelsen som bor i muskelen, redselen som ikke gikk vekk da loven ble endret. <em>(Ahmed 2006; Muñoz 1999)</em></p>
       <p>Kroppen om natten er et annet land. Det er der du ikke kan kontrollere hva du drømmer, hva du lengter etter, hva som kommer opp fra der du har holdt det nede. For skeive mennesker i generasjoner var natten det eneste stedet de var seg selv — og det eneste stedet som ble tatt fra dem av skam og frykt.</p>
       <p class="history">Mare er den natten. Ikke som straff. Som sannhet. Den kroppen du sover i vet mer enn du har lov til å vite om dagen.</p>
       <p>I 1972 ble paragrafen opphevet. Men kroppen husker lenger enn loven.</p>
