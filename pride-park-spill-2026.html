@@ -9581,6 +9581,12 @@ img, video, iframe, svg {
   #top-controls #accessibility-menu > summary {
     display: none !important;
   }
+  /* Raise #top-controls stacking context so the a11y panel paints above
+     all other body-level elements when opened (panel is position:fixed
+     inside the z-index:1100 stacking context — must raise to 99999). */
+  #top-controls {
+    z-index: 99999 !important;
+  }
   /* CDN feedback pill: always block, never overlay text */
   .cdn-feedback-inline {
     display: block !important;
