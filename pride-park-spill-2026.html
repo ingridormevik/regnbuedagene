@@ -9241,9 +9241,9 @@ img, video, iframe, svg {
   #scroll[data-passage="cdn"] .creature-image-frame {
     width: 100% !important;
     max-width: 460px !important;
-    height: clamp(210px, 30vh, 280px) !important;
-    min-height: 210px !important;
-    max-height: 280px !important;
+    height: clamp(170px, 24vh, 220px) !important;
+    min-height: 170px !important;
+    max-height: 220px !important;
     margin: 0 auto !important;
     overflow: hidden !important;
     border-radius: 24px !important;
@@ -9251,8 +9251,8 @@ img, video, iframe, svg {
 
   #scroll[data-passage="cdn"] .cdn-sigil {
     width: min(100%, 340px) !important;
-    height: 214px !important;
-    max-height: 214px !important;
+    height: 180px !important;
+    max-height: 180px !important;
     margin: 0 auto !important;
     overflow: hidden !important;
   }
@@ -9327,6 +9327,7 @@ img, video, iframe, svg {
   #scroll[data-passage="cdn"] .cdn-passage > p,
   #scroll[data-passage="cdn"] .cdn-module,
   #scroll[data-passage="cdn"] .cdn-learning-game {
+    order: 5 !important;
     position: relative !important;
     z-index: 5 !important;
     width: 100% !important;
@@ -9350,6 +9351,7 @@ img, video, iframe, svg {
 
   #scroll[data-passage="cdn"] .cdn-feature-grid,
   #scroll[data-passage="cdn"] .cdn-research-groups {
+    order: 5 !important;
     display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 10px !important;
@@ -9361,6 +9363,7 @@ img, video, iframe, svg {
   }
 
   #scroll[data-passage="cdn"] .choices {
+    order: 6 !important;
     margin-top: 4px !important;
   }
 }
