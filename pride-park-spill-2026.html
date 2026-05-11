@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00000a">
 <title>Pride Park 2026 - The Mythic Forest</title>
+<link rel="icon" href="assets/logo.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/huldra.png" as="image">
 <link rel="preload" href="assets/nokken.png" as="image">
@@ -20,8 +21,6 @@
   --ink-dim:rgba(255,255,255,0.42);
   --ink-ghost:rgba(255,255,255,0.14);
   --gold:rgba(196,160,92,1);
-  --gold-d:rgba(196,160,92,0.34);
-  --violet:rgba(103,86,126,1);
   --green:rgba(88,125,96,1);
   --rose:rgba(154,97,100,1);
   --teal:rgba(83,123,126,1);
@@ -30,14 +29,23 @@
   --pride-r:rgb(228,3,3);
   --pride-g:rgb(0,128,38);
   --pride-p:rgb(117,7,135);
+  --app-h:100dvh;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
 }
-html,body{width:100%;height:100%;overflow:hidden;}
+html,body{width:100%;max-width:100%;min-height:var(--app-h);margin:0;overflow-x:hidden;}
 body{
   background:var(--bg);
   color:var(--ink);
   font-family:'EB Garamond',serif;
   position:relative;
+  min-height:var(--app-h);
+  overflow:hidden;
 }
+
+img,svg,video,canvas{max-width:100%;}
 
 /* CANVAS LAYERS */
 #c-bg,#c-aurora-shader,#c-mount,#c-fjord,#c-fog,#c-fog-2,#c-forest,#c-wisps{
@@ -123,7 +131,7 @@ body{
   background:rgba(0,0,8,0.78);
   border:1px solid var(--bh);
   max-width:680px;width:100%;
-  max-height:calc(100vh - 40px);
+  max-height:calc(var(--app-h) - 40px);
   overflow-y:auto;
   position:relative;
   backdrop-filter:blur(8px);
@@ -482,13 +490,13 @@ body{
 .leg-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
 
 /* UNICORN GUIDE */
-#eira-wrap{
+.eira-wrap{
   display:flex;gap:16px;align-items:flex-start;
   background:rgba(255,180,80,0.04);
   border:1px solid rgba(255,180,80,0.12);
   padding:22px;margin:20px 0;
 }
-#eira-svg{width:52px;height:52px;flex-shrink:0;animation:float-eira 4s ease-in-out infinite;}
+.eira-svg{width:52px;height:52px;flex-shrink:0;animation:float-eira 4s ease-in-out infinite;}
 .forest-voice-wrap{
   position:relative;
   background:
@@ -2066,6 +2074,11 @@ html, body{
   0%,100%{opacity:.54;filter:blur(.2px);transform:translate(-50%,-50%) rotate(var(--angle)) translateX(calc(var(--dist) * .68)) rotate(calc(var(--angle) * -1)) scale(.96)}
   45%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) rotate(var(--angle)) translateX(calc((var(--dist) + 10px) * .68)) rotate(calc(var(--angle) * -1)) scale(1.03)}
 }
+@keyframes cdnRadarExpand {
+  0%   { transform: translate(-50%, -50%) scale(0.12); opacity: 0.72; }
+  60%  { opacity: 0.34; }
+  100% { transform: translate(-50%, -50%) scale(4.4); opacity: 0; }
+}
 
 /* PRIDE PARK VISUAL SKIN - CSS ONLY */
 :root{
@@ -2179,7 +2192,7 @@ body::after{
 }
 #scroll{
   max-width:700px;
-  max-height:calc(100vh - 48px);
+  max-height:calc(var(--app-h) - 48px);
 }
 #scroll::before,
 .creature-image-stage::after{
@@ -2230,7 +2243,7 @@ body::after{
 .kittelsen-scene,
 .mini-pride-block,
 .intro-landing,
-#eira-wrap,
+.eira-wrap,
 .eira-fremie-box{
   background:rgba(255,255,255,.024);
   border-color:rgba(255,255,255,.10);
@@ -2385,7 +2398,7 @@ body::after{
 }
 @media(max-width:500px){
   #game{padding:14px;}
-  #scroll{max-height:calc(100vh - 28px);}
+  #scroll{max-height:calc(var(--app-h) - 28px);}
   #scroll-inner{padding:34px 22px 30px;}
   #top-controls {
     top: 10px;
@@ -3729,6 +3742,23 @@ body::after{
   line-height: 1.5;
 }
 
+/* CDN radar rings — node-alive effect */
+.cdn-node-radar-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(111, 255, 229, 0.44);
+  box-shadow: 0 0 14px rgba(0, 220, 255, 0.10);
+  pointer-events: none;
+  animation: cdnRadarExpand 3s ease-out infinite;
+}
+.cdn-node-radar-ring--2 {
+  animation-delay: 1.5s;
+  border-color: rgba(0, 200, 255, 0.28);
+  box-shadow: none;
+}
+
 .cdn-cta {
   display: inline-flex;
   align-items: center;
@@ -4627,8 +4657,8 @@ body::after{
   letter-spacing: 0.18em;
 }
 
-#scroll[data-passage="pridehouse"] #eira-wrap,
-#scroll[data-passage="minipride"] #eira-wrap {
+#scroll[data-passage="pridehouse"] .eira-wrap,
+#scroll[data-passage="minipride"] .eira-wrap {
   padding: 16px 18px;
   border: 1px solid rgba(var(--museum-accent),0.16);
   border-radius: 20px;
@@ -5447,7 +5477,7 @@ body::after{
   display: none !important;
 }
 
-#scroll[data-passage="minipride"] #eira-wrap {
+#scroll[data-passage="minipride"] .eira-wrap {
   background: rgba(232, 200, 150, 0.04);
   border: 1px solid rgba(212, 165, 116, 0.18);
   border-left: 3px solid rgba(255, 180, 200, 0.5);
@@ -5750,12 +5780,12 @@ body::after{
   color: rgba(245,232,202,0.72);
 }
 
-#scroll[data-passage="nokken"] #tab-content,
-#scroll[data-passage="huldra"] #tab-content,
-#scroll[data-passage="fossegren"] #tab-content,
-#scroll[data-passage="draugen"] #tab-content,
-#scroll[data-passage="mare"] #tab-content,
-#scroll[data-passage="bergtroll"] #tab-content {
+#scroll[data-passage="nokken"] .tab-content,
+#scroll[data-passage="huldra"] .tab-content,
+#scroll[data-passage="fossegren"] .tab-content,
+#scroll[data-passage="draugen"] .tab-content,
+#scroll[data-passage="mare"] .tab-content,
+#scroll[data-passage="bergtroll"] .tab-content {
   position: relative;
   margin: 14px 0 20px;
   padding: clamp(16px, 3vw, 24px);
@@ -5770,12 +5800,12 @@ body::after{
     0 16px 42px rgba(0,0,0,0.24);
 }
 
-#scroll[data-passage="nokken"] #tab-content::before,
-#scroll[data-passage="huldra"] #tab-content::before,
-#scroll[data-passage="fossegren"] #tab-content::before,
-#scroll[data-passage="draugen"] #tab-content::before,
-#scroll[data-passage="mare"] #tab-content::before,
-#scroll[data-passage="bergtroll"] #tab-content::before {
+#scroll[data-passage="nokken"] .tab-content::before,
+#scroll[data-passage="huldra"] .tab-content::before,
+#scroll[data-passage="fossegren"] .tab-content::before,
+#scroll[data-passage="draugen"] .tab-content::before,
+#scroll[data-passage="mare"] .tab-content::before,
+#scroll[data-passage="bergtroll"] .tab-content::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -5788,20 +5818,20 @@ body::after{
   animation: archive-read-sweep 6.4s ease-in-out infinite;
 }
 
-#tab-content > * {
+.tab-content > * {
   position: relative;
   z-index: 1;
   animation: passage-pop-in 560ms cubic-bezier(.2,.8,.2,1) both;
 }
 
-#tab-content p {
+.tab-content p {
   margin-top: 0;
   font-size: clamp(15px, 1.8vw, 18px);
   line-height: 1.72;
 }
 
-#tab-content strong,
-#tab-content b {
+.tab-content strong,
+.tab-content b {
   color: color-mix(in srgb, var(--scene-accent, rgba(232,200,150,0.8)) 72%, white);
 }
 
@@ -5869,7 +5899,7 @@ body::after{
 
 @media (prefers-reduced-motion: reduce) {
   .creature-reveal-scene::before,
-  #tab-content::before,
+  .tab-content::before,
   .creature-reveal-media img,
   .creature-reveal-orbit,
   .creature-reveal-scene,
@@ -7039,10 +7069,6 @@ body.map-mobile-intro-open #scroll.info-game-map-mode {
   letter-spacing:0.05em;
 }
 
-/* ============================================================
-   MOBILE SAFARI RESPONSIVE PATCH — additive, desktop unchanged
-   ============================================================ */
-
 @supports (height: 100dvh) {
   :root { --vh-mobile: 100dvh; }
 }
@@ -7812,7 +7838,7 @@ html, body {
   /* ── DIVERSE ────────────────────────────────────────────── */
   img, video, svg { max-width: 100% !important; }
 
-  #eira-wrap { flex-direction: column !important; gap: 12px !important; }
+  .eira-wrap { flex-direction: column !important; gap: 12px !important; }
 
   #haptic-toast, .ritual-toast, .toast {
     bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 80px)) !important;
@@ -8033,6 +8059,7 @@ body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage #map-canvas {
     font-size: 14px !important;
     line-height: 1.52 !important;
     display: -webkit-box !important;
+    line-clamp: 3 !important;
     -webkit-line-clamp: 3 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
@@ -8054,6 +8081,7 @@ body.map-mobile-active.mobile-portrait #map-canvas-wrap.map-stage #map-canvas {
   }
 
   .night-showcase-note {
+    line-clamp: 2 !important;
     -webkit-line-clamp: 2 !important;
   }
 }
@@ -8269,6 +8297,17 @@ body.a11y-open {
   color: #eafff6;
   box-shadow: 0 0 18px rgba(107, 255, 218, 0.16), inset 0 0 0 1px rgba(255,255,255,0.06);
 }
+
+  .map-terrain-toggle.is-requested:not(.is-active) {
+    background: rgba(95, 255, 205, 0.1);
+    border-color: rgba(139, 255, 220, 0.44);
+    color: rgba(234, 255, 246, 0.94);
+  }
+
+  .map-terrain-toggle.is-blocked {
+    border-style: dashed;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
 
 .map-terrain-toggle:disabled {
   cursor: not-allowed;
@@ -9121,12 +9160,12 @@ img, video, iframe, svg {
     overflow-wrap: anywhere !important;
   }
 
-  #scroll[data-passage="nokken"] #tab-content p,
-  #scroll[data-passage="huldra"] #tab-content p,
-  #scroll[data-passage="fossegren"] #tab-content p,
-  #scroll[data-passage="draugen"] #tab-content p,
-  #scroll[data-passage="mare"] #tab-content p,
-  #scroll[data-passage="bergtroll"] #tab-content p {
+  #scroll[data-passage="nokken"] .tab-content p,
+  #scroll[data-passage="huldra"] .tab-content p,
+  #scroll[data-passage="fossegren"] .tab-content p,
+  #scroll[data-passage="draugen"] .tab-content p,
+  #scroll[data-passage="mare"] .tab-content p,
+  #scroll[data-passage="bergtroll"] .tab-content p {
     max-width: 30ch !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -9154,7 +9193,7 @@ img, video, iframe, svg {
     font-size: clamp(1.9rem, 9.4vw, 3.1rem) !important;
   }
 
-  #tab-content,
+  .tab-content,
   .archive-card,
   .creature-card,
   .being-card,
@@ -9375,8 +9414,14 @@ img, video, iframe, svg {
 
 #playlist-prev,
 #playlist-next,
-#playlist-toggle {
+#playlist-toggle,
+#playlist-shuffle {
   flex: 0 0 auto;
+}
+#playlist-shuffle.shuffle-on {
+  color: rgba(120,255,215,0.95);
+  border-color: rgba(120,255,215,0.55);
+  text-shadow: 0 0 10px rgba(120,255,215,0.4);
 }
 
 #accessibility-menu > summary::after {
@@ -9739,6 +9784,94 @@ img, video, iframe, svg {
   font-weight: 700;
   letter-spacing: .03em;
 }
+
+/* Final a11y/audio/browser cleanup */
+#accessibility-menu #playlist-control,
+#a11y-modal-root #playlist-control {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 34px 34px 1fr 34px 34px !important;
+  grid-template-areas:
+    "meta meta meta meta meta"
+    "prev play . next shuf" !important;
+  align-items: start !important;
+  gap: 10px !important;
+}
+
+#accessibility-menu #playlist-prev,
+#a11y-modal-root #playlist-prev {
+  grid-area: prev;
+}
+
+#accessibility-menu #playlist-toggle,
+#a11y-modal-root #playlist-toggle {
+  grid-area: play;
+}
+
+#accessibility-menu #playlist-next,
+#a11y-modal-root #playlist-next {
+  grid-area: next;
+}
+
+#accessibility-menu #playlist-shuffle,
+#a11y-modal-root #playlist-shuffle {
+  grid-area: shuf;
+  justify-self: end;
+}
+
+#accessibility-menu #playlist-control .playlist-meta,
+#a11y-modal-root #playlist-control .playlist-meta {
+  grid-area: meta;
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+#accessibility-menu .playlist-label,
+#accessibility-menu .playlist-track,
+#accessibility-menu .audio-meta strong,
+#accessibility-menu [data-audio-title],
+#accessibility-menu .audio-meta small,
+#accessibility-menu [data-audio-artist],
+#accessibility-menu [data-audio-context],
+#accessibility-menu .audio-status,
+#accessibility-menu .audio-credits,
+#a11y-modal-root .playlist-label,
+#a11y-modal-root .playlist-track,
+#a11y-modal-root .audio-meta strong,
+#a11y-modal-root [data-audio-title],
+#a11y-modal-root .audio-meta small,
+#a11y-modal-root [data-audio-artist],
+#a11y-modal-root [data-audio-context],
+#a11y-modal-root .audio-status,
+#a11y-modal-root .audio-credits {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: auto;
+}
+
+.reward-pow-card[data-being="nokken"] img,
+.mythic-pow-card.reward-pow-card[data-being="nokken"] img {
+  inset: 10px 10px auto 10px !important;
+  width: calc(100% - 20px) !important;
+  height: 168px !important;
+  object-fit: contain !important;
+  object-position: center top !important;
+  transform: none !important;
+}
+
+@media (max-width: 560px) {
+  .reward-pow-card[data-being="nokken"] img,
+  .mythic-pow-card.reward-pow-card[data-being="nokken"] img {
+    height: 190px !important;
+  }
+}
 /* ═══ END A11Y TELEPORT MODAL ═══════════════════════════════════════════════ */
 </style>
 </head>
@@ -9789,6 +9922,7 @@ img, video, iframe, svg {
             </div>
           </div>
           <button id="playlist-next" class="playlist-button" type="button" aria-label="Neste lydspor" data-i18n-aria-label="playlist-next-label">&gt;&gt;</button>
+          <button id="playlist-shuffle" class="playlist-button" type="button" aria-label="Tilfeldig rekkefølge" aria-pressed="false" title="Shuffle">&#x21C4;</button>
         </div>
       </section>
       <section class="access-menu-section">
@@ -10598,7 +10732,20 @@ function setTerrainModeRequested(enabled) {
 }
 
 function terrainModeActive() {
-  return isTerrainModeRequested() && !terrainMotionBlocked();
+  return isTerrainModeRequested();
+}
+
+let terrainToggleDelegated = false;
+
+function ensureTerrainToggleBinding() {
+  if (terrainToggleDelegated) return;
+  terrainToggleDelegated = true;
+  document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-terrain-toggle]');
+    if (!toggle) return;
+    event.preventDefault();
+    toggleTerrainMode();
+  });
 }
 
 function updateTerrainToggleUI() {
@@ -10606,23 +10753,43 @@ function updateTerrainToggleUI() {
   if (!toggle) return;
   const blocked = terrainMotionBlocked();
   const requested = isTerrainModeRequested();
-  const active = requested && !blocked;
-  toggle.setAttribute('aria-pressed', active ? 'true' : 'false');
+  const active = requested;
+  toggle.setAttribute('aria-pressed', requested ? 'true' : 'false');
   toggle.classList.toggle('is-active', active);
+  toggle.classList.toggle('is-requested', requested);
+  toggle.classList.toggle('is-blocked', blocked && requested);
   toggle.disabled = false;
   toggle.textContent = LANG.current === 'en' ? 'Terrain mode' : 'Terrengmodus';
+  toggle.title = blocked
+    ? (requested
+      ? (LANG.current === 'en'
+        ? 'Terrain mode is saved and will activate when reduced motion is off.'
+        : 'Terrengmodus er lagret og aktiveres når redusert bevegelse er av.')
+      : (LANG.current === 'en'
+        ? 'Reduced motion is active, so terrain visuals are paused.'
+        : 'Redusert bevegelse er aktiv, så terrengvisningen er pauset.'))
+    : (LANG.current === 'en'
+      ? 'Adds depth to the map without changing the rules.'
+      : 'Gir kartet dybde uten å endre spillreglene.');
   const help = document.querySelector('[data-terrain-help]');
   if (help) {
     help.textContent = blocked
-      ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
+      ? (requested
+        ? (LANG.current === 'en'
+          ? 'Reduced motion is active. Terrain mode is saved and will appear when motion is allowed.'
+          : 'Redusert bevegelse er aktiv. Terrengmodus er lagret og vises når bevegelse er tillatt.')
+        : (LANG.current === 'en'
+          ? 'Reduced motion is active, so terrain visuals stay paused.'
+          : 'Redusert bevegelse er aktiv, så terrengvisningen holdes pauset.'))
       : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.');
   }
 }
 
 function applyTerrainMode() {
-  const active = terrainModeActive();
-  document.body?.classList.toggle('terrain-mode', active);
-  document.body?.classList.toggle('terrain-motion-blocked', isTerrainModeRequested() && !active);
+  const requested = isTerrainModeRequested();
+  const blocked = terrainMotionBlocked();
+  document.body?.classList.toggle('terrain-mode', requested);
+  document.body?.classList.toggle('terrain-motion-blocked', requested && blocked);
   updateTerrainToggleUI();
 }
 
@@ -11762,14 +11929,7 @@ function initMap() {
   if (!canvas) return;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const tooltip = document.getElementById('map-tooltip');
-  const terrainToggle = document.querySelector('[data-terrain-toggle]');
-  if (terrainToggle && terrainToggle.dataset.boundTerrain !== '1') {
-    terrainToggle.dataset.boundTerrain = '1';
-    terrainToggle.addEventListener('click', (event) => {
-      event.preventDefault();
-      toggleTerrainMode();
-    });
-  }
+  ensureTerrainToggleBinding();
   applyTerrainMode();
 
   function isPortraitRotatedMapMode() {
@@ -13592,6 +13752,8 @@ const PASSAGES = {
 </div>
 
 <section class="cdn-hero-node">
+<div class="cdn-node-radar-ring" aria-hidden="true"></div>
+<div class="cdn-node-radar-ring cdn-node-radar-ring--2" aria-hidden="true"></div>
 <div class="cdn-node-status">RESEARCH POINT DISCOVERED</div>
 <h2>Center for Digital Narrative <span>CDN</span></h2>
 <p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Research constellation &bull; Games &bull; AI &bull; Network narratives</p>
@@ -13711,6 +13873,8 @@ Apple Podcasts and other platforms.
 </div>
 
 <section class="cdn-hero-node">
+<div class="cdn-node-radar-ring" aria-hidden="true"></div>
+<div class="cdn-node-radar-ring cdn-node-radar-ring--2" aria-hidden="true"></div>
 <div class="cdn-node-status">FORSKNINGSPUNKT OPPDAGET</div>
 <h2>Senter for digitale fortellinger <span>CDN</span></h2>
 <p class="cdn-tagline">SENTER FOR DIGITALE FORTELLINGER / Forskningskonstellasjon &bull; Spill &bull; KI &bull; Nettverksnarrativer</p>
@@ -13841,8 +14005,8 @@ Apple Podcasts og andre plattformer.
       <span style="background:var(--pride-b)"></span>
       <span style="background:var(--pride-p)"></span>
     </div>
-    <div id="eira-wrap">
-      <div id="eira-svg">${eiraSVG(52)}</div>
+    <div class="eira-wrap">
+      <div class="eira-svg">${eiraSVG(52)}</div>
       <div>
         <div class="eira-name">${t('start-eira-label')}</div>
         <p class="eira-text">${t('start-eira-text')}</p>
@@ -13986,7 +14150,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('nokken','queer')">${t('queer-history')}</button>
     <button class="c-tab" onclick="showTab('nokken','park')">${t('park-info')}</button>
   </div>
-  <div id="tab-content"></div>
+  <div class="tab-content" data-tab-content></div>
   ${renderCreatureReadingRitual('nokken')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
@@ -14023,7 +14187,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('huldra','queer')">${t('queer-history')}</button>
     <button class="c-tab" onclick="showTab('huldra','park')">${t('park-info')}</button>
   </div>
-  <div id="tab-content"></div>
+  <div class="tab-content" data-tab-content></div>
   ${renderCreatureReadingRitual('huldra')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
@@ -14060,7 +14224,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('fossegren','queer')">${t('queer-history')}</button>
     <button class="c-tab" onclick="showTab('fossegren','park')">${t('park-info')}</button>
   </div>
-  <div id="tab-content"></div>
+  <div class="tab-content" data-tab-content></div>
   ${renderCreatureReadingRitual('fossegren')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
@@ -14097,7 +14261,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('draugen','queer')">${t('queer-history')}</button>
     <button class="c-tab" onclick="showTab('draugen','park')">${t('park-info')}</button>
   </div>
-  <div id="tab-content"></div>
+  <div class="tab-content" data-tab-content></div>
   ${renderCreatureReadingRitual('draugen')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
@@ -14134,7 +14298,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('mare','queer')">${t('queer-history')}</button>
     <button class="c-tab" onclick="showTab('mare','park')">${t('park-info')}</button>
   </div>
-  <div id="tab-content"></div>
+  <div class="tab-content" data-tab-content></div>
   ${renderCreatureReadingRitual('mare')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
@@ -14171,7 +14335,7 @@ Apple Podcasts og andre plattformer.
     <button class="c-tab" onclick="showTab('bergtroll','queer')">${t('queer-history')}</button>
     <button class="c-tab" onclick="showTab('bergtroll','park')">${t('park-info')}</button>
   </div>
-  <div id="tab-content"></div>
+  <div class="tab-content" data-tab-content></div>
   ${renderCreatureReadingRitual('bergtroll')}
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('event-map-return')}</button>
@@ -14286,8 +14450,8 @@ Apple Podcasts og andre plattformer.
   <span class="p-tag">FAMILY AREA &nbsp;/&nbsp; PRIDE PARK 2026</span>
   <h1 class="p-title"><span class="creature-col">Mini Pride</span></h1>
   <div class="p-body">
-    <div id="eira-wrap">
-      <div id="eira-svg">${eiraSVG(52)}</div>
+    <div class="eira-wrap">
+      <div class="eira-svg">${eiraSVG(52)}</div>
       <div>
         <div class="eira-name"></div>
         <p class="eira-text">"This is my corner! Everyone is welcome here. Families, children, grandparents, all kinds of people. I took care of this place long before anyone knew they needed such a place."</p>
@@ -14336,8 +14500,8 @@ Apple Podcasts og andre plattformer.
   <span class="p-tag">FAMILIEOMRÅDE &nbsp;/&nbsp; PRIDE PARK 2026</span>
   <h1 class="p-title"><span class="creature-col">Mini Pride</span></h1>
   <div class="p-body">
-    <div id="eira-wrap">
-      <div id="eira-svg">${eiraSVG(52)}</div>
+    <div class="eira-wrap">
+      <div class="eira-svg">${eiraSVG(52)}</div>
       <div>
         <div class="eira-name"></div>
         <p class="eira-text">«Dette er mitt hjørne! Alle er velkomne her. Familier, barn, besteforeldre, alle slags folk. Jeg tok vare på dette stedet lenge før noen visste at de trengte et slikt sted.»</p>
@@ -14477,7 +14641,7 @@ Apple Podcasts og andre plattformer.
     <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Saturday June 6, 2026<br>22:00 to 03:00</div></div>
-      <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Møhlens gate, 5005 Bergen</div></div>
+      <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
       <div class="info-card"><div class="info-label">THEME</div><div class="info-val">Norwegian folklore &amp; queer future<br>Sound-reactive forest installation</div></div>
       <div class="info-card"><div class="info-label">AGE LIMIT</div><div class="info-val">18 years. ID required.<br>Ticket required. bergenpride.no</div></div>
     </div>
@@ -14506,7 +14670,7 @@ Apple Podcasts og andre plattformer.
     <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Lørdag 6. juni 2026<br>22:00 til 03:00</div></div>
-      <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Møhlens gate, 5005 Bergen</div></div>
+      <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
       <div class="info-card"><div class="info-label">TEMA</div><div class="info-val">Norsk folklore &amp; skeiv fremtid<br>Lydreaktiv skogsinstallasjon</div></div>
       <div class="info-card"><div class="info-label">ALDERSGRENSE</div><div class="info-val">18 år. ID kreves.<br>Billett kreves. bergenpride.no</div></div>
     </div>
@@ -15741,7 +15905,7 @@ function completionReadingSummaryHTML() {
 }
 
 function showTab(creature, tab) {
-  const content = document.getElementById('tab-content');
+  const content = document.querySelector('#scroll [data-tab-content]');
   if (!content) return;
   state.creatureTab[creature] = tab;
   document.querySelectorAll('.c-tab').forEach(t => t.classList.remove('active'));
@@ -17209,6 +17373,7 @@ document.addEventListener('passage-change', function(event) {
   const toggle = document.getElementById('playlist-toggle');
   const prev = document.getElementById('playlist-prev');
   const next = document.getElementById('playlist-next');
+  const shuffleBtn = document.getElementById('playlist-shuffle');
   const label = document.getElementById('playlist-label');
   const trackName = document.getElementById('playlist-track');
   if (!audio || !control || !toggle || !prev || !next || !label || !trackName) return;
@@ -17247,11 +17412,30 @@ document.addEventListener('passage-change', function(event) {
   };
   PASSAGE_AUDIO.fossegrimen = PASSAGE_AUDIO.fossegren;
   PASSAGE_AUDIO.marinehagen = PASSAGE_AUDIO.regnbuenatt;
+
+  const MAIN_MENU_TRACKS = (() => {
+    const seen = new Set();
+    return [
+      PASSAGE_AUDIO.start,
+      PASSAGE_AUDIO.map,
+      PASSAGE_AUDIO.huldra,
+      PASSAGE_AUDIO.nokken,
+      PASSAGE_AUDIO.fossegren,
+      PASSAGE_AUDIO.draugen,
+      PASSAGE_AUDIO.mare,
+      PASSAGE_AUDIO.bergtroll,
+      PASSAGE_AUDIO.pridehouse,
+      PASSAGE_AUDIO.regnbuenatt
+    ].filter(track => {
+      const src = String(track?.src || '');
+      if (!src || seen.has(src)) return false;
+      seen.add(src);
+      return true;
+    });
+  })();
   const PASSAGE_PLAYLISTS = {
-    start: [
-      'audio/Server Communion.mp3'
-    ],
-    map: ALL_AUDIO_ASSET_TRACKS,
+    start: MAIN_MENU_TRACKS,
+    map: MAIN_MENU_TRACKS,
     cdn: [
       'audio/Der Kjem Systemet.mp3',
       'audio/Fjord and Fiber  (Remastered).mp3',
@@ -17305,9 +17489,9 @@ document.addEventListener('passage-change', function(event) {
   PASSAGE_AUDIO.pridehouse.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Spas')) || PASSAGE_AUDIO.pridehouse.src;
   PASSAGE_AUDIO.bergtroll.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Mountain King')) || PASSAGE_AUDIO.bergtroll.src;
   Object.assign(PASSAGE_PLAYLISTS, {
-    start: [PASSAGE_AUDIO.start],
-    map: [PASSAGE_AUDIO.map],
-    alle: ALL_AUDIO_ASSET_TRACKS,
+    start: MAIN_MENU_TRACKS,
+    map: MAIN_MENU_TRACKS,
+    alle: MAIN_MENU_TRACKS,
     cdn: [PASSAGE_AUDIO.cdn],
     nokken: [PASSAGE_AUDIO.nokken],
     huldra: [PASSAGE_AUDIO.huldra],
@@ -17344,6 +17528,7 @@ document.addEventListener('passage-change', function(event) {
   let loadErrorCount = 0;
   let savedIndices = {};
   let userInitiatedPlayback = false;
+  let shuffleMode = false;
 
   try {
     const savedState = JSON.parse(localStorage.getItem('eiraPlaylistIndices') || '{}');
@@ -17395,8 +17580,8 @@ document.addEventListener('passage-change', function(event) {
     if (contextEl) contextEl.textContent = LANG.current === 'en' ? (track?.contextEn || '') : (track?.contextNo || '');
     if (creditsEl) {
       creditsEl.textContent = LANG.current === 'en'
-        ? 'Selected audio tracks: Mount Media, Witch Princess, Norwegian folk music and Edvard Grieg.'
-        : 'Utvalgte lydspor: Mount Media, Witch Princess, norsk folkemusikk og Edvard Grieg.';
+        ? 'Audio library: Mount Media, Witch Princess, folk music and Edvard Grieg.'
+        : 'Lydbibliotek: Mount Media, Witch Princess, folkemusikk og Edvard Grieg.';
     }
   }
 
@@ -17416,7 +17601,12 @@ document.addEventListener('passage-change', function(event) {
       if (!response.ok) return;
       const manifestTracks = normalizeManifestTracks(await response.json());
       if (!manifestTracks.length) return;
-      PASSAGE_PLAYLISTS.alle = manifestTracks;
+      const availableTracks = new Set(manifestTracks);
+      const availableMainTracks = MAIN_MENU_TRACKS.filter(track => availableTracks.has(track.src));
+      if (!availableMainTracks.length) return;
+      PASSAGE_PLAYLISTS.start = availableMainTracks;
+      PASSAGE_PLAYLISTS.map = availableMainTracks;
+      PASSAGE_PLAYLISTS.alle = availableMainTracks;
     } catch (e) {}
   }
 
@@ -17472,7 +17662,13 @@ document.addEventListener('passage-change', function(event) {
   function nextTrack(shouldPlay, resetErrors = true){
     if (!tracks.length) return;
     if (resetErrors) loadErrorCount = 0;
-    index = (index + 1) % tracks.length;
+    if (shuffleMode && tracks.length > 1) {
+      let newIdx;
+      do { newIdx = Math.floor(Math.random() * tracks.length); } while (newIdx === index);
+      index = newIdx;
+    } else {
+      index = (index + 1) % tracks.length;
+    }
     loadTrack(shouldPlay);
   }
 
@@ -17548,6 +17744,20 @@ document.addEventListener('passage-change', function(event) {
     event.stopPropagation();
     previousTrack(!audio.paused);
   });
+
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      shuffleMode = !shuffleMode;
+      shuffleBtn.classList.toggle('shuffle-on', shuffleMode);
+      shuffleBtn.setAttribute('aria-pressed', String(shuffleMode));
+      const isEn = typeof LANG !== 'undefined' && LANG.current === 'en';
+      shuffleBtn.setAttribute('aria-label', isEn
+        ? (shuffleMode ? 'Shuffle on' : 'Shuffle off')
+        : (shuffleMode ? 'Tilfeldig rekkefølge på' : 'Tilfeldig rekkefølge av'));
+    });
+  }
 
   audio.addEventListener('loadeddata', () => {
     loadErrorCount = 0;
@@ -18500,7 +18710,7 @@ requestAnimationFrame(drawDust);
   function getRoot(){ return document.getElementById(rootId); }
 
   function isMobile(){
-    try{ return window.innerWidth<=900||window.matchMedia('(pointer:coarse)').matches; }
+    try{ return window.matchMedia('(max-width: 760px), (pointer: coarse)').matches; }
     catch(e){ return false; }
   }
 
