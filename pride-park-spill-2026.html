@@ -9560,16 +9560,16 @@ img, video, iframe, svg {
   }
 }
 
-/* Nøkken: real height reduction instead of layout-neutral scale */
+/* Nøkken: match standard card img height so it stays in-grid with others */
 .mythic-pow-card[data-being="nokken"] img {
-  object-fit: contain !important;
-  object-position: center top !important;
-  height: 124px !important;
+  object-fit: cover !important;
+  object-position: center 40% !important;
+  height: 168px !important;
   transform: none !important;
 }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .mythic-pow-card[data-being="nokken"] img {
-    height: 144px !important;
+    height: 190px !important;
   }
 }
 
@@ -9609,6 +9609,11 @@ img, video, iframe, svg {
 @media (min-width: 761px) {
   #mobile-safe-controls {
     display: none !important;
+  }
+
+  /* Raise stacking context above .a11y-backdrop (z-index 8990) so panel shows */
+  #top-controls {
+    z-index: 9500 !important;
   }
 
   #top-controls #language-control,
@@ -9782,7 +9787,7 @@ img, video, iframe, svg {
 </div>
 <div id="mobile-safe-controls" aria-label="Mobile controls">
   <button id="mobile-language-toggle" type="button" aria-label="Toggle language">NOR / ENG</button>
-  <button id="mobile-a11y-toggle" type="button" aria-expanded="false">TILG. +</button>
+  <button id="mobile-a11y-toggle" type="button" aria-expanded="false">TILGANG +</button>
 </div>
 <audio id="playlist-audio" preload="metadata" playsinline></audio>
 <div id="age-gate" hidden aria-hidden="true">
@@ -10087,7 +10092,7 @@ function updateA11yToggleText() {
   if (!toggle) return;
   const isTinyTopbar = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
   const base = isTinyTopbar
-    ? (LANG.current === 'en' ? 'A11Y' : 'TILG.')
+    ? (LANG.current === 'en' ? 'ACCESSIBILITY' : 'TILGANG')
     : t('access-menu-title');
   toggle.textContent = `${base} ${a11yState.open ? '−' : '+'}`;
   toggle.setAttribute('aria-expanded', a11yState.open ? 'true' : 'false');
@@ -10102,7 +10107,7 @@ function syncMobileSafeControls() {
     mobileLang.setAttribute('aria-label', LANG.current === 'en' ? 'Switch to Norwegian' : 'Bytt til engelsk');
   }
   if (mobileA11y) {
-    mobileA11y.textContent = `${LANG.current === 'en' ? 'A11Y' : 'TILG.'} ${a11yState.open ? '−' : '+'}`;
+    mobileA11y.textContent = `${LANG.current === 'en' ? 'ACCESSIBILITY' : 'TILGANG'} ${a11yState.open ? '−' : '+'}`;
     mobileA11y.setAttribute('aria-expanded', a11yState.open ? 'true' : 'false');
     mobileA11y.setAttribute('aria-label', LANG.current === 'en' ? 'Accessibility' : 'Tilgjengelighet');
   }
@@ -14410,7 +14415,7 @@ Apple Podcasts og andre plattformer.
     <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Saturday June 6, 2026<br>22:00 to 03:00</div></div>
-      <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Strandgaten 6, 5013 Bergen</div></div>
+      <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Møhlens gate, 5005 Bergen</div></div>
       <div class="info-card"><div class="info-label">THEME</div><div class="info-val">Norwegian folklore &amp; queer future<br>Sound-reactive forest installation</div></div>
       <div class="info-card"><div class="info-label">AGE LIMIT</div><div class="info-val">18 years. ID required.<br>Ticket required. bergenpride.no</div></div>
     </div>
@@ -14439,7 +14444,7 @@ Apple Podcasts og andre plattformer.
     <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Lørdag 6. juni 2026<br>22:00 til 03:00</div></div>
-      <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Strandgaten 6, 5013 Bergen</div></div>
+      <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Møhlens gate, 5005 Bergen</div></div>
       <div class="info-card"><div class="info-label">TEMA</div><div class="info-val">Norsk folklore &amp; skeiv fremtid<br>Lydreaktiv skogsinstallasjon</div></div>
       <div class="info-card"><div class="info-label">ALDERSGRENSE</div><div class="info-val">18 år. ID kreves.<br>Billett kreves. bergenpride.no</div></div>
     </div>
