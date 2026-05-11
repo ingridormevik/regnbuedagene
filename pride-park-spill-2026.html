@@ -9640,9 +9640,19 @@ img, video, iframe, svg {
   padding: max(64px, calc(56px + env(safe-area-inset-top,0px))) 10px max(24px, env(safe-area-inset-bottom,0px));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  background: rgba(0,0,0,0.78);
+  background: rgba(0,0,0,0.82);
+  /* NO backdrop-filter here — it would create a containing block for
+     position:fixed descendants (e.g. #playlist-control), trapping them
+     inside the modal and breaking their layout. Blur lives on ::before. */
+}
+#a11y-modal-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
 }
 #a11y-modal-root.is-open { display: flex; }
 #a11y-modal-root .access-menu-body {
