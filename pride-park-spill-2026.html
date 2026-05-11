@@ -9677,6 +9677,58 @@ img, video, iframe, svg {
   text-align: center;
 }
 .a11y-close-teleport:hover { background: #92400e; }
+
+/* Inside teleported panel: reset position:fixed children back to in-flow */
+#a11y-modal-root #playlist-control,
+#a11y-modal-root #vol-panel,
+#a11y-modal-root #language-control {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#a11y-modal-root #playlist-control {
+  grid-template-columns: 34px minmax(0, 1fr) 34px !important;
+}
+#a11y-modal-root .playlist-label,
+#a11y-modal-root .playlist-track,
+#a11y-modal-root .vol-row span {
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: .02em;
+}
+#a11y-modal-root .playlist-label {
+  font-size: 10px !important;
+  font-weight: 800;
+  color: rgba(210,255,238,.92);
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+#a11y-modal-root .playlist-track,
+#a11y-modal-root .vol-row span {
+  font-size: 12px !important;
+  line-height: 1.25;
+  color: rgba(238,246,242,.94);
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+#a11y-modal-root #vol-toggle,
+#a11y-modal-root #language-toggle,
+#a11y-modal-root #access-reset-progress {
+  width: 100% !important;
+  min-height: 34px;
+}
+#a11y-modal-root #vol-toggle,
+#a11y-modal-root #language-toggle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
 /* ═══ END A11Y TELEPORT MODAL ═══════════════════════════════════════════════ */
 </style>
 </head>
