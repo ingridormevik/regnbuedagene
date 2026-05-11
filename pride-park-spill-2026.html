@@ -18504,12 +18504,42 @@ requestAnimationFrame(drawDust);
     catch(e){ return false; }
   }
 
+  /* Elements inside .access-menu-body that have position:fixed in base CSS.
+     We force them to position:relative via inline style (highest priority)
+     so they stay in the normal document flow inside the modal. */
+  var FIXED_CHILDREN=['#playlist-control','#vol-panel','#language-control'];
+
+  function fixInFlowStyles(panel,restore){
+    FIXED_CHILDREN.forEach(function(sel){
+      var el=panel&&panel.querySelector(sel);
+      if(!el)return;
+      if(restore){
+        el.style.removeProperty('position');
+        el.style.removeProperty('width');
+        el.style.removeProperty('max-width');
+        el.style.removeProperty('top');
+        el.style.removeProperty('right');
+        el.style.removeProperty('left');
+        el.style.removeProperty('bottom');
+      } else {
+        el.style.setProperty('position','relative','important');
+        el.style.setProperty('width','100%','important');
+        el.style.setProperty('max-width','100%','important');
+        el.style.setProperty('top','auto','important');
+        el.style.setProperty('right','auto','important');
+        el.style.setProperty('left','auto','important');
+        el.style.setProperty('bottom','auto','important');
+      }
+    });
+  }
+
   function teleportPanel(){
     var root=getRoot();
     var panel=document.querySelector('#accessibility-menu .access-menu-body');
     if(!root||!panel||root.contains(panel))return;
     origParent=panel.parentElement;
     root.appendChild(panel);
+    fixInFlowStyles(panel,false);
     root.classList.add('is-open');
     root.hidden=false;
     root.setAttribute('aria-hidden','false');
@@ -18529,6 +18559,7 @@ requestAnimationFrame(drawDust);
     var root=getRoot();
     var panel=root&&root.querySelector('.access-menu-body');
     if(!root||!panel)return;
+    fixInFlowStyles(panel,true);
     var dest=origParent||document.getElementById('accessibility-menu');
     if(dest) dest.appendChild(panel);
     root.classList.remove('is-open');
