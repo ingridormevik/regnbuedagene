@@ -38,7 +38,10 @@
   --b:rgba(255,255,255,0.08);
   --bh:rgba(255,255,255,0.18);
   --pride-r:rgb(228,3,3);
+  --pride-o:rgb(255,140,0);
+  --pride-y:rgb(252,244,0);
   --pride-g:rgb(0,128,38);
+  --pride-b:rgb(0,76,255);
   --pride-p:rgb(117,7,135);
   --app-h:100dvh;
   --safe-top:env(safe-area-inset-top,0px);
@@ -13932,10 +13935,10 @@ function miniPrideUnicornPreviewHTML(lang = LANG.current) {
 
   return `<section class="mini-pride-unicorn-panel">
     <div class="mini-pride-unicorn-kicker">${isEn ? 'NEW FAMILY MINIGAME PREVIEW' : 'NYTT FAMILIEMINISPILL / FORHÅNDSVISNING'}</div>
-    <h2 class="mini-pride-unicorn-title">Magic Robot Unicorn Goes Pride Park</h2>
+    <h2 class="mini-pride-unicorn-title">${isEn ? 'Glimmer Trail' : 'Glimmerstien'}</h2>
     <p class="mini-pride-unicorn-copy">${isEn
-      ? 'Inside Mini Pride, the visual direction can feel lavish without becoming overwhelming: polished puddles, soft fog, chrome reflections, rainbow contrails and a gentle forward flow through Nygårdsparken. The point is wonder first, competition second.'
-      : 'Inne i Mini Pride kan den visuelle retningen føles påkostet uten å bli overveldende: regnblanke stier, myk dis, kromglans, regnbuespor og en mild framdrift gjennom Nygårdsparken. Poenget er undring først, konkurranse etterpå.'}</p>
+      ? 'Inside Glimmer Trail, the visual direction can feel lavish without becoming overwhelming: polished puddles, soft fog, chrome reflections, rainbow contrails and a gentle forward flow through Nygårdsparken. The point is wonder first, competition second.'
+      : 'Inne i Glimmerstien kan den visuelle retningen føles påkostet uten å bli overveldende: regnblanke stier, myk dis, kromglans, regnbuespor og en mild framdrift gjennom Nygårdsparken. Poenget er undring først, konkurranse etterpå.'}</p>
     <ul class="mini-pride-quickfacts">${quickFacts.map(item => `<li>${item}</li>`).join('')}</ul>
     <div class="mini-pride-track">${beats.map(beat => `
       <article class="mini-pride-track-card">
@@ -13944,7 +13947,7 @@ function miniPrideUnicornPreviewHTML(lang = LANG.current) {
         <p>${beat.text}</p>
       </article>`).join('')}
     </div>
-    <a class="mini-pride-prototype-link" href="mini-pride-unicorn.html">${isEn ? 'Open the unicorn prototype' : 'Åpne enhjørningsprototypen'}</a>
+    <a class="mini-pride-prototype-link" href="mini-pride-unicorn.html">${isEn ? 'Open Glimmer Trail' : 'Åpne Glimmerstien'}</a>
   </section>`;
 }
 
@@ -18961,6 +18964,25 @@ document.addEventListener('passage-change', function(event) {
   const sliderSfx   = document.getElementById('vol-sfx');
   if (!toggle || !panel || !sliderMusic || !sliderSfx) return;
 
+  // Restore saved volumes from localStorage
+  try {
+    const savedMusic = parseFloat(localStorage.getItem('vol_music'));
+    const savedSfx   = parseFloat(localStorage.getItem('vol_sfx'));
+    if (!isNaN(savedMusic)) {
+      sliderMusic.value = savedMusic;
+      state.musicVolume = savedMusic;
+      const mus = document.getElementById('playlist-audio');
+      if (mus) mus.volume = savedMusic;
+      const startup = document.getElementById('startup-song');
+      if (startup) startup.volume = savedMusic;
+    }
+    if (!isNaN(savedSfx)) {
+      sliderSfx.value = savedSfx;
+      state.sfxVolume = savedSfx;
+      if (state.sfxGain) state.sfxGain.gain.value = savedSfx;
+    }
+  } catch(e) {}
+
   toggle.addEventListener('click', function() {
     const open = panel.hidden;
     panel.hidden = !open;
@@ -18974,12 +18996,14 @@ document.addEventListener('passage-change', function(event) {
     if (mus) mus.volume = v;
     const startup = document.getElementById('startup-song');
     if (startup) startup.volume = v;
+    try { localStorage.setItem('vol_music', v); } catch(e) {}
   });
 
   sliderSfx.addEventListener('input', function() {
     const v = parseFloat(this.value);
     state.sfxVolume = v;
     if (state.sfxGain) state.sfxGain.gain.value = v;
+    try { localStorage.setItem('vol_sfx', v); } catch(e) {}
   });
 })();
 
