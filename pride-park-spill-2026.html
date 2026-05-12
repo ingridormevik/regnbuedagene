@@ -717,6 +717,75 @@ body[data-passage="start"] #progress-wrap{
   #progress-count{justify-self:start;}
 }
 
+/* PROGRESS COLLAPSE TOGGLE */
+#progress-collapse-toggle {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  z-index: 10;
+  display: none; /* show only on mobile via media query */
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,220,165,0.14);
+  color: rgba(255,220,170,0.6);
+  font-size: 11px;
+  line-height: 1;
+  transition: background 0.18s, color 0.18s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#progress-collapse-toggle:hover { background: rgba(255,255,255,0.08); color: rgba(255,220,170,0.9); }
+#progress-collapse-toggle .pct-chevron {
+  display: inline-block;
+  transition: transform 0.24s ease;
+}
+#progress-wrap.progress-collapsed #progress-collapse-toggle .pct-chevron {
+  transform: rotate(-90deg);
+}
+
+/* Collapsed state: hide everything except a compact 0/6 line */
+#progress-wrap.progress-collapsed #progress-shell {
+  overflow: hidden;
+}
+#progress-wrap.progress-collapsed #progress-quest {
+  padding: 8px 14px !important;
+}
+#progress-wrap.progress-collapsed #progress-meta,
+#progress-wrap.progress-collapsed .progress-sep,
+#progress-wrap.progress-collapsed #progress-meter,
+#progress-wrap.progress-collapsed #progress-dots,
+#progress-wrap.progress-collapsed #progress-subline {
+  display: none !important;
+}
+#progress-wrap.progress-collapsed #progress-head {
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin: 0;
+}
+#progress-wrap.progress-collapsed #progress-count {
+  font-size: clamp(13px, 3.2vw, 16px) !important;
+  min-width: 54px !important;
+  padding: 6px 10px 7px !important;
+}
+
+@media (max-width: 768px) {
+  #progress-wrap { position: relative; }
+  #progress-collapse-toggle { display: flex; }
+}
+
+/* Fix 3: ensure choices have breathing room above progress-wrap on mobile */
+@media (max-width: 900px) {
+  body[data-passage]:not([data-passage="start"]) .choices,
+  body[data-passage]:not([data-passage="start"]) .choice-row {
+    padding-bottom: 24px !important;
+  }
+}
+
 /* HAPTIC RIPPLE */
 .ripple{
   position:fixed;border-radius:50%;
@@ -9520,9 +9589,11 @@ img, video, iframe, svg {
     gap: 6px !important;
     align-items: center !important;
     pointer-events: auto !important;
+    max-width: calc(100vw - 96px) !important;
   }
 
   #mobile-safe-controls button {
+    flex: 1 1 0 !important;
     min-width: 0 !important;
     min-height: 36px !important;
     padding: 8px 10px !important;
@@ -9535,14 +9606,33 @@ img, video, iframe, svg {
     letter-spacing: 0.08em !important;
     text-transform: uppercase !important;
     white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   #mobile-language-toggle {
-    width: 96px !important;
+    max-width: 96px !important;
   }
 
   #mobile-a11y-toggle {
-    width: 82px !important;
+    max-width: 110px !important;
+  }
+
+  /* Narrow screens: let both buttons share available space equally */
+  @media (max-width: 390px) {
+    #mobile-safe-controls {
+      left: 76px !important;
+      max-width: calc(100vw - 84px) !important;
+    }
+    #mobile-safe-controls button {
+      font-size: 9px !important;
+      padding: 8px 8px !important;
+      letter-spacing: 0.06em !important;
+    }
+    #mobile-language-toggle,
+    #mobile-a11y-toggle {
+      max-width: none !important;
+    }
   }
 
   #accessibility-menu.is-open .access-menu-body {
@@ -9943,6 +10033,134 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
   margin-top: 8px;
   color: rgba(196,160,92,0.48);
 }
+
+/* ── MINI PRIDE CARD GRID (new structured text cards) ── */
+.mini-pride-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 20px 0 8px;
+}
+.mini-pride-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,200,240,0.06));
+  border: 1px solid rgba(255,180,220,0.18);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.mini-pride-card-title {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(10px, 2.4vw, 11px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,180,220,0.72);
+  margin-bottom: 8px;
+}
+.mini-pride-card p {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(14px, 2.6vw, 16px);
+  line-height: 1.55;
+  color: rgba(255,255,255,0.78);
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ── MINI PRIDE PASSAGE MOBILE FIXES ── */
+@media (max-width: 768px) {
+  #scroll[data-passage="minipride"] #scroll-inner {
+    padding-left: max(16px, env(safe-area-inset-left)) !important;
+    padding-right: max(16px, env(safe-area-inset-right)) !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #scroll[data-passage="minipride"] .p-body {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+  #scroll[data-passage="minipride"] .p-body > * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #scroll[data-passage="minipride"] .p-title {
+    font-size: clamp(22px, 7vw, 36px) !important;
+  }
+  #scroll[data-passage="minipride"] .eira-wrap {
+    flex-direction: column !important;
+    gap: 10px !important;
+    align-items: flex-start !important;
+  }
+  #scroll[data-passage="minipride"] .mp-logo-frame {
+    width: clamp(100px, 42%, 160px) !important;
+    margin: 0.8rem auto 1rem !important;
+  }
+  #scroll[data-passage="minipride"] .info-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .mini-pride-card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin: 14px 0 6px !important;
+  }
+  .mini-pride-card {
+    padding: 14px 14px !important;
+  }
+  #scroll[data-passage="minipride"] .mini-pride-parent-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #scroll[data-passage="minipride"] .mini-pride-track {
+    padding: 14px 14px !important;
+    overflow-x: hidden !important;
+  }
+  #scroll[data-passage="minipride"] .mini-pride-track-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #scroll[data-passage="minipride"] .mini-pride-quickfacts {
+    padding-left: 18px !important;
+  }
+}
+@media (max-width: 480px) {
+  #scroll[data-passage="minipride"] .p-body {
+    font-size: 15px !important;
+  }
+  #scroll[data-passage="minipride"] .info-card {
+    padding: 12px 14px !important;
+  }
+  #scroll[data-passage="minipride"] .mini-pride-prototype-link {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 14px 16px !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 390px) {
+  #scroll[data-passage="minipride"] .p-body {
+    padding-top: 12px !important;
+    font-size: 14px !important;
+  }
+  #scroll[data-passage="minipride"] .eira-text {
+    font-size: 14px !important;
+    line-height: 1.52 !important;
+  }
+  .mini-pride-card-title {
+    font-size: 9px !important;
+    letter-spacing: 0.18em !important;
+  }
+  .mini-pride-card p {
+    font-size: 13px !important;
+  }
+}
+
 /* ─────────────────────────────────────────────────────────────────────────── */
 </style>
 </head>
@@ -10116,6 +10334,9 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
 </div>
 
 <div id="progress-wrap">
+  <div id="progress-collapse-toggle" aria-label="Skjul/vis fremgangspanel" title="Skjul">
+    <span class="pct-chevron" aria-hidden="true">▾</span>
+  </div>
   <div id="progress-shell">
     <div id="progress-quest" aria-live="polite">
       <div class="prog-corner tl"></div>
@@ -11603,6 +11824,29 @@ function resetAll() {
   updateProgress();
   go('start');
 }
+
+// --- COLLAPSIBLE PROGRESS BAR ---
+(function bindProgressCollapseToggle() {
+  const STORAGE_KEY = 'prideParkProgressCollapsed';
+  const wrap = document.getElementById('progress-wrap');
+  const btn = document.getElementById('progress-collapse-toggle');
+  if (!wrap || !btn) return;
+
+  // Restore persisted state
+  if (localStorage.getItem(STORAGE_KEY) === '1') {
+    wrap.classList.add('progress-collapsed');
+    btn.title = 'Vis';
+    btn.setAttribute('aria-label', 'Vis fremgangspanel');
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const collapsed = wrap.classList.toggle('progress-collapsed');
+    localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0');
+    btn.title = collapsed ? 'Vis' : 'Skjul';
+    btn.setAttribute('aria-label', collapsed ? 'Vis fremgangspanel' : 'Skjul fremgangspanel');
+  });
+})();
 
 function bindAccessibilityMenu() {
   const reset = document.getElementById('access-reset-progress');
@@ -14525,7 +14769,7 @@ Apple Podcasts og andre plattformer.
       <div class="eira-svg">${eiraSVG(52)}</div>
       <div>
         <div class="eira-name"></div>
-        <p class="eira-text">"This is my corner! Everyone is welcome here. Families, children, grandparents, all kinds of people. I took care of this place long before anyone knew they needed such a place."</p>
+        <p class="eira-text">"This is my corner — and everyone is welcome here. Families, children, grandparents, all kinds of people. Mini Pride is the soft, safe, colourful space in the middle of the adventure. You can move fast or slow. Both are fine."</p>
       </div>
     </div>
     <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride ritual logo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
@@ -14544,8 +14788,26 @@ Apple Podcasts og andre plattformer.
     </div>
     <div class="mini-pride-block">
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
-      <p>Mini Pride is Bergen's family-friendly area during Pride week. Here children and families can experience Bergen's queer culture in a safe and inclusive environment.</p>
-      <p>Own tent, play area, and activities such as face painting, balloon animals, storytelling and workshops. All activities are smoke- and drug-free.</p>
+      <p>Mini Pride is Bergen's family area during Pride week — a calm, colourful corner for children, parents, grandparents and anyone who wants a gentler entry into Pride Park.</p>
+      <p>Own tent, play area, and activities including face painting, balloon animals, storytelling and workshops. All activities are smoke- and substance-free.</p>
+    </div>
+    <div class="mini-pride-card-grid">
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">What is Mini Pride?</div>
+        <p>Mini Pride is Bergen's family-friendly area during Pride week. Here children and families can experience queer culture in a safe, inclusive environment with their own tent and activities.</p>
+      </div>
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">For children</div>
+        <p>Some will run straight to the unicorn. Some will read everything. Some will just sit and look at the colours. All of that counts.</p>
+      </div>
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">For adults</div>
+        <p>Nobody needs to perform Pride perfectly here. Parents, grandparents and carers can land, breathe out, and let children lead at their own pace.</p>
+      </div>
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">Take a break</div>
+        <p>Pride can be a parade, sound and big crowds. Pride can also be a child seeing a rainbow figure and understanding that the world has room for many ways to be a family.</p>
+      </div>
     </div>
     <div class="info-grid">
       <div class="info-card"><div class="info-label">OPENING HOURS</div><div class="info-val">Thursday-Friday: 14:00-18:00<br>Saturday: 14:00-17:00<br>Sunday: 13:00-17:00</div></div>
@@ -14575,7 +14837,7 @@ Apple Podcasts og andre plattformer.
       <div class="eira-svg">${eiraSVG(52)}</div>
       <div>
         <div class="eira-name"></div>
-        <p class="eira-text">«Dette er mitt hjørne! Alle er velkomne her. Familier, barn, besteforeldre, alle slags folk. Jeg tok vare på dette stedet lenge før noen visste at de trengte et slikt sted.»</p>
+        <p class="eira-text">«MiniPride er familieområdet i Pride Park. Her kan barn, foreldre, besteforeldre og omsorgspersoner lande litt, leke i eget tempo og kjenne at Pride også kan være mykt, trygt og fullt av fantasi.»</p>
       </div>
     </div>
     <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride-rituallogo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
@@ -14594,8 +14856,26 @@ Apple Podcasts og andre plattformer.
     </div>
     <div class="mini-pride-block">
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
-      <p>Mini Pride er Bergens familievennlige område under Pride-uken. Her kan barn og familier oppleve Bergens skeive kultur i et trygt og inkluderende miljø.</p>
+      <p>MiniPride er Bergens familieområde under Pride-uken — et rolig, fargerikt hjørne for barn, foreldre, besteforeldre og alle som vil ha en mykere inngang til Pride Park.</p>
       <p>Eget telt, lekeområde og aktiviteter som ansiktsmaling, ballongdyr, historiefortelling og workshops. Alle aktiviteter er røyk- og rusfrie.</p>
+    </div>
+    <div class="mini-pride-card-grid">
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">Hva er MiniPride?</div>
+        <p>MiniPride er stedet for sm\u00e5 oppdagere, slitne voksne, nysgjerrige besteforeldre og alle som trenger en mykere inngang til Pride Park.</p>
+      </div>
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">For barn</div>
+        <p>Her trenger ingen \u00e5 prestere Pride perfekt. Noen vil l\u00f8pe rett mot enhjørningen. Noen vil lese alt. Noen vil bare sitte litt og se p\u00e5 fargene. Alt teller.</p>
+      </div>
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">For voksne</div>
+        <p>Her kan du følge Glimmerstien, møte sm\u00e5 venner, trykke p\u00e5 logoen, h\u00f8re musikk og ta pauser uten \u00e5 miste historien.</p>
+      </div>
+      <div class="mini-pride-card">
+        <div class="mini-pride-card-title">Ta en pause</div>
+        <p>Pride er ikke bare parade, lyd og store folkemengder. Pride kan ogs\u00e5 v\u00e6re et barn som ser en regnbuefigur og skj\u00f8nner at verden har plass til mange m\u00e5ter \u00e5 v\u00e6re familie p\u00e5.</p>
+      </div>
     </div>
     <div class="info-grid">
       <div class="info-card"><div class="info-label">ÅPNINGSTIDER</div><div class="info-val">Torsdag-fredag: 14:00-18:00<br>Lørdag: 14:00-17:00<br>Søndag: 13:00-17:00</div></div>
