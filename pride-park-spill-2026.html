@@ -9884,6 +9884,66 @@ img, video, iframe, svg {
   }
 }
 /* ═══ END A11Y TELEPORT MODAL ═══════════════════════════════════════════════ */
+
+/* ── UI CLEANUP: double-close, vol-panel, empty credits ───────────────────── */
+/* Hide the original .a11y-close button when inside the teleport modal —
+   the .a11y-close-teleport button already serves this role there */
+#a11y-modal-root .a11y-close { display: none !important; }
+
+/* Hide empty audio-credits element so it takes no space */
+[data-audio-credits]:empty { display: none !important; }
+
+/* Volume panel: force full-width column layout inside accessibility menu */
+#accessibility-menu #vol-panel,
+#a11y-modal-root #vol-panel {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+#accessibility-menu #vol-sliders,
+#a11y-modal-root #vol-sliders {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#accessibility-menu .vol-row,
+#a11y-modal-root .vol-row {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#accessibility-menu .vol-row input[type=range],
+#a11y-modal-root .vol-row input[type=range] {
+  width: 100% !important;
+}
+
+/* Credits section on reward/completion screen */
+.completion-credits {
+  padding: 14px 0 4px;
+  border-top: 1px solid rgba(196,160,92,0.12);
+  font-size: 11px;
+  color: rgba(196,160,92,0.50);
+  font-family: 'EB Garamond', serif;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+.completion-credits summary {
+  cursor: pointer;
+  color: rgba(196,160,92,0.60);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  list-style: none;
+  user-select: none;
+}
+.completion-credits summary::-webkit-details-marker { display: none; }
+.completion-credits summary::after { content: ' ↓'; opacity: 0.5; }
+details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5; }
+.completion-credits p {
+  margin-top: 8px;
+  color: rgba(196,160,92,0.48);
+}
+/* ─────────────────────────────────────────────────────────────────────────── */
 </style>
 </head>
 <body>
@@ -14735,6 +14795,10 @@ Apple Podcasts og andre plattformer.
     <section class="completion-grid-wrap">
       ${mythicPowGridHTML()}
     </section>
+    <details class="completion-credits">
+      <summary>Credits</summary>
+      <p>Audio, visuals and interaction design by Mount Media / Ingrid Ormevik. Music: Mount Media, Witch Princess, folk music, Sinikka Langeland, Ivar Medaas, Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspired by Norwegian folklore, club culture and Bergen Pride's mythological forest universe.</p>
+    </details>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>RETURN TO MAP / FIND MERCH / INFO</button>
@@ -14781,6 +14845,10 @@ Apple Podcasts og andre plattformer.
     <section class="completion-grid-wrap">
       ${mythicPowGridHTML()}
     </section>
+    <details class="completion-credits">
+      <summary>Krediteringer</summary>
+      <p>Lyd, visuals og interaksjonsdesign: Mount Media / Ingrid Ormevik. Musikk: Mount Media, Witch Princess, folkemusikk, Sinikka Langeland, Ivar Medaas, Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspirert av norsk folklore, klubbkultur og Bergen Prides mytologiske skogsunivers.</p>
+    </details>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>TILBAKE TIL KARTET / FINN MERCH / INFO</button>
@@ -17605,11 +17673,7 @@ document.addEventListener('passage-change', function(event) {
     if (titleEl) titleEl.textContent = track?.title || '';
     if (artistEl) artistEl.textContent = track?.artist || '';
     if (contextEl) contextEl.textContent = LANG.current === 'en' ? (track?.contextEn || '') : (track?.contextNo || '');
-    if (creditsEl) {
-      creditsEl.textContent = LANG.current === 'en'
-        ? 'Audio library: Mount Media, Witch Princess, folk music and Edvard Grieg.'
-        : 'Lydbibliotek: Mount Media, Witch Princess, folkemusikk og Edvard Grieg.';
-    }
+    if (creditsEl) creditsEl.textContent = '';
   }
 
   function normalizeManifestTracks(data) {
@@ -18784,7 +18848,7 @@ requestAnimationFrame(drawDust);
       var btn=document.createElement('button');
       btn.type='button';
       btn.className='a11y-close-teleport';
-      btn.textContent='Lukk / Close ×';
+      btn.textContent='Lukk ×';
       btn.addEventListener('click',function(){
         if(typeof setA11yOpen==='function') setA11yOpen(false);
       });
