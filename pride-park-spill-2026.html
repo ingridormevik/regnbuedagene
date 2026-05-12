@@ -10478,14 +10478,14 @@ const TRANSLATIONS = {
   'map-title': { no: 'Kartet over', en: 'Map of' },
   'map-subtitle': { no: 'skogen', en: 'the forest' },
   'eira-welcome': { 
-    no: 'Følg de glødende sonene. Bruk DAG/NATT-knappen for å veksle mellom dag og natt. Seks skapninger venter. Tre innganger: Høyden, Marinen og Florida.',
-    en: 'Follow the glowing zones. Use the DAY/NIGHT button to toggle between day and night. Six creatures await. Three entrances: Høyden (North), Marinen (West), and Florida (East).'
+    no: 'Skogen husker dem som måtte møtes i skjul. Nå lærer den nye stier: åpne, synlige og fulle av navn. Følg de glødende sonene. Seks vesener venter — hvert av dem bærer sin del av historien.',
+    en: 'The forest remembers those who had to meet in secret. Now it learns new paths: open, visible and full of names. Follow the glowing zones. Six beings wait — each carrying their part of the story.'
   },
   'start-scene': { no: 'Nygårdsparken, Bergen. Det er natt. Lyktene langs Langedammen lyser blågrønt mot vannet, og noe beveger seg mellom trærne.', en: 'Nygårdsparken, Bergen. It is night. The lights along Langedammen glow teal across the water, and something moves between the trees.' },
   'start-sound': { no: 'Du hører musikk. Ikke fra en høyttaler. Fra skogen.', en: 'You hear music. Not from a speaker. From the forest.' },
   'start-eira-label': { no: 'SKOGENS STEMME', en: 'THE FOREST VOICE' },
-  'start-eira-text': { no: 'Du trenger ikke kunne alle stedene. Lytt etter lysene, trykk på kartet, og la parken vise hva den skjuler. Eira møter du tydeligst i Mini Pride.', en: 'You do not need to know every place. Listen for the lights, tap the map, and let the park show what it is hiding. You meet Eira most clearly in Mini Pride.' },
-  'start-summary': { no: 'Pride Park 2026. Nygårdsparken, Bergen. 4. juni til 6. juni. Det er seks vesener som bor her, og hver av dem har en historie å fortelle. En historie om Bergen, om skogen, om Langedammen, og om det å finne seg selv. De har levd her lenge. De møter deg med åpne armer.', en: 'Pride Park 2026. Nygårdsparken, Bergen. June 4 to June 6. Six beings live here, and each of them has a story to tell. A story about Bergen, the forest, Langedammen, and finding yourself. They have lived here a long time. They meet you with open arms.' },
+  'start-eira-text': { no: 'Skogen spør ikke om du passer inn. Den spør hva som våkner når du slutter å gjøre deg liten. Lytt etter lysene, trykk på kartet, og la parken vise deg det den har ventet på å si.', en: 'The forest does not ask if you fit in. It asks what awakens when you stop making yourself small. Listen for the lights, tap the map, and let the park show you what it has been waiting to say.' },
+  'start-summary': { no: 'Pride Park 2026. Nygårdsparken, Bergen. 4.–6. juni. Seks vesener bor i denne skogen, og hvert av dem bærer sin del av en større historie — om fellesskap, synlighet, motstand og retten til å ta plass. De har levd her lenge. Finn dem, lytt til dem, og la kartet åpne seg sone for sone.', en: 'Pride Park 2026. Nygårdsparken, Bergen. June 4–6. Six beings live in this forest, each carrying part of a larger story — about community, visibility, resistance and the right to take up space. They have lived here a long time. Find them, listen to them, and let the map open zone by zone.' },
   'start-open-map': { no: 'ÅPNE KARTET - NYGÅRDSPARKEN PRIDE PARK', en: 'OPEN THE MAP - NYGÅRDSPARKEN PRIDE PARK' },
   'start-nokken': { no: 'NØKKEN / innsjøånden i langedammen', en: 'NØKKEN / the lake spirit at Langedammen' },
   'start-huldra': { no: 'HULDRA / skogens frue i nord', en: 'HULDRA / the forest lady in the north' },
@@ -10536,7 +10536,7 @@ const TRANSLATIONS = {
   'event-map-return': { no: 'GÅ TILBAKE TIL KARTET', en: 'RETURN TO MAP' },
   'event-start-again': { no: 'START PÅ NYTT', en: 'START AGAIN' },
   'explore-again': { no: 'Utforsk på nytt', en: 'Explore again' },
-  'fremie-shop-msg': { no: 'Ditt skogvoktermerke kan hentes i Pride Store / info - vis denne skjermen som bevis.', en: 'Your forest guardian badge can be picked up at Pride Store / info - show this screen as proof.' },
+  'fremie-shop-msg': { no: 'Du fant dem ikke for å gjøre dem stille. Du fant dem for å la dem svare. Vis denne skjermen i Pride Store / info og hent merket ditt.', en: 'You did not find them to silence them. You found them to let them answer. Show this screen at Pride Store / info and collect your badge.' },
   'event-all-ages': { no: 'Alle aldre', en: 'All ages' },
   'event-free-open': { no: 'Gratis og åpent', en: 'Free and open' },
   'event-date-time': { no: 'DATO OG TID', en: 'DATE & TIME' },
@@ -14106,8 +14106,13 @@ const PASSAGES = {
 <div class="cdn-node-status">RESEARCH POINT DISCOVERED</div>
 <h2>Center for Digital Narrative <span>CDN</span></h2>
 <p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Research constellation &bull; Games &bull; AI &bull; Network narratives</p>
-<blockquote>"Digital narratives are where computation, culture and imagination begin to tell stories together."</blockquote>
+<blockquote>"A map is never just a map. It shows who gets space, who is hidden, and who must find detours."</blockquote>
 </section>
+
+<div class="forest-voice-wrap">
+<div class="eira-name">THE FOREST VOICE</div>
+<p class="eira-text">&ldquo;Digital systems tell stories too. The question is who they learn to recognise. Here Pride Park becomes a research point: a reminder that queer lives exist in spaces, bodies, archives, algorithms and games.&rdquo;</p>
+</div>
 
 <div class="cdn-feedback-inline" aria-hidden="true">RITUAL FEEDBACK / SOUND + PULSE</div>
 
@@ -14227,8 +14232,13 @@ Apple Podcasts and other platforms.
 <div class="cdn-node-status">FORSKNINGSPUNKT OPPDAGET</div>
 <h2>Senter for digitale fortellinger <span>CDN</span></h2>
 <p class="cdn-tagline">SENTER FOR DIGITALE FORTELLINGER / Forskningskonstellasjon &bull; Spill &bull; KI &bull; Nettverksnarrativer</p>
-<blockquote>"Digitale narrativer er stedet der beregning, kultur og forestillingsevne begynner å fortelle historier sammen."</blockquote>
+<blockquote>&laquo;Et kart er aldri bare et kart. Det viser hvem som får plass, hvem som blir skjult, og hvem som må finne omveier.&raquo;</blockquote>
 </section>
+
+<div class="forest-voice-wrap">
+<div class="eira-name">SKOGENS STEMME</div>
+<p class="eira-text">&laquo;Digitale systemer forteller også historier. Spørsmålet er hvem de lærer å kjenne igjen. Her blir Pride Park også et forskningspunkt: en påminnelse om at skeive liv finnes i rom, kropper, arkiver, algoritmer og spill.&raquo;</p>
+</div>
 
 <div class="cdn-feedback-inline" aria-hidden="true">RITUELL FEEDBACK / LYD + PULS</div>
 
@@ -14394,6 +14404,15 @@ Apple Podcasts og andre plattformer.
           ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
           : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.')}</span>
       </div>
+      <div class="map-game-intro">
+        <span class="intro-kicker">${LANG.current==='en'?'PLAYABLE PARK MAP':'SPILLBART PARKKART'}</span>
+        <h2>${LANG.current==='en'?'Enter Pride Park through the live map':'Gå inn i Pride Park gjennom det levende kartet'}</h2>
+        <p>
+          ${LANG.current==='en'
+            ? 'Tap the glowing points to open beings, programme, queer history and digital narrative layers.'
+            : 'Trykk på de glødende punktene for å åpne vesener, program, skeiv historie og digitale narrativlag.'}
+        </p>
+      </div>
       <div id="map-canvas-wrap" class="info-game-map map-stage map-shell">
         <canvas id="map-canvas"></canvas>
         <button id="mapModeToggle" type="button" aria-label="Dag/natt-modus" aria-pressed="false" tabindex="0"></button>
@@ -14404,16 +14423,7 @@ Apple Podcasts og andre plattformer.
           <div class="tt-d"></div>
         </div>
       </div>
-      <div class="map-game-intro">
-        <span class="intro-kicker">${LANG.current==='en'?'PLAYABLE PARK MAP':'SPILLBART PARKKART'}</span>
-        <h2>${LANG.current==='en'?'Enter Pride Park through the live map':'Gå inn i Pride Park gjennom det levende kartet'}</h2>
-        <p>
-          ${LANG.current==='en'
-            ? 'Tap the glowing points to open beings, programme, queer history and digital narrative layers. The map comes first now, so gameplay starts immediately.'
-            : 'Trykk på de glødende punktene for å åpne vesener, program, skeiv historie og digitale narrativlag. Kartet kommer først nå, så gameplay starter med en gang.'}
-        </p>
-        <button class="choice back" data-go="start" style="margin-top:10px;display:inline-flex;"><span class="arr">←</span>${LANG.current==='en'?'Back to start':'Tilbake til start'}</button>
-      </div>
+      <button class="choice back" data-go="start" style="margin:12px 0 4px;display:inline-flex;"><span class="arr">←</span>${LANG.current==='en'?'Back to start':'Tilbake til start'}</button>
       <section class="map-archive mobile-map-help" data-mobile-map-help>
         <button class="map-archive-summary mobile-map-help-toggle" type="button" aria-expanded="false">
           <span>${LANG.current==='en'?'OPEN HELP AND PARK STORIES':'ÅPNE HJELP OG PARKHISTORIER'}</span>
@@ -14482,7 +14492,7 @@ Apple Podcasts og andre plattformer.
     <p class="mystery-sub">${LANG.current==='en'?'⬡ hidden being · enter to discover ⬡':'⬡ skjult vesen · gå inn for å oppdage ⬡'}</p>
   </div>
   <div class="choices">
-    <button class="choice gold-choice" data-go="nokken" data-found="nokken"><span class="arr">→</span>${LANG.current==='en'?'Discover':'Oppdag'}</button>
+    <button class="choice gold-choice" data-go="nokken" data-found="nokken"><span class="arr">→</span>${LANG.current==='en'?'Listen to the water':'Lytt til vannet'}</button>
     <button class="choice back" data-go="map"><span class="arr">←</span>${t('event-map-return')}</button>
   </div>
 `; return `
@@ -14519,7 +14529,7 @@ Apple Podcasts og andre plattformer.
     <p class="mystery-sub">${LANG.current==='en'?'⬡ hidden being · enter to discover ⬡':'⬡ skjult vesen · gå inn for å oppdage ⬡'}</p>
   </div>
   <div class="choices">
-    <button class="choice gold-choice" data-go="huldra" data-found="huldra"><span class="arr">→</span>${LANG.current==='en'?'Discover':'Oppdag'}</button>
+    <button class="choice gold-choice" data-go="huldra" data-found="huldra"><span class="arr">→</span>${LANG.current==='en'?'Follow the calling':'Følg lokkingen'}</button>
     <button class="choice back" data-go="map"><span class="arr">←</span>${t('event-map-return')}</button>
   </div>
 `; return `
@@ -14556,7 +14566,7 @@ Apple Podcasts og andre plattformer.
     <p class="mystery-sub">${LANG.current==='en'?'⬡ hidden being · enter to discover ⬡':'⬡ skjult vesen · gå inn for å oppdage ⬡'}</p>
   </div>
   <div class="choices">
-    <button class="choice gold-choice" data-go="fossegren" data-found="fossegren"><span class="arr">→</span>${LANG.current==='en'?'Discover':'Oppdag'}</button>
+    <button class="choice gold-choice" data-go="fossegren" data-found="fossegren"><span class="arr">→</span>${LANG.current==='en'?'Follow the melody':'Spill tonen tilbake'}</button>
     <button class="choice back" data-go="map"><span class="arr">←</span>${t('event-map-return')}</button>
   </div>
 `; return `
@@ -14593,7 +14603,7 @@ Apple Podcasts og andre plattformer.
     <p class="mystery-sub">${LANG.current==='en'?'hidden being · enter to discover':'skjult vesen · gå inn for å oppdage'}</p>
   </div>
   <div class="choices">
-    <button class="choice gold-choice" data-go="draugen" data-found="draugen"><span class="arr">></span>${LANG.current==='en'?'Discover':'Oppdag'}</button>
+    <button class="choice gold-choice" data-go="draugen" data-found="draugen"><span class="arr">→</span>${LANG.current==='en'?'Face the deep':'Stig ned i minnet'}</button>
     <button class="choice back" data-go="map"><span class="arr">></span>${t('event-map-return')}</button>
   </div>
 `; return `
@@ -14630,7 +14640,7 @@ Apple Podcasts og andre plattformer.
     <p class="mystery-sub">${LANG.current==='en'?'⬡ hidden being · enter to discover ⬡':'⬡ skjult vesen · gå inn for å oppdage ⬡'}</p>
   </div>
   <div class="choices">
-    <button class="choice gold-choice" data-go="mare" data-found="mare"><span class="arr">→</span>${LANG.current==='en'?'Discover':'Oppdag'}</button>
+    <button class="choice gold-choice" data-go="mare" data-found="mare"><span class="arr">→</span>${LANG.current==='en'?'Enter the night':'Gå inn i uroen'}</button>
     <button class="choice back" data-go="map"><span class="arr">←</span>${t('event-map-return')}</button>
   </div>
 `; return `
@@ -14667,7 +14677,7 @@ Apple Podcasts og andre plattformer.
       <p class="mystery-sub">${LANG.current==='en'?'⬡ hidden being · enter to discover ⬡':'⬡ skjult vesen · gå inn for å oppdage ⬡'}</p>
     </div>
     <div class="choices">
-      <button class="choice gold-choice" data-go="bergtroll" data-found="bergtroll"><span class="arr">→</span>${LANG.current==='en'?'Discover':'Oppdag'}</button>
+      <button class="choice gold-choice" data-go="bergtroll" data-found="bergtroll"><span class="arr">→</span>${LANG.current==='en'?'Wake the mountain':'Vekk fjellet'}</button>
       <button class="choice back" data-go="map"><span class="arr">←</span>${t('event-map-return')}</button>
     </div>
   `; return `
@@ -14855,7 +14865,7 @@ Apple Podcasts og andre plattformer.
       <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
       <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
     </div>
-    <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. And because children deserve to see their future represented.</p>
+    <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. Because children deserve to see their future represented. And because Pride is not only a parade — it is also a home.</p>
     ${miniPrideUnicornPreviewHTML('en')}
     ${miniPrideProgrammeHTML('en')}
   </div>
@@ -14923,7 +14933,7 @@ Apple Podcasts og andre plattformer.
       <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
       <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
     </div>
-    <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert.</p>
+    <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert. Pride er ikke bare en parade — det er også et hjem.</p>
     ${miniPrideUnicornPreviewHTML('no')}
     ${miniPrideProgrammeHTML('no')}
   </div>
@@ -15030,12 +15040,13 @@ Apple Podcasts og andre plattformer.
       <div class="info-card"><div class="info-label">THEME</div><div class="info-val">Norwegian folklore &amp; queer future<br>Sound-reactive forest installation</div></div>
       <div class="info-card"><div class="info-label">AGE LIMIT</div><div class="info-val">18 years. ID required.<br>Ticket required. bergenpride.no</div></div>
     </div>
-    <p>The forest that is the background for this game is also the visual installation at Marinehagen this night. Kittelsen's creatures live in real time with the music. The Bergen mountain silhouette with wireframe mesh. Northern lights. Fossegrimen's strings in pride colors. Nøkkens eyes over Langedammen. Draugen rises with the names the water refused to forget.</p>
+    <p>The forest that is the background for this game is also the visual installation at Marinehagen this night. Kittelsen's creatures live in real time with the music. The Bergen mountain silhouette with wireframe mesh. Northern lights. Fossegrimen's strings in pride colors. Nøkkens eyes over Langedammen. Draugen rises with the names the water refused to forget. Here folklore becomes club ritual. Here shame becomes movement.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
     <a class="choice gold-choice" href="index.html"><span class="arr">→</span>BUY TICKETS HERE!</a>
     <button class="choice" data-go="parade"><span class="arr">→</span>${t('event-regnbuenatt-before')}</button>
+    <button class="choice" data-go="minipride"><span class="arr">→</span>${t('event-minipride-short')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 ` : `
@@ -15059,12 +15070,13 @@ Apple Podcasts og andre plattformer.
       <div class="info-card"><div class="info-label">TEMA</div><div class="info-val">Norsk folklore &amp; skeiv fremtid<br>Lydreaktiv skogsinstallasjon</div></div>
       <div class="info-card"><div class="info-label">ALDERSGRENSE</div><div class="info-val">18 år. ID kreves.<br>Billett kreves. bergenpride.no</div></div>
     </div>
-    <p>Skogen som er bakgrunn for dette spillet er også den visuelle installasjonen på Marinehagen denne natten. Kittelsens skapninger lever i sanntid med musikken. Bergen-fjellsilhuetten med wireframe-nett. Nordlys. Fossegrimenes strenger i pridefargene. Nøkkens øyne over Langedammen. Draugen stiger opp med navnene vannet nektet å glemme.</p>
+    <p>Skogen som er bakgrunn for dette spillet er også den visuelle installasjonen på Marinehagen denne natten. Kittelsens skapninger lever i sanntid med musikken. Bergen-fjellsilhuetten med wireframe-nett. Nordlys. Fossegrimenes strenger i pridefargene. Nøkkens øyne over Langedammen. Draugen stiger opp med navnene vannet nektet å glemme. Her blir folklore til klubbritual. Her blir skam til bevegelse.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
     <a class="choice gold-choice" href="index.html"><span class="arr">→</span>KJØP BILLETT HER!</a>
     <button class="choice" data-go="parade"><span class="arr">→</span>${t('event-regnbuenatt-before')}</button>
+    <button class="choice" data-go="minipride"><span class="arr">→</span>${t('event-minipride-short')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 `,
@@ -15076,7 +15088,7 @@ Apple Podcasts og andre plattformer.
   <div class="p-body completion-screen">
     <section class="completion-hero">
       <div class="completion-badge">MERCH / INFO REWARD COUPON</div>
-      <p class="hero-lead completion-lead">You found Nøkken, Huldra, Fossegrimen, Draugen, Mare and Bergtrollet. The whole map answered back. This screen is your reward coupon: show it at MERCH / INFO and collect your Pride gift.</p>
+      <p class="hero-lead completion-lead">All six beings found. The forest is no longer just a map — it is a community of voices, memories, rhythms and bodies. You followed the traces, listened to what was hidden, and gathered what Pride Park needed to wake.</p>
       <div class="completion-status-grid">
         <article class="completion-status-card"><strong>FOUND</strong><span>All six map beings awakened</span></article>
         <article class="completion-status-card"><strong>SCREEN</strong><span>Valid as your merch coupon</span></article>
@@ -15085,8 +15097,12 @@ Apple Podcasts og andre plattformer.
     </section>
     <section class="completion-anthem">
       <div class="completion-badge">FOREST CHORUS</div>
-      <p class="completion-chorus">Nøkken moved between forms. Huldra kept her tail visible. Fossegrimen tuned the air. Draugen carried memory back to the surface. Mare gave the dream a voice. Bergtrollet opened the stone gate.</p>
-      <p class="completion-blessing">Happy Pride. You walked the park with curiosity, care and courage. Keep that feeling: you do not need to shrink to belong, and there is room here for every honest version of you.</p>
+      <p class="completion-chorus">Nøkken showed the water what it had been hiding. Huldra stood in the open, tail and all. Fossegrimen tuned a tradition that had never belonged to only one kind of body. Draugen rose with the names history tried to bury. Mare gave weight to what the body carries in silence. Bergtrollet refused to move.</p>
+      <div class="forest-voice-wrap" style="margin:1rem 0;">
+        <div class="eira-name">THE FOREST VOICE</div>
+        <p class="eira-text">&ldquo;You did not find them to make them quiet. You found them to let them answer. Take the code. Take the history. Take the right to be visible.&rdquo;</p>
+      </div>
+      <p class="completion-blessing">Happy Pride. You walked the park with curiosity, care and courage. You do not need to shrink to belong. There is room here for every honest version of you.</p>
     </section>
     ${completionReadingSummaryHTML()}
     <section class="completion-coupon">
@@ -15126,7 +15142,7 @@ Apple Podcasts og andre plattformer.
   <div class="p-body completion-screen">
     <section class="completion-hero">
       <div class="completion-badge">MERCH / INFO BELØNNINGSKUPONG</div>
-      <p class="hero-lead completion-lead">Du fant Nøkken, Huldra, Fossegrimen, Draugen, Mare og Bergtrollet. Hele kartet svarte tilbake. Denne skjermen er belønningskupongen din: vis den i MERCH / INFO og hent Pride-gaven din.</p>
+      <p class="hero-lead completion-lead">Alle seks vesener er funnet. Skogen er ikke lenger bare et kart — den er et fellesskap av stemmer, minner, rytmer og kropper. Du fulgte sporene, lyttet til det skjulte og samlet det Pride Park trengte for å våkne.</p>
       <div class="completion-status-grid">
         <article class="completion-status-card"><strong>FUNNET</strong><span>Alle seks kartvesenene er vekket</span></article>
         <article class="completion-status-card"><strong>SKJERM</strong><span>Gjelder som merch-kupongen din</span></article>
@@ -15135,8 +15151,12 @@ Apple Podcasts og andre plattformer.
     </section>
     <section class="completion-anthem">
       <div class="completion-badge">SKOGENS KOR</div>
-      <p class="completion-chorus">Nøkken beveget seg mellom former. Huldra lot halen være synlig. Fossegrimen stemte luften. Draugen bar minnet tilbake til overflaten. Mare ga drømmen en stemme. Bergtrollet åpnet steinporten.</p>
-      <p class="completion-blessing">Happy Pride. Du gikk gjennom parken med nysgjerrighet, omtanke og mot. Ta med deg den følelsen videre: du trenger ikke gjøre deg mindre for å høre til, og det finnes plass her til hver ærlige versjon av deg.</p>
+      <p class="completion-chorus">Nøkken viste vannet hva det hadde skjult. Huldra sto åpent frem, med halen og alt. Fossegrimen stemte en tradisjon som aldri hadde tilhørt bare én type kropp. Draugen reiste seg med navnene historien forsøkte å begrave. Mare ga tyngde til det kroppen bærer i stillhet. Bergtrollet nektet å flytte seg.</p>
+      <div class="forest-voice-wrap" style="margin:1rem 0;">
+        <div class="eira-name">SKOGENS STEMME</div>
+        <p class="eira-text">«Du fant dem ikke for å gjøre dem stille. Du fant dem for å la dem svare. Ta med deg koden. Ta med deg historien. Ta med deg retten til å være synlig.»</p>
+      </div>
+      <p class="completion-blessing">Happy Pride. Du gikk gjennom parken med nysgjerrighet, omtanke og mot. Du trenger ikke gjøre deg mindre for å høre til. Det finnes plass her til hver ærlig versjon av deg.</p>
     </section>
     ${completionReadingSummaryHTML()}
     <section class="completion-coupon">
@@ -16546,33 +16566,33 @@ const CREATURE_STAGE = {
 const SPIRIT_DATA = {
   nokken: {
     get archetype(){ return LANG.current==='en'?'DESIRE WITHOUT APOLOGY':'BEGJÆR UTEN UNNSKYLDNING'; },
-    get desc(){ return LANG.current==='en'?'He lives at the boundary between surface and depth. He lures from what you already knew was there.':'Han lever i grenselandet mellom overflate og dyp. Han lokker fra det du allerede visste fantes.'; },
-    get quote(){ return LANG.current==='en'?'"The waterfall\'s path is never the same twice."':'"Fossens vei er aldri den samme to ganger."'; }
+    get desc(){ return LANG.current==='en'?'He lives where the surface lies. His lure is the oldest story: desire that was called dangerous before it found a language. Here he is not a threat — he is a mirror. What pulls you toward the water is something you already carried.':'Han bor der overflaten lyver. Lokkingen hans er den eldste historien: begjær som ble kalt farlig før det fikk et språk. Her er han ikke en trussel — han er et speil. Det som trekker deg mot vannet, er noe du allerede bar på.'; },
+    get quote(){ return LANG.current==='en'?'"The body knows before the words arrive."':'"Kroppen vet før ordene kommer."'; }
   },
   huldra: {
     get archetype(){ return 'FEMME POWER'; },
-    get desc(){ return LANG.current==='en'?'She shows her tail. What others thought was wrong is the most beautiful thing about her. Beautiful on the surface, wild and free beneath.':'Hun viser halen. Det andre mente var feil er det vakreste ved henne. Vakker på overflaten, vill og fri under.'; },
-    get quote(){ return LANG.current==='en'?'"The world is ready for her truth."':'"Verden er klar for hennes sannhet."'; }
+    get desc(){ return LANG.current==='en'?'She knows what it costs to be seen as beautiful, dangerous and wrong at the same time. She has hidden her tail and she has shown it. In Pride Park she does not need to choose. The thing others called a flaw is the most alive part of her.':'Hun vet hva det koster å bli sett som vakker, farlig og feil på én gang. Hun har skjult halen og hun har vist den. I Pride Park trenger hun ikke velge. Det andre kalte en feil er den mest levende delen av henne.'; },
+    get quote(){ return LANG.current==='en'?'"Freedom is the moment the body gets to be whole."':'"Frihet er øyeblikket kroppen får være hel."'; }
   },
   bergtroll: {
     get archetype(){ return LANG.current==='en'?'BUTCH STRENGTH':'BUTCH KRAFT'; },
-    get desc(){ return LANG.current==='en'?'From the dawn of time, boundary-breaking, immovable and eternal. Cannot be held down by the law.':'Fra tidenes morgen, grensesprengende, urokkelig og evig. Kan ikke holdes nede av loven.'; },
-    get quote(){ return LANG.current==='en'?'"Bergen\'s seven mountains do not judge. They carry."':'"Bergens syv fjell dømmer ikke. De bærer."'; }
+    get desc(){ return LANG.current==='en'?'The mountains around Bergen have seen people arrive, hide, find each other, and rise again. Bergtrollet moves slowly because it carries much. It does not protect by being gentle. It protects by refusing to move.':'Fjellene rundt Bergen har sett folk komme, gjemme seg, finne hverandre og reise seg igjen. Bergtrollet beveger seg sakte fordi det bærer mye. Det beskytter ikke ved å være mykt. Det beskytter ved å bli stående.'; },
+    get quote(){ return LANG.current==='en'?'"Some bodies become shields. Some communities survive because someone refused to step aside."':'"Noen kropper blir skjold. Noen fellesskap overlever fordi noen nektet å flytte seg."'; }
   },
   fossegren: {
     get archetype(){ return LANG.current==='en'?'ANDROGYNOUS MAGIC':'ANDROGYN MAGI'; },
-    get desc(){ return LANG.current==='en'?'They play for you without asking if you\'re listening. Music knows no gender. The strings are the rainbow\'s colours.':'Hen spiller for deg uten å spørre om du hører på. Musikken kjenner ingen kjønn. Stråkene er regnbuens farger.'; },
-    get quote(){ return LANG.current==='en'?'"The forest never asked the tree if it grows right."':'"Skogen spurte aldri treet om det vokser riktig."'; }
+    get desc(){ return LANG.current==='en'?'They do not teach music as decoration. They teach rhythm as survival. In the waterfall, tradition is not a cage — it is an instrument that can be retuned. The strings carry no gender. They carry everything else.':'Hen lærer ikke bort musikk som pynt. Hen lærer bort rytme som overlevelse. I fossen er tradisjon ikke et bur — det er et instrument som kan stemmes på nytt. Stråkene bærer ikke kjønn. De bærer alt annet.'; },
+    get quote(){ return LANG.current==='en'?'"Some stories are inherited. Others must be played differently before they can carry us."':'"Noen historier arves. Andre må spilles om før de kan bære oss."'; }
   },
   draugen: {
     get archetype(){ return LANG.current==='en'?'RESURRECTED TRUTH':'GJENOPPSTANDEN SANNHET'; },
-    get desc(){ return LANG.current==='en'?'He rises from dark water carrying the names they tried to drown. What is forgotten refuses to sink.':'Han stiger opp fra det mørke vannet med navnene de forsøkte å drukne. Det som glemmes, nekter å synke.'; },
-    get quote(){ return LANG.current==='en'?'"What rises from dark water carries memories others tried to drown."':'"Det som stiger opp fra mørkt vann bærer minner andre forsøkte å drukne."'; }
+    get desc(){ return LANG.current==='en'?'He comes from the sea with what history cannot put down. He is not only terror — he is memory, grief and warning. Queer history has its own ghosts. Some of them do not ask for fear. They ask to be remembered.':'Han kommer fra havet med det historien ikke klarer å legge fra seg. Han er ikke bare skrekk — han er minne, sorg og varsel. Skeiv historie har også sine spøkelser. Noen av dem ber ikke om frykt. De ber om å bli husket.'; },
+    get quote(){ return LANG.current==='en'?'"To remember is also a right. No freedom lasts if the history must disappear for the celebration to begin."':'"Å minnes er også en rettighet. Ingen frihet varer hvis historien må forsvinne for at festen skal begynne."'; }
   },
   mare: {
     get archetype(){ return LANG.current==='en'?'NIGHT\'S AUTHORITY':'NATTENS AUTORITET'; },
-    get desc(){ return LANG.current==='en'?'She rides you through the night. Not to torment, but to show you what you carry. She is the truth of dreams.':'Hun rir deg gjennom natten. Ikke for å plage, men for å vise deg hva du bærer. Hun er drømmenes sannhet.'; },
-    get quote(){ return LANG.current==='en'?'"You do not wake because you sleep. You wake because she lets you."':'"Du våkner ikke fordi du sover. Du våkner fordi hun slipper deg."'; }
+    get desc(){ return LANG.current==='en'?'She sits on the chest when the night grows too heavy. She knows the pressure that does not always show from the outside. In this game she is not only a nightmare — she is a reminder that rest, breath and boundaries are also part of Pride.':'Mare sitter på brystet når natten blir for tung. Hun kjenner presset som ikke alltid synes utenfra. I dette spillet er hun ikke bare et mareritt — hun er en påminnelse om at hvile, pust og grenser også er en del av Pride.'; },
+    get quote(){ return LANG.current==='en'?'"The body remembers what language was not allowed to say. That is why rest is also resistance."':'"Kroppen husker det språket ikke fikk si. Derfor er ro også motstand."'; }
   }
 };
 
