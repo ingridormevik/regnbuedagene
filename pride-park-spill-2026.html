@@ -9309,18 +9309,22 @@ img, video, iframe, svg {
     width: min(100%, calc(100vw - 16px)) !important;
     max-width: calc(100vw - 16px) !important;
     overflow-x: hidden !important;
+    overflow-y: auto !important;
+    min-height: 100svh !important;
   }
 
   #scroll[data-passage="cdn"] #scroll-inner {
     padding-inline: 0 !important;
-    padding-bottom: calc(150px + var(--safe-bottom)) !important;
+    padding-bottom: calc(180px + var(--safe-bottom)) !important;
   }
 
   #scroll[data-passage="cdn"] .cdn-passage {
-    width: min(100%, 760px) !important;
+    width: 100% !important;
     max-width: calc(100vw - 20px) !important;
     margin: 10px auto 24px !important;
     padding: 16px 14px 22px !important;
+    min-height: 100svh !important;
+    height: auto !important;
     border-radius: 28px !important;
     background:
       radial-gradient(circle at 50% 22%, rgba(126,236,255,0.15), transparent 36%),
@@ -9332,22 +9336,51 @@ img, video, iframe, svg {
       0 20px 60px rgba(0,0,0,0.5) !important;
     display: grid !important;
     gap: 14px !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     isolation: isolate;
   }
 
   #scroll[data-passage="cdn"] .cdn-top-rail {
     order: 1;
     margin-bottom: 4px !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-top-rail .choice,
+  #scroll[data-passage="cdn"] .cdn-spotify-link,
+  #scroll[data-passage="cdn"] .cdn-cta {
+    width: 100% !important;
+    min-height: 50px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: normal !important;
   }
 
   #scroll[data-passage="cdn"] .cdn-hero-node {
     order: 2;
-    text-align: center;
+    text-align: left;
     margin-bottom: 0 !important;
     padding: 14px 12px !important;
     background: rgba(2, 8, 14, 0.42) !important;
     border-radius: 22px !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-hero-node h2 {
+    font-size: clamp(1.5rem, 7vw, 2.4rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-tagline,
+  #scroll[data-passage="cdn"] .cdn-passage p,
+  #scroll[data-passage="cdn"] .cdn-module p,
+  #scroll[data-passage="cdn"] .cdn-feature-card span,
+  #scroll[data-passage="cdn"] .cdn-learning-game p,
+  #scroll[data-passage="cdn"] blockquote {
+    font-size: clamp(0.98rem, 3.8vw, 1.06rem) !important;
+    line-height: 1.64 !important;
+    overflow-wrap: anywhere !important;
   }
 
   #scroll[data-passage="cdn"] .cdn-stage {
@@ -9360,9 +9393,9 @@ img, video, iframe, svg {
   #scroll[data-passage="cdn"] .creature-image-frame {
     width: 100% !important;
     max-width: 460px !important;
-    height: clamp(170px, 24vh, 220px) !important;
-    min-height: 170px !important;
-    max-height: 220px !important;
+    height: clamp(260px, 42svh, 340px) !important;
+    min-height: 260px !important;
+    max-height: 340px !important;
     margin: 0 auto !important;
     overflow: hidden !important;
     border-radius: 24px !important;
@@ -9370,8 +9403,8 @@ img, video, iframe, svg {
 
   #scroll[data-passage="cdn"] .cdn-sigil {
     width: min(100%, 340px) !important;
-    height: 180px !important;
-    max-height: 180px !important;
+    height: clamp(220px, 34svh, 300px) !important;
+    max-height: 300px !important;
     margin: 0 auto !important;
     overflow: hidden !important;
   }
@@ -9386,21 +9419,21 @@ img, video, iframe, svg {
 
   #scroll[data-passage="cdn"] .cdn-logo-bg {
     width: min(78vw, 310px) !important;
-    max-height: 170px !important;
+    max-height: 220px !important;
     opacity: 0.18 !important;
   }
 
   #scroll[data-passage="cdn"] .cdn-core {
-    width: 104px !important;
-    height: 104px !important;
-    min-width: 104px !important;
-    min-height: 104px !important;
+    width: min(180px, 46vw) !important;
+    height: min(126px, 32vw) !important;
+    min-width: 150px !important;
+    min-height: 108px !important;
   }
 
   #scroll[data-passage="cdn"] .cdn-core-logo {
-    width: 78px !important;
-    max-width: 78px !important;
-    max-height: 58px !important;
+    width: 96px !important;
+    max-width: 96px !important;
+    max-height: 68px !important;
     margin: 0 !important;
   }
 
@@ -9419,12 +9452,12 @@ img, video, iframe, svg {
     width: 100%;
     max-width: 100%;
     margin: 8px auto 0;
-    text-align: center;
+    text-align: left;
   }
 
   #scroll[data-passage="cdn"] .cdn-feedback-inline {
     order: 4;
-    width: min(92vw, 420px);
+    width: 100%;
     margin: 2px auto 0;
     padding: 10px 14px;
     border-radius: 999px;
@@ -9445,12 +9478,13 @@ img, video, iframe, svg {
 
   #scroll[data-passage="cdn"] .cdn-passage > p,
   #scroll[data-passage="cdn"] .cdn-module,
-  #scroll[data-passage="cdn"] .cdn-learning-game {
+  #scroll[data-passage="cdn"] .cdn-learning-game,
+  #scroll[data-passage="cdn"] .cdn-feature-card {
     order: 5 !important;
     position: relative !important;
     z-index: 5 !important;
     width: 100% !important;
-    max-width: 660px !important;
+    max-width: 100% !important;
     margin: 0 auto 12px !important;
     padding: 14px 14px !important;
     border-radius: 20px !important;
@@ -9477,8 +9511,8 @@ img, video, iframe, svg {
   }
 
   #scroll[data-passage="cdn"] .cdn-podcast-module iframe {
-    height: 152px !important;
-    max-height: 152px !important;
+    height: 180px !important;
+    max-height: 180px !important;
   }
 
   #scroll[data-passage="cdn"] .choices {
@@ -17062,8 +17096,10 @@ function insertCDNStage() {
       <div class="ritual-overlay"></div>
     </div>
     <div class="creature-stage-meta">
-      <div class="creature-stage-id">CENTER FOR DIGITAL NARRATIVE &nbsp;/&nbsp; ${data.ident}</div>
-      <div class="creature-stage-quote">${data.quote}</div>
+      <div class="creature-stage-id">${isEn ? 'Center for Digital Narrative' : 'Senter for digitale fortellinger'}</div>
+      <div class="creature-stage-quote">${isEn
+        ? 'Research constellation for games, AI and network narratives.'
+        : 'Forskningskonstellasjon for spill, KI og nettverksfortellinger.'}</div>
       <div class="cdn-reveal-copy" id="cdn-reveal-copy" data-cdn-reveal hidden>
         <div class="cdn-reveal-kicker">${isEn ? 'Archive unlocked' : 'Arkivet er åpnet'}</div>
         <p>${isEn
