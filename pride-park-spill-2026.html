@@ -6850,23 +6850,9 @@ body.map-mobile-intro-open #scroll.info-game-map-mode {
     align-items: start;
   }
 
-  body.map-mobile-active .map-status-line {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-
-  body.map-mobile-active #map-canvas-wrap.info-game-map,
-  body.map-mobile-active #map-canvas-wrap.map-stage {
-    grid-column: 1 / 2;
-    grid-row: 2 / span 2;
-    height: clamp(200px, 56vh, 320px);
-    min-height: 200px;
-    margin: 0;
-  }
-
   body.map-mobile-active .map-game-intro {
-    grid-column: 2 / 3;
-    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-row: 1;
     margin: 0;
     padding: 12px;
   }
@@ -6874,6 +6860,21 @@ body.map-mobile-intro-open #scroll.info-game-map-mode {
   body.map-mobile-active .map-game-intro p {
     font-size: 0.76rem;
     line-height: 1.45;
+  }
+
+  body.map-mobile-active .map-status-line {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  body.map-mobile-active #map-canvas-wrap.info-game-map,
+  body.map-mobile-active #map-canvas-wrap.map-stage {
+    grid-column: 1 / 2;
+    grid-row: 3 / span 2;
+    height: clamp(200px, 56vh, 320px);
+    min-height: 200px;
+    margin: 0;
   }
 
   body.map-mobile-active .map-archive {
@@ -14394,6 +14395,15 @@ Apple Podcasts og andre plattformer.
   <h1 class="p-title">${t('map-title')} <span class="creature-col">${t('map-subtitle')}</span></h1>
   <div class="p-body">
     <div class="map-priority-shell">
+      <div class="map-game-intro">
+        <span class="intro-kicker">${LANG.current==='en'?'PLAYABLE PARK MAP':'SPILLBART PARKKART'}</span>
+        <h2>${LANG.current==='en'?'Enter Pride Park through the live map':'Gå inn i Pride Park gjennom det levende kartet'}</h2>
+        <p>
+          ${LANG.current==='en'
+            ? 'Tap the glowing points to open beings, programme, queer history and digital narrative layers.'
+            : 'Trykk på de glødende punktene for å åpne vesener, program, skeiv historie og digitale narrativlag.'}
+        </p>
+      </div>
       <div class="map-status-line" id="map-status-line">${(() => {
         const route = getReadingRouteHint();
         return route ? (LANG.current === 'en' ? route.en : route.no) : (LANG.current==='en'?'Tap a hotspot, or use the creature scan below.':'Trykk på en hotspot, eller bruk vesenscanen under.');
@@ -14403,15 +14413,6 @@ Apple Podcasts og andre plattformer.
         <span data-terrain-help>${terrainMotionBlocked()
           ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
           : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.')}</span>
-      </div>
-      <div class="map-game-intro">
-        <span class="intro-kicker">${LANG.current==='en'?'PLAYABLE PARK MAP':'SPILLBART PARKKART'}</span>
-        <h2>${LANG.current==='en'?'Enter Pride Park through the live map':'Gå inn i Pride Park gjennom det levende kartet'}</h2>
-        <p>
-          ${LANG.current==='en'
-            ? 'Tap the glowing points to open beings, programme, queer history and digital narrative layers.'
-            : 'Trykk på de glødende punktene for å åpne vesener, program, skeiv historie og digitale narrativlag.'}
-        </p>
       </div>
       <div id="map-canvas-wrap" class="info-game-map map-stage map-shell">
         <canvas id="map-canvas"></canvas>
