@@ -9813,6 +9813,352 @@ img, video, iframe, svg {
 
 /* END SURGICAL FIXES */
 
+/* CDN passage: turn the archive page into a cleaner mission hub */
+#scroll[data-passage="cdn"] .cdn-passage {
+  --cdn-glow: rgba(111,255,229,.72);
+  --cdn-blue: rgba(126,236,255,.72);
+}
+
+#scroll[data-passage="cdn"] .cdn-hero-node {
+  border-color: rgba(126,236,255,.20) !important;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(111,255,229,.12), transparent 34%),
+    linear-gradient(180deg, rgba(2,14,22,.76), rgba(1,5,10,.88)) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-node-status::before {
+  content: "QUEST ";
+  color: rgba(255,203,139,.82);
+}
+
+.cdn-mission-console {
+  position: relative;
+  margin: 16px 0 18px;
+  padding: clamp(16px, 3vw, 24px);
+  overflow: hidden;
+  border: 1px solid rgba(126,236,255,.18);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(111,255,229,.14), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(255,203,139,.10), transparent 30%),
+    linear-gradient(180deg, rgba(2,15,23,.82), rgba(1,6,12,.92));
+  box-shadow: 0 22px 58px rgba(0,0,0,.28), inset 0 0 44px rgba(126,236,255,.035);
+}
+
+.cdn-mission-console::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(111,255,229,.55), transparent);
+  opacity: .5;
+}
+
+.cdn-console-kicker {
+  font: 800 10px/1 system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,203,139,.78);
+}
+
+.cdn-mission-console h3 {
+  margin: 8px 0 16px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(246,255,252,.96);
+}
+
+.cdn-mission-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cdn-mission-card {
+  position: relative;
+  min-height: 118px;
+  padding: 12px;
+  border: 1px solid rgba(126,236,255,.14);
+  border-radius: 12px;
+  background: rgba(0,10,16,.64);
+  box-shadow: inset 0 0 24px rgba(255,255,255,.018);
+}
+
+.cdn-mission-card::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 12px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(126,236,255,.16);
+}
+
+.cdn-mission-card.is-active {
+  border-color: rgba(255,203,139,.42);
+  background: linear-gradient(180deg, rgba(255,203,139,.11), rgba(0,10,16,.72));
+}
+
+.cdn-mission-card.is-active::before {
+  background: linear-gradient(90deg, rgba(255,203,139,.92), rgba(111,255,229,.82));
+  box-shadow: 0 0 18px rgba(255,203,139,.22);
+}
+
+.cdn-mission-card span,
+.cdn-mission-card strong,
+.cdn-mission-card em {
+  display: block;
+}
+
+.cdn-mission-card span {
+  font: 800 10px/1 system-ui, sans-serif;
+  letter-spacing: .18em;
+  color: rgba(126,236,255,.62);
+}
+
+.cdn-mission-card strong {
+  margin: 10px 0 7px;
+  font: 800 14px/1 system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(246,255,252,.94);
+}
+
+.cdn-mission-card em {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(232,248,244,.72);
+}
+
+#scroll[data-passage="cdn"] .cdn-briefing {
+  display: grid;
+  gap: 12px;
+  padding: clamp(15px, 2.4vw, 20px);
+  border: 1px solid rgba(111,255,229,.14);
+  border-radius: 14px;
+  background: rgba(2,12,18,.62);
+}
+
+#scroll[data-passage="cdn"] .creature-image-frame {
+  min-height: 360px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(111,255,229,.18), transparent 28%),
+    radial-gradient(circle at 78% 22%, rgba(126,236,255,.10), transparent 28%),
+    linear-gradient(180deg, rgba(2,14,20,.92), rgba(0,5,10,.96)) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-sigil {
+  width: min(100%, 640px) !important;
+  height: 330px !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-sigil::before {
+  width: min(78vw, 380px) !important;
+  opacity: .22 !important;
+  background: repeating-conic-gradient(from 18deg, rgba(111,255,229,.20) 0 2deg, transparent 2deg 18deg) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-sigil::after {
+  display: none !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-logo-bg {
+  width: min(70%, 440px) !important;
+  opacity: .06 !important;
+  filter: brightness(1.2) contrast(1.08) drop-shadow(0 0 26px rgba(126,236,255,.18)) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-core {
+  width: min(230px, 48vw) !important;
+  height: min(172px, 34vw) !important;
+  min-width: 190px !important;
+  min-height: 138px !important;
+  border-radius: 28px !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+  border-color: rgba(126,236,255,.34) !important;
+  background: linear-gradient(180deg, rgba(1,12,19,.94), rgba(0,5,10,.90)) !important;
+  box-shadow: 0 0 34px rgba(126,236,255,.18), inset 0 0 34px rgba(255,255,255,.035) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-core::before,
+#scroll[data-passage="cdn"] .cdn-core::after {
+  display: none !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-core-logo {
+  display: block !important;
+  width: min(170px, 34vw) !important;
+  max-width: min(170px, 34vw) !important;
+  max-height: 116px !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  filter: drop-shadow(0 0 18px rgba(255,255,255,.20)) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-core .cdn-mark {
+  display: none !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-gridline {
+  opacity: .28 !important;
+  background: linear-gradient(90deg, transparent, rgba(111,255,229,.34), transparent) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-node {
+  width: 7px !important;
+  height: 7px !important;
+  opacity: .75 !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-sigil-word {
+  padding: 8px 10px !important;
+  border-color: rgba(126,236,255,.22) !important;
+  background: rgba(0,10,18,.68) !important;
+  color: rgba(236,255,251,.86) !important;
+  font-size: 9px !important;
+  letter-spacing: .12em !important;
+  box-shadow: 0 0 18px rgba(111,255,229,.10), inset 0 0 16px rgba(255,255,255,.025) !important;
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  #scroll[data-passage="cdn"] .cdn-mission-track {
+    grid-template-columns: 1fr 1fr;
+  }
+  #scroll[data-passage="cdn"] .cdn-mission-card {
+    min-height: 106px;
+  }
+  #scroll[data-passage="cdn"] .cdn-sigil {
+    height: clamp(230px, 36svh, 300px) !important;
+  }
+  #scroll[data-passage="cdn"] .cdn-core {
+    min-width: 156px !important;
+    min-height: 116px !important;
+    width: min(190px, 56vw) !important;
+    height: min(142px, 40vw) !important;
+  }
+  #scroll[data-passage="cdn"] .cdn-core-logo {
+    width: min(140px, 40vw) !important;
+    max-height: 94px !important;
+  }
+  #scroll[data-passage="cdn"] .cdn-sigil-word {
+    --dist: 100px !important;
+    font-size: 7px !important;
+    padding: 6px 7px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  #scroll[data-passage="cdn"] .cdn-mission-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #scroll[data-passage="cdn"] .cdn-mission-console {
+    padding: 18px 14px;
+    border-radius: 22px;
+  }
+  #scroll[data-passage="cdn"] .cdn-mission-console h3 {
+    font-size: clamp(1.22rem, 5.8vw, 1.55rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  #scroll[data-passage="cdn"] .cdn-mission-card {
+    min-height: 98px;
+    padding: 11px 10px 30px;
+  }
+  #scroll[data-passage="cdn"] .cdn-mission-card strong {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  #scroll[data-passage="cdn"] .cdn-mission-card em {
+    font-size: 11.5px;
+    line-height: 1.28;
+  }
+}
+
+@media (max-width: 340px) {
+  #scroll[data-passage="cdn"] .cdn-mission-track {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  #mobile-safe-controls {
+    left: 72px !important;
+    width: min(278px, calc(100vw - 80px)) !important;
+    max-width: calc(100vw - 80px) !important;
+  }
+  #mobile-language-toggle {
+    flex: 0 0 104px !important;
+    width: 104px !important;
+    max-width: 104px !important;
+  }
+  #mobile-a11y-toggle {
+    flex: 1 0 132px !important;
+    width: 132px !important;
+    min-width: 132px !important;
+    max-width: none !important;
+    font-size: 8.5px !important;
+    letter-spacing: 0.035em !important;
+    text-overflow: clip !important;
+  }
+}
+
+#scroll[data-passage="start"] .epic-start-sigil .mp-logo-frame {
+  width: min(100%, clamp(180px, 40vw, 260px)) !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+#scroll[data-passage="start"] .epic-start-sigil .mp-logo-label {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: calc(100% - 20px) !important;
+  padding-inline: 4px !important;
+  text-align: center !important;
+  white-space: normal !important;
+  line-height: 1.14 !important;
+  letter-spacing: 0.18em !important;
+}
+
+@media (max-width: 430px) {
+  #scroll[data-passage="cdn"] .cdn-top-rail,
+  #scroll[data-passage="cdn"] .cdn-top-rail .choice,
+  #scroll[data-passage="cdn"] .cdn-spotify-link,
+  #scroll[data-passage="cdn"] .cdn-cta {
+    box-sizing: border-box !important;
+    max-width: calc(100vw - 72px) !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-top-rail {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: hidden !important;
+  }
+}
+
+.mythic-pow-card,
+.reward-pow-card,
+.mythic-pow-meta,
+.mythic-pow-name,
+.mythic-pow-role {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.mythic-pow-name,
+.mythic-pow-role {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
 /* ═══ PRIDE PARK A11Y TELEPORT MODAL ═══════════════════════════════════════ */
 #a11y-modal-root {
   position: fixed;
@@ -10196,6 +10542,81 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
   }
   .mini-pride-card p {
     font-size: 13px !important;
+  }
+}
+
+/* Landscape browser pass: keep accessibility controls from covering action buttons */
+@media (orientation: landscape) and (max-height: 540px) {
+  body:not(.map-mobile-active) #top-controls {
+    top: max(8px, var(--safe-top)) !important;
+    left: auto !important;
+    right: max(8px, var(--safe-right)) !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    background: transparent !important;
+    border: 0 !important;
+    z-index: 9500 !important;
+  }
+
+  body:not(.map-mobile-active) #scroll-inner {
+    padding-top: max(76px, calc(var(--safe-top) + 66px)) !important;
+  }
+
+  #language-control,
+  #top-controls #accessibility-menu {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    display: flex !important;
+  }
+
+  #language-toggle,
+  #accessibility-menu > summary {
+    width: auto !important;
+    max-width: min(42vw, 190px) !important;
+    min-height: 34px !important;
+    padding: 7px 10px !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  #mobile-safe-controls {
+    top: max(8px, var(--safe-top)) !important;
+    left: auto !important;
+    right: max(8px, var(--safe-right)) !important;
+    max-width: min(292px, calc(100vw - 16px)) !important;
+    flex-wrap: nowrap !important;
+    z-index: 9501 !important;
+  }
+
+  #mobile-safe-controls button {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 82px !important;
+    max-width: 142px !important;
+    min-height: 34px !important;
+    padding: 7px 9px !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  #scroll .choices {
+    scroll-margin-top: 84px;
   }
 }
 
@@ -10633,7 +11054,7 @@ function syncMobileSafeControls() {
     mobileLang.setAttribute('aria-label', LANG.current === 'en' ? 'Switch to Norwegian' : 'Bytt til engelsk');
   }
   if (mobileA11y) {
-    mobileA11y.textContent = `${LANG.current === 'en' ? 'ACCESSIBILITY' : 'TILGANG'} ${a11yState.open ? '−' : '+'}`;
+    mobileA11y.textContent = `${LANG.current === 'en' ? 'ACCESS' : 'TILGANG'}${a11yState.open ? ' −' : ' +'}`;
     mobileA11y.setAttribute('aria-expanded', a11yState.open ? 'true' : 'false');
     mobileA11y.setAttribute('aria-label', LANG.current === 'en' ? 'Accessibility' : 'Tilgjengelighet');
   }
@@ -10877,7 +11298,12 @@ function refreshPageText() {
         scroll.classList.toggle('node-passage', state.current !== 'start');
       }
       si.innerHTML = content();
-      if (state.current === 'map') setTimeout(() => initMap(), 50);
+      if (state.current === 'map') {
+        setTimeout(() => {
+          initMap();
+          bindMapModeToggle();
+        }, 50);
+      }
       const creatures = TRACKED_CREATURES;
       if (creatures.includes(state.current)) {
         const activeTab = state.creatureTab[state.current] || 'folklore';
@@ -12210,7 +12636,7 @@ function playCreatureSound(creature) {
 // ============================================================
 // MAP ENGINE
 // ============================================================
-let mapAnimT = 0, mapHov = null, mapParticles = [], mapDiscoveryFlash = null;
+let mapAnimT = 0, mapHov = null, mapParticles = [], mapDiscoveryFlash = null, mapRenderToken = 0;
 const DEBUG_HOTSPOTS = new URLSearchParams(location.search).get('debugHotspots') === 'true';
 const MOBILE_HOTSPOT_RADII = {
   bergtroll: 24,
@@ -12282,6 +12708,7 @@ function initMap() {
   if (!canvas) return;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const tooltip = document.getElementById('map-tooltip');
+  const runToken = ++mapRenderToken;
   ensureTerrainToggleBinding();
   applyTerrainMode();
 
@@ -12425,19 +12852,23 @@ function initMap() {
   setTimeout(resize, 200);
   
   // ResizeObserver for responsive canvas on mobile
+  let observer = null;
   if (window.ResizeObserver) {
-    const observer = new ResizeObserver(() => {
+    observer = new ResizeObserver(() => {
       resize();
     });
     observer.observe(wrap);
   }
-  
+
+  initMap._resizeCurrent = resize;
   if (!initMap._resizeBound) {
     window.addEventListener('resize', () => {
-      resize();
+      if (typeof initMap._resizeCurrent === 'function') initMap._resizeCurrent();
     });
     window.addEventListener('orientationchange', () => {
-      setTimeout(resize, 100);
+      setTimeout(() => {
+        if (typeof initMap._resizeCurrent === 'function') initMap._resizeCurrent();
+      }, 100);
     });
     initMap._resizeBound = true;
   }
@@ -13340,7 +13771,7 @@ function initMap() {
   let running = true;
   let lastMapFrame = 0;
   function loop(ts=0){
-    if(!running)return;
+    if(!running || runToken !== mapRenderToken || !canvas.isConnected)return;
     if(ts-lastMapFrame>=33){
       mapAnimT+=0.033;
       draw();
@@ -13349,7 +13780,10 @@ function initMap() {
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  document.addEventListener('passage-change', ()=>{running=false;},{once:true});
+  document.addEventListener('passage-change', ()=>{
+    running=false;
+    if (observer) observer.disconnect();
+  },{once:true});
 }
 
 // ============================================================
@@ -13762,36 +14196,44 @@ function eiraSVG(size=52) {
 }
 
 const PRIDE_HOUSE_EVENTS = [
-  { dateNo:'30. mai', dateEn:'May 30', time:'11:00-12:00', room:'Pride House / Kvarteret', titleNo:'Skeivt verdagsliv - da og nå', titleEn:'Queer everyday life - then and now', typeNo:'Samtale', typeEn:'Conversation' },
   { dateNo:'30. mai', dateEn:'May 30', time:'12:00-16:00', room:'Storelogen', titleNo:'Mini Pride', titleEn:'Mini Pride', typeNo:'Barn', typeEn:'Children' },
-  { dateNo:'30. mai', dateEn:'May 30', time:'12:00-20:00', room:'Maos', titleNo:'Stillerom', titleEn:'Quiet room', typeNo:'Sosialt arrangement', typeEn:'Social event' },
-  { dateNo:'30. mai', dateEn:'May 30', time:'12:30-14:00', room:'Teglverket', titleNo:'"Vi er" - bokbad + panel', titleEn:'"We are" - book talk + panel', typeNo:'Samtale / panel', typeEn:'Talk / panel', performers:'Herman Ekendahl-Dreyer' },
-  { dateNo:'30. mai', dateEn:'May 30', time:'14:30-16:00', room:'Teglverket', titleNo:'Er Pride for alle?', titleEn:'Is Pride for everyone?', typeNo:'Debatt', typeEn:'Debate', performers:'Skeive Funkiser' },
-  { dateNo:'30. mai', dateEn:'May 30', time:'21:00-22:00', room:'Teglverket', titleNo:'Dolly Dimond?', titleEn:'Dolly Dimond?', typeNo:'Show', typeEn:'Show' },
-  { dateNo:'30. mai', dateEn:'May 30', time:'22:00-23:30', room:'Teglverket', titleNo:'Ferdinand?', titleEn:'Ferdinand?', typeNo:'Show', typeEn:'Show' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'12:00-13:30', room:'Teglverket', titleNo:'"Vi er" - bokbad + panel', titleEn:'"We are" - book talk + panel', typeNo:'Bokbad / panel', typeEn:'Book talk / panel', performers:'Herman Ekendahl-Dreyer' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'12:00-20:00', room:'Maos', titleNo:'Chillerom', titleEn:'Chill room', typeNo:'Rolig møteplass', typeEn:'Calm meeting place', performers:'PKI' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'14:00-15:30', room:'Teglverket', titleNo:'Er Pride for alle?', titleEn:'Is Pride for everyone?', typeNo:'Debatt', typeEn:'Debate', performers:'Espen Berntsen, Fri Vestland, PKI, Poly Norge, Skeiv Verden, Skeive Funkiser, Skeivt kristent nettverk' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'16:00-17:00', room:'Teglverket', titleNo:'10 år med rett til rett kjønn', titleEn:'10 years with the right to legal gender recognition', typeNo:'Samtale', typeEn:'Talk', performers:'Fri Vestland' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'17:30-20:00', room:'Tivoli', titleNo:'Trond + Øystein', titleEn:'Trond + Øystein', typeNo:'Samtale / scene', typeEn:'Talk / stage', performers:'BA, Fri Vestland, Rainbros, Tonje Havstad' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'20:00-21:00', room:'Teglverket', titleNo:'Skeiv Impro', titleEn:'Queer Impro', typeNo:'Show', typeEn:'Show', performers:'Skeiv Impro' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'21:30-22:30', room:'Teglverket', titleNo:'Dolly Dimond: Queen of the fjords', titleEn:'Dolly Dimond: Queen of the fjords', typeNo:'Show', typeEn:'Show', performers:'Dolly Dimond' },
+  { dateNo:'30. mai', dateEn:'May 30', time:'22:30-02:30', room:'Teglverket', titleNo:'DJ / kveld på Teglverket', titleEn:'DJ / evening at Teglverket', typeNo:'Kveld / usikkert DJ-navn', typeEn:'Evening / DJ name unconfirmed' },
   { dateNo:'31. mai', dateEn:'May 31', time:'12:00-14:30', room:'Storelogen', titleNo:'Treffsted på Pride ungdom 13-18', titleEn:'Meeting place at Pride Youth 13-18', typeNo:'Barn / ungdomstreff', typeEn:'Children / youth meeting place' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'12:00-20:00', room:'Maos', titleNo:'Chillerom', titleEn:'Chill room', typeNo:'Rolig møteplass', typeEn:'Calm meeting place', performers:'PKI' },
   { dateNo:'31. mai', dateEn:'May 31', time:'14:00-15:00', room:'Teglverket', titleNo:'Skeive eldre', titleEn:'Queer elders', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'15:00-16:00', room:'Speilsalen', titleNo:'Panelsamtale m/ Jon Martin Larsen', titleEn:'Panel conversation with Jon Martin Larsen', typeNo:'Panelsamtale', typeEn:'Panel conversation' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'15:00-16:30', room:'Tivoli', titleNo:'Revy', titleEn:'Revue', typeNo:'Show', typeEn:'Show' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'15:00-18:00', room:'Storelogen', titleNo:'Ungdomskafé', titleEn:'Youth cafe', typeNo:'Barn / aktivitetsverksted ungdom', typeEn:'Children / youth activity workshop' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'16:00-18:00', room:'Speilsalen', titleNo:'Foreldrekafé for foreldre med kjønnskreative barn', titleEn:'Parent cafe for parents of gender creative children', typeNo:'Barn / aktivitetsverksted ungdom', typeEn:'Children / youth activity workshop' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'16:30-17:30', room:'Teglverket', titleNo:'Anti-gender', titleEn:'Anti-gender', typeNo:'Samtale', typeEn:'Talk', performers:'Espen Evjenth' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'18:00-19:00', room:'Teglverket', titleNo:'Skeive kunstuttrykk (DNS)', titleEn:'Queer artistic expressions (DNS)', typeNo:'Samtale', typeEn:'Talk' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'15:00-18:00', room:'Storelogen', titleNo:'Ungdomskafé', titleEn:'Youth cafe', typeNo:'Ungdomstreff', typeEn:'Youth meeting place', performers:'Ung Arena' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'15:00-17:00', room:'Speilsalen', titleNo:'Foreldrekafé for kjønnskreative barn', titleEn:'Parent cafe for gender creative children', typeNo:'Foreldrekafé', typeEn:'Parent cafe', performers:'PKI' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'16:30-17:30', room:'Teglverket', titleNo:'SJURA', titleEn:'SJURA', typeNo:'Samtale', typeEn:'Talk', performers:'Espen Evjenth' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'17:00-18:00', room:'Maos', titleNo:'Transkafé', titleEn:'Trans cafe', typeNo:'Møteplass', typeEn:'Meeting place', performers:'PKI' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'17:00-18:00', room:'Speilsalen', titleNo:'Transallianse', titleEn:'Trans alliance', typeNo:'Samtale', typeEn:'Talk', performers:'PKI' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'18:00-19:00', room:'Teglverket', titleNo:'SISTE SOMMER', titleEn:'SISTE SOMMER', typeNo:'Samtale / DNS', typeEn:'Talk / DNS' },
   { dateNo:'31. mai', dateEn:'May 31', time:'18:30-19:30', room:'Speilsalen', titleNo:'Skeiv bo og bli-lyst?', titleEn:'Queer desire to live and stay?', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'19:30-20:30', room:'Teglverket', titleNo:'Pridebevegelsen', titleEn:'The Pride movement', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'31. mai', dateEn:'May 31', time:'21:00-22:00', room:'Teglverket', titleNo:'Skeiv Impro', titleEn:'Queer Impro', typeNo:'Show', typeEn:'Show' },
-  { dateNo:'1. juni', dateEn:'June 1', time:'16:00-17:00', room:'Teglverket', titleNo:'KUN', titleEn:'KUN', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'1. juni', dateEn:'June 1', time:'17:00-18:00', room:'Speilsalen', titleNo:'FFO', titleEn:'FFO', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'1. juni', dateEn:'June 1', time:'17:30-19:00', room:'Teglverket', titleNo:'Konverteringsterapi', titleEn:'Conversion therapy', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'1. juni', dateEn:'June 1', time:'19:30-20:30', room:'Teglverket', titleNo:'Den vanskelige samtalen om trans', titleEn:'The difficult conversation about trans', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'1. juni', dateEn:'June 1', time:'21:00-22:30', room:'Tivoli', titleNo:'Revy', titleEn:'Revue', typeNo:'Show', typeEn:'Show' },
-  { dateNo:'2. juni', dateEn:'June 2', time:'14:00-21:00', room:'Storelogen', titleNo:'CDN', titleEn:'CDN', typeNo:'Forskningspunkt / møteplass', typeEn:'Research point / meeting place' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'19:30-20:30', room:'Teglverket', titleNo:'Pridebevegelsen', titleEn:'The Pride movement', typeNo:'Debatt', typeEn:'Debate' },
+  { dateNo:'31. mai', dateEn:'May 31', time:'21:00-23:00', room:'Teglverket', titleNo:'Åpen scene: Queer express', titleEn:'Open stage: Queer express', typeNo:'Åpen scene', typeEn:'Open stage' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'14:00-22:00', room:'Maos', titleNo:'Chillerom', titleEn:'Chill room', typeNo:'Rolig møteplass', typeEn:'Calm meeting place', performers:'PKI' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'14:00-15:30', room:'Teglverket', titleNo:'Spørretime med Trajche Panov', titleEn:'Question Portion with Trajche Panov', typeNo:'Spørretime', typeEn:'Q&A' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'15:00-20:00', room:'Storelogen', titleNo:'Spillkultur', titleEn:'Game culture', typeNo:'Møteplass / spill', typeEn:'Meeting place / games' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'16:00-17:00', room:'Teglverket', titleNo:'Skeive og vold i nære relasjoner', titleEn:'Queer people and intimate partner violence', typeNo:'Samtale', typeEn:'Talk', performers:'KUN' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'17:30-19:00', room:'Teglverket', titleNo:'Konverteringsterapi', titleEn:'Conversion therapy', typeNo:'Samtale', typeEn:'Talk', performers:'PKI, Skeivt kristent nettverk, SKN' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'19:30-20:30', room:'Speilsalen', titleNo:'Amnesty: Ungarn', titleEn:'Amnesty: Hungary', typeNo:'Samtale', typeEn:'Talk' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'19:30-20:30', room:'Teglverket', titleNo:'Hva er skeive kunstuttrykk/scenekunst', titleEn:'What are queer artistic expressions / performing arts', typeNo:'Samtale', typeEn:'Talk' },
+  { dateNo:'1. juni', dateEn:'June 1', time:'21:00-22:40', room:'Tivoli', titleNo:'10s across the borders', titleEn:'10s across the borders', typeNo:'Scene', typeEn:'Stage' },
+  { dateNo:'2. juni', dateEn:'June 2', time:'13:00-15:00', room:'Tivoli', titleNo:'Sex, Rus og Samtykke', titleEn:'Sex, drugs and consent', typeNo:'Samtale', typeEn:'Talk' },
+  { dateNo:'2. juni', dateEn:'June 2', time:'14:00-20:00', room:'Maos', titleNo:'Chillerom', titleEn:'Chill room', typeNo:'Rolig møteplass', typeEn:'Calm meeting place', performers:'PKI' },
+  { dateNo:'2. juni', dateEn:'June 2', time:'15:00-22:00', room:'Storelogen', titleNo:'CDN', titleEn:'CDN', typeNo:'Forskningspunkt / møteplass', typeEn:'Research point / meeting place' },
   { dateNo:'2. juni', dateEn:'June 2', time:'15:30-16:30', room:'Teglverket', titleNo:'Helseutvalget + Kvinnehelsehuset', titleEn:'Helseutvalget + Kvinnehelsehuset', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'2. juni', dateEn:'June 2', time:'16:30-19:00', room:'Tivoli', titleNo:'Praying for Armageddon', titleEn:'Praying for Armageddon', typeNo:'Film / samtale', typeEn:'Film / talk' },
-  { dateNo:'2. juni', dateEn:'June 2', time:'18:00-19:00', room:'Teglverket', titleNo:'Globale skeive rettigheter', titleEn:'Global queer rights', typeNo:'Samtale', typeEn:'Talk' },
+  { dateNo:'2. juni', dateEn:'June 2', time:'17:15-19:00', room:'Tivoli', titleNo:'Trans Hero', titleEn:'Trans Hero', typeNo:'Scene', typeEn:'Stage' },
   { dateNo:'2. juni', dateEn:'June 2', time:'18:00-19:00', room:'Pride House / Kvarteret', titleNo:'Kvinner i fokus', titleEn:'Women in focus', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'2. juni', dateEn:'June 2', time:'19:00-21:00', room:'Teglverket', titleNo:'Slovakia/Amnesty?', titleEn:'Slovakia/Amnesty?', typeNo:'Samtale', typeEn:'Talk' },
-  { dateNo:'2. juni', dateEn:'June 2', time:'21:00-23:00', room:'Teglverket', titleNo:'Skeiv ekspress', titleEn:'Queer express', typeNo:'Show', typeEn:'Show' }
+  { dateNo:'2. juni', dateEn:'June 2', time:'19:00-20:00', room:'Teglverket', titleNo:'Amnesty: USA', titleEn:'Amnesty: USA', typeNo:'Samtale', typeEn:'Talk' },
+  { dateNo:'2. juni', dateEn:'June 2', time:'20:00-21:00', room:'Tivoli', titleNo:'Trans Joy?', titleEn:'Trans Joy?', typeNo:'Samtale / usikker tittel', typeEn:'Talk / title unconfirmed', performers:'PKI' },
+  { dateNo:'2. juni', dateEn:'June 2', time:'20:30-21:30', room:'Pride House / Kvarteret', titleNo:'Visning homofil homofob', titleEn:'Screening: homofil homofob', typeNo:'Visning', typeEn:'Screening' }
 ];
 
 function prideHouseProgrammeHTML(lang = LANG.current) {
@@ -13831,15 +14273,14 @@ function prideHouseProgrammeHTML(lang = LANG.current) {
 
 const MINI_PRIDE_EVENTS = [
   { dateNo:'30. mai', dateEn:'May 30', time:'12:00-16:00', placeNo:'Storelogen / Det Akademiske Kvarter', placeEn:'Storelogen / Det Akademiske Kvarter', titleNo:'Mini Pride', titleEn:'Mini Pride', typeNo:'Barn / familieområde', typeEn:'Children / family area' },
-  { dateNo:'3. juni', dateEn:'June 3', time:'14:00-15:00', placeNo:'Mini Pride / Nygårdsparken', placeEn:'Mini Pride / Nygårdsparken', titleNo:'Barseltreff', titleEn:'Baby meet-up', typeNo:'Familieprogram', typeEn:'Family programme' },
   { dateNo:'4. juni', dateEn:'June 4', time:'16:00-17:00', placeNo:'Mini Pride / Nygårdsparken', placeEn:'Mini Pride / Nygårdsparken', titleNo:'Bingo', titleEn:'Bingo', typeNo:'Barn', typeEn:'Children' },
   { dateNo:'4. juni', dateEn:'June 4', time:'17:00-18:00', placeNo:'Mini Pride / Nygårdsparken', placeEn:'Mini Pride / Nygårdsparken', titleNo:'Dronningtimen', titleEn:'The Queen Hour', typeNo:'Show / familieprogram', typeEn:'Show / family programme', performers:'Nabi Yeon Geisha' },
   { dateNo:'5. juni', dateEn:'June 5', time:'15:00-20:00', placeNo:'Mini Pride / Nygårdsparken', placeEn:'Mini Pride / Nygårdsparken', titleNo:'Ungdom', titleEn:'Youth', typeNo:'Barn / ungdom', typeEn:'Children / youth' }
 ];
 
 const MAINSTAGE_EVENTS = [
-  { dateNo:'4. juni', dateEn:'June 4', time:'18:00-20:00', titleNo:'BursdagsVest', titleEn:'BursdagsVest', typeNo:'Konsert', typeEn:'Concert' },
-  { dateNo:'4. juni', dateEn:'June 4', time:'20:00-23:30', titleNo:'Drag-torsdag med Adam Schjølberg og DJ Ursula', titleEn:'Drag Thursday with Adam Schjølberg and DJ Ursula', typeNo:'Show', typeEn:'Show', performers:'Adam Schjølberg, JIMBO, Magnus Nordbekk, The Unholy Trinity' },
+  { dateNo:'4. juni', dateEn:'June 4', time:'17:00-19:00', titleNo:'BursdagsVest', titleEn:'BursdagsVest', typeNo:'Konsert', typeEn:'Concert' },
+  { dateNo:'4. juni', dateEn:'June 4', time:'19:00-23:30', titleNo:'Drag-torsdag med Adam Schjølberg og DJ Ursula', titleEn:'Drag Thursday with Adam Schjølberg and DJ Ursula', typeNo:'Show', typeEn:'Show', performers:'Adam Schjølberg, Haus of Friele, JIMBO, Magnus Nordbekk, The Unholy Trinity' },
   { dateNo:'5. juni', dateEn:'June 5', time:'17:00-20:00', titleNo:'Taco-fredag - DJ Taco and Friends', titleEn:'Taco Friday - DJ Taco and Friends', typeNo:'DJ', typeEn:'DJ', performers:'Dennis Van Gorkum, Rick Hollanders, Taco José' },
   { dateNo:'5. juni', dateEn:'June 5', time:'20:00-20:45', titleNo:'SAKSA', titleEn:'SAKSA', typeNo:'Konsert', typeEn:'Concert', performers:'Sophia Senje Ekholt' },
   { dateNo:'5. juni', dateEn:'June 5', time:'20:45-22:00', titleNo:'DJ Taco & Friends', titleEn:'DJ Taco & Friends', typeNo:'DJ', typeEn:'DJ', performers:'Taco José' },
@@ -13847,11 +14288,11 @@ const MAINSTAGE_EVENTS = [
   { dateNo:'5. juni', dateEn:'June 5', time:'22:45-23:30', titleNo:'DJ Taco & Friends', titleEn:'DJ Taco & Friends', typeNo:'DJ', typeEn:'DJ', performers:'Taco José' },
   { dateNo:'6. juni', dateEn:'June 6', time:'13:00-15:00', titleNo:'DJ Austinat', titleEn:'DJ Austinat', typeNo:'DJ', typeEn:'DJ', performers:'Martine Hammervold-Austinat' },
   { dateNo:'6. juni', dateEn:'June 6', time:'14:00-16:00', titleNo:'Paradeshow', titleEn:'Parade show', typeNo:'Konsert', typeEn:'Concert', performers:'Reidar Opdal' },
-  { dateNo:'6. juni', dateEn:'June 6', time:'16:00-18:00', titleNo:'Pubkor med Jåtten', titleEn:'Pub choir with Jåtten', typeNo:'Show', typeEn:'Show' },
-  { dateNo:'6. juni', dateEn:'June 6', time:'18:00-20:00', titleNo:'DJ RUN / YRA', titleEn:'DJ RUN / YRA', typeNo:'DJ', typeEn:'DJ', performers:'Kataryna Prokopenko' },
-  { dateNo:'6. juni', dateEn:'June 6', time:'20:00-22:00', titleNo:'DJ - TBA', titleEn:'DJ - TBA', typeNo:'DJ', typeEn:'DJ' },
+  { dateNo:'6. juni', dateEn:'June 6', time:'16:00-18:00', titleNo:'DJ Austinat', titleEn:'DJ Austinat', typeNo:'DJ', typeEn:'DJ', performers:'Martine Hammervold-Austinat' },
+  { dateNo:'6. juni', dateEn:'June 6', time:'18:00-20:00', titleNo:'DJ RUN?YRA', titleEn:'DJ RUN?YRA', typeNo:'DJ', typeEn:'DJ', performers:'Kataryna Prokopenko' },
+  { dateNo:'6. juni', dateEn:'June 6', time:'20:00-22:00', titleNo:'DJ - Penetra Schön', titleEn:'DJ - Penetra Schön', typeNo:'DJ', typeEn:'DJ', performers:'Paulo Araya' },
   { dateNo:'6. juni', dateEn:'June 6', time:'22:00-22:45', titleNo:'Moyka', titleEn:'Moyka', typeNo:'Konsert', typeEn:'Concert', performers:'Moyka' },
-  { dateNo:'6. juni', dateEn:'June 6', time:'22:45-23:30', titleNo:'DJ RUN / YRA', titleEn:'DJ RUN / YRA', typeNo:'DJ', typeEn:'DJ', performers:'Kataryna Prokopenko' }
+  { dateNo:'6. juni', dateEn:'June 6', time:'22:45-23:30', titleNo:'DJ RUN?YRA', titleEn:'DJ RUN?YRA', typeNo:'DJ', typeEn:'DJ', performers:'Kataryna Prokopenko' }
 ];
 
 function miniPrideProgrammeHTML(lang = LANG.current) {
@@ -14118,20 +14559,23 @@ const PASSAGES = {
 <p class="eira-text">&ldquo;Digital systems tell stories too. The question is who they learn to recognise. Here Pride Park becomes a research point: a reminder that queer lives exist in spaces, bodies, archives, algorithms and games.&rdquo;</p>
 </div>
 
+<section class="cdn-mission-console" aria-label="CDN mission console">
+<div class="cdn-console-kicker">LIVE QUEST / PRIDE PARK 2026</div>
+<h3>CDN Mission</h3>
+<div class="cdn-mission-track">
+<article class="cdn-mission-card is-active"><span>01</span><strong>Scan</strong><em>Find the signals hidden in the park map.</em></article>
+<article class="cdn-mission-card"><span>02</span><strong>Decode</strong><em>Ask who gets seen by digital systems.</em></article>
+<article class="cdn-mission-card"><span>03</span><strong>Play</strong><em>Enter the data-trace lab and test the rules.</em></article>
+<article class="cdn-mission-card"><span>04</span><strong>Share</strong><em>Leave with consent, care and better questions.</em></article>
+</div>
+</section>
+
 <div class="cdn-feedback-inline" aria-hidden="true">RITUAL FEEDBACK / SOUND + PULSE</div>
 
-<p>
-The <strong>Center for Digital Narrative (CDN)</strong> at the University of Bergen is a Norwegian Centre of Research Excellence.
-</p>
-
-<p>
-CDN researches how computation changes storytelling across games, artificial intelligence, digital literature and network culture.
-</p>
-
-<p>
-Learn more about the research centre here:<br>
+<p class="cdn-briefing">
+<strong>Center for Digital Narrative (CDN)</strong> researches how games, AI, digital literature and network culture change the stories told about people. In this passage, the research becomes a playable mission about maps, data traces and who gets to answer back.
 <a class="cdn-cta" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
-Visit the Center for Digital Narrative website
+Open Center for Digital Narrative website
 </a>
 </p>
 
@@ -14170,7 +14614,7 @@ loading="lazy">
 </iframe>
 
 <p>
-Off Center is the podcast from the Center for Digital Narrative.
+Off Center is the podcast from Center for Digital Narrative.
 Host Scott Rettberg speaks with researchers and artists about digital storytelling,
 games, AI narratives and contemporary digital culture.
 </p>
@@ -14244,18 +14688,21 @@ Apple Podcasts and other platforms.
 <p class="eira-text">&laquo;Digitale systemer forteller også historier. Spørsmålet er hvem de lærer å kjenne igjen. Her blir Pride Park også et forskningspunkt: en påminnelse om at skeive liv finnes i rom, kropper, arkiver, algoritmer og spill.&raquo;</p>
 </div>
 
+<section class="cdn-mission-console" aria-label="CDN mission console">
+<div class="cdn-console-kicker">LIVE QUEST / PRIDE PARK 2026</div>
+<h3>CDN-oppdraget</h3>
+<div class="cdn-mission-track">
+<article class="cdn-mission-card is-active"><span>01</span><strong>Skann</strong><em>Finn signalene som ligger skjult i parkkartet.</em></article>
+<article class="cdn-mission-card"><span>02</span><strong>Avkod</strong><em>Spør hvem digitale systemer lærer å se.</em></article>
+<article class="cdn-mission-card"><span>03</span><strong>Spill</strong><em>Gå inn i dataspor-laben og test reglene.</em></article>
+<article class="cdn-mission-card"><span>04</span><strong>Del</strong><em>Ta med samtykke, omsorg og bedre spørsmål videre.</em></article>
+</div>
+</section>
+
 <div class="cdn-feedback-inline" aria-hidden="true">RITUELL FEEDBACK / LYD + PULS</div>
 
-<p>
-<strong>Senter for digitale fortellinger (CDN)</strong> ved Universitetet i Bergen er et norsk Senter for fremragende forskning.
-</p>
-
-<p>
-CDN forsker på hvordan beregning endrer historiefortelling innen spill, kunstig intelligens, digital litteratur og nettverkskultur.
-</p>
-
-<p>
-Lær mer om forskningssenteret her:<br>
+<p class="cdn-briefing">
+<strong>Senter for digitale fortellinger (CDN)</strong> forsker på hvordan spill, KI, digital litteratur og nettverkskultur endrer historiene som fortelles om mennesker. I denne passasjen blir forskningen et spillbart oppdrag om kart, dataspor og hvem som får svare tilbake.
 <a class="cdn-cta" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
 Besøk CDN-nettstedet
 </a>
@@ -14751,7 +15198,6 @@ Apple Podcasts og andre plattformer.
     </div>
     ${prideHouseProgrammeHTML('en')}
     <p>Pride House is the place for difficult conversations. For the debate on the conversion therapy ban, on transgender rights, on queer asylum seekers, on intersectionality and on Bergen as a queer city. It is not a place for answers. It is a place for questions.</p>
-    <p class="history">The ban on conversion therapy in Norway came into force on January 1, 2023. Organizations like Til Helhet (tilhelhet.no) have nevertheless continued with subtle practices. The debate on these boundaries will likely be central at Pride House 2026.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
@@ -15042,6 +15488,7 @@ Apple Podcasts og andre plattformer.
       <div class="info-card"><div class="info-label"></div><div class="info-val">Saturday June 6, 2026<br>22:00 to 03:00</div></div>
       <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
       <div class="info-card"><div class="info-label">THEME</div><div class="info-val">Norwegian folklore &amp; queer future<br>Sound-reactive forest installation</div></div>
+      <div class="info-card"><div class="info-label">CONTRIBUTORS</div><div class="info-val">Club Seduction<br>Dennis Van Gorkum<br>Logan Moore<br>Witch Princess</div></div>
       <div class="info-card"><div class="info-label">AGE LIMIT</div><div class="info-val">18 years. ID required.<br>Ticket required. bergenpride.no</div></div>
     </div>
     <p>The forest that is the background for this game is also the visual installation at Marinehagen this night. Kittelsen's creatures live in real time with the music. The Bergen mountain silhouette with wireframe mesh. Northern lights. Fossegrimen's strings in pride colors. Nøkkens eyes over Langedammen. Draugen rises with the names the water refused to forget. Here folklore becomes club ritual. Here shame becomes movement.</p>
@@ -15072,6 +15519,7 @@ Apple Podcasts og andre plattformer.
       <div class="info-card"><div class="info-label"></div><div class="info-val">Lørdag 6. juni 2026<br>22:00 til 03:00</div></div>
       <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
       <div class="info-card"><div class="info-label">TEMA</div><div class="info-val">Norsk folklore &amp; skeiv fremtid<br>Lydreaktiv skogsinstallasjon</div></div>
+      <div class="info-card"><div class="info-label">MEDVIRKENDE</div><div class="info-val">Club Seduction<br>Dennis Van Gorkum<br>Logan Moore<br>Witch Princess</div></div>
       <div class="info-card"><div class="info-label">ALDERSGRENSE</div><div class="info-val">18 år. ID kreves.<br>Billett kreves. bergenpride.no</div></div>
     </div>
     <p>Skogen som er bakgrunn for dette spillet er også den visuelle installasjonen på Marinehagen denne natten. Kittelsens skapninger lever i sanntid med musikken. Bergen-fjellsilhuetten med wireframe-nett. Nordlys. Fossegrimenes strenger i pridefargene. Nøkkens øyne over Langedammen. Draugen stiger opp med navnene vannet nektet å glemme. Her blir folklore til klubbritual. Her blir skam til bevegelse.</p>
@@ -15131,7 +15579,7 @@ Apple Podcasts og andre plattformer.
     </section>
     <details class="completion-credits">
       <summary>Credits</summary>
-      <p>Audio, visuals and interaction design by Mount Media / Ingrid Ormevik. Music: Mount Media, Witch Princess, folk music, Sinikka Langeland, Ivar Medaas, Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspired by Norwegian folklore, club culture and Bergen Pride's mythological forest universe.</p>
+      <p>Audio, visuals and interaction design by Mount Media / Ingrid Ormevik. All music in the game is produced by Mount Media, except Snow Raven in the Marinehagen passage and the Witch Princess track connected to Regnbuenatt. Folk and classical references are credited where they appear: Sinikka Langeland, Ivar Medaas and Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspired by Norwegian folklore, club culture and Bergen Pride's mythological forest universe.</p>
     </details>
   </div>
   <div class="choices">
@@ -15185,7 +15633,7 @@ Apple Podcasts og andre plattformer.
     </section>
     <details class="completion-credits">
       <summary>Krediteringer</summary>
-      <p>Lyd, visuals og interaksjonsdesign: Mount Media / Ingrid Ormevik. Musikk: Mount Media, Witch Princess, folkemusikk, Sinikka Langeland, Ivar Medaas, Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspirert av norsk folklore, klubbkultur og Bergen Prides mytologiske skogsunivers.</p>
+      <p>Lyd, visuals og interaksjonsdesign: Mount Media / Ingrid Ormevik. All musikk i spillet er produsert av Mount Media, med unntak av Snow Raven i Marinehagen-passasjen og Witch Princess-sporet knyttet til Regnbuenatt. Folkemusikk og klassiske referanser krediteres der de brukes: Sinikka Langeland, Ivar Medaas og Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspirert av norsk folklore, klubbkultur og Bergen Prides mytologiske skogsunivers.</p>
     </details>
   </div>
   <div class="choices">
@@ -16768,6 +17216,10 @@ function insertCreatureStage(passage) {
   const image = CREATURE_IMAGES[passage];
   const header = document.querySelector('.creature-header');
   if (!data || !header || document.querySelector('.creature-image-stage')) return;
+  const stageIdent = data.ident || getCreatureDisplayName(passage);
+  const stageQuote = data.quote || (LANG.current === 'en'
+    ? 'This being has awakened and marked your path through the forest.'
+    : 'Dette vesenet er vekket og har satt spor i skogsruten din.');
   const stage = document.createElement('div');
   stage.className = 'creature-image-stage';
   stage.style.setProperty('--stage-color', data.color);
@@ -16778,8 +17230,8 @@ function insertCreatureStage(passage) {
       <div class="ritual-overlay"></div>
     </div>
     <div class="creature-stage-meta">
-      <div class="creature-stage-id">${(LEGENDARY_DATA[passage]?.title || passage).replace(/\s+(ÅPNES|AKTIVERES|AWAKENS|OPENS|ACTIVATED)$/, '')} &nbsp;/&nbsp; ${data.ident}</div>
-      <div class="creature-stage-quote">${data.quote}</div>
+      <div class="creature-stage-id">${(LEGENDARY_DATA[passage]?.title || passage).replace(/\s+(ÅPNES|AKTIVERES|AWAKENS|OPENS|ACTIVATED)$/, '')} &nbsp;/&nbsp; ${stageIdent}</div>
+      <div class="creature-stage-quote">${stageQuote}</div>
     </div>
   `;
   header.insertAdjacentElement('afterend', stage);
@@ -17094,28 +17546,16 @@ function insertCDNStage() {
     <div class="creature-image-frame" tabindex="0" aria-label="CDN immersive research stage">
       <div class="creature-stage-fog"></div>
       <div class="cdn-sigil">
-        <img class="cdn-logo-bg" src="assets/CDN-white.png" alt="" aria-hidden="true">
-        <div class="cdn-gridline" style="width:108px;transform:translate(-50%,-50%) rotate(8deg)"></div>
-        <div class="cdn-gridline" style="width:136px;transform:translate(-50%,-50%) rotate(52deg)"></div>
-        <div class="cdn-gridline" style="width:126px;transform:translate(-50%,-50%) rotate(110deg)"></div>
-        <div class="cdn-gridline" style="width:146px;transform:translate(-50%,-50%) rotate(168deg)"></div>
-        <div class="cdn-gridline" style="width:112px;transform:translate(-50%,-50%) rotate(228deg)"></div>
-        <div class="cdn-gridline" style="width:132px;transform:translate(-50%,-50%) rotate(286deg)"></div>
-        <span class="cdn-sigil-word" style="--angle:-82deg;--dist:128px;--delay:.0s">DIGITAL NARRATIVE</span>
-        <span class="cdn-sigil-word" style="--angle:-38deg;--dist:156px;--delay:.2s">GAMES</span>
-        <span class="cdn-sigil-word" style="--angle:8deg;--dist:148px;--delay:.4s">AI STORIES</span>
-        <span class="cdn-sigil-word" style="--angle:52deg;--dist:158px;--delay:.6s">NETWORK CULTURE</span>
-        <span class="cdn-sigil-word" style="--angle:104deg;--dist:134px;--delay:.8s">OFF CENTER</span>
-        <span class="cdn-sigil-word" style="--angle:156deg;--dist:154px;--delay:1s">SPATIAL MAP</span>
-        <span class="cdn-sigil-word" style="--angle:214deg;--dist:142px;--delay:1.2s">RESEARCH</span>
-        <span class="cdn-sigil-word" style="--angle:266deg;--dist:152px;--delay:1.4s">PUBLIC STORY</span>
-        <button class="cdn-core cdn-logo-trigger" type="button" aria-expanded="false" aria-controls="cdn-reveal-copy"><img class="cdn-core-logo" src="assets/CDN-white.png" alt="Center for Digital Narrative"><div class="cdn-mark">CDN</div></button>
-        <div class="cdn-node" style="left:18%;top:58%;animation-delay:.2s"></div>
-        <div class="cdn-node violet" style="left:28%;top:20%;animation-delay:1.1s"></div>
-        <div class="cdn-node" style="left:50%;top:10%;animation-delay:.6s"></div>
-        <div class="cdn-node violet" style="left:73%;top:26%;animation-delay:1.8s"></div>
-        <div class="cdn-node" style="left:82%;top:58%;animation-delay:.9s"></div>
-        <div class="cdn-node violet" style="left:52%;top:82%;animation-delay:1.4s"></div>
+        <img class="cdn-logo-bg" src="assets/CDN-white-mark.svg" alt="" aria-hidden="true">
+        <div class="cdn-gridline" style="width:160px;transform:translate(-50%,-50%) rotate(20deg)"></div>
+        <div class="cdn-gridline" style="width:160px;transform:translate(-50%,-50%) rotate(160deg)"></div>
+        <span class="cdn-sigil-word" style="--angle:-46deg;--dist:154px;--delay:.0s">SCAN MAP</span>
+        <span class="cdn-sigil-word" style="--angle:32deg;--dist:154px;--delay:.2s">DECODE DATA</span>
+        <span class="cdn-sigil-word" style="--angle:122deg;--dist:154px;--delay:.4s">PLAY LAB</span>
+        <span class="cdn-sigil-word" style="--angle:212deg;--dist:154px;--delay:.6s">ANSWER BACK</span>
+        <button class="cdn-core cdn-logo-trigger" type="button" aria-expanded="false" aria-controls="cdn-reveal-copy"><img class="cdn-core-logo" src="assets/CDN-white-mark.svg" alt="Center for Digital Narrative"><div class="cdn-mark">CDN</div></button>
+        <div class="cdn-node" style="left:24%;top:68%;animation-delay:.2s"></div>
+        <div class="cdn-node violet" style="left:74%;top:28%;animation-delay:1.1s"></div>
       </div>
       <div class="ritual-overlay"></div>
     </div>
@@ -17125,10 +17565,10 @@ function insertCDNStage() {
         ? 'Research constellation for games, AI and network narratives.'
         : 'Forskningskonstellasjon for spill, KI og nettverksfortellinger.'}</div>
       <div class="cdn-reveal-copy" id="cdn-reveal-copy" data-cdn-reveal hidden>
-        <div class="cdn-reveal-kicker">${isEn ? 'Archive unlocked' : 'Arkivet er åpnet'}</div>
+        <div class="cdn-reveal-kicker">${isEn ? 'Mission unlocked' : 'Oppdrag låst opp'}</div>
         <p>${isEn
-          ? 'The CDN mark is blended into the room as a research relic. Press it to let the archive speak: games, AI, podcasts, network stories and public-facing queer folklore all meet here as one live narrative system.'
-          : 'CDN-merket er blandet inn i rommet som et forskningsrelikvie. Trykk på det for å la arkivet snakke: spill, KI, podkast, nettverkshistorier og offentlig skeiv folklore møtes her som ett levende narrativt system.'}</p>
+          ? 'You have opened the CDN console. The mission is simple: scan the map, decode the data story, enter the lab, and leave with rules for safer digital storytelling.'
+          : 'Du har åpnet CDN-konsollen. Oppdraget er enkelt: skann kartet, avkod datafortellingen, gå inn i laben og ta med regler for tryggere digitale fortellinger.'}</p>
       </div>
     </div>
   `;
@@ -17152,7 +17592,7 @@ function insertCDNStage() {
     for(let i=0;i<8;i++) {
       const rune = document.createElement('div');
       rune.className = 'rune';
-      const codeWords = ['DIGITAL NARRATIVE','AI STORIES','GAMES','NETWORK CULTURE','OFF CENTER','SPATIAL MAP','RESEARCH ACTIVATED','CDN'];
+      const codeWords = ['SCAN MAP','DECODE DATA','PLAY LAB','ANSWER BACK','MISSION UNLOCKED','CDN'];
       rune.textContent = codeWords[(i + awakenCount) % codeWords.length];
       rune.style.left = cx + 'px';
       rune.style.top = cy + 'px';
@@ -17682,7 +18122,7 @@ PASSAGES.start = () => `
         <div class="intro-control"><strong>${t('intro-control-sound')}</strong><span>${t('intro-control-sound-text')}</span></div>
         <div class="intro-control"><strong>${t('intro-control-language')}</strong><span>${t('intro-control-language-text')}</span></div>
       </div>
-      <p class="access-credits intro-credits">Musikk: <strong>Mount Media</strong> &middot; Folkemusikk: Sinikka Langeland, Ivar Medaas &middot; Klassisk: Edvard Grieg (Nicol&ograve; Foron &amp; LSO)<br>Marinehagen: <strong>WitchPrincess</strong> &mdash; <em>Snow Raven</em><br>Spill: Ingrid Ormevik</p>
+      <p class="access-credits intro-credits">Musikk: <strong>Mount Media</strong> &middot; Unntak: <strong>Witch Princess</strong> &mdash; <em>Snow Raven</em> / Regnbuenatt<br>Folkemusikk og klassiske referanser: Sinikka Langeland, Ivar Medaas, Edvard Grieg (Nicol&ograve; Foron &amp; LSO)<br>Spill: Ingrid Ormevik</p>
       </div>
     </details>
   </div>
