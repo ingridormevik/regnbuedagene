@@ -6961,12 +6961,12 @@ body.map-mobile-intro-open #scroll.info-game-map-mode {
 }
 .ambient-bird {
   position: absolute;
-  left: -8vw;
+  left: 0;
   top: var(--y);
   width: 18px;
   height: 8px;
   opacity: .34;
-  transform: translateX(-20vw) scale(var(--s));
+  transform: translateX(-28px) scale(var(--s));
   animation: ambientBirdFly var(--dur) linear infinite;
   animation-delay: var(--delay);
 }
@@ -6990,10 +6990,10 @@ body.map-mobile-intro-open #scroll.info-game-map-mode {
   border-radius: 0 90% 0 0;
 }
 @keyframes ambientBirdFly {
-  0% { transform: translateX(-18vw) translateY(0) scale(var(--s)); opacity: 0; }
+  0% { transform: translateX(-28px) translateY(0) scale(var(--s)); opacity: 0; }
   10%, 78% { opacity: .28; }
-  46% { transform: translateX(52vw) translateY(-18px) scale(var(--s)); }
-  100% { transform: translateX(118vw) translateY(10px) scale(var(--s)); opacity: 0; }
+  46% { transform: translateX(calc(52vw - 14px)) translateY(-18px) scale(var(--s)); }
+  100% { transform: translateX(calc(100vw - 44px)) translateY(10px) scale(var(--s)); opacity: 0; }
 }
 .ambient-being {
   position: absolute;
