@@ -10622,6 +10622,332 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
   }
 }
 
+/* CDN hard reset: the CDN passage is a normal hotspot card, not a wide archive page */
+#scroll[data-passage="cdn"] {
+  overflow-x: hidden !important;
+}
+
+#scroll[data-passage="cdn"] #scroll-inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: max(16px, env(safe-area-inset-left)) !important;
+  padding-right: max(16px, env(safe-area-inset-right)) !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-passage,
+#scroll[data-passage="cdn"] .cdn-passage * {
+  box-sizing: border-box !important;
+}
+
+#scroll[data-passage="cdn"] .hotspot-passage.cdn-passage {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 0 120px !important;
+  display: block !important;
+  overflow-x: hidden !important;
+  transform: none !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-card {
+  width: min(760px, 100%) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: clamp(18px, 4vw, 34px) !important;
+  display: grid !important;
+  gap: 18px !important;
+  border: 1px solid rgba(126,236,255,.24) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(95,255,218,.14), transparent 34%),
+    linear-gradient(180deg, rgba(2,18,24,.92), rgba(0,7,12,.96)) !important;
+  box-shadow: 0 26px 70px rgba(0,0,0,.36), inset 0 0 42px rgba(126,236,255,.035) !important;
+  overflow: visible !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-card .eyebrow {
+  margin: 0 !important;
+  font: 900 10px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  color: rgba(124,255,225,.86) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-card h1 {
+  margin: 0 !important;
+  font-family: 'Cinzel', Georgia, serif !important;
+  font-size: clamp(2.1rem, 6vw, 4.8rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: .01em !important;
+  color: rgba(245,255,252,.96) !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-card .subtitle {
+  margin: -8px 0 2px !important;
+  font: 800 clamp(.78rem, 2vw, .94rem)/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: rgba(170,232,228,.78) !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-node-visual {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 300px !important;
+  height: auto !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(126,236,255,.18) !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(111,255,229,.18), transparent 32%),
+    radial-gradient(circle at 75% 70%, rgba(91,86,210,.18), transparent 34%),
+    linear-gradient(145deg, rgba(0,18,24,.94), rgba(0,6,12,.98)) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-node-visual::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 10% -8% -20% 6% !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(111,255,229,.17) !important;
+  transform: rotate(-12deg) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-node-orbit {
+  position: absolute !important;
+  width: min(410px, 78%) !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(126,236,255,.18) !important;
+  box-shadow: 0 0 44px rgba(126,236,255,.08) !important;
+  pointer-events: none !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-node-orbit--small {
+  width: min(250px, 55%) !important;
+  border-color: rgba(111,255,229,.24) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-logo-box {
+  position: relative !important;
+  z-index: 1 !important;
+  width: min(280px, 70vw) !important;
+  aspect-ratio: 1.08 !important;
+  min-width: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: clamp(22px, 5vw, 34px) !important;
+  border: 1px solid rgba(126,236,255,.36) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(126,236,255,.10), transparent 48%),
+    linear-gradient(180deg, rgba(0,18,25,.98), rgba(0,8,14,.96)) !important;
+  box-shadow: 0 0 44px rgba(126,236,255,.20), inset 0 0 26px rgba(255,255,255,.04) !important;
+}
+
+#scroll[data-passage="cdn"] .cdn-logo-box img {
+  display: block !important;
+  width: min(220px, 56vw) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 210px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 0 18px rgba(255,255,255,.20)) !important;
+}
+
+#scroll[data-passage="cdn"] .forest-voice {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: clamp(16px, 3vw, 22px) !important;
+  border: 1px solid rgba(111,255,229,.18) !important;
+  border-left: 3px solid rgba(111,255,229,.82) !important;
+  border-radius: 14px !important;
+  background: rgba(0,13,18,.64) !important;
+  color: rgba(230,255,248,.88) !important;
+  font: italic clamp(1rem, 2.6vw, 1.18rem)/1.48 'EB Garamond', Georgia, serif !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+#scroll[data-passage="cdn"] .info-stack {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+#scroll[data-passage="cdn"] .info-card,
+#scroll[data-passage="cdn"] .cdn-mission-card,
+#scroll[data-passage="cdn"] .cdn-info-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 14px !important;
+  border: 1px solid rgba(126,236,255,.18) !important;
+  border-radius: 12px !important;
+  background: rgba(0,10,16,.66) !important;
+  overflow: visible !important;
+}
+
+#scroll[data-passage="cdn"] .info-card span,
+#scroll[data-passage="cdn"] .info-card strong,
+#scroll[data-passage="cdn"] .info-card em {
+  display: block !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+#scroll[data-passage="cdn"] .info-card span {
+  margin-bottom: 9px !important;
+  font: 900 10px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: rgba(126,236,255,.72) !important;
+}
+
+#scroll[data-passage="cdn"] .info-card strong {
+  margin: 0 0 7px !important;
+  font: 900 14px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: rgba(246,255,252,.95) !important;
+}
+
+#scroll[data-passage="cdn"] .info-card em {
+  font-style: normal !important;
+  font-size: 13px !important;
+  line-height: 1.42 !important;
+  color: rgba(232,248,244,.76) !important;
+}
+
+#scroll[data-passage="cdn"] .passage-actions {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+#scroll[data-passage="cdn"] .passage-actions .choice,
+#scroll[data-passage="cdn"] .passage-actions a.choice {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+@media (max-width: 768px) {
+  #scroll[data-passage="cdn"] .cdn-passage,
+  #scroll[data-passage="cdn"] .cdn-passage * {
+    box-sizing: border-box !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-passage {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    padding: 0 0 120px !important;
+  }
+
+  #scroll[data-passage="cdn"] .hotspot-card,
+  #scroll[data-passage="cdn"] .cdn-card,
+  #scroll[data-passage="cdn"] .forest-voice,
+  #scroll[data-passage="cdn"] .info-stack,
+  #scroll[data-passage="cdn"] .node-visual,
+  #scroll[data-passage="cdn"] .passage-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-card h1 {
+    font-size: clamp(2rem, 9vw, 3.1rem) !important;
+    line-height: 1.05 !important;
+    letter-spacing: .01em !important;
+    overflow-wrap: break-word !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-passage p,
+  #scroll[data-passage="cdn"] .cdn-passage blockquote,
+  #scroll[data-passage="cdn"] .cdn-passage li,
+  #scroll[data-passage="cdn"] .cdn-passage em,
+  #scroll[data-passage="cdn"] .cdn-passage strong {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    line-height: 1.45 !important;
+  }
+
+  #scroll[data-passage="cdn"] .info-stack,
+  #scroll[data-passage="cdn"] .cdn-mission-track {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #scroll[data-passage="cdn"] .passage-actions {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  #scroll[data-passage="cdn"] .node-visual,
+  #scroll[data-passage="cdn"] .cdn-node-visual {
+    min-height: 220px !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+
+  body:has(#scroll[data-passage="cdn"]) #mobile-safe-controls {
+    display: none !important;
+  }
+
+  body:has(#scroll[data-passage="cdn"]) #top-controls {
+    position: absolute !important;
+    pointer-events: none !important;
+  }
+
+  body:has(#scroll[data-passage="cdn"]) #top-controls #language-control,
+  body:has(#scroll[data-passage="cdn"]) #top-controls #accessibility-menu > summary {
+    display: none !important;
+  }
+}
+
 /* ─────────────────────────────────────────────────────────────────────────── */
 </style>
 </head>
@@ -14540,264 +14866,77 @@ function creatureRevealScene(id) {
 const PASSAGES = {
 
 'cdn': () => LANG.current === 'en' ? `
-<div class="p-body cdn-passage cdn-archive-card archive-card" data-node="cdn" data-creature="cdn">
+<section class="hotspot-passage cdn-passage" data-node="cdn" data-creature="cdn">
+  <div class="hotspot-card cdn-card">
+    <p class="eyebrow">RESEARCH POINT DISCOVERED</p>
+    <h1>Center for Digital Narrative CDN</h1>
+    <p class="subtitle">Digital narrative · games · AI · network narratives</p>
 
-<div class="cdn-top-rail">
-<button class="choice back" data-go="map"><span class="arr">←</span>${t('back-to-map')}</button>
-<a class="cdn-spotify-link" href="https://open.spotify.com/show/0wu2LStxmC2rT8xTSC5ld4" target="_blank" rel="noreferrer">OFF CENTER / SPOTIFY ↗</a>
-</div>
+    <div class="node-visual cdn-node-visual" aria-label="Center for Digital Narrative CDN">
+      <div class="cdn-node-orbit" aria-hidden="true"></div>
+      <div class="cdn-node-orbit cdn-node-orbit--small" aria-hidden="true"></div>
+      <div class="cdn-logo-box">
+        <img src="assets/CDN.png" alt="Center for Digital Narrative CDN logo">
+      </div>
+    </div>
 
-<section class="cdn-hero-node">
-<div class="cdn-node-radar-ring" aria-hidden="true"></div>
-<div class="cdn-node-radar-ring cdn-node-radar-ring--2" aria-hidden="true"></div>
-<div class="cdn-node-status">RESEARCH POINT DISCOVERED</div>
-<h2>Center for Digital Narrative <span>CDN</span></h2>
-<p class="cdn-tagline">CENTER FOR DIGITAL NARRATIVE / Research constellation &bull; Games &bull; AI &bull; Network narratives</p>
-<blockquote>"A map is never just a map. It shows who gets space, who is hidden, and who must find detours."</blockquote>
+    <blockquote class="forest-voice">
+      Digital systems tell stories too. The question is who they learn to recognise. Here Pride Park becomes a research point: queer lives exist in spaces, bodies, archives, algorithms and games.
+    </blockquote>
+
+    <div class="info-stack cdn-mission-track" aria-label="CDN mission">
+      <article class="info-card cdn-mission-card is-active"><span>01</span><strong>Scan</strong><em>Find the signals hidden in the park map.</em></article>
+      <article class="info-card cdn-mission-card"><span>02</span><strong>Decode</strong><em>Ask who gets seen by digital systems.</em></article>
+      <article class="info-card cdn-mission-card"><span>03</span><strong>Play</strong><em>Enter the data-trace lab and test the rules.</em></article>
+      <article class="info-card cdn-mission-card"><span>04</span><strong>Share</strong><em>Leave with consent, care and better questions.</em></article>
+      <article class="info-card cdn-info-card"><span>CDN</span><strong>Research</strong><em>Games, AI, digital literature and network culture as public storytelling.</em></article>
+      <article class="info-card cdn-info-card"><span>Pride House</span><strong>2 June</strong><em>CDN at Det Akademiske Kvarter, Storelogen.</em></article>
+    </div>
+
+    <div class="passage-actions">
+      <button class="choice back" data-go="map"><span class="arr">←</span>${t('back-to-map')}</button>
+      <a class="choice cdn-action-link" href="https://open.spotify.com/show/0wu2LStxmC2rT8xTSC5ld4" target="_blank" rel="noreferrer">Off Center / Spotify ↗</a>
+      <a class="choice cdn-action-link" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" rel="noreferrer">Visit CDN website ↗</a>
+      <a class="choice gold-choice cdn-action-link" href="cdn-learning-lab.html">Open Learning Lab →</a>
+    </div>
+  </div>
 </section>
-
-<div class="forest-voice-wrap">
-<div class="eira-name">THE FOREST VOICE</div>
-<p class="eira-text">&ldquo;Digital systems tell stories too. The question is who they learn to recognise. Here Pride Park becomes a research point: a reminder that queer lives exist in spaces, bodies, archives, algorithms and games.&rdquo;</p>
-</div>
-
-<section class="cdn-mission-console" aria-label="CDN mission console">
-<div class="cdn-console-kicker">LIVE QUEST / PRIDE PARK 2026</div>
-<h3>CDN Mission</h3>
-<div class="cdn-mission-track">
-<article class="cdn-mission-card is-active"><span>01</span><strong>Scan</strong><em>Find the signals hidden in the park map.</em></article>
-<article class="cdn-mission-card"><span>02</span><strong>Decode</strong><em>Ask who gets seen by digital systems.</em></article>
-<article class="cdn-mission-card"><span>03</span><strong>Play</strong><em>Enter the data-trace lab and test the rules.</em></article>
-<article class="cdn-mission-card"><span>04</span><strong>Share</strong><em>Leave with consent, care and better questions.</em></article>
-</div>
-</section>
-
-<div class="cdn-feedback-inline" aria-hidden="true">RITUAL FEEDBACK / SOUND + PULSE</div>
-
-<p class="cdn-briefing">
-<strong>Center for Digital Narrative (CDN)</strong> researches how games, AI, digital literature and network culture change the stories told about people. In this passage, the research becomes a playable mission about maps, data traces and who gets to answer back.
-<a class="cdn-cta" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
-Open Center for Digital Narrative website
-</a>
-</p>
-
-<section class="cdn-module cdn-research-module">
-<div class="cdn-module-kicker">Narrative systems online</div>
-<h3>Research Groups</h3>
-
-<ul class="cdn-research-groups">
-<li>Electronic Literature</li>
-<li>Computer Games and Interactive Digital Narrative</li>
-<li>Computational Narrative Systems</li>
-<li>Social Media and Network Narratives</li>
-<li>Extending Digital Narrative</li>
-<li>Artistic Integrated Research</li>
-</ul>
-</section>
-
-<section class="cdn-module cdn-podcast-module">
-<div class="cdn-module-kicker">Archive signal / Off Center</div>
-<h3>Listen - Off Center Podcast</h3>
-
-<p>
-You can listen to the <em>Off Center</em> podcast directly here.
-</p>
-
-<iframe
-style="border-radius:12px;margin-top:12px"
-src="https://open.spotify.com/embed/show/0wu2LStxmC2rT8xTSC5ld4"
-title="Off Center Spotify podcast"
-width="100%"
-height="232"
-frameBorder="0"
-allowfullscreen=""
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-loading="lazy">
-</iframe>
-
-<p>
-Off Center is the podcast from Center for Digital Narrative.
-Host Scott Rettberg speaks with researchers and artists about digital storytelling,
-games, AI narratives and contemporary digital culture.
-</p>
-
-<p>
-The podcast brings academic research closer to the public and is available on Spotify,
-Apple Podcasts and other platforms.
-</p>
-</section>
-
-<section class="cdn-module cdn-community-module">
-<div class="cdn-module-kicker">Prototype systems live</div>
-<h3>Playable Research Features</h3>
-
-<p><strong>CDN Pride event - 2 June at Pride House (Det Akademiske Kvarter)</strong></p>
-
-<p>This passage turns CDN research themes into a public-facing, playable narrative prototype inside Pride Park.</p>
-
-<div class="cdn-feature-grid">
-<article class="cdn-feature-card">
-<strong>Spatial Narrative Map</strong>
-<span>Glowing hotspots, layered park logic and creature-specific routes turn the festival map into a playable storytelling interface.</span>
-</article>
-<article class="cdn-feature-card">
-<strong>Embodied Interaction Layer</strong>
-<span>Haptics, ritual feedback, rune bursts and discovery flashes give the digital narrative a physical pulse on mobile and desktop.</span>
-</article>
-<article class="cdn-feature-card">
-<strong>Bilingual Stateful System</strong>
-<span>Norwegian and English passages, persistent progress and reward logic let the experience operate as a coherent live narrative system.</span>
-</article>
-<article class="cdn-feature-card">
-<strong>Folklore x Computation</strong>
-<span>Norwegian myth, game design, AI framing and public research communication are merged into one single interactive cultural prototype.</span>
-</article>
-</div>
-
-</section>
-
-<div class="cdn-learning-game">
-<span>Playable learning lab / surveillance literacy</span>
-<strong>The Data Trace Game</strong>
-<p>Swim through a future Bergen and notice how phones, maps, AI guesses and movement patterns can become stories about people. The game translates CDN research into a hands-on lesson for all ages: technology does not only collect data, it also shapes narratives about who we are.</p>
-<p><a class="cdn-cta" href="cdn-learning-lab.html">Open the CDN learning game</a></p>
-</div>
-
-<div class="choices">
-<button class="choice gold-choice" data-go="map">← ${t('back-to-map')}</button>
-</div>
-
-</div>
 ` : `
-<div class="p-body cdn-passage cdn-archive-card archive-card" data-node="cdn" data-creature="cdn">
+<section class="hotspot-passage cdn-passage" data-node="cdn" data-creature="cdn">
+  <div class="hotspot-card cdn-card">
+    <p class="eyebrow">FORSKNINGSPUNKT OPPDAGET</p>
+    <h1>Senter for digitale fortellinger CDN</h1>
+    <p class="subtitle">Digital narrativ · spill · KI · nettverksfortellinger</p>
 
-<div class="cdn-top-rail">
-<button class="choice back" data-go="map"><span class="arr">←</span>${t('back-to-map')}</button>
-<a class="cdn-spotify-link" href="https://open.spotify.com/show/0wu2LStxmC2rT8xTSC5ld4" target="_blank" rel="noreferrer">OFF CENTER / SPOTIFY ↗</a>
-</div>
+    <div class="node-visual cdn-node-visual" aria-label="Senter for digitale fortellinger CDN">
+      <div class="cdn-node-orbit" aria-hidden="true"></div>
+      <div class="cdn-node-orbit cdn-node-orbit--small" aria-hidden="true"></div>
+      <div class="cdn-logo-box">
+        <img src="assets/CDN.png" alt="Senter for digitale fortellinger CDN-logo">
+      </div>
+    </div>
 
-<section class="cdn-hero-node">
-<div class="cdn-node-radar-ring" aria-hidden="true"></div>
-<div class="cdn-node-radar-ring cdn-node-radar-ring--2" aria-hidden="true"></div>
-<div class="cdn-node-status">FORSKNINGSPUNKT OPPDAGET</div>
-<h2>Senter for digitale fortellinger <span>CDN</span></h2>
-<p class="cdn-tagline">SENTER FOR DIGITALE FORTELLINGER / Forskningskonstellasjon &bull; Spill &bull; KI &bull; Nettverksnarrativer</p>
-<blockquote>&laquo;Et kart er aldri bare et kart. Det viser hvem som får plass, hvem som blir skjult, og hvem som må finne omveier.&raquo;</blockquote>
+    <blockquote class="forest-voice">
+      Digitale systemer forteller også historier. Spørsmålet er hvem de lærer å kjenne igjen. Her blir Pride Park et forskningspunkt: skeive liv finnes i rom, kropper, arkiver, algoritmer og spill.
+    </blockquote>
+
+    <div class="info-stack cdn-mission-track" aria-label="CDN-oppdraget">
+      <article class="info-card cdn-mission-card is-active"><span>01</span><strong>Skann</strong><em>Finn signalene som ligger skjult i parkkartet.</em></article>
+      <article class="info-card cdn-mission-card"><span>02</span><strong>Avkod</strong><em>Spør hvem digitale systemer lærer å se.</em></article>
+      <article class="info-card cdn-mission-card"><span>03</span><strong>Spill</strong><em>Gå inn i dataspor-laben og test reglene.</em></article>
+      <article class="info-card cdn-mission-card"><span>04</span><strong>Del</strong><em>Ta med samtykke, omsorg og bedre spørsmål videre.</em></article>
+      <article class="info-card cdn-info-card"><span>CDN</span><strong>Forskning</strong><em>Spill, KI, digital litteratur og nettverkskultur som offentlig fortelling.</em></article>
+      <article class="info-card cdn-info-card"><span>Pride House</span><strong>2. juni</strong><em>CDN på Det Akademiske Kvarter, Storelogen.</em></article>
+    </div>
+
+    <div class="passage-actions">
+      <button class="choice back" data-go="map"><span class="arr">←</span>${t('back-to-map')}</button>
+      <a class="choice cdn-action-link" href="https://open.spotify.com/show/0wu2LStxmC2rT8xTSC5ld4" target="_blank" rel="noreferrer">Off Center / Spotify ↗</a>
+      <a class="choice cdn-action-link" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" rel="noreferrer">Besøk CDN-nettstedet ↗</a>
+      <a class="choice gold-choice cdn-action-link" href="cdn-learning-lab.html">Åpne Learning Lab →</a>
+    </div>
+  </div>
 </section>
-
-<div class="forest-voice-wrap">
-<div class="eira-name">SKOGENS STEMME</div>
-<p class="eira-text">&laquo;Digitale systemer forteller også historier. Spørsmålet er hvem de lærer å kjenne igjen. Her blir Pride Park også et forskningspunkt: en påminnelse om at skeive liv finnes i rom, kropper, arkiver, algoritmer og spill.&raquo;</p>
-</div>
-
-<section class="cdn-mission-console" aria-label="CDN mission console">
-<div class="cdn-console-kicker">LIVE QUEST / PRIDE PARK 2026</div>
-<h3>CDN-oppdraget</h3>
-<div class="cdn-mission-track">
-<article class="cdn-mission-card is-active"><span>01</span><strong>Skann</strong><em>Finn signalene som ligger skjult i parkkartet.</em></article>
-<article class="cdn-mission-card"><span>02</span><strong>Avkod</strong><em>Spør hvem digitale systemer lærer å se.</em></article>
-<article class="cdn-mission-card"><span>03</span><strong>Spill</strong><em>Gå inn i dataspor-laben og test reglene.</em></article>
-<article class="cdn-mission-card"><span>04</span><strong>Del</strong><em>Ta med samtykke, omsorg og bedre spørsmål videre.</em></article>
-</div>
-</section>
-
-<div class="cdn-feedback-inline" aria-hidden="true">RITUELL FEEDBACK / LYD + PULS</div>
-
-<p class="cdn-briefing">
-<strong>Senter for digitale fortellinger (CDN)</strong> forsker på hvordan spill, KI, digital litteratur og nettverkskultur endrer historiene som fortelles om mennesker. I denne passasjen blir forskningen et spillbart oppdrag om kart, dataspor og hvem som får svare tilbake.
-<a class="cdn-cta" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" style="color:rgba(0,200,255,0.9);text-decoration:none;border-bottom:1px solid rgba(0,200,255,0.4);">
-Besøk CDN-nettstedet
-</a>
-</p>
-
-<section class="cdn-module cdn-research-module">
-<div class="cdn-module-kicker">Narrative systemer er på nett</div>
-<h3>Forskningsgrupper</h3>
-
-<ul class="cdn-research-groups">
-<li>Elektronisk litteratur</li>
-<li>Dataspill og interaktiv digital narrativ</li>
-<li>Beregningsbaserte narrative systemer</li>
-<li>Sosiale medier og nettverksnarrativer</li>
-<li>Utvidelse av digital narrativ</li>
-<li>Kunstnerisk integrert forskning</li>
-</ul>
-</section>
-
-<section class="cdn-module cdn-podcast-module">
-<div class="cdn-module-kicker">Arkivsignal / Off Center</div>
-<h3>Lytt - Off Center-podkasten</h3>
-
-<p>
-Du kan lytte til <em>Off Center</em>-podkasten direkte her.
-</p>
-
-<iframe
-style="border-radius:12px;margin-top:12px"
-src="https://open.spotify.com/embed/show/0wu2LStxmC2rT8xTSC5ld4"
-title="Off Center Spotify-podcast"
-width="100%"
-height="232"
-frameBorder="0"
-allowfullscreen=""
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-loading="lazy">
-</iframe>
-
-<p>
-Off Center er podkasten fra Senter for digitale fortellinger.
-Programleder Scott Rettberg snakker med forskere og kunstnere om digital historiefortelling,
-spill, AI-narrativer og samtidig digital kultur.
-</p>
-
-<p>
-Podkasten bringer akademisk forskning nærmere publikum og er tilgjengelig på Spotify,
-Apple Podcasts og andre plattformer.
-</p>
-
-</section>
-
-<section class="cdn-module cdn-community-module">
-<div class="cdn-module-kicker">Prototypesystemer i live-drift</div>
-<h3>Spillbare forskningsfeatures</h3>
-
-<p><strong>CDN Pride-arrangement - 2. juni på Pride House (Det Akademiske Kvarter)</strong></p>
-
-<p>Denne passasjen gjør CDN sine forskningstemaer om til en offentlig, spillbar narrativ prototype inne i Pride Park.</p>
-
-<div class="cdn-feature-grid">
-<article class="cdn-feature-card">
-<strong>Romlig narrativt kart</strong>
-<span>Glødende hotspots, lagdelt parklogikk og vesenstyrte ruter gjør festivalområdet til et spillbart fortellergrensesnitt.</span>
-</article>
-<article class="cdn-feature-card">
-<strong>Kroppslig interaksjonslag</strong>
-<span>Haptikk, ritualfeedback, runesignaler og discovery-flash gir den digitale narrativen en fysisk puls på mobil og desktop.</span>
-</article>
-<article class="cdn-feature-card">
-<strong>Tospråklig tilstandssystem</strong>
-<span>Norske og engelske passasjer, lagret progresjon og belønningslogikk lar opplevelsen fungere som et helhetlig live narrativt system.</span>
-</article>
-<article class="cdn-feature-card">
-<strong>Folklore x beregning</strong>
-<span>Norsk mytologi, spilldesign, KI-innramming og offentlig forskningsformidling smeltes sammen til én interaktiv kulturprototype.</span>
-</article>
-</div>
-
-</section>
-
-<div class="cdn-learning-game">
-<span>Spillbar læringslab / overvåkingsforståelse</span>
-<strong>Dataspor-spillet</strong>
-<p>Svøm gjennom et fremtidig Bergen og legg merke til hvordan telefoner, kart, KI-gjetninger og bevegelsesmønstre kan bli historier om mennesker. Spillet gjør CDN-forskning til en konkret læringsopplevelse for alle aldre: teknologi samler ikke bare data, den former også narrativer om hvem vi er.</p>
-<p><a class="cdn-cta" href="cdn-learning-lab.html">Åpne CDN-læringsspillet</a></p>
-</div>
-
-<div class="choices">
-<button class="choice gold-choice" data-go="map">← ${t('back-to-map')}</button>
-</div>
-
-</div>
 `
 ,
 
@@ -17533,7 +17672,7 @@ function insertCDNStage() {
   const passageRoot =
     document.querySelector('#scroll[data-passage="cdn"] .cdn-passage') ||
     document.querySelector('.cdn-passage');
-  if (!passageRoot || passageRoot.querySelector('.cdn-stage')) return;
+  if (!passageRoot || passageRoot.querySelector('.cdn-stage') || passageRoot.querySelector('.cdn-node-visual')) return;
   const anchor =
     passageRoot.querySelector('.cdn-hero-node') ||
     Array.from(passageRoot.querySelectorAll('h2')).find(el => /Center for Digital Narrative|Senter for digitale fortellinger|CDN/i.test(el.textContent));
@@ -18056,6 +18195,24 @@ function handleCreatureQrDeepLink() {
   return true;
 }
 
+function handleMapDeepLink() {
+  let openMap = false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    openMap = params.get('open') === 'map';
+    if (openMap) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('open');
+      window.history.replaceState({}, document.title, `${url.pathname}${url.search}${url.hash}`);
+    }
+  } catch (e) {
+    openMap = false;
+  }
+  if (!openMap) return false;
+  setTimeout(() => go('map'), 80);
+  return true;
+}
+
 // Intro landing override: keeps the original passages intact, but makes the first step Eira's map briefing.
 PASSAGES.start = () => `
   <div class="intro-landing game-hero epic-start">
@@ -18138,7 +18295,7 @@ bindMobileMapOverlays();
 go('start');
 bindAccessibilityMenu();
 queueMobileMapExperienceSync();
-handleCreatureQrDeepLink();
+if (!handleCreatureQrDeepLink()) handleMapDeepLink();
 
 // SMALL STARTUP SONG CONTROL - ADDED ONLY
 (function(){
