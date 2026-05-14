@@ -33,7 +33,6 @@
   --ink-ghost:rgba(255,255,255,0.14);
   --gold:rgba(196,160,92,1);
   --green:rgba(88,125,96,1);
-  --rose:rgba(154,97,100,1);
   --teal:rgba(83,123,126,1);
   --b:rgba(255,255,255,0.08);
   --bh:rgba(255,255,255,0.18);
@@ -41,8 +40,6 @@
   --pride-o:rgb(255,140,0);
   --pride-y:rgb(252,244,0);
   --pride-g:rgb(0,128,38);
-  --pride-b:rgb(0,76,255);
-  --pride-p:rgb(117,7,135);
   --app-h:100dvh;
   --safe-top:env(safe-area-inset-top,0px);
   --safe-right:env(safe-area-inset-right,0px);
@@ -53,7 +50,6 @@ html,body{width:100%;max-width:100%;min-height:var(--app-h);margin:0;overflow-x:
 body{
   background:var(--bg);
   color:var(--ink);
-  font-family:'EB Garamond',serif;
   position:relative;
   min-height:var(--app-h);
   overflow:hidden;
@@ -100,7 +96,6 @@ img,svg,video,canvas{max-width:100%;}
   width:min(100%,460px);
   background:rgba(0,0,8,0.9);
   border:1px solid var(--bh);
-  box-shadow:0 0 40px rgba(0,0,0,0.45);
   padding:28px 24px 24px;
 }
 .age-gate-tag{
@@ -108,7 +103,6 @@ img,svg,video,canvas{max-width:100%;}
   font-size:9px;
   letter-spacing:0.35em;
   color:var(--gold-d);
-  display:block;
   margin-bottom:14px;
 }
 .age-gate-title{
@@ -8724,7 +8718,7 @@ body.terrain-mode .map-shell .terrain-sweep {
   [data-mobile-map-help] {
     width: calc(100vw - 32px) !important;
     max-width: calc(100vw - 32px) !important;
-    margin: 18px auto calc(120px + env(safe-area-inset-bottom)) !important;
+    margin: 18px auto 16px !important;
     padding: 0 !important;
     border-radius: 22px !important;
     border: 1px solid rgba(126, 255, 220, 0.24) !important;
@@ -8738,8 +8732,8 @@ body.terrain-mode .map-shell .terrain-sweep {
   }
   .mobile-map-help-toggle {
     width: 100% !important;
-    min-height: 64px !important;
-    padding: 18px 20px !important;
+    min-height: 56px !important;
+    padding: 16px 18px !important;
     border: 0 !important;
     background: rgba(0, 0, 0, 0.28) !important;
     color: #c9fff0 !important;
@@ -8770,7 +8764,7 @@ body.terrain-mode .map-shell .terrain-sweep {
     overflow-y: auto !important;
     overflow-x: hidden !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 20px 18px calc(34px + env(safe-area-inset-bottom)) !important;
+    padding: 14px 18px calc(18px + env(safe-area-inset-bottom)) !important;
     overscroll-behavior: contain !important;
   }
   .mobile-map-help-content[hidden] {
@@ -8809,6 +8803,11 @@ body.terrain-mode .map-shell .terrain-sweep {
     border-left: 4px solid rgba(126, 255, 220, 0.72) !important;
     background: rgba(255, 255, 255, 0.035) !important;
     border-radius: 14px !important;
+  }
+
+  body.map-mobile-active .map-route-grid {
+    margin: 8px auto 0 !important;
+    gap: 10px !important;
   }
 }
 /* -- creature-lede ---------------------------------------- */
@@ -10343,22 +10342,6 @@ img, video, iframe, svg {
   hyphens: auto;
 }
 
-.reward-pow-card[data-being="nokken"] img,
-.mythic-pow-card.reward-pow-card[data-being="nokken"] img {
-  inset: 10px 10px auto 10px !important;
-  width: calc(100% - 20px) !important;
-  height: 168px !important;
-  object-fit: contain !important;
-  object-position: center top !important;
-  transform: none !important;
-}
-
-@media (max-width: 560px) {
-  .reward-pow-card[data-being="nokken"] img,
-  .mythic-pow-card.reward-pow-card[data-being="nokken"] img {
-    height: 190px !important;
-  }
-}
 /* ═══ END A11Y TELEPORT MODAL ═══════════════════════════════════════════════ */
 
 /* ── UI CLEANUP: double-close, vol-panel, empty credits ───────────────────── */
@@ -10625,6 +10608,8 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
 /* CDN hard reset: the CDN passage is a normal hotspot card, not a wide archive page */
 #scroll[data-passage="cdn"] {
   overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 #scroll[data-passage="cdn"] #scroll-inner {
@@ -10880,7 +10865,30 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
     width: 100% !important;
     max-width: 100% !important;
     overflow-x: hidden !important;
-    padding: 0 0 120px !important;
+    padding: 0 0 calc(120px + env(safe-area-inset-bottom)) !important;
+  }
+
+  #scroll[data-passage="cdn"] #scroll-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 16px calc(120px + env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important;
+    transform: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .hotspot-passage.cdn-passage {
+    margin: 0 auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    transform: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-card {
+    width: 100% !important;
+    padding: 18px 16px !important;
+    gap: 16px !important;
+    overflow: visible !important;
   }
 
   #scroll[data-passage="cdn"] .hotspot-card,
@@ -10914,16 +10922,43 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
 
   #scroll[data-passage="cdn"] .info-stack,
   #scroll[data-passage="cdn"] .cdn-mission-track {
+    display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 14px !important;
+    height: auto !important;
+    max-height: none !important;
+    margin-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
+    overflow: visible !important;
+  }
+
+  #scroll[data-passage="cdn"] .info-card,
+  #scroll[data-passage="cdn"] .cdn-mission-card,
+  #scroll[data-passage="cdn"] .cdn-info-card {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 14px !important;
+    overflow: visible !important;
+  }
+
+  #scroll[data-passage="cdn"] .cdn-mission-card::before {
+    display: none !important;
+  }
+
+  #scroll[data-passage="cdn"] .passage-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
   }
 
-  #scroll[data-passage="cdn"] .passage-actions {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
+  #scroll[data-passage="cdn"] .passage-actions .choice,
+  #scroll[data-passage="cdn"] .passage-actions a.choice {
+    min-height: 46px !important;
+    padding: 12px 14px !important;
+    overflow: visible !important;
   }
 
   #scroll[data-passage="cdn"] .node-visual,
@@ -10933,18 +10968,149 @@ details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5;
     overflow: hidden !important;
   }
 
-  body:has(#scroll[data-passage="cdn"]) #mobile-safe-controls {
+  body[data-passage="cdn"] #mobile-safe-controls {
     display: none !important;
   }
 
-  body:has(#scroll[data-passage="cdn"]) #top-controls {
-    position: absolute !important;
+  body[data-passage="cdn"] #top-controls {
+    display: none !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
     pointer-events: none !important;
+    z-index: 0 !important;
   }
 
-  body:has(#scroll[data-passage="cdn"]) #top-controls #language-control,
-  body:has(#scroll[data-passage="cdn"]) #top-controls #accessibility-menu > summary {
+  body[data-passage="cdn"] #top-controls #language-control,
+  body[data-passage="cdn"] #top-controls #accessibility-menu {
     display: none !important;
+  }
+}
+
+/* Final surgical layout locks: actual creature-card and map-progress selectors. */
+.mythic-pow-card,
+.reward-pow-card {
+  --creature-card-image-height: 168px;
+}
+
+.mythic-pow-card img,
+.reward-pow-card img {
+  inset: 10px 10px auto 10px !important;
+  width: calc(100% - 20px) !important;
+  height: var(--creature-card-image-height) !important;
+  max-width: calc(100% - 20px) !important;
+  max-height: var(--creature-card-image-height) !important;
+  object-fit: contain !important;
+  object-position: center top !important;
+  transform: none !important;
+}
+
+.mythic-pow-card[data-being="nokken"] img,
+.reward-pow-card[data-being="nokken"] img,
+.mythic-pow-card.reward-pow-card[data-being="nokken"] img {
+  height: var(--creature-card-image-height) !important;
+  max-height: var(--creature-card-image-height) !important;
+  object-fit: contain !important;
+  object-position: center top !important;
+  transform: none !important;
+}
+
+.reward-pow-card {
+  display: grid !important;
+  grid-template-rows: auto 1fr !important;
+  align-items: start !important;
+  gap: 14px !important;
+  padding: 10px 10px 14px !important;
+  min-height: auto !important;
+}
+
+.reward-pow-card::after {
+  display: none !important;
+}
+
+.reward-pow-card .reward-pow-figure {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(210px, 32vh, 330px);
+  max-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reward-pow-card .reward-pow-figure img {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block;
+  margin: 0 auto;
+}
+
+.reward-pow-card[data-being="nokken"] .reward-pow-figure img,
+.mythic-pow-card.reward-pow-card[data-being="nokken"] .reward-pow-figure img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  scale: 1 !important;
+}
+
+@media (max-width: 700px) {
+  .mythic-pow-card,
+  .reward-pow-card {
+    --creature-card-image-height: 190px;
+  }
+}
+
+#scroll[data-passage="map"] #progress-wrap.progress-under-map,
+body.map-mobile-active #progress-wrap.progress-under-map {
+  position: static !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 16px auto 10px !important;
+  width: calc(100% - 32px) !important;
+  max-width: 720px !important;
+  padding: 0 !important;
+  z-index: 1 !important;
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#scroll[data-passage="map"] #progress-wrap.progress-under-map #progress-shell,
+body.map-mobile-active #progress-wrap.progress-under-map #progress-shell {
+  width: 100% !important;
+  max-width: 720px !important;
+}
+
+#scroll[data-passage="map"] #progress-wrap.progress-under-map #progress-dots,
+body.map-mobile-active #progress-wrap.progress-under-map #progress-dots {
+  position: static !important;
+  transform: none !important;
+  margin: 8px auto 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  #scroll[data-passage="map"] #progress-wrap.progress-under-map,
+  body.map-mobile-active #progress-wrap.progress-under-map {
+    margin: 16px auto 10px !important;
+    width: calc(100% - 32px) !important;
   }
 }
 
@@ -12306,6 +12472,52 @@ function setProgressVisibility(passage = state.current) {
   if (!progressWrap) return;
   progressWrap.classList.toggle('progress-hidden', !show);
   progressWrap.setAttribute('aria-hidden', show ? 'false' : 'true');
+  syncProgressPlacement(passage);
+}
+
+function progressHomeAnchor() {
+  const progressWrap = document.getElementById('progress-wrap');
+  if (!progressWrap || !progressWrap.parentNode) return null;
+  let anchor = document.getElementById('progress-home-anchor');
+  if (!anchor) {
+    anchor = document.createElement('span');
+    anchor.id = 'progress-home-anchor';
+    anchor.hidden = true;
+    anchor.setAttribute('aria-hidden', 'true');
+    progressWrap.insertAdjacentElement('afterend', anchor);
+  }
+  return anchor;
+}
+
+function restoreProgressHome() {
+  const progressWrap = document.getElementById('progress-wrap');
+  const anchor = progressHomeAnchor();
+  if (!progressWrap || !anchor || !anchor.parentNode) return;
+  progressWrap.classList.remove('progress-under-map');
+  if (anchor.previousElementSibling !== progressWrap) {
+    anchor.parentNode.insertBefore(progressWrap, anchor);
+  }
+}
+
+function placeProgressAfterMap() {
+  const progressWrap = document.getElementById('progress-wrap');
+  const mapWrap = document.querySelector(
+    '#scroll[data-passage="map"] #map-canvas-wrap.info-game-map, ' +
+    '#scroll[data-passage="map"] #map-canvas-wrap.map-stage, ' +
+    'body.map-mobile-active #map-canvas-wrap.info-game-map, ' +
+    'body.map-mobile-active #map-canvas-wrap.map-stage'
+  );
+  if (!progressWrap || !mapWrap) return;
+  progressHomeAnchor();
+  if (mapWrap.nextElementSibling !== progressWrap) {
+    mapWrap.insertAdjacentElement('afterend', progressWrap);
+  }
+  progressWrap.classList.add('progress-under-map');
+}
+
+function syncProgressPlacement(passage = state.current) {
+  if (passage === 'map') placeProgressAfterMap();
+  else restoreProgressHome();
 }
 
 function eiraFremieBox() {
@@ -12331,7 +12543,7 @@ function mythicPowGridHTML() {
     { key:'nokken', img:'assets/nokken.png', name:'N&oslash;kken', roleNo:'Den som lever mellom former', roleEn:'The one who lives between forms' },
     { key:'draugen', img:'assets/draugen.png', name:'Draugen', roleNo:'Minnet som vender tilbake fra vannet', roleEn:'Memory returning from the water' }
   ];
-  return `<div class="mythic-pow-grid reward-pow-grid">${cards.map(card => `<article class="mythic-pow-card reward-pow-card" data-being="${card.key}" data-go="${card.key}" role="button" tabindex="0"><img src="${card.img}" alt="${card.name}"><div class="mythic-pow-meta"><span class="mythic-pow-name">${card.name}</span><span class="mythic-pow-role">${isEn ? card.roleEn : card.roleNo}</span></div></article>`).join('')}</div>`;
+  return `<div class="mythic-pow-grid reward-pow-grid">${cards.map(card => `<article class="mythic-pow-card reward-pow-card" data-being="${card.key}" data-go="${card.key}" role="button" tabindex="0"><div class="reward-pow-figure"><img src="${card.img}" alt="${card.name}"></div><div class="mythic-pow-meta"><span class="mythic-pow-name">${card.name}</span><span class="mythic-pow-role">${isEn ? card.roleEn : card.roleNo}</span></div></article>`).join('')}</div>`;
 }
 
 let epicStartPulseCount = 0;
@@ -12557,6 +12769,7 @@ function go(passage, opts = {}) {
   }
   const swapDelay = transition.swapDelay || 0;
   setTimeout(() => {
+    restoreProgressHome();
     si.classList.remove('fade-in');
     si.classList.add('fade-out');
     si.style.opacity = 0;
@@ -12586,6 +12799,7 @@ function go(passage, opts = {}) {
       });
     }
     bindChoices();
+    syncProgressPlacement(passage);
     if (passage === 'start') initStartOverlay();
     bindCreatureReadingChoices();
     if (opts.tab) initTabs(opts.creature, opts.tab);
@@ -12842,7 +13056,9 @@ function safeHaptic(pattern, intensity) {
   const now = performance.now();
   if (now - HAPTICS.lastPulse < 80) return false;
   HAPTICS.lastPulse = now;
-  if (HAPTICS.supported) {
+  const userActivation = navigator.userActivation;
+  const canVibrate = !userActivation || userActivation.hasBeenActive || userActivation.isActive;
+  if (HAPTICS.supported && canVibrate) {
     try { navigator.vibrate(pattern); return true; } catch (e) {}
   }
   const el = document.documentElement;
@@ -15015,7 +15231,6 @@ const PASSAGES = {
           <div class="tt-d"></div>
         </div>
       </div>
-      <button class="choice back" data-go="start" style="margin:12px 0 4px;display:inline-flex;"><span class="arr">←</span>${LANG.current==='en'?'Back to start':'Tilbake til start'}</button>
       <section class="map-archive mobile-map-help" data-mobile-map-help>
         <button class="map-archive-summary mobile-map-help-toggle" type="button" aria-expanded="false">
           <span>${LANG.current==='en'?'OPEN HELP AND PARK STORIES':'ÅPNE HJELP OG PARKHISTORIER'}</span>
@@ -15312,9 +15527,9 @@ const PASSAGES = {
       <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">The Academic Quarter<br>Olav Kyrres gate 49<br>5015 Bergen</div></div>
       <div class="info-card"><div class="info-label">DATES</div><div class="info-val">Friday May 30<br>to Monday June 2, 2026</div></div>
       <div class="info-card"><div class="info-label">ENTRY</div><div class="info-val">Free until 21:00<br>No age limit until 21<br>Under 18: parent form</div></div>
-      <div class="info-card"><div class="info-label">CONTACT</div><div class="info-val">pridehouse@bergenpride.no<br>bergenpride.no/pridehouse</div></div>
+      <div class="info-card"><div class="info-label">CONTACT</div><div class="info-val">pridehouse@bergenpride.no<br>bergenpride.no/pride-house</div></div>
     </div>
-    <p style="font-size:0.88em;opacity:0.85;margin:0.4rem 0 0.8rem;">Under 18? <a href="https://bergenpride.no/pridehouse" target="_blank" style="color:rgba(0,200,110,0.9);text-decoration:underline;">You can fill out a guardianship form here</a></p>
+    <p style="font-size:0.88em;opacity:0.85;margin:0.4rem 0 0.8rem;">Under 18? <a href="https://www.bergenpride.no/pride-house/" target="_blank" style="color:rgba(0,200,110,0.9);text-decoration:underline;">You can fill out a guardianship form here</a></p>
     <div class="programme">
       <div class="prog-row">
         <div class="prog-time">May 30</div>
@@ -15360,9 +15575,9 @@ const PASSAGES = {
       <div class="info-card"><div class="info-label">STED</div><div class="info-val">Det Akademiske Kvarter<br>Olav Kyrres gate 49<br>5015 Bergen</div></div>
       <div class="info-card"><div class="info-label">DATOER</div><div class="info-val">Fredag 30. mai<br>til mandag 2. juni 2026</div></div>
       <div class="info-card"><div class="info-label">INNGANG</div><div class="info-val">Gratis til 21:00<br>Ingen aldersgrense til 21<br>Under 18: skjema for foresatte</div></div>
-      <div class="info-card"><div class="info-label">KONTAKT</div><div class="info-val">pridehouse@bergenpride.no<br>bergenpride.no/pridehouse</div></div>
+      <div class="info-card"><div class="info-label">KONTAKT</div><div class="info-val">pridehouse@bergenpride.no<br>bergenpride.no/pride-house</div></div>
     </div>
-    <p style="font-size:0.88em;opacity:0.85;margin:0.4rem 0 0.8rem;">Under 18? <a href="https://bergenpride.no/pridehouse" target="_blank" style="color:rgba(0,200,110,0.9);text-decoration:underline;">Fyll ut skjema for foresatte her</a></p>
+    <p style="font-size:0.88em;opacity:0.85;margin:0.4rem 0 0.8rem;">Under 18? <a href="https://www.bergenpride.no/pride-house/" target="_blank" style="color:rgba(0,200,110,0.9);text-decoration:underline;">Fyll ut skjema for foresatte her</a></p>
     <div class="programme">
       <div class="prog-row">
         <div class="prog-time">30. mai</div>
@@ -15624,7 +15839,7 @@ const PASSAGES = {
     <div class="regnbuenatt-visual-embed">
       <iframe src="bergtatt-visuals.html?demo=pride" title="Bergtatt visual preview" loading="lazy"></iframe>
     </div>
-    <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
+    <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/regnbuedagene/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/regnbuedagene/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Saturday June 6, 2026<br>22:00 to 03:00</div></div>
       <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
@@ -15655,7 +15870,7 @@ const PASSAGES = {
     <div class="regnbuenatt-visual-embed">
       <iframe src="bergtatt-visuals.html?demo=pride" title="Bergtatt visuell forhåndsvisning" loading="lazy"></iframe>
     </div>
-    <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/bergtatt-visuals.html ↗</a>
+    <a class="regnbuenatt-visual-link" href="https://ingridormevik.github.io/regnbuedagene/bergtatt-visuals.html" target="_blank" rel="noopener">ingridormevik.github.io/regnbuedagene/bergtatt-visuals.html ↗</a>
     <div class="info-grid">
       <div class="info-card"><div class="info-label"></div><div class="info-val">Lørdag 6. juni 2026<br>22:00 til 03:00</div></div>
       <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
@@ -15720,7 +15935,7 @@ const PASSAGES = {
     </section>
     <details class="completion-credits">
       <summary>Credits</summary>
-      <p>Audio, visuals and interaction design by Mount Media / Ingrid Ormevik. All music in the game is produced by Mount Media, except Snow Raven in the Marinehagen passage and the Witch Princess track connected to Regnbuenatt. Folk and classical references are credited where they appear: Sinikka Langeland, Ivar Medaas and Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspired by Norwegian folklore, club culture and Bergen Pride's mythological forest universe.</p>
+      <p>Audio, visuals and interaction design by Mount Media / Ingrid Ormevik. Most music in the game is produced by Mount Media; Snow Raven in the Marinehagen passage is by Witch Princess. Source artists, voices and referenced works appearing through remixes, reimaginings and spoken-word adaptations include Sinikka Langeland, Bukkene Bruse, Edvard Grieg, Ivar Medaas, Kim Friele, and Guten og Huldra by Inger Marie Lien Rust &amp; Arild Jensen. &ldquo;Nystemten&rdquo; (originally &ldquo;Udsigter fra Ulriken&rdquo;), Bergen's city song, was written by Johan Nordahl Brun around 1790-1795. Inspired by Norwegian folklore, club culture and Bergen Pride's mythological forest universe.</p>
     </details>
   </div>
   <div class="choices">
@@ -15774,7 +15989,7 @@ const PASSAGES = {
     </section>
     <details class="completion-credits">
       <summary>Krediteringer</summary>
-      <p>Lyd, visuals og interaksjonsdesign: Mount Media / Ingrid Ormevik. All musikk i spillet er produsert av Mount Media, med unntak av Snow Raven i Marinehagen-passasjen og Witch Princess-sporet knyttet til Regnbuenatt. Folkemusikk og klassiske referanser krediteres der de brukes: Sinikka Langeland, Ivar Medaas og Edvard Grieg (Nicol&ograve; Foron &amp; LSO). Inspirert av norsk folklore, klubbkultur og Bergen Prides mytologiske skogsunivers.</p>
+      <p>Lyd, visuals og interaksjonsdesign: Mount Media / Ingrid Ormevik. Det meste av musikken i spillet er produsert av Mount Media; Snow Raven i Marinehagen-passasjen er av Witch Princess. Kildeartister, stemmer og verk som inngår gjennom remixer, reimaginings og spoken-word-adaptasjoner inkluderer Sinikka Langeland, Bukkene Bruse, Edvard Grieg, Ivar Medaas, Kim Friele, og Guten og Huldra ved Inger Marie Lien Rust &amp; Arild Jensen. &laquo;Nystemten&raquo; (egentlig &laquo;Udsigter fra Ulriken&raquo;), Bergens bysang, ble skrevet av Johan Nordahl Brun rundt 1790-1795. Inspirert av norsk folklore, klubbkultur og Bergen Prides mytologiske skogsunivers.</p>
     </details>
   </div>
   <div class="choices">
@@ -15810,7 +16025,7 @@ const PASSAGES = {
         <li>Halsos, M. S. (2001). <em>Kj&#230;rlighet og frigj&#248;ring</em>. Bergen: Alma Mater.</li>
         <li>Jord&#229;en, R. (2010). <em>Fr&#229; synd til identitet</em>. PhD-avhandling, Universitetet i Bergen.</li>
         <li>Kristiansen, H. W. (2008). <em>Masker og motstand</em>. Oslo: Unipax.</li>
-        <li>Skeivopedia &#8212; <a href="https://skeivopedia.no" target="_blank" rel="noopener noreferrer">skeivopedia.no</a></li>
+        <li>Skeivopedia &#8212; <a href="https://skeivtarkiv.no/skeivopedia" target="_blank" rel="noopener noreferrer">skeivtarkiv.no/skeivopedia</a></li>
       </ul>
     </details>
 
@@ -18415,33 +18630,42 @@ document.addEventListener('passage-change', function(event) {
   const DEFAULT_PLAYLIST_KEY = 'map';
   const AUDIO_MANIFEST_URL = 'audio/manifest.json';
   const ALL_AUDIO_ASSET_TRACKS = [
-    'audio/Der Kjem Systemet.mp3',
-    'audio/Epic Systems Ascend (Remastered) (1).mp3',
-    'audio/Epic Systems Ascend (Remastered x2).mp3',
-    'audio/Epic Systems Ascend (Remastered).mp3',
-    'audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3',
-    'audio/Fjord and Fiber  (Remastered).mp3',
-    'audio/Grått Spasérskjørt (Remastered).mp3',
-    'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3',
-    'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3',
-    'audio/Lio Fjello (Remastered).mp3',
-    'audio/Server Communion.mp3',
-    'audio/Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered).mp3',
-    'audio/Vinterflat Politikarer.mp3',
-    'audio/WitchPrincess-Snow Raven.mp3'
+      'audio/Bukkene Bruse - Miriams Voggelåt (2).mp3',
+      'audio/Data Breath.mp3',
+      'audio/Der Kjem Systemet (Mount Media Reimagination).mp3',
+      'audio/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3',
+      'audio/Guten og Huldra (Nordic Cinematic Techno by Mount Media).mp3',
+      'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3',
+      'audio/Huldras Call (Nordic Techno by Mount Media).mp3',
+      'audio/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3',
+      'audio/In the Hall of the Mountains (Mount Media Nordic Techno Spoken Word Remix).mp3',
+      'audio/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3',
+      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3',
+      'audio/Kim Friele Forteller Reimagined.mp3',
+      'audio/Mini Pride Theme.mp3',
+      'audio/Nystemten - Bergenssangen (Nordic Organic House Remix by Mount Media).mp3',
+      'audio/Regnbuebyen 1983 Reimagined.mp3',
+      'audio/Running in The Forest (Nordic House by Mount Media).mp3',
+      'audio/Server Communion.mp3',
+      'audio/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3',
+      'audio/The Evening Breath  (Nordic House Ambient by Mount Media).mp3',
+      'audio/The Forest Have Never Asked The Trees.mp3',
+      'audio/Unicorns in Bergen (Park Edition).mp3',
+      'audio/Unicorns on Bryggen (Parade Edition).mp3',
+      'audio/WitchPrincess-Snow Raven.mp3'
   ];
   const PASSAGE_AUDIO = {
     start: { src: 'audio/Server Communion.mp3', title: 'Server Communion', artist: 'Mount Media', contextNo: 'Åpningsspor for inngangen til Pride Park.', contextEn: 'Opening track for entering Pride Park.' },
-    map: { src: 'audio/Lio Fjello (Remastered).mp3', title: 'Lio Fjello (Remastered)', artist: 'Mount Media', contextNo: 'Hovedkartets lydspor. Fjell, skog og digital orientering.', contextEn: 'Main map soundtrack. Mountain, forest and digital orientation.' },
-    huldra: { src: 'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3', title: 'Guten og Huldra (Norwegian folk song) (Remastered)', artist: 'Norwegian folk song / remastered', contextNo: 'Huldra-passasjens folkemusikalske spor.', contextEn: 'Folk music track for the Huldra passage.' },
-    nokken: { src: 'audio/Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered).mp3', title: 'Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered)', artist: 'Sinikka Langeland', contextNo: 'Nøkken-passasjens vann- og lengselsspor.', contextEn: 'Water and longing track for the Nøkken passage.' },
-    fossegren: { src: 'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3', title: 'Ivar Medaas - Leksjon i norsk folkemusikk I: Knepphalling (Remastered)', artist: 'Ivar Medaas', contextNo: 'Fossegrimen-passasjens slått, håndverk og rytme.', contextEn: 'Fossegrimen track for craft, folk rhythm and musical inheritance.' },
-    draugen: { src: 'audio/Lio Fjello (Remastered).mp3', title: 'Lio Fjello (Remastered)', artist: 'Mount Media', contextNo: 'Draugen-passasjens fjord, minne og spøkelsesgeografi.', contextEn: 'Draugen track for fjord, memory and ghost geography.' },
-    mare: { src: 'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3', title: 'Guten og Huldra (Norwegian folk song) (Remastered)', artist: 'Norwegian folk song / remastered', contextNo: 'Mares nattlige trykk, drøm og uro.', contextEn: 'Mare’s night pressure, dream and unrest.' },
-    bergtroll: { src: 'audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3', title: 'In the Hall of the Mountain King', artist: 'Edvard Grieg / London Symphony Orchestra / Nicolò Foron', contextNo: 'Bergtrollets fjellrom og norsk kulturarv.', contextEn: 'The mountain troll’s landscape and Norwegian cultural memory.' },
-    cdn: { src: 'audio/Der Kjem Systemet.mp3', title: 'Der Kjem Systemet', artist: 'Mount Media', contextNo: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', contextEn: 'CDN passage track about data traces, systems and digital narrative.' },
-    pridehouse: { src: 'audio/Grått Spasérskjørt (Remastered).mp3', title: 'Grått Spasérskjørt (Remastered)', artist: 'Mount Media', contextNo: 'Pride House-passasjens byrom og samtalespor.', contextEn: 'Pride House passage track for urban space and conversation.' },
-    minipride: { src: 'audio/Epic Systems Ascend (Remastered).mp3', title: 'Epic Systems Ascend (Remastered)', artist: 'Mount Media', contextNo: 'Mini Pride-laget med lysere teknologisk energi.', contextEn: 'Mini Pride layer with brighter technological energy.' },
+    map: { src: 'audio/Running in The Forest (Nordic House by Mount Media).mp3', title: 'Running in The Forest (Nordic House by Mount Media)', artist: 'Mount Media', contextNo: 'Hovedkartets lydspor. Fjell, skog og digital orientering.', contextEn: 'Main map soundtrack. Mountain, forest and digital orientation.' },
+    huldra: { src: 'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3', title: 'Guten og Huldra (Norwegian Folk song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Huldra-passasjens folkemusikalske spor.', contextEn: 'Folk music track for the Huldra passage.' },
+    nokken: { src: 'audio/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3', title: 'Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Nøkken-passasjens vann- og lengselsspor.', contextEn: 'Water and longing track for the Nøkken passage.' },
+    fossegren: { src: 'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3', title: 'Ivar Medaas - Leksjon i norsk folkemusikk I: Knepphalling (Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Fossegrimen-passasjens slått, håndverk og rytme.', contextEn: 'Fossegrimen track for craft, folk rhythm and musical inheritance.' },
+      draugen: { src: 'audio/Bukkene Bruse - Miriams Voggelåt (2).mp3', title: 'Bukkene Bruse - Miriams Voggelåt', artist: 'Mount Media', contextNo: 'Draugen-passasjens fjord, minne og spøkelsesgeografi.', contextEn: 'Draugen track for fjord, memory and ghost geography.' },
+    mare: { src: 'audio/The Evening Breath  (Nordic House Ambient by Mount Media).mp3', title: 'The Evening Breath (Nordic House Ambient by Mount Media)', artist: 'Mount Media', contextNo: 'Mares nattlige trykk, drøm og uro.', contextEn: 'Mare’s night pressure, dream and unrest.' },
+      bergtroll: { src: 'audio/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3', title: 'In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix)', artist: 'Mount Media', contextNo: 'Bergtrollets fjellrom og norsk kulturarv.', contextEn: 'The mountain troll’s landscape and Norwegian cultural memory.' },
+    cdn: { src: 'audio/Der Kjem Systemet (Mount Media Reimagination).mp3', title: 'Der Kjem Systemet (Mount Media Reimagination)', artist: 'Mount Media', contextNo: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', contextEn: 'CDN passage track about data traces, systems and digital narrative.' },
+    pridehouse: { src: 'audio/Kim Friele Forteller Reimagined.mp3', title: 'Kim Friele Forteller Reimagined', artist: 'Mount Media', contextNo: 'Pride House-passasjens byrom og samtalespor.', contextEn: 'Pride House passage track for urban space and conversation.' },
+    minipride: { src: 'audio/Mini Pride Theme.mp3', title: 'Mini Pride Theme', artist: 'Mount Media', contextNo: 'Mini Pride-laget med lysere teknologisk energi.', contextEn: 'Mini Pride layer with brighter technological energy.' },
     regnbuenatt: { src: 'audio/WitchPrincess-Snow Raven.mp3', title: 'Snow Raven', artist: 'Witch Princess', contextNo: 'Regnbuenatt-passasjens overgang inn i Den Mytiske Skogen.', contextEn: 'Regnbuenatt passage track for entering The Mystical Forest.' }
   };
   PASSAGE_AUDIO.fossegrimen = PASSAGE_AUDIO.fossegren;
@@ -18471,35 +18695,37 @@ document.addEventListener('passage-change', function(event) {
     start: MAIN_MENU_TRACKS,
     map: MAIN_MENU_TRACKS,
     cdn: [
-      'audio/Der Kjem Systemet.mp3',
-      'audio/Fjord and Fiber  (Remastered).mp3',
-      'audio/Epic Systems Ascend (Remastered).mp3',
-      'audio/Vinterflat Politikarer.mp3',
+      'audio/Der Kjem Systemet (Mount Media Reimagination).mp3',
+      'audio/Running in The Forest (Nordic House by Mount Media).mp3',
+      'audio/Mini Pride Theme.mp3',
+      'audio/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3',
       'audio/Server Communion.mp3'
     ],
     draugen: [
-      'audio/Lio Fjello (Remastered).mp3'
+      'audio/Bukkene Bruse - Miriams Voggelåt (2).mp3'
     ],
     fossegren: [
-      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Remastered).mp3'
+      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3'
     ],
     huldra: [
-      'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3'
+      'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3',
+      'audio/Guten og Huldra (Nordic Cinematic Techno by Mount Media).mp3'
     ],
     nokken: [
-      'audio/Sinikka Langeland - Nøkken (Norwegian folk song) (Remastered).mp3',
-      'audio/Guten og Huldra (Norwegian folk song) (Remastered).mp3'
+      'audio/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3',
+      'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3'
     ],
     pridehouse: [
-      'audio/Vinterflat Politikarer.mp3',
-      'audio/Grått Spasérskjørt (Remastered).mp3',
-      'audio/Der Kjem Systemet.mp3'
+      'audio/Kim Friele Forteller Reimagined.mp3',
+      'audio/Data Breath.mp3',
+      'audio/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3'
     ],
     marinehagen: [
       'audio/WitchPrincess-Snow Raven.mp3'
     ],
     bergtroll: [
-      'audio/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3'
+      'audio/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3',
+      'audio/In the Hall of the Mountains (Mount Media Nordic Techno Spoken Word Remix).mp3'
     ]
   };
 
@@ -18520,8 +18746,9 @@ document.addEventListener('passage-change', function(event) {
   };
 
   PASSAGE_AUDIO.nokken.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Sinikka')) || PASSAGE_AUDIO.nokken.src;
-  PASSAGE_AUDIO.pridehouse.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Spas')) || PASSAGE_AUDIO.pridehouse.src;
-  PASSAGE_AUDIO.bergtroll.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Mountain King')) || PASSAGE_AUDIO.bergtroll.src;
+  PASSAGE_AUDIO.pridehouse.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Friele')) || PASSAGE_AUDIO.pridehouse.src;
+  PASSAGE_AUDIO.draugen.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Bukkene Bruse')) || PASSAGE_AUDIO.draugen.src;
+  PASSAGE_AUDIO.bergtroll.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Mount Media Nordic House Spoken Word Remix')) || PASSAGE_AUDIO.bergtroll.src;
   Object.assign(PASSAGE_PLAYLISTS, {
     start: MAIN_MENU_TRACKS,
     map: MAIN_MENU_TRACKS,
