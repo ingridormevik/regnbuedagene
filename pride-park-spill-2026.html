@@ -11646,7 +11646,6 @@ function initA11yHub() {
   applyDataI18n();
 }
 
-const START_SEEN_KEY = 'prideParkStartSeen';
 const HELP_DISMISSED_SESSION_KEY = 'PRIDE_PARK_HELP_DISMISSED';
 
 function getStartOverlay() {
@@ -11659,9 +11658,6 @@ function closeStartOverlay() {
     overlay.classList.add('is-closed');
     overlay.setAttribute('aria-hidden', 'true');
   }
-  try {
-    sessionStorage.setItem(START_SEEN_KEY, '1');
-  } catch (e) {}
 }
 
 function openStartOverlay() {
@@ -11674,19 +11670,6 @@ function openStartOverlay() {
 function initStartOverlay(opts = {}) {
   const overlay = getStartOverlay();
   if (!overlay) return;
-  const forceStart = !!opts.forceStart;
-  const shouldShow = (() => {
-    try {
-      return sessionStorage.getItem(START_SEEN_KEY) !== '1';
-    } catch (e) {
-      return true;
-    }
-  })();
-  if (!forceStart && !shouldShow && state.current === 'start') {
-    closeStartOverlay();
-    requestAnimationFrame(() => go('map'));
-    return;
-  }
   openStartOverlay();
   overlay.querySelectorAll('[data-start-close], .start-enter, .enter-map-btn').forEach(button => {
     if (button.dataset.startBound === '1') return;
