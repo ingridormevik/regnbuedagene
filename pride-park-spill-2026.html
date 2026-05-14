@@ -18396,20 +18396,16 @@ function handleCreatureQrDeepLink() {
 }
 
 function handleMapDeepLink() {
-  let openMap = false;
   try {
     const params = new URLSearchParams(window.location.search);
-    openMap = params.get('open') === 'map';
-    if (openMap) {
+    if (params.get('open') === 'map') {
       const url = new URL(window.location.href);
       url.searchParams.delete('open');
       window.history.replaceState({}, document.title, `${url.pathname}${url.search}${url.hash}`);
     }
   } catch (e) {
-    openMap = false;
+    return false;
   }
-  if (!openMap) return false;
-  setTimeout(() => go('map'), 80);
   return true;
 }
 
