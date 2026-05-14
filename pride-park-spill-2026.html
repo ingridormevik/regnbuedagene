@@ -11671,9 +11671,10 @@ function openStartOverlay() {
   overlay.setAttribute('aria-hidden', 'false');
 }
 
-function initStartOverlay() {
+function initStartOverlay(opts = {}) {
   const overlay = getStartOverlay();
   if (!overlay) return;
+  const forceStart = !!opts.forceStart;
   const shouldShow = (() => {
     try {
       return sessionStorage.getItem(START_SEEN_KEY) !== '1';
@@ -11681,7 +11682,7 @@ function initStartOverlay() {
       return true;
     }
   })();
-  if (!shouldShow && state.current === 'start') {
+  if (!forceStart && !shouldShow && state.current === 'start') {
     closeStartOverlay();
     requestAnimationFrame(() => go('map'));
     return;
@@ -12232,7 +12233,7 @@ function bindMobileMapOverlays() {
   if (back && back.dataset.bound !== '1') {
     back.dataset.bound = '1';
     back.addEventListener('click', () => {
-      go('start');
+      go('start', { forceStart: true });
     });
   }
 
@@ -12800,7 +12801,7 @@ function go(passage, opts = {}) {
     }
     bindChoices();
     syncProgressPlacement(passage);
-    if (passage === 'start') initStartOverlay();
+    if (passage === 'start') initStartOverlay(opts);
     bindCreatureReadingChoices();
     if (opts.tab) initTabs(opts.creature, opts.tab);
     else if (TRACKED_CREATURES.includes(passage)) initTabs(passage, state.creatureTab[passage] || 'folklore');
@@ -12920,6 +12921,7 @@ function bindChoices() {
     el.addEventListener('click', (ev) => {
       const tgt = el.dataset.go;
       const opts = el.dataset.opts ? JSON.parse(el.dataset.opts) : {};
+      const navOpts = tgt === 'start' ? { ...opts, forceStart: true } : opts;
       if (el.dataset.found) {
         markFound(el.dataset.found);
         if (window.pulsePrideWeather) {
@@ -12930,7 +12932,7 @@ function bindChoices() {
       rippleAt(el);
       haptic([40, 30, 60]);
       spawnChoiceParticles(el);
-      go(tgt, opts);
+      go(tgt, navOpts);
     });
     el.addEventListener('touchstart', () => {}, {passive: true});
   });
@@ -18428,8 +18430,8 @@ function handleMapDeepLink() {
   return true;
 }
 
-// Intro landing is preserved as an optional passage, but start should remain the original start screen.
-PASSAGES.intro_landing = () => `
+// Intro landing is the main Pride Park start screen.
+PASSAGES.start = () => `
   <div class="intro-landing game-hero epic-start">
     <div class="ritual-overlay epic-start-runes"></div>
     <div class="intro-kicker">${LANG.current === 'en' ? 'MYTHIC FOREST / PRIDE PARK 2026' : 'DEN MYTISKE SKOGEN / PRIDE PARK 2026'}</div>
