@@ -18428,8 +18428,8 @@ function handleMapDeepLink() {
   return true;
 }
 
-// Intro landing override: keeps the original passages intact, but makes the first step Eira's map briefing.
-PASSAGES.start = () => `
+// Intro landing is preserved as an optional passage, but start should remain the original start screen.
+PASSAGES.intro_landing = () => `
   <div class="intro-landing game-hero epic-start">
     <div class="ritual-overlay epic-start-runes"></div>
     <div class="intro-kicker">${LANG.current === 'en' ? 'MYTHIC FOREST / PRIDE PARK 2026' : 'DEN MYTISKE SKOGEN / PRIDE PARK 2026'}</div>
