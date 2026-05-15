@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -18621,43 +18621,47 @@ document.addEventListener('passage-change', function(event) {
   const DEFAULT_PLAYLIST_KEY = 'map';
   const AUDIO_MANIFEST_URL = 'audio/manifest.json';
   const ALL_AUDIO_ASSET_TRACKS = [
-      'audio/Bukkene Bruse - Miriams Voggelåt (2).mp3',
-      'audio/Data Breath.mp3',
-      'audio/Der Kjem Systemet (Mount Media Reimagination).mp3',
-      'audio/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3',
-      'audio/Guten og Huldra (Nordic Cinematic Techno by Mount Media).mp3',
-      'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3',
-      'audio/Huldras Call (Nordic Techno by Mount Media).mp3',
-      'audio/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3',
-      'audio/In the Hall of the Mountains (Mount Media Nordic Techno Spoken Word Remix).mp3',
-      'audio/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3',
-      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3',
-      'audio/Kim Friele Forteller Reimagined.mp3',
-      'audio/Mini Pride Theme.mp3',
-      'audio/Nystemten - Bergenssangen (Nordic Organic House Remix by Mount Media).mp3',
-      'audio/Regnbuebyen 1983 Reimagined.mp3',
-      'audio/Running in The Forest (Nordic House by Mount Media).mp3',
-      'audio/Server Communion.mp3',
-      'audio/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3',
-      'audio/The Evening Breath  (Nordic House Ambient by Mount Media).mp3',
-      'audio/The Forest Have Never Asked The Trees.mp3',
-      'audio/Unicorns in Bergen (Park Edition).mp3',
-      'audio/Unicorns on Bryggen (Parade Edition).mp3',
-      'audio/WitchPrincess-Snow Raven.mp3'
+      'audio/start/Server Communion.mp3',
+      'audio/map/Running in The Forest (Nordic House by Mount Media).mp3',
+      'audio/map/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3',
+      'audio/map/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3',
+      'audio/map/In the Hall of the Mountains (Mount Media Nordic Techno Spoken Word Remix).mp3',
+      'audio/map/Nystemten - Bergenssangen (Nordic Organic House Remix by Mount Media).mp3',
+      'audio/map/The Evening Breath  (Nordic House Ambient by Mount Media).mp3',
+      'audio/nokken/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3',
+      'audio/huldra/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3',
+      'audio/huldra/Guten og Huldra (Nordic Cinematic Techno by Mount Media).mp3',
+      'audio/fossegrimen/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3',
+      'audio/fossegrimen/Server Communion.mp3',
+      'audio/draugen/Bukkene Bruse - Miriams Voggelåt (2).mp3',
+      'audio/mare/Mares Call (Nordic Techno by Mount Media).mp3',
+      'audio/mare/Mares Hypnotic Dream (Nordic Ritual Techno by Mount Media).mp3',
+      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra (Remast....mp3',
+      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3',
+      'audio/cdn/Der Kjem Systemet (Mount Media Reimagination).mp3',
+      'audio/pridehouse/Kim Friele Forteller Reimagined.mp3',
+      'audio/pridehouse/Data Breath.mp3',
+      'audio/pridehouse/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3',
+      'audio/minipride/Mini Pride Theme.mp3',
+      'audio/minipride/Regnbuebyen 1983 Reimagined.mp3',
+      'audio/minipride/The Forest Have Never Asked The Trees.mp3',
+      'audio/minipride/Unicorns in Bergen (Park Edition).mp3',
+      'audio/minipride/Unicorns on Bryggen (Parade Edition).mp3',
+      'audio/marinehagen/WitchPrincess-Snow Raven.mp3',
   ];
   const PASSAGE_AUDIO = {
-    start: { src: 'audio/Server Communion.mp3', title: 'Server Communion', artist: 'Mount Media', contextNo: 'Åpningsspor for inngangen til Pride Park.', contextEn: 'Opening track for entering Pride Park.' },
-    map: { src: 'audio/Running in The Forest (Nordic House by Mount Media).mp3', title: 'Running in The Forest (Nordic House by Mount Media)', artist: 'Mount Media', contextNo: 'Hovedkartets lydspor. Fjell, skog og digital orientering.', contextEn: 'Main map soundtrack. Mountain, forest and digital orientation.' },
-    huldra: { src: 'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3', title: 'Guten og Huldra (Norwegian Folk song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Huldra-passasjens folkemusikalske spor.', contextEn: 'Folk music track for the Huldra passage.' },
-    nokken: { src: 'audio/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3', title: 'Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Nøkken-passasjens vann- og lengselsspor.', contextEn: 'Water and longing track for the Nøkken passage.' },
-    fossegren: { src: 'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3', title: 'Ivar Medaas - Leksjon i norsk folkemusikk I: Knepphalling (Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Fossegrimen-passasjens slått, håndverk og rytme.', contextEn: 'Fossegrimen track for craft, folk rhythm and musical inheritance.' },
-      draugen: { src: 'audio/Bukkene Bruse - Miriams Voggelåt (2).mp3', title: 'Bukkene Bruse - Miriams Voggelåt', artist: 'Mount Media', contextNo: 'Draugen-passasjens fjord, minne og spøkelsesgeografi.', contextEn: 'Draugen track for fjord, memory and ghost geography.' },
-    mare: { src: 'audio/The Evening Breath  (Nordic House Ambient by Mount Media).mp3', title: 'The Evening Breath (Nordic House Ambient by Mount Media)', artist: 'Mount Media', contextNo: 'Mares nattlige trykk, drøm og uro.', contextEn: 'Mare’s night pressure, dream and unrest.' },
-      bergtroll: { src: 'audio/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3', title: 'In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix)', artist: 'Mount Media', contextNo: 'Bergtrollets fjellrom og norsk kulturarv.', contextEn: 'The mountain troll’s landscape and Norwegian cultural memory.' },
-    cdn: { src: 'audio/Der Kjem Systemet (Mount Media Reimagination).mp3', title: 'Der Kjem Systemet (Mount Media Reimagination)', artist: 'Mount Media', contextNo: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', contextEn: 'CDN passage track about data traces, systems and digital narrative.' },
-    pridehouse: { src: 'audio/Kim Friele Forteller Reimagined.mp3', title: 'Kim Friele Forteller Reimagined', artist: 'Mount Media', contextNo: 'Pride House-passasjens byrom og samtalespor.', contextEn: 'Pride House passage track for urban space and conversation.' },
-    minipride: { src: 'audio/Mini Pride Theme.mp3', title: 'Mini Pride Theme', artist: 'Mount Media', contextNo: 'Mini Pride-laget med lysere teknologisk energi.', contextEn: 'Mini Pride layer with brighter technological energy.' },
-    regnbuenatt: { src: 'audio/WitchPrincess-Snow Raven.mp3', title: 'Snow Raven', artist: 'Witch Princess', contextNo: 'Regnbuenatt-passasjens overgang inn i Den Mytiske Skogen.', contextEn: 'Regnbuenatt passage track for entering The Mystical Forest.' }
+    start: { src: 'audio/start/Server Communion.mp3', title: 'Server Communion', artist: 'Mount Media', contextNo: 'Åpningsspor for inngangen til Pride Park.', contextEn: 'Opening track for entering Pride Park.' },
+    map: { src: 'audio/map/Running in The Forest (Nordic House by Mount Media).mp3', title: 'Running in The Forest (Nordic House by Mount Media)', artist: 'Mount Media', contextNo: 'Hovedkartets lydspor. Fjell, skog og digital orientering.', contextEn: 'Main map soundtrack. Mountain, forest and digital orientation.' },
+    huldra: { src: 'audio/huldra/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3', title: 'Guten og Huldra (Norwegian Folk song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Huldra-passasjens folkemusikalske spor.', contextEn: 'Folk music track for the Huldra passage.' },
+    nokken: { src: 'audio/nokken/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3', title: 'Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Nøkken-passasjens vann- og lengselsspor.', contextEn: 'Water and longing track for the Nøkken passage.' },
+    fossegren: { src: 'audio/fossegrimen/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3', title: 'Ivar Medaas - Leksjon i norsk folkemusikk I: Knepphalling (Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Fossegrimen-passasjens slått, håndverk og rytme.', contextEn: 'Fossegrimen track for craft, folk rhythm and musical inheritance.' },
+      draugen: { src: 'audio/draugen/Bukkene Bruse - Miriams Voggelåt (2).mp3', title: 'Bukkene Bruse - Miriams Voggelåt', artist: 'Mount Media', contextNo: 'Draugen-passasjens fjord, minne og spøkelsesgeografi.', contextEn: 'Draugen track for fjord, memory and ghost geography.' },
+    mare: { src: 'audio/mare/Mares Call (Nordic Techno by Mount Media).mp3', title: 'The Evening Breath (Nordic House Ambient by Mount Media)', artist: 'Mount Media', contextNo: 'Mares nattlige trykk, drøm og uro.', contextEn: 'Mare’s night pressure, dream and unrest.' },
+      bergtroll: { src: 'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra (Remast....mp3', title: 'In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix)', artist: 'Mount Media', contextNo: 'Bergtrollets fjellrom og norsk kulturarv.', contextEn: 'The mountain troll’s landscape and Norwegian cultural memory.' },
+    cdn: { src: 'audio/cdn/Der Kjem Systemet (Mount Media Reimagination).mp3', title: 'Der Kjem Systemet (Mount Media Reimagination)', artist: 'Mount Media', contextNo: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', contextEn: 'CDN passage track about data traces, systems and digital narrative.' },
+    pridehouse: { src: 'audio/pridehouse/Kim Friele Forteller Reimagined.mp3', title: 'Kim Friele Forteller Reimagined', artist: 'Mount Media', contextNo: 'Pride House-passasjens byrom og samtalespor.', contextEn: 'Pride House passage track for urban space and conversation.' },
+    minipride: { src: 'audio/minipride/Mini Pride Theme.mp3', title: 'Mini Pride Theme', artist: 'Mount Media', contextNo: 'Mini Pride-laget med lysere teknologisk energi.', contextEn: 'Mini Pride layer with brighter technological energy.' },
+    regnbuenatt: { src: 'audio/marinehagen/WitchPrincess-Snow Raven.mp3', title: 'Snow Raven', artist: 'Witch Princess', contextNo: 'Regnbuenatt-passasjens overgang inn i Den Mytiske Skogen.', contextEn: 'Regnbuenatt passage track for entering The Mystical Forest.' }
   };
   PASSAGE_AUDIO.fossegrimen = PASSAGE_AUDIO.fossegren;
   PASSAGE_AUDIO.marinehagen = PASSAGE_AUDIO.regnbuenatt;
@@ -18686,37 +18690,44 @@ document.addEventListener('passage-change', function(event) {
     start: MAIN_MENU_TRACKS,
     map: MAIN_MENU_TRACKS,
     cdn: [
-      'audio/Der Kjem Systemet (Mount Media Reimagination).mp3',
-      'audio/Running in The Forest (Nordic House by Mount Media).mp3',
-      'audio/Mini Pride Theme.mp3',
-      'audio/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3',
-      'audio/Server Communion.mp3'
+      'audio/cdn/Der Kjem Systemet (Mount Media Reimagination).mp3'
     ],
     draugen: [
-      'audio/Bukkene Bruse - Miriams Voggelåt (2).mp3'
+      'audio/draugen/Bukkene Bruse - Miriams Voggelåt (2).mp3'
     ],
     fossegren: [
-      'audio/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3'
+      'audio/fossegrimen/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3',
+      'audio/fossegrimen/Server Communion.mp3'
     ],
     huldra: [
-      'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3',
-      'audio/Guten og Huldra (Nordic Cinematic Techno by Mount Media).mp3'
+      'audio/huldra/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3',
+      'audio/huldra/Guten og Huldra (Nordic Cinematic Techno by Mount Media).mp3'
     ],
     nokken: [
-      'audio/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3',
-      'audio/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3'
+      'audio/nokken/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3'
+    ],
+    mare: [
+      'audio/mare/Mares Call (Nordic Techno by Mount Media).mp3',
+      'audio/mare/Mares Hypnotic Dream (Nordic Ritual Techno by Mount Media).mp3'
     ],
     pridehouse: [
-      'audio/Kim Friele Forteller Reimagined.mp3',
-      'audio/Data Breath.mp3',
-      'audio/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3'
+      'audio/pridehouse/Kim Friele Forteller Reimagined.mp3',
+      'audio/pridehouse/Data Breath.mp3',
+      'audio/pridehouse/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3'
+    ],
+    minipride: [
+      'audio/minipride/Mini Pride Theme.mp3',
+      'audio/minipride/Regnbuebyen 1983 Reimagined.mp3',
+      'audio/minipride/The Forest Have Never Asked The Trees.mp3',
+      'audio/minipride/Unicorns in Bergen (Park Edition).mp3',
+      'audio/minipride/Unicorns on Bryggen (Parade Edition).mp3'
     ],
     marinehagen: [
-      'audio/WitchPrincess-Snow Raven.mp3'
+      'audio/marinehagen/WitchPrincess-Snow Raven.mp3',
     ],
     bergtroll: [
-      'audio/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3',
-      'audio/In the Hall of the Mountains (Mount Media Nordic Techno Spoken Word Remix).mp3'
+      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra (Remast....mp3',
+      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3'
     ]
   };
 
@@ -18739,23 +18750,46 @@ document.addEventListener('passage-change', function(event) {
   PASSAGE_AUDIO.nokken.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Sinikka')) || PASSAGE_AUDIO.nokken.src;
   PASSAGE_AUDIO.pridehouse.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Friele')) || PASSAGE_AUDIO.pridehouse.src;
   PASSAGE_AUDIO.draugen.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Bukkene Bruse')) || PASSAGE_AUDIO.draugen.src;
-  PASSAGE_AUDIO.bergtroll.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Mount Media Nordic House Spoken Word Remix')) || PASSAGE_AUDIO.bergtroll.src;
+  PASSAGE_AUDIO.bergtroll.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('bergtrollet')) || PASSAGE_AUDIO.bergtroll.src;
   Object.assign(PASSAGE_PLAYLISTS, {
     start: MAIN_MENU_TRACKS,
     map: MAIN_MENU_TRACKS,
     alle: MAIN_MENU_TRACKS,
     cdn: [PASSAGE_AUDIO.cdn],
     nokken: [PASSAGE_AUDIO.nokken],
-    huldra: [PASSAGE_AUDIO.huldra],
+    huldra: [
+      PASSAGE_AUDIO.huldra,
+      { src: 'audio/huldra/Guten og Huldra (Nordic Cinematic Techno by Mount Media).mp3', title: 'Guten og Huldra (Nordic Cinematic Techno)', artist: 'Mount Media', contextNo: 'Huldras nordiske techno-variant.', contextEn: 'Huldra Nordic techno variant.' }
+    ],
     fossegren: [PASSAGE_AUDIO.fossegren],
     fossegrimen: [PASSAGE_AUDIO.fossegren],
     draugen: [PASSAGE_AUDIO.draugen],
-    mare: [PASSAGE_AUDIO.mare],
-    bergtroll: [PASSAGE_AUDIO.bergtroll],
-    pridehouse: [PASSAGE_AUDIO.pridehouse],
-    minipride: [PASSAGE_AUDIO.minipride],
-    regnbuenatt: [PASSAGE_AUDIO.regnbuenatt],
-    marinehagen: [PASSAGE_AUDIO.regnbuenatt]
+    mare: [
+      PASSAGE_AUDIO.mare,
+      { src: 'audio/mare/Mares Hypnotic Dream (Nordic Ritual Techno by Mount Media).mp3', title: 'Mares Hypnotic Dream (Nordic Ritual Techno)', artist: 'Mount Media', contextNo: 'Mares hypnotiske drømmeverden.', contextEn: 'Mare hypnotic dream world.' }
+    ],
+    bergtroll: [
+      PASSAGE_AUDIO.bergtroll,
+      { src: 'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3', title: 'In the Hall of the Mountain King - London Symphony Orchestra', artist: 'Edvard Grieg / Nicolò Foron', contextNo: 'Edvard Griegs klassiske komposisjon.', contextEn: 'Edvard Grieg classical composition.' }
+    ],
+    pridehouse: [
+      PASSAGE_AUDIO.pridehouse,
+      { src: 'audio/pridehouse/Data Breath.mp3', title: 'Data Breath', artist: 'Mount Media', contextNo: 'Digital pust i Pride House.', contextEn: 'Digital breath in Pride House.' },
+      { src: 'audio/pridehouse/Ivar Medaas Leksjon i Norsk FOlkemusikk Reimagined.mp3', title: 'Ivar Medaas Leksjon i Norsk Folkemusikk Reimagined', artist: 'Mount Media', contextNo: 'Folkemusikk reimaginert for Pride House.', contextEn: 'Folk music reimagined for Pride House.' }
+    ],
+    minipride: [
+      PASSAGE_AUDIO.minipride,
+      { src: 'audio/minipride/Regnbuebyen 1983 Reimagined.mp3', title: 'Regnbuebyen 1983 Reimagined', artist: 'Mount Media', contextNo: 'Bergen 1983 - regnbuens by.', contextEn: 'Bergen 1983 - the rainbow city.' },
+      { src: 'audio/minipride/The Forest Have Never Asked The Trees.mp3', title: 'The Forest Have Never Asked The Trees', artist: 'Mount Media', contextNo: 'Skogen spør aldri trærne.', contextEn: 'The forest have never asked the trees.' },
+      { src: 'audio/minipride/Unicorns in Bergen (Park Edition).mp3', title: 'Unicorns in Bergen (Park Edition)', artist: 'Mount Media', contextNo: 'Enhjørninger i Bergen.', contextEn: 'Unicorns in Bergen.' },
+      { src: 'audio/minipride/Unicorns on Bryggen (Parade Edition).mp3', title: 'Unicorns on Bryggen (Parade Edition)', artist: 'Mount Media', contextNo: 'Enhjørninger på Bryggen.', contextEn: 'Unicorns on Bryggen.' }
+    ],
+    regnbuenatt: [
+      PASSAGE_AUDIO.regnbuenatt
+    ],
+    marinehagen: [
+      PASSAGE_AUDIO.regnbuenatt
+    ]
   });
   Object.assign(PASSAGE_PLAYLIST_ALIASES, {
     map: 'map',
