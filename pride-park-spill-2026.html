@@ -15232,15 +15232,17 @@ const PASSAGES = {
           <span class="mobile-map-help-icon">+</span>
         </button>
         <div class="map-archive-copy mobile-map-help-content" hidden>
-          <div class="forest-voice-wrap">
-            <div>
-              <div class="eira-name">${t('map-eira-says')}</div>
-              <p class="eira-text">${t('eira-welcome')}</p>
-            </div>
+          <p style="font-family:system-ui,sans-serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin:0 0 6px 0;">${LANG.current==='en'?'HOW TO PLAY':'SLIK SPILLER DU'}</p>
+          <p style="font-family:system-ui,sans-serif;font-size:0.8rem;line-height:1.55;color:rgba(255,255,255,0.82);margin:0 0 10px 0;">${LANG.current==='en'?'Explore Pride Park and find all six mythical creatures. Each creature holds a piece of Bergen\'s queer history. Read their stories, make a choice, and unlock their voices.':'Utforsk Pride Park og finn alle seks mytiske vesener. Hvert vesen bærer en del av Bergens skeive historie. Les historiene, ta et valg, og la stemmene tale.'}</p>
+          <p style="font-family:system-ui,sans-serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin:0 0 6px 0;">${LANG.current==='en'?'GO DIRECTLY TO A CREATURE':'GÅ RETT TIL ET VESEN'}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px;">
+            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="nokken">${LANG.current==='en'?'NØKKEN':'NØKKEN'}</button>
+            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="huldra">${LANG.current==='en'?'HULDRA':'HULDRA'}</button>
+            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="fossegrim">${LANG.current==='en'?'FOSSEGRIMEN':'FOSSEGRIMEN'}</button>
+            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="draugen">${LANG.current==='en'?'DRAUGEN':'DRAUGEN'}</button>
+            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="mare">${LANG.current==='en'?'MARE':'MARE'}</button>
+            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="bergtrollet">${LANG.current==='en'?'BERGTROLLET':'BERGTROLLET'}</button>
           </div>
-          <p style="font-family:system-ui, sans-serif;font-size:10px;letter-spacing:0.15em;color:rgba(255,255,255,0.46);margin:0;">
-            ${t('map-summary')}
-          </p>
           ${renderMapResonancePanel()}
         </div>
       </section>
@@ -15682,7 +15684,7 @@ const PASSAGES = {
       <div class="eira-svg">${eiraSVG(52)}</div>
       <div>
         <div class="eira-name"></div>
-        <p class="eira-text">«MiniPride er familieområdet i Pride Park. Her kan barn, foreldre, besteforeldre og omsorgspersoner lande litt, leke i eget tempo og kjenne at Pride også kan være mykt, trygt og fullt av fantasi.»</p>
+        <p class="eira-text">«Mini Pride er familieområdet i Pride Park. Her kan barn, foreldre, besteforeldre og omsorgspersoner lande litt, leke i eget tempo og kjenne at Pride også kan være mykt, trygt og fullt av fantasi.»</p>
       </div>
     </div>
     <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride-rituallogo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
@@ -15701,13 +15703,13 @@ const PASSAGES = {
     </div>
     <div class="mini-pride-block">
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
-      <p>MiniPride er Bergens familieområde under Pride-uken — et rolig, fargerikt hjørne for barn, foreldre, besteforeldre og alle som vil ha en mykere inngang til Pride Park.</p>
+      <p>Mini Pride er Bergens familieområde under Pride-uken — et rolig, fargerikt hjørne for barn, foreldre, besteforeldre og alle som vil ha en mykere inngang til Pride Park.</p>
       <p>Eget telt, lekeområde og aktiviteter som ansiktsmaling, ballongdyr, historiefortelling og workshops. Alle aktiviteter er røyk- og rusfrie.</p>
     </div>
     <div class="mini-pride-card-grid">
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">Hva er MiniPride?</div>
-        <p>MiniPride er stedet for sm\u00e5 oppdagere, slitne voksne, nysgjerrige besteforeldre og alle som trenger en mykere inngang til Pride Park.</p>
+        <div class="mini-pride-card-title">Hva er Mini Pride?</div>
+        <p>Mini Pride er stedet for sm\u00e5 oppdagere, slitne voksne, nysgjerrige besteforeldre og alle som trenger en mykere inngang til Pride Park.</p>
       </div>
       <div class="mini-pride-card">
         <div class="mini-pride-card-title">For barn</div>
@@ -15857,10 +15859,7 @@ const PASSAGES = {
   <div class="p-body">
     <p class="em">Paraden er over. Nygårdsparken har stengt. Så åpner Marinehagen. Og da er skogen virkelig levende.</p>
     <p>Regnbuenatt 2026 er avslutningsfesten for Bergen Pride. Marinehagen er voksenscenen, adskilt fra familievennlige Nygårdsparken. Her er det aldersverifisering og billettkrav. Det er natten de seks skapningene du møtte i parken på dagtid er tilbake, men større, sterkere og til stødig bass.</p>
-    <div class="forest-voice-wrap">
-      <div class="eira-name">SKOGENS STEMME</div>
-      <p class="eira-text">«Mini Pride er for alle aldre. Regnbuenatt er for voksne. Nygårdsparken bærer familieskogen på dagtid; Marinehagen lar den samme myten brenne etter mørkets frembrudd. Begge stedene betyr noe. De ber bare om ulik omsorg.»</p>
-    </div>
+
     ${regnbuenattArtistShowcaseHTML()}
     <div class="regnbuenatt-visual-embed">
       <iframe src="bergtatt-visuals.html?demo=pride" title="Bergtatt visuell forhåndsvisning" loading="lazy"></iframe>
