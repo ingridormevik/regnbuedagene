@@ -18904,6 +18904,7 @@ document.addEventListener('passage-change', function(event) {
   const BERGTROLL_AUDIO_SRC = 'audio/bergtrollet/Edvard Grieg - In The Hall of The Mountains (Mount Media Remix).mp3';
   const ALL_AUDIO_ASSET_TRACKS = [
       'audio/start/Server Communion.mp3',
+      'audio/map/The Mythical Forest Main Intro song - The Creatures Are Waiting To Be Found (Mount Media Original).mp3',
       'audio/map/Running in The Forest (Nordic House by Mount Media).mp3',
       'audio/map/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3',
       'audio/map/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3',
@@ -18929,13 +18930,12 @@ document.addEventListener('passage-change', function(event) {
       'audio/minipride/Unicorns in Bergen (Park Edition).mp3',
       'audio/minipride/Unicorns on Bryggen (Parade Edition).mp3',
       'audio/marinehagen/WitchPrincess-Snow Raven.mp3',
-      'audio/map/The Mythical Forest Main Intro song - The Creatures Are Waiting To Be Found (Mount Media Original).mp3',
       'audio/map/Bergenssangen(Nystemten) Spoken Word Remix by Mount Media.mp3',
       'audio/award/The Mythical Forest Closing Song - The Forest Found You (Mount Media Original).mp3',
   ];
   const PASSAGE_AUDIO = {
     start: { src: 'audio/start/Server Communion.mp3', title: 'Server Communion', artist: 'Mount Media', contextNo: 'Åpningsspor for inngangen til Pride Park.', contextEn: 'Opening track for entering Pride Park.' },
-    map: { src: 'audio/map/Running in The Forest (Nordic House by Mount Media).mp3', title: 'Running in The Forest (Nordic House by Mount Media)', artist: 'Mount Media', contextNo: 'Hovedkartets lydspor. Fjell, skog og digital orientering.', contextEn: 'Main map soundtrack. Mountain, forest and digital orientation.' },
+    map: { src: 'audio/map/The Mythical Forest Main Intro song - The Creatures Are Waiting To Be Found (Mount Media Original).mp3', title: 'The Mythical Forest Main Intro song - The Creatures Are Waiting To Be Found (Mount Media Original)', artist: 'Mount Media', contextNo: 'Hovedkartets lydspor. Fjell, skog og digital orientering.', contextEn: 'Main map soundtrack. Mountain, forest and digital orientation.' },
     huldra: { src: 'audio/huldra/Guten og Huldra (Norwegian Folk song Reimagined by Mount Media).mp3', title: 'Guten og Huldra (Norwegian Folk song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Huldra-passasjens folkemusikalske spor.', contextEn: 'Folk music track for the Huldra passage.' },
     nokken: { src: 'audio/nokken/Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media).mp3', title: 'Sinikka Langeland - Nøkken (Norwegian Folk Song Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Nøkken-passasjens vann- og lengselsspor.', contextEn: 'Water and longing track for the Nøkken passage.' },
     fossegren: { src: 'audio/fossegrimen/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3', title: 'Ivar Medaas - Leksjon i norsk folkemusikk I: Knepphalling (Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Fossegrimen-passasjens slått, håndverk og rytme.', contextEn: 'Fossegrimen track for craft, folk rhythm and musical inheritance.' },
@@ -19114,8 +19114,8 @@ document.addEventListener('passage-change', function(event) {
   });
 
   const MAP_FOLDER_PLAYLIST = [
-    PASSAGE_AUDIO.mapintro,
     PASSAGE_AUDIO.map,
+    { src: 'audio/map/Running in The Forest (Nordic House by Mount Media).mp3', contextNo: 'Kartets bevegelsesspor gjennom skog og park.', contextEn: 'Movement layer through forest and park.' },
     { src: 'audio/map/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3', contextNo: 'Kartets nattlige elektroniske lag.', contextEn: 'Night-electronic layer for the map.' },
     { src: 'audio/map/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3', contextNo: 'Bergrom og klassisk arv i kartlaget.', contextEn: 'Mountain-hall and classical-memory layer for the map.' },
     { src: 'audio/map/In the Hall of the Mountains (Mount Media Nordic Techno Spoken Word Remix).mp3', contextNo: 'Nordisk techno-spor for kartets fjellrom.', contextEn: 'Nordic techno track for the map mountain space.' },
