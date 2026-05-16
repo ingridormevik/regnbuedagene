@@ -8513,13 +8513,10 @@ body.terrain-motion-blocked .map-scanner-layer {
 }
 
 body.map-mode-day #map-canvas-wrap.info-game-map,
-body.map-mode-day #map-canvas-wrap.map-stage {
-  filter: brightness(1.06) contrast(1.02) saturate(1.04);
-}
-
+body.map-mode-day #map-canvas-wrap.map-stage,
 body.map-mode-night #map-canvas-wrap.info-game-map,
 body.map-mode-night #map-canvas-wrap.map-stage {
-  filter: brightness(0.58) contrast(1.16) saturate(0.86) hue-rotate(185deg);
+  filter: none !important;
 }
 
 body.map-mode-night .map-shell::before {
@@ -8527,10 +8524,9 @@ body.map-mode-night .map-shell::before {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(90, 255, 220, 0.14), transparent 34%),
-    linear-gradient(180deg, rgba(4, 8, 16, 0.16), rgba(0, 0, 0, 0.34));
-  mix-blend-mode: screen;
+  background: transparent;
+  mix-blend-mode: normal;
+  opacity: 0;
   z-index: 2;
 }
 
@@ -11131,11 +11127,52 @@ body.map-mobile-active #progress-wrap.progress-under-map #progress-dots {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */
+body.access-text-scaled {
+  --scaled-body-text: calc(1rem * var(--user-text-scale, 1));
+  --scaled-small-text: calc(0.84rem * var(--user-text-scale, 1));
+  --scaled-button-text: calc(0.94rem * var(--user-text-scale, 1));
+}
+
+body.access-text-scaled #scroll-inner p,
+body.access-text-scaled #scroll-inner li,
+body.access-text-scaled #scroll-inner blockquote,
+body.access-text-scaled #scroll-inner .p-body,
+body.access-text-scaled #scroll-inner .p-body p,
+body.access-text-scaled #scroll-inner .eira-text,
+body.access-text-scaled #scroll-inner .info-val,
+body.access-text-scaled #scroll-inner .intro-control span,
+body.access-text-scaled #scroll-inner .completion-coupon-copy,
+body.access-text-scaled #scroll-inner .completion-proof-note {
+  font-size: var(--scaled-body-text) !important;
+  line-height: 1.62 !important;
+}
+
+body.access-text-scaled #scroll-inner .choice,
+body.access-text-scaled #scroll-inner button,
+body.access-text-scaled #accessibility-menu button,
+body.access-text-scaled #accessibility-menu summary,
+body.access-text-scaled #accessibility-menu label,
+body.access-text-scaled #accessibility-menu .playlist-meta {
+  font-size: var(--scaled-button-text) !important;
+}
+
+body.access-text-scaled #scroll-inner .p-tag,
+body.access-text-scaled #scroll-inner .eira-name,
+body.access-text-scaled #scroll-inner .info-label,
+body.access-text-scaled #scroll-inner .mobile-progress-count,
+body.access-text-scaled #accessibility-menu .audio-status,
+body.access-text-scaled #accessibility-menu .audio-credits {
+  font-size: var(--scaled-small-text) !important;
+}
+
 .mobile-creature-progress {
   display: none;
 }
 
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  body.mobile-node-passage #progress-wrap:not(.progress-under-map),
+  body[data-passage]:not([data-passage="start"]):not([data-passage="map"]) #progress-wrap:not(.progress-under-map),
+  #progress-wrap.mobile-inline-progress-disabled:not(.progress-under-map),
   body[data-passage="nokken"] #progress-wrap:not(.progress-under-map),
   body[data-passage="huldra"] #progress-wrap:not(.progress-under-map),
   body[data-passage="fossegren"] #progress-wrap:not(.progress-under-map),
@@ -11353,7 +11390,7 @@ body.map-mobile-active #progress-wrap.progress-under-map #progress-dots {
             <label for="access-text-scale" id="access-text-scale-label">Tekststørrelse</label>
             <output id="access-text-scale-value" for="access-text-scale">100%</output>
           </div>
-          <input type="range" id="access-text-scale" min="0.95" max="1.2" step="0.05" value="1" aria-labelledby="access-text-scale-label">
+          <input type="range" id="access-text-scale" min="0.95" max="1.35" step="0.05" value="1" aria-labelledby="access-text-scale-label">
         </div>
         <div class="access-check-grid">
           <label class="access-check" for="access-readable-font">
@@ -12054,7 +12091,8 @@ function saveAccessibilitySettings() {
 
 function updateAccessibilityMenuLanguage() {
   const output = document.getElementById('access-text-scale-value');
-  if (output) output.textContent = `${Math.round((state.accessibility?.textScale || 1) * 100)}%`;
+  const textScaleValue = Math.max(0.95, Math.min(1.35, Number(state.accessibility?.textScale) || 1));
+  if (output) output.textContent = `${Math.round(textScaleValue * 100)}%`;
 }
 
 function syncRuntimeEnvironmentClasses() {
@@ -12072,15 +12110,20 @@ function syncRuntimeEnvironmentClasses() {
 
 function applyAccessibilitySettings() {
   const settings = state.accessibility || { ...ACCESSIBILITY_DEFAULTS };
-  document.documentElement.style.setProperty('--user-text-scale', String(settings.textScale || 1));
+  const textScaleValue = Math.max(0.95, Math.min(1.35, Number(settings.textScale) || 1));
+  document.documentElement.style.setProperty('--user-text-scale', String(textScaleValue));
+  document.documentElement.dataset.userTextScale = String(textScaleValue);
   if (document.body) {
+    document.body.style.setProperty('--user-text-scale', String(textScaleValue));
+    document.body.dataset.userTextScale = String(textScaleValue);
+    document.body.classList.toggle('access-text-scaled', Math.abs(textScaleValue - 1) > 0.01);
     document.body.classList.toggle('access-readable-font', !!settings.readableFont);
     document.body.classList.toggle('access-high-contrast', !!settings.highContrast);
     document.body.classList.toggle('access-low-stimulus', !!settings.lowStimulus);
     document.body.classList.toggle('access-low-motion', !!settings.lowMotion);
   }
   const textScale = document.getElementById('access-text-scale');
-  if (textScale) textScale.value = String(settings.textScale || 1);
+  if (textScale) textScale.value = String(textScaleValue);
   [
     ['access-readable-font', settings.readableFont],
     ['access-high-contrast', settings.highContrast],
@@ -12096,6 +12139,7 @@ function applyAccessibilitySettings() {
 }
 
 function setAccessibilitySetting(key, value) {
+  if (key === 'textScale') value = Math.max(0.95, Math.min(1.35, Number(value) || 1));
   state.accessibility = { ...ACCESSIBILITY_DEFAULTS, ...(state.accessibility || {}), [key]: value };
   saveAccessibilitySettings();
   applyAccessibilitySettings();
@@ -12660,8 +12704,20 @@ function placeProgressAfterMap() {
 }
 
 function syncProgressPlacement(passage = state.current) {
-  if (passage === 'map') placeProgressAfterMap();
-  else restoreProgressHome();
+  const progressWrap = document.getElementById('progress-wrap');
+  if (passage === 'map') {
+    if (progressWrap) progressWrap.classList.remove('mobile-inline-progress-disabled');
+    placeProgressAfterMap();
+    return;
+  }
+  restoreProgressHome();
+  if (progressWrap) {
+    const mobileInline = TRACKED_CREATURES.includes(passage)
+      && (window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+    progressWrap.classList.remove('progress-under-map');
+    progressWrap.classList.toggle('mobile-inline-progress-disabled', mobileInline);
+    if (mobileInline) progressWrap.setAttribute('aria-hidden', 'true');
+  }
 }
 
 function eiraFremieBox() {
@@ -18713,7 +18769,6 @@ PASSAGES.start = () => `
         <div class="intro-control"><strong>${t('intro-control-sound')}</strong><span>${t('intro-control-sound-text')}</span></div>
         <div class="intro-control"><strong>${t('intro-control-language')}</strong><span>${t('intro-control-language-text')}</span></div>
       </div>
-      <p class="access-credits intro-credits">Musikk: <strong>Mount Media</strong> &middot; Unntak: <strong>Witch Princess</strong> &mdash; <em>Snow Raven</em> / Regnbuenatt<br>Folkemusikk og klassiske referanser: Sinikka Langeland, Ivar Medaas, Edvard Grieg (Nicol&ograve; Foron &amp; LSO)<br>Spill: Ingrid Ormevik</p>
       </div>
     </details>
   </div>
@@ -19019,10 +19074,16 @@ document.addEventListener('passage-change', function(event) {
       { src: 'audio/minipride/Unicorns on Bryggen (Parade Edition).mp3', title: 'Unicorns on Bryggen (Parade Edition)', artist: 'Mount Media', contextNo: 'Enhjørninger på Bryggen.', contextEn: 'Unicorns on Bryggen.' }
     ],
     regnbuenatt: [
-      PASSAGE_AUDIO.regnbuenatt
+      PASSAGE_AUDIO.regnbuenatt,
+      { src: 'audio/marinehagen/1. Witch Princess - Forest Meeting EP - The Journey after Trøllabundin (Original Mix).wav' },
+      { src: 'audio/marinehagen/2. Witch Princess - Forest Meeting EP - Forest Meeting (Original Mix).wav' },
+      { src: 'audio/marinehagen/3. Witch Princess - Forest Meeting EP - Guardians (Original Mix).wav' }
     ],
     marinehagen: [
-      PASSAGE_AUDIO.regnbuenatt
+      PASSAGE_AUDIO.regnbuenatt,
+      { src: 'audio/marinehagen/1. Witch Princess - Forest Meeting EP - The Journey after Trøllabundin (Original Mix).wav' },
+      { src: 'audio/marinehagen/2. Witch Princess - Forest Meeting EP - Forest Meeting (Original Mix).wav' },
+      { src: 'audio/marinehagen/3. Witch Princess - Forest Meeting EP - Guardians (Original Mix).wav' }
     ],
     award: [
       PASSAGE_AUDIO.award
@@ -19048,6 +19109,22 @@ document.addEventListener('passage-change', function(event) {
     marinehagen: 'regnbuenatt',
     alle_funnet: 'alle_funnet',
     award: 'award'
+  });
+
+  const MAP_FOLDER_PLAYLIST = [
+    PASSAGE_AUDIO.mapintro,
+    PASSAGE_AUDIO.map,
+    { src: 'audio/map/Ethereal Nightfall (Mystic Deep House Mix by Mount Media).mp3', contextNo: 'Kartets nattlige elektroniske lag.', contextEn: 'Night-electronic layer for the map.' },
+    { src: 'audio/map/In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix).mp3', contextNo: 'Bergrom og klassisk arv i kartlaget.', contextEn: 'Mountain-hall and classical-memory layer for the map.' },
+    { src: 'audio/map/In the Hall of the Mountains (Mount Media Nordic Techno Spoken Word Remix).mp3', contextNo: 'Nordisk techno-spor for kartets fjellrom.', contextEn: 'Nordic techno track for the map mountain space.' },
+    { src: 'audio/map/Nystemten - Bergenssangen (Nordic Organic House Remix by Mount Media).mp3', contextNo: 'Bergen-hymnen som organisk house.', contextEn: 'The Bergen anthem as organic house.' },
+    { src: 'audio/map/The Evening Breath  (Nordic House Ambient by Mount Media).mp3', contextNo: 'Roligere kartpust mellom oppdagelsene.', contextEn: 'A calmer map breath between discoveries.' },
+    PASSAGE_AUDIO.mapbergenssangen
+  ];
+  Object.assign(PASSAGE_PLAYLISTS, {
+    start: [PASSAGE_AUDIO.start],
+    map: MAP_FOLDER_PLAYLIST,
+    alle: MAP_FOLDER_PLAYLIST
   });
 
   let playlistKey = DEFAULT_PLAYLIST_KEY;
@@ -19076,6 +19153,49 @@ document.addEventListener('passage-change', function(event) {
     return decoded || 'Lydspor';
   }
 
+  const AUDIO_FOLDER_CONTEXTS = {
+    start: { no: 'Åpningsspor for inngangen til Pride Park.', en: 'Opening track for entering Pride Park.' },
+    map: { no: 'Kartets lydspor. Skog, byrom og digital orientering.', en: 'Map soundtrack. Forest, city space and digital orientation.' },
+    nokken: { no: 'Nøkken-passasjens vann- og lengselsspor.', en: 'Water and longing track for the Nøkken passage.' },
+    huldra: { no: 'Huldra-passasjens folkemusikalske spor.', en: 'Folk music track for the Huldra passage.' },
+    fossegrimen: { no: 'Fossegrimen-passasjens slått, håndverk og rytme.', en: 'Fossegrimen track for craft, folk rhythm and inheritance.' },
+    draugen: { no: 'Draugen-passasjens fjord, minne og spøkelsesgeografi.', en: 'Draugen track for fjord, memory and ghost geography.' },
+    mare: { no: 'Mares nattlige trykk, drøm og uro.', en: 'Mare track for night pressure, dream and unrest.' },
+    bergtrollet: { no: 'Bergtrollets fjellrom og norsk kulturarv.', en: 'The mountain troll landscape and Norwegian cultural memory.' },
+    cdn: { no: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', en: 'CDN passage track about data traces, systems and digital narrative.' },
+    pridehouse: { no: 'Pride House-passasjens byrom og samtalespor.', en: 'Pride House passage track for urban space and conversation.' },
+    minipride: { no: 'Mini Pride-laget med lysere teknologisk energi.', en: 'Mini Pride layer with brighter technological energy.' },
+    marinehagen: { no: 'Regnbuenatt-passasjens overgang inn i Den Mytiske Skogen.', en: 'Regnbuenatt passage track for entering The Mystical Forest.' },
+    award: { no: 'Belønningssang. Skogen fant deg. Alle seks vesener er vekket.', en: 'Reward song. The forest found you. All six beings are awakened.' }
+  };
+
+  function getAudioFolder(src) {
+    const match = String(src || '').match(/^audio\/([^/]+)\//);
+    return match ? match[1].toLowerCase() : '';
+  }
+
+  function artistForAudioSource(src) {
+    const title = deriveTrackTitle(src).toLowerCase();
+    if (title.includes('witch princess') || title.includes('snow raven')) return 'Witch Princess';
+    return 'Mount Media';
+  }
+
+  function normalizeTrackMeta(item, keyHint = '') {
+    const track = item && typeof item === 'object' ? { ...item } : { src: String(item || '') };
+    const src = String(track.src || '');
+    const folder = getAudioFolder(src);
+    const context = AUDIO_FOLDER_CONTEXTS[folder] || AUDIO_FOLDER_CONTEXTS[keyHint] || {};
+    return {
+      ...track,
+      src,
+      title: deriveTrackTitle(src),
+      artist: artistForAudioSource(src),
+      contextNo: track.contextNo || context.no || '',
+      contextEn: track.contextEn || context.en || '',
+      credits: ''
+    };
+  }
+
   function resolvePlaylistKey(passage = state.current) {
     const normalized = String(passage || DEFAULT_PLAYLIST_KEY).toLowerCase();
     const base = normalized.split('_')[0];
@@ -19085,12 +19205,9 @@ document.addEventListener('passage-change', function(event) {
   function getTracksForKey(key) {
     const list = PASSAGE_PLAYLISTS[key] || PASSAGE_PLAYLISTS[DEFAULT_PLAYLIST_KEY] || [];
     return list.map(item => {
-      if (item && typeof item === 'object') {
-        return { ...item, title: item.title || deriveTrackTitle(item.src || '') };
-      }
-      const src = String(item || '');
+      const src = typeof item === 'string' ? item : String(item?.src || '');
       const meta = Object.values(PASSAGE_AUDIO).find(track => track?.src === src);
-      return meta ? { ...meta } : { title: deriveTrackTitle(src), src };
+      return normalizeTrackMeta(meta ? { ...meta, ...(typeof item === 'object' ? item : {}) } : item, key);
     });
   }
 
@@ -19118,6 +19235,15 @@ document.addEventListener('passage-change', function(event) {
       .map(src => src.startsWith('audio/') ? src : `audio/${src}`);
   }
 
+  function playlistKeyForManifestTrack(src) {
+    const folder = getAudioFolder(src);
+    if (folder === 'fossegrimen') return 'fossegren';
+    if (folder === 'bergtrollet') return 'bergtroll';
+    if (folder === 'marinehagen') return 'regnbuenatt';
+    if (folder === 'award') return 'award';
+    return PASSAGE_PLAYLISTS[folder] ? folder : '';
+  }
+
   async function loadAudioManifest() {
     if (!window.fetch) return;
     try {
@@ -19125,12 +19251,20 @@ document.addEventListener('passage-change', function(event) {
       if (!response.ok) return;
       const manifestTracks = normalizeManifestTracks(await response.json());
       if (!manifestTracks.length) return;
-      const availableTracks = new Set(manifestTracks);
-      const availableMainTracks = MAIN_MENU_TRACKS.filter(track => availableTracks.has(track.src));
-      if (!availableMainTracks.length) return;
-      PASSAGE_PLAYLISTS.start = availableMainTracks;
-      PASSAGE_PLAYLISTS.map = availableMainTracks;
-      PASSAGE_PLAYLISTS.alle = availableMainTracks;
+      const grouped = manifestTracks.reduce((acc, src) => {
+        const key = playlistKeyForManifestTrack(src);
+        if (!key) return acc;
+        if (!acc[key]) acc[key] = [];
+        acc[key].push(src);
+        return acc;
+      }, {});
+      Object.entries(grouped).forEach(([key, list]) => {
+        PASSAGE_PLAYLISTS[key] = list.map(src => normalizeTrackMeta({ src }, key));
+      });
+      if (grouped.map?.length) PASSAGE_PLAYLISTS.alle = PASSAGE_PLAYLISTS.map;
+      if (grouped.fossegren?.length) PASSAGE_PLAYLISTS.fossegrimen = PASSAGE_PLAYLISTS.fossegren;
+      if (grouped.regnbuenatt?.length) PASSAGE_PLAYLISTS.marinehagen = PASSAGE_PLAYLISTS.regnbuenatt;
+      if (grouped.award?.length) PASSAGE_PLAYLISTS.alle_funnet = PASSAGE_PLAYLISTS.award;
     } catch (e) {}
   }
 
