@@ -18901,6 +18901,7 @@ document.addEventListener('passage-change', function(event) {
 
   const DEFAULT_PLAYLIST_KEY = 'map';
   const AUDIO_MANIFEST_URL = 'audio/manifest.json';
+  const BERGTROLL_AUDIO_SRC = 'audio/bergtrollet/Edvard Grieg - In The Hall of The Mountains (Mount Media Remix).mp3';
   const ALL_AUDIO_ASSET_TRACKS = [
       'audio/start/Server Communion.mp3',
       'audio/map/Running in The Forest (Nordic House by Mount Media).mp3',
@@ -18917,8 +18918,7 @@ document.addEventListener('passage-change', function(event) {
       'audio/draugen/Bukkene Bruse - Miriams Voggelåt (2).mp3',
       'audio/mare/Mares Call (Nordic Techno by Mount Media).mp3',
       'audio/mare/Mares Hypnotic Dream (Nordic Ritual Techno by Mount Media).mp3',
-      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra (Remast....mp3',
-      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3',
+      BERGTROLL_AUDIO_SRC,
       'audio/cdn/Der Kjem Systemet (Mount Media Reimagination).mp3',
       'audio/pridehouse/Kim Friele Forteller Reimagined.mp3',
       'audio/pridehouse/Data Breath.mp3',
@@ -18941,7 +18941,7 @@ document.addEventListener('passage-change', function(event) {
     fossegren: { src: 'audio/fossegrimen/Ivar Medaas_ Leksjon i norsk folkemusikk I_  Knepphalling (Reimagined by Mount Media).mp3', title: 'Ivar Medaas - Leksjon i norsk folkemusikk I: Knepphalling (Reimagined by Mount Media)', artist: 'Mount Media', contextNo: 'Fossegrimen-passasjens slått, håndverk og rytme.', contextEn: 'Fossegrimen track for craft, folk rhythm and musical inheritance.' },
       draugen: { src: 'audio/draugen/Bukkene Bruse - Miriams Voggelåt (2).mp3', title: 'Bukkene Bruse - Miriams Voggelåt', artist: 'Mount Media', contextNo: 'Draugen-passasjens fjord, minne og spøkelsesgeografi.', contextEn: 'Draugen track for fjord, memory and ghost geography.' },
     mare: { src: 'audio/mare/Mares Call (Nordic Techno by Mount Media).mp3', title: 'The Evening Breath (Nordic House Ambient by Mount Media)', artist: 'Mount Media', contextNo: 'Mares nattlige trykk, drøm og uro.', contextEn: 'Mare’s night pressure, dream and unrest.' },
-      bergtroll: { src: 'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra (Remast....mp3', title: 'In the Hall of the Mountain King (Mount Media Nordic House Spoken Word Remix)', artist: 'Mount Media', contextNo: 'Bergtrollets fjellrom og norsk kulturarv.', contextEn: 'The mountain troll’s landscape and Norwegian cultural memory.' },
+      bergtroll: { src: 'audio/bergtrollet/Edvard Grieg - In The Hall of The Mountains (Mount Media Remix).mp3', title: 'Edvard Grieg - In The Hall of The Mountains (Mount Media Remix)', artist: 'Mount Media', contextNo: 'Bergtrollets fjellrom og norsk kulturarv.', contextEn: 'The mountain troll landscape and Norwegian cultural memory.' },
     cdn: { src: 'audio/cdn/Der Kjem Systemet (Mount Media Reimagination).mp3', title: 'Der Kjem Systemet (Mount Media Reimagination)', artist: 'Mount Media', contextNo: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', contextEn: 'CDN passage track about data traces, systems and digital narrative.' },
     pridehouse: { src: 'audio/pridehouse/Kim Friele Forteller Reimagined.mp3', title: 'Kim Friele Forteller Reimagined', artist: 'Mount Media', contextNo: 'Pride House-passasjens byrom og samtalespor.', contextEn: 'Pride House passage track for urban space and conversation.' },
     minipride: { src: 'audio/minipride/Mini Pride Theme.mp3', title: 'Mini Pride Theme', artist: 'Mount Media', contextNo: 'Mini Pride-laget med lysere teknologisk energi.', contextEn: 'Mini Pride layer with brighter technological energy.' },
@@ -19015,8 +19015,7 @@ document.addEventListener('passage-change', function(event) {
       'audio/marinehagen/WitchPrincess-Snow Raven.mp3',
     ],
     bergtroll: [
-      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra (Remast....mp3',
-      'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3'
+      BERGTROLL_AUDIO_SRC
     ]
   };
 
@@ -19040,6 +19039,9 @@ document.addEventListener('passage-change', function(event) {
   PASSAGE_AUDIO.pridehouse.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Friele')) || PASSAGE_AUDIO.pridehouse.src;
   PASSAGE_AUDIO.draugen.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('Bukkene Bruse')) || PASSAGE_AUDIO.draugen.src;
   PASSAGE_AUDIO.bergtroll.src = ALL_AUDIO_ASSET_TRACKS.find(src => src.includes('bergtrollet')) || PASSAGE_AUDIO.bergtroll.src;
+  PASSAGE_AUDIO.bergtroll.src = BERGTROLL_AUDIO_SRC;
+  PASSAGE_AUDIO.bergtroll.title = 'Edvard Grieg - In The Hall of The Mountains (Mount Media Remix)';
+  PASSAGE_AUDIO.bergtroll.artist = 'Mount Media';
   Object.assign(PASSAGE_PLAYLISTS, {
     start: MAIN_MENU_TRACKS,
     map: MAIN_MENU_TRACKS,
@@ -19059,7 +19061,6 @@ document.addEventListener('passage-change', function(event) {
     ],
     bergtroll: [
       PASSAGE_AUDIO.bergtroll,
-      { src: 'audio/bergtrollet/Edvard Grieg_ In the Hall of the Mountain King  Nicolò Foron & London Symphony Orchestra.mp3', title: 'In the Hall of the Mountain King - London Symphony Orchestra', artist: 'Edvard Grieg / Nicolò Foron', contextNo: 'Edvard Griegs klassiske komposisjon.', contextEn: 'Edvard Grieg classical composition.' }
     ],
     pridehouse: [
       PASSAGE_AUDIO.pridehouse,
@@ -19092,6 +19093,7 @@ document.addEventListener('passage-change', function(event) {
       PASSAGE_AUDIO.award
     ]
   });
+  PASSAGE_PLAYLISTS.bergtroll = [PASSAGE_AUDIO.bergtroll];
   Object.assign(PASSAGE_PLAYLIST_ALIASES, {
     map: 'map',
     alle: 'alle',
@@ -19238,7 +19240,7 @@ document.addEventListener('passage-change', function(event) {
   function playlistKeyForManifestTrack(src) {
     const folder = getAudioFolder(src);
     if (folder === 'fossegrimen') return 'fossegren';
-    if (folder === 'bergtrollet') return 'bergtroll';
+    if (folder === 'bergtrollet') return src === BERGTROLL_AUDIO_SRC ? 'bergtroll' : '';
     if (folder === 'marinehagen') return 'regnbuenatt';
     if (folder === 'award') return 'award';
     return PASSAGE_PLAYLISTS[folder] ? folder : '';
