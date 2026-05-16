@@ -4812,6 +4812,11 @@ body::after{
   pointer-events: none;
 }
 
+#scroll[data-passage="minipride"] .mini-pride-unicorn-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
 #scroll[data-passage="minipride"] .mini-pride-unicorn-kicker {
   display: inline-flex;
   align-items: center;
@@ -4876,6 +4881,7 @@ body::after{
   left: 6%;
   right: 6%;
   top: 50%;
+  z-index: 0;
   height: 2px;
   background: linear-gradient(90deg, rgba(120,240,255,0.18), rgba(255,120,220,0.28), rgba(255,214,120,0.18));
   transform: translateY(-50%);
@@ -11393,6 +11399,7 @@ const TRANSLATIONS = {
   'hotspot-bar': { no: 'To barer ved Fontplassen. 18+ etter 21:00.', en: 'Two bars at Fontplassen. 18+ after 21:00.' },
   'hotspot-merch': { no: 'Bergen Pride-butikk og informasjonspunkt.', en: 'Bergen Pride shop and information point.' },
   'hotspot-ladestasjon': { no: 'Lad deg selv og telefonen. Røde Kors tilstede.', en: 'Charge yourself and your phone. Red Cross present.' },
+  'hotspot-cdn': { no: 'Senter for digitale fortellinger. Spill, KI og nettverksfortellinger.', en: 'Center for Digital Narrative. Games, AI and network narratives.' },
   'hotspot-pridehouse': { no: 'Det Akademiske Kvarter. 30. mai - 2. juni.', en: 'The Academic Quarter. May 30-June 2.' },
   'hotspot-marinehagen': { no: '18+ Regnbuenatt 6. juni kl. 22:00. Billett kreves.', en: '18+ Regnbuenatt June 6 at 22:00. Ticket required.' },
   'hotspot-parade': { no: 'Paraden starter kl. 13:00 fra Festningskaien.', en: 'The parade starts at 13:00 from Festningskaien.' },
@@ -13209,6 +13216,7 @@ const MAP_ZONES = [
  fy:0.04,
  fw:0.10,
  fh:0.10,
+ descKey:'hotspot-cdn',
  desc:'Center for Digital Narrative · research in games, AI storytelling and digital narrative.'
 },
 
@@ -14183,10 +14191,14 @@ function initMap() {
       ? (LANG.current==='en' ? '⬡  HIDDEN BEING' : '⬡  SKJULT VESEN')
       : z.label;
     const creatureInfo = CREATURE_STAGE && CREATURE_STAGE[z.id];
-    const descText = t(z.descKey);
+    const translatedDesc = z.descKey && TRANSLATIONS[z.descKey] ? t(z.descKey) : '';
+    const descText = translatedDesc || z.desc || (LANG.current==='en' ? 'Open this map node.' : 'Åpne dette kartpunktet.');
+    const tooltipText = creatureInfo && creatureInfo.ident
+      ? `${creatureInfo.ident}${descText ? ' · ' + descText : ''}`
+      : descText;
     tooltip.querySelector('.tt-d').textContent = isUndiscoveredCreature
       ? (LANG.current==='en' ? 'Enter to discover' : 'Gå inn for å finne')
-      : creatureInfo ? `${creatureInfo.ident} · ${descText}` : descText;
+      : tooltipText;
     let lx = e.clientX - rect.left + 12;
     let ly = e.clientY - rect.top - 10;
     const W = rect.width;
@@ -17702,7 +17714,7 @@ function bindCreatureRevealInteractions(passage) {
   });
 }
 
-function bindMiniPrideLogoRitual() {
+function bindMiniLogoRitual() {
   const frame = document.querySelector('#scroll[data-passage="minipride"] [data-minipride-ritual]');
   if (!frame || frame.dataset.bound === '1') return;
   frame.dataset.bound = '1';
@@ -18147,7 +18159,7 @@ function enhancePassageVisuals(passage, opts={}) {
     bindCreatureRevealInteractions(passage);
   }
   if (passage === 'minipride') {
-    bindMiniPrideLogoRitual();
+    bindMiniLogoRitual();
   }
   if (passage === 'regnbuenatt') {
     insertSpiritGrid();
