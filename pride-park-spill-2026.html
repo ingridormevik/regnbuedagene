@@ -18647,6 +18647,9 @@ document.addEventListener('passage-change', function(event) {
       'audio/minipride/Unicorns in Bergen (Park Edition).mp3',
       'audio/minipride/Unicorns on Bryggen (Parade Edition).mp3',
       'audio/marinehagen/WitchPrincess-Snow Raven.mp3',
+      'audio/map/The Mythical Forest Main Intro song - The Creatures Are Waiting To Be Found (Mount Media Original).mp3',
+      'audio/map/Bergenssangen(Nystemten) Spoken Word Remix by Mount Media.mp3',
+      'audio/award/The Mythical Forest Closing Song - The Forest Found You (Mount Media Original).mp3',
   ];
   const PASSAGE_AUDIO = {
     start: { src: 'audio/start/Server Communion.mp3', title: 'Server Communion', artist: 'Mount Media', contextNo: 'Åpningsspor for inngangen til Pride Park.', contextEn: 'Opening track for entering Pride Park.' },
@@ -18660,7 +18663,10 @@ document.addEventListener('passage-change', function(event) {
     cdn: { src: 'audio/cdn/Der Kjem Systemet (Mount Media Reimagination).mp3', title: 'Der Kjem Systemet (Mount Media Reimagination)', artist: 'Mount Media', contextNo: 'CDN-passasjens lydspor om dataspor, systemer og digital fortelling.', contextEn: 'CDN passage track about data traces, systems and digital narrative.' },
     pridehouse: { src: 'audio/pridehouse/Kim Friele Forteller Reimagined.mp3', title: 'Kim Friele Forteller Reimagined', artist: 'Mount Media', contextNo: 'Pride House-passasjens byrom og samtalespor.', contextEn: 'Pride House passage track for urban space and conversation.' },
     minipride: { src: 'audio/minipride/Mini Pride Theme.mp3', title: 'Mini Pride Theme', artist: 'Mount Media', contextNo: 'Mini Pride-laget med lysere teknologisk energi.', contextEn: 'Mini Pride layer with brighter technological energy.' },
-    regnbuenatt: { src: 'audio/marinehagen/WitchPrincess-Snow Raven.mp3', title: 'Snow Raven', artist: 'Witch Princess', contextNo: 'Regnbuenatt-passasjens overgang inn i Den Mytiske Skogen.', contextEn: 'Regnbuenatt passage track for entering The Mystical Forest.' }
+    regnbuenatt: { src: 'audio/marinehagen/WitchPrincess-Snow Raven.mp3', title: 'Snow Raven', artist: 'Witch Princess', contextNo: 'Regnbuenatt-passasjens overgang inn i Den Mytiske Skogen.', contextEn: 'Regnbuenatt passage track for entering The Mystical Forest.' },
+    mapintro: { src: 'audio/map/The Mythical Forest Main Intro song - The Creatures Are Waiting To Be Found (Mount Media Original).mp3', title: 'The Creatures Are Waiting To Be Found', artist: 'Mount Media', contextNo: 'Intro-spor for skogen og de mytiske vesenene.', contextEn: 'Intro track for the forest and the mythical beings.' },
+    mapbergenssangen: { src: 'audio/map/Bergenssangen(Nystemten) Spoken Word Remix by Mount Media.mp3', title: 'Bergenssangen (Nystemten) Spoken Word Remix', artist: 'Mount Media', contextNo: 'Bergen-hymnen som spoken word.', contextEn: 'Bergen anthem as spoken word.' },
+    award: { src: 'audio/award/The Mythical Forest Closing Song - The Forest Found You (Mount Media Original).mp3', title: 'The Forest Found You', artist: 'Mount Media', contextNo: 'Belønningssang - skogen fant deg. Alle seks vesener er vekket.', contextEn: 'Reward song - the forest found you. All six beings are awakened.' }
   };
   PASSAGE_AUDIO.fossegrimen = PASSAGE_AUDIO.fossegren;
   PASSAGE_AUDIO.marinehagen = PASSAGE_AUDIO.regnbuenatt;
@@ -18668,8 +18674,10 @@ document.addEventListener('passage-change', function(event) {
   const MAIN_MENU_TRACKS = (() => {
     const seen = new Set();
     return [
+      PASSAGE_AUDIO.mapintro,
       PASSAGE_AUDIO.start,
       PASSAGE_AUDIO.map,
+      PASSAGE_AUDIO.mapbergenssangen,
       PASSAGE_AUDIO.huldra,
       PASSAGE_AUDIO.nokken,
       PASSAGE_AUDIO.fossegren,
@@ -18788,6 +18796,12 @@ document.addEventListener('passage-change', function(event) {
     ],
     marinehagen: [
       PASSAGE_AUDIO.regnbuenatt
+    ],
+    award: [
+      PASSAGE_AUDIO.award
+    ],
+    alle_funnet: [
+      PASSAGE_AUDIO.award
     ]
   });
   Object.assign(PASSAGE_PLAYLIST_ALIASES, {
@@ -18804,7 +18818,9 @@ document.addEventListener('passage-change', function(event) {
     minipride: 'minipride',
     cdn: 'cdn',
     regnbuenatt: 'regnbuenatt',
-    marinehagen: 'regnbuenatt'
+    marinehagen: 'regnbuenatt',
+    alle_funnet: 'alle_funnet',
+    award: 'award'
   });
 
   let playlistKey = DEFAULT_PLAYLIST_KEY;
