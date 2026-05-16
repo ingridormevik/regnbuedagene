@@ -10530,33 +10530,6 @@ img, video, iframe, svg {
   width: 100% !important;
 }
 
-/* Credits section on reward/completion screen */
-.completion-credits {
-  padding: 14px 0 4px;
-  border-top: 1px solid rgba(196,160,92,0.12);
-  font-size: 11px;
-  color: rgba(196,160,92,0.50);
-  font-family: 'EB Garamond', serif;
-  line-height: 1.6;
-  letter-spacing: 0.04em;
-}
-.completion-credits summary {
-  cursor: pointer;
-  color: rgba(196,160,92,0.60);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  list-style: none;
-  user-select: none;
-}
-.completion-credits summary::-webkit-details-marker { display: none; }
-.completion-credits summary::after { content: ' ↓'; opacity: 0.5; }
-details.completion-credits[open] summary::after { content: ' ↑'; opacity: 0.5; }
-.completion-credits p {
-  margin-top: 8px;
-  color: rgba(196,160,92,0.48);
-}
-
 /* ── MINI PRIDE CARD GRID (new structured text cards) ── */
 .mini-pride-card-grid {
   display: grid;
@@ -16252,10 +16225,6 @@ const PASSAGES = {
   <div class="p-body">
     <p class="em">The parade is over. Nygårdsparken has closed. Then Marinehagen opens. And then the forest is truly alive.</p>
     <p>Regnbuenatt 2026 is the closing party for Bergen Pride. Marinehagen is the adult stage, separate from family-friendly Nygårdsparken. Here there is age verification and ticket requirement. It is the night the six creatures you met in the park during the day are back, but bigger, brighter and to steady bass.</p>
-    <div class="forest-voice-wrap">
-      <div class="eira-name">THE FOREST VOICE</div>
-      <p class="eira-text">"Mini Pride belongs to all ages. Regnbuenatt belongs to adults. Nygårdsparken holds the family forest by day; Marinehagen lets the same myth burn after dark. Both places matter. They simply ask for different kinds of care."</p>
-    </div>
     ${regnbuenattArtistShowcaseHTML()}
     <div class="regnbuenatt-visual-embed">
       <iframe src="bergtatt-visuals.html?demo=pride" title="Bergtatt visual preview" loading="lazy"></iframe>
@@ -16351,10 +16320,6 @@ const PASSAGES = {
     <section class="completion-grid-wrap">
       ${mythicPowGridHTML()}
     </section>
-    <details class="completion-credits">
-      <summary>Credits</summary>
-      <p>Audio, visuals and interaction design by Mount Media / Ingrid Ormevik. Most music in the game is produced by Mount Media; Snow Raven in the Marinehagen passage is by Witch Princess. Source artists, voices and referenced works appearing through remixes, reimaginings and spoken-word adaptations include Sinikka Langeland, Bukkene Bruse, Edvard Grieg, Ivar Medaas, Kim Friele, and Guten og Huldra by Inger Marie Lien Rust &amp; Arild Jensen. &ldquo;Nystemten&rdquo; (originally &ldquo;Udsigter fra Ulriken&rdquo;), Bergen's city song, was written by Johan Nordahl Brun around 1790-1795. Inspired by Norwegian folklore, club culture and Bergen Pride's mythological forest universe.</p>
-    </details>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>RETURN TO MAP / FIND MERCH / INFO</button>
@@ -16405,10 +16370,6 @@ const PASSAGES = {
     <section class="completion-grid-wrap">
       ${mythicPowGridHTML()}
     </section>
-    <details class="completion-credits">
-      <summary>Krediteringer</summary>
-      <p>Lyd, visuals og interaksjonsdesign: Mount Media / Ingrid Ormevik. Det meste av musikken i spillet er produsert av Mount Media; Snow Raven i Marinehagen-passasjen er av Witch Princess. Kildeartister, stemmer og verk som inngår gjennom remixer, reimaginings og spoken-word-adaptasjoner inkluderer Sinikka Langeland, Bukkene Bruse, Edvard Grieg, Ivar Medaas, Kim Friele, og Guten og Huldra ved Inger Marie Lien Rust &amp; Arild Jensen. &laquo;Nystemten&raquo; (egentlig &laquo;Udsigter fra Ulriken&raquo;), Bergens bysang, ble skrevet av Johan Nordahl Brun rundt 1790-1795. Inspirert av norsk folklore, klubbkultur og Bergen Prides mytologiske skogsunivers.</p>
-    </details>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>TILBAKE TIL KARTET / FINN MERCH / INFO</button>
