@@ -11131,6 +11131,149 @@ body.map-mobile-active #progress-wrap.progress-under-map #progress-dots {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */
+.mobile-creature-progress {
+  display: none;
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  body[data-passage="nokken"] #progress-wrap:not(.progress-under-map),
+  body[data-passage="huldra"] #progress-wrap:not(.progress-under-map),
+  body[data-passage="fossegren"] #progress-wrap:not(.progress-under-map),
+  body[data-passage="draugen"] #progress-wrap:not(.progress-under-map),
+  body[data-passage="mare"] #progress-wrap:not(.progress-under-map),
+  body[data-passage="bergtroll"] #progress-wrap:not(.progress-under-map) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    z-index: 0 !important;
+  }
+
+  body[data-passage="nokken"] #scroll,
+  body[data-passage="huldra"] #scroll,
+  body[data-passage="fossegren"] #scroll,
+  body[data-passage="draugen"] #scroll,
+  body[data-passage="mare"] #scroll,
+  body[data-passage="bergtroll"] #scroll {
+    max-height: calc(100dvh - 28px) !important;
+  }
+
+  body[data-passage="nokken"] #scroll-inner,
+  body[data-passage="huldra"] #scroll-inner,
+  body[data-passage="fossegren"] #scroll-inner,
+  body[data-passage="draugen"] #scroll-inner,
+  body[data-passage="mare"] #scroll-inner,
+  body[data-passage="bergtroll"] #scroll-inner {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-creature-progress {
+    display: block !important;
+    width: min(92vw, 520px);
+    max-width: 100%;
+    margin: 1rem auto 1.25rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid rgba(190, 120, 255, 0.42);
+    border-radius: 18px;
+    background: rgba(8, 6, 14, 0.82);
+    box-shadow:
+      0 0 22px rgba(180, 90, 255, 0.14),
+      inset 0 0 18px rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-sizing: border-box;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    z-index: 1;
+  }
+
+  .mobile-progress-count {
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245, 235, 255, 0.88);
+    margin-bottom: 0.65rem;
+    line-height: 1.25;
+  }
+
+  .mobile-progress-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.35rem auto 0.7rem;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .mobile-progress-dot {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: radial-gradient(circle at 50% 34%, rgba(255,255,255,0.08), rgba(0,0,0,0.34) 68%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    overflow: hidden;
+  }
+
+  .mobile-progress-dot-art {
+    position: absolute;
+    inset: 2px;
+    display: block;
+    border-radius: inherit;
+    background-image: var(--dot-image);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0;
+    transform: scale(0.78);
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.22));
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .mobile-progress-dot.found,
+  .mobile-progress-dot.active {
+    border-color: rgba(255,180,80,0.68);
+    box-shadow: 0 0 12px rgba(255,180,80,0.16), inset 0 0 0 1px rgba(255,240,200,0.16);
+  }
+
+  .mobile-progress-dot.found .mobile-progress-dot-art,
+  .mobile-progress-dot.active .mobile-progress-dot-art {
+    opacity: 0.96;
+    transform: scale(1);
+  }
+
+  .mobile-progress-bar {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #68f5ce, #ffe06a, #ff5da8, #b66cff);
+    transition: width 360ms ease;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -12938,6 +13081,74 @@ function bindChoices() {
   });
 }
 
+function creatureProgressMeta(id) {
+  const meta = {
+    nokken: { label: 'Nøkken', img: 'assets/nokken.png' },
+    huldra: { label: 'Huldra', img: 'assets/huldra.png' },
+    fossegren: { label: 'Fossegrimen', img: 'assets/fossegrimen.png' },
+    draugen: { label: 'Draugen', img: 'assets/draugen.png' },
+    mare: { label: 'Mare', img: 'assets/mare.png' },
+    bergtroll: { label: 'Bergtrollet', img: 'assets/bergtrollet.png' }
+  };
+  return meta[id] || { label: id, img: '' };
+}
+
+function mobileProgressDotHTML(id) {
+  const meta = creatureProgressMeta(id);
+  const found = !!state.found[id];
+  const hiddenLabel = LANG.current === 'en' ? 'Hidden being' : 'Skjult vesen';
+  return `<span class="mobile-progress-dot${found ? ' found active' : ''}" data-mobile-progress-creature="${id}" title="${found ? meta.label : hiddenLabel}" aria-label="${found ? meta.label : hiddenLabel}" style="--dot-image:url('${meta.img}')"><span class="mobile-progress-dot-art" aria-hidden="true"></span></span>`;
+}
+
+function mobileCreatureProgressHTML(creature) {
+  const creatures = TRACKED_CREATURES;
+  const total = creatures.length;
+  const count = foundCount();
+  const percent = total ? Math.max(0, Math.min(100, (count / total) * 100)) : 0;
+  const label = LANG.current === 'en'
+    ? `${count} of ${total} beings found`
+    : `${count} av ${total} vesen funnet`;
+  return `<section class="mobile-creature-progress" data-mobile-creature-progress="${creature}" aria-label="${LANG.current === 'en' ? 'Discovered beings' : 'Oppdagede vesener'}">
+    <div class="mobile-progress-count">
+      <span class="mobile-progress-count-label">${label}</span>
+    </div>
+    <div class="mobile-progress-dots" aria-hidden="true">${creatures.map(mobileProgressDotHTML).join('')}</div>
+    <div class="mobile-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${count}" aria-label="${LANG.current === 'en' ? 'Discovered beings' : 'Oppdagede vesener'}">
+      <div class="mobile-progress-fill" style="width:${percent}%"></div>
+    </div>
+  </section>`;
+}
+
+function syncMobileCreatureProgressUI(creatures = TRACKED_CREATURES, total = TRACKED_CREATURES.length, count = foundCount()) {
+  const panels = document.querySelectorAll('.mobile-creature-progress');
+  if (!panels.length) return;
+  const percent = total ? Math.max(0, Math.min(100, (count / total) * 100)) : 0;
+  const label = LANG.current === 'en'
+    ? `${count} of ${total} beings found`
+    : `${count} av ${total} vesen funnet`;
+  panels.forEach(panel => {
+    const labelEl = panel.querySelector('.mobile-progress-count-label');
+    const bar = panel.querySelector('.mobile-progress-bar');
+    const fill = panel.querySelector('.mobile-progress-fill');
+    const dots = panel.querySelector('.mobile-progress-dots');
+    if (labelEl) labelEl.textContent = label;
+    if (bar) {
+      bar.setAttribute('aria-valuemax', String(total));
+      bar.setAttribute('aria-valuenow', String(count));
+    }
+    if (fill) fill.style.width = `${percent}%`;
+    if (dots) dots.innerHTML = creatures.map(mobileProgressDotHTML).join('');
+  });
+}
+
+function insertMobileCreatureProgress(passage) {
+  if (!TRACKED_CREATURES.includes(passage)) return;
+  const scene = document.querySelector(`.creature-reveal-scene[data-creature="${passage}"]`);
+  if (!scene || document.querySelector(`[data-mobile-creature-progress="${passage}"]`)) return;
+  scene.insertAdjacentHTML('afterend', mobileCreatureProgressHTML(passage));
+  syncMobileCreatureProgressUI();
+}
+
 function updateProgress() {
   const creatures = TRACKED_CREATURES;
   const total = creatures.length;
@@ -13041,6 +13252,7 @@ function updateProgress() {
       d.setAttribute('aria-label', hiddenLabel);
     }
   });
+  syncMobileCreatureProgressUI(creatures, total, count);
 }
 
 // ============================================================
@@ -18157,6 +18369,7 @@ function enhancePassageVisuals(passage, opts={}) {
   }
   if (TRACKED_CREATURES.includes(passage)) {
     bindCreatureRevealInteractions(passage);
+    insertMobileCreatureProgress(passage);
   }
   if (passage === 'minipride') {
     bindMiniLogoRitual();
@@ -18411,6 +18624,8 @@ function handleCreatureQrDeepLink() {
   const alreadyFound = !!state.found[creature];
   if (!alreadyFound) markFound(creature);
   saveDiscoveredCreatures();
+  updateProgress();
+  syncDiscoveredCreatureDom();
   clearCreatureQrParameter();
   setTimeout(() => go(creature), alreadyFound ? 120 : 520);
   return true;
