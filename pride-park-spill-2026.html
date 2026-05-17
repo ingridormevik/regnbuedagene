@@ -6346,14 +6346,17 @@ body {
 
 #bergen-pride-logo {
   position: fixed;
-  top: -14px;
+  top: 14px;
   left: 16px;
   z-index: 128;
-  width: clamp(54px, 7vw, 78px);
+  width: clamp(62px, 8vw, 84px);
   height: auto;
-  opacity: 0.96;
-  filter: drop-shadow(0 0 18px rgba(0,255,220,0.18)) drop-shadow(0 10px 24px rgba(0,0,0,0.44));
+  opacity: 0.97;
+  filter: drop-shadow(0 0 14px rgba(0,255,220,0.15)) drop-shadow(0 4px 12px rgba(0,0,0,0.5));
   pointer-events: none;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transform: translateY(calc(21px - 50%));
 }
 
 #startup-audio-control {
@@ -6388,9 +6391,10 @@ body {
   }
 
   #bergen-pride-logo {
-    top: -8px;
-    left: 10px;
-    width: 44px;
+    top: 10px;
+    left: 12px;
+    width: 56px;
+    transform: translateY(calc(21px - 50%));
   }
 
   #startup-audio-control {
@@ -6714,9 +6718,10 @@ body.access-low-motion *::after {
   }
 
   #bergen-pride-logo {
-    top: max(-6px, calc(env(safe-area-inset-top) - 6px));
-    left: max(8px, env(safe-area-inset-left));
-    width: clamp(44px, 11vw, 58px);
+    top: max(10px, calc(env(safe-area-inset-top) + 10px));
+    left: max(12px, env(safe-area-inset-left));
+    width: clamp(54px, 11vw, 68px);
+    transform: translateY(calc(21px - 50%));
   }
 
   #scroll[data-passage]:not([data-passage="start"]) #scroll-inner {
@@ -6944,9 +6949,10 @@ body.map-mobile-intro-open #scroll.info-game-map-mode {
   }
 
   body.map-mobile-active #bergen-pride-logo {
-    top: max(-2px, calc(env(safe-area-inset-top) - 2px));
-    left: max(8px, env(safe-area-inset-left));
-    width: clamp(40px, 8vw, 54px);
+    top: max(10px, calc(env(safe-area-inset-top) + 10px));
+    left: max(10px, env(safe-area-inset-left));
+    width: clamp(48px, 8vw, 58px);
+    transform: translateY(calc(21px - 50%));
   }
 }
 
@@ -7690,10 +7696,11 @@ html, body {
     margin: 0 auto !important;
   }
 
-  /* Bergen pride logo: a tiny bit smaller to avoid overlap with controls */
+  /* Bergen pride logo: properly sized and positioned at 480px */
   #bergen-pride-logo {
-    width: 38px !important;
-    top: -4px  !important;
+    width: 52px !important;
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    transform: translateY(calc(21px - 50%)) !important;
   }
 
   /* Top controls: slightly smaller font/padding on 390px */
@@ -7785,12 +7792,13 @@ html, body {
   /* ── TOPBAR: logo venstre, kontroller høyre, full bredde ─── */
   #bergen-pride-logo {
     position: fixed !important;
-    top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
     left: 14px !important;
-    width: 40px !important;
+    width: 56px !important;
     height: auto !important;
     z-index: 1101 !important;
     pointer-events: none !important;
+    transform: translateY(calc(21px - 50%)) !important;
   }
 
   body:not(.map-mobile-active) #top-controls {
@@ -11426,6 +11434,675 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   }
 }
 
+@media (max-width: 768px) and (orientation: portrait) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100svh;
+    overflow-x: hidden !important;
+    background: #02060a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    min-height: 100svh;
+    overscroll-behavior-x: none;
+  }
+
+  :root {
+    --mobile-header-h: 128px;
+    --mobile-page-pad: 16px;
+    --mobile-card-w: min(92vw, 560px);
+    --mobile-bottom-safe: max(34px, env(safe-area-inset-bottom));
+    --mobile-top-safe: max(8px, env(safe-area-inset-top));
+  }
+
+  .creature-found-screen,
+  .found-creature-screen,
+  .creature-discovered-screen,
+  .discovery-screen,
+  .awaken-screen,
+  .wake-screen,
+  .creature-awaken-screen,
+  .creature-transition-screen,
+  .ritual-intro-screen,
+  .reading-intro-screen,
+  .being-found-screen,
+  .being-awaken-screen,
+  .unlock-screen,
+  .reveal-screen,
+  #passage-ritual,
+  .creature-awakening-overlay {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding:
+      calc(var(--mobile-header-h) + 18px)
+      var(--mobile-page-pad)
+      calc(96px + var(--mobile-bottom-safe)) !important;
+    margin: 0 !important;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(77, 255, 215, 0.08), transparent 42%),
+      linear-gradient(180deg, rgba(2, 8, 12, 0.98), rgba(2, 5, 8, 1)) !important;
+    isolation: isolate !important;
+    z-index: 10 !important;
+  }
+
+  .creature-found-screen::before,
+  .found-creature-screen::before,
+  .creature-discovered-screen::before,
+  .discovery-screen::before,
+  .awaken-screen::before,
+  .wake-screen::before,
+  .creature-awaken-screen::before,
+  .creature-transition-screen::before,
+  .ritual-intro-screen::before,
+  .reading-intro-screen::before,
+  .being-found-screen::before,
+  .being-awaken-screen::before,
+  .unlock-screen::before,
+  .reveal-screen::before,
+  #passage-ritual::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(77, 255, 215, 0.08), transparent 42%),
+      linear-gradient(180deg, #02080c 0%, #020508 100%);
+    pointer-events: none;
+  }
+
+  .creature-transition-screen.is-open,
+  .creature-found-screen.is-open,
+  .awaken-screen.is-open,
+  .wake-screen.is-open,
+  .reading-intro-screen.is-open,
+  .ritual-intro-screen.is-open,
+  .discovery-screen.is-open,
+  .reveal-screen.is-open,
+  #passage-ritual.show {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2000 !important;
+    width: 100vw !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  #app,
+  .app,
+  .page,
+  .game-page,
+  .pride-park,
+  .pridepark,
+  .screen,
+  .passage,
+  .passage-screen,
+  .creature-screen,
+  .creature-page,
+  .ritual-screen,
+  .reading-screen,
+  #scroll,
+  #scroll-inner {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .topbar,
+  .site-header,
+  .game-header,
+  .main-header,
+  .pride-header,
+  .hud-top,
+  .mobile-header,
+  #progress-wrap {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    min-height: var(--mobile-header-h) !important;
+    height: auto !important;
+    padding:
+      calc(var(--mobile-top-safe) + 8px)
+      var(--mobile-page-pad)
+      12px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background:
+      linear-gradient(180deg, rgba(1, 6, 10, 0.98), rgba(1, 6, 10, 0.82), rgba(1, 6, 10, 0)) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+
+  .bergen-pride-logo,
+  .bp-logo,
+  .site-logo,
+  .logo,
+  .brand-logo,
+  .progress-logo img,
+  .progress-logo {
+    width: 58px !important;
+    max-width: 58px !important;
+    height: auto !important;
+    justify-self: start !important;
+    align-self: center !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+  }
+
+  .header-actions,
+  .top-actions,
+  .language-access-row,
+  .hud-actions,
+  .nav-actions,
+  .progress-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .lang-toggle,
+  .language-toggle,
+  .accessibility-toggle,
+  .access-toggle,
+  .top-btn,
+  .nav-pill,
+  button[data-action="language"],
+  button[data-action="accessibility"],
+  #lang-toggle,
+  #access-toggle {
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 18px !important;
+    border-radius: 18px !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.10em !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  .accessibility-toggle,
+  .access-toggle,
+  button[data-action="accessibility"],
+  #access-toggle {
+    min-width: 148px !important;
+  }
+
+  .lang-toggle,
+  .language-toggle,
+  button[data-action="language"],
+  #lang-toggle {
+    min-width: 108px !important;
+  }
+
+  .hamburger,
+  .menu-button,
+  .nav-menu-button,
+  .mobile-menu-button,
+  button[aria-label*="menu" i],
+  button[aria-label*="meny" i] {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    z-index: 1002 !important;
+  }
+
+  body.creature-open .top-progress,
+  body.creature-open .progress-hud,
+  body.creature-open .creature-progress,
+  body.creature-open .hud-progress,
+  body.reading-open .top-progress,
+  body.reading-open .progress-hud,
+  body.reading-open .creature-progress,
+  body.reading-open .hud-progress,
+  body.ritual-open .top-progress,
+  body.ritual-open .progress-hud,
+  body.ritual-open .creature-progress,
+  body.ritual-open .hud-progress {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  main,
+  .main,
+  .content,
+  .main-content,
+  .game-content,
+  .passage-content,
+  .creature-content,
+  .ritual-content,
+  .reading-content,
+  #scroll {
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    padding-left: var(--mobile-page-pad) !important;
+    padding-right: var(--mobile-page-pad) !important;
+    padding-top: 18px !important;
+    padding-bottom: calc(110px + var(--mobile-bottom-safe)) !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+  }
+
+  body.has-fixed-header main,
+  body.has-fixed-header .main-content,
+  body.has-fixed-header .passage-content,
+  body.has-fixed-header .creature-content {
+    padding-top: calc(var(--mobile-header-h) + 18px) !important;
+  }
+
+  .creature-card,
+  .creature-panel,
+  .creature-detail,
+  .creature-shell,
+  .ritual-card,
+  .reading-card,
+  .reading-panel,
+  .archive-card,
+  .story-card,
+  .info-card,
+  .passage-card,
+  .p-body,
+  .creature-header,
+  .reading-ritual,
+  #tab-content {
+    width: var(--mobile-card-w) !important;
+    max-width: var(--mobile-card-w) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 18px !important;
+    margin-bottom: 22px !important;
+    padding: 22px 18px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  .creature-card,
+  .reading-card,
+  .ritual-card,
+  .passage-card,
+  .reading-ritual,
+  #tab-content {
+    border-radius: 24px !important;
+  }
+
+  .creature-card:first-child,
+  .reading-card:first-child,
+  .ritual-card:first-child,
+  .passage-card:first-child {
+    margin-top: 24px !important;
+  }
+
+  .creature-frame,
+  .reading-frame,
+  .ritual-frame,
+  .passage-frame,
+  .creature-reveal-scene,
+  .creature-image-stage {
+    width: var(--mobile-card-w) !important;
+    max-width: var(--mobile-card-w) !important;
+    margin: 0 auto !important;
+    padding: 16px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  .creature-card h1,
+  .creature-title,
+  .reading-card h1,
+  .ritual-card h1,
+  .passage-title,
+  .p-title {
+    font-size: clamp(1.45rem, 7vw, 2.25rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: 0.10em !important;
+    margin: 0 0 14px !important;
+    word-break: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .creature-card h2,
+  .reading-card h2,
+  .ritual-card h2,
+  .passage-card h2,
+  .p-body h2 {
+    font-size: clamp(1.05rem, 4.6vw, 1.45rem) !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.08em !important;
+    margin: 0 0 12px !important;
+  }
+
+  .creature-card p,
+  .reading-card p,
+  .ritual-card p,
+  .passage-card p,
+  .creature-text,
+  .folklore-text,
+  .archive-text,
+  .reading-text,
+  .p-body p,
+  #tab-content p {
+    font-size: clamp(1.02rem, 4.2vw, 1.22rem) !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0.01em !important;
+    text-align: left !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .folklore-panel,
+  .folklore-section,
+  .myth-panel,
+  .long-text-panel,
+  .lore,
+  .history {
+    width: var(--mobile-card-w) !important;
+    max-width: var(--mobile-card-w) !important;
+    margin: 18px auto !important;
+    padding: 20px 18px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    text-align: left !important;
+  }
+
+  .folklore-panel p,
+  .folklore-section p,
+  .myth-panel p,
+  .long-text-panel p {
+    font-size: clamp(1rem, 4vw, 1.16rem) !important;
+    line-height: 1.55 !important;
+    text-align: left !important;
+  }
+
+  .reading-choice,
+  .ritual-choice,
+  .choice-card,
+  .choice-option,
+  .reading-option {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 12px 0 !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .reading-choice h3,
+  .ritual-choice h3,
+  .choice-card h3 {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.14em !important;
+    margin: 0 0 8px !important;
+  }
+
+  .reading-choice p,
+  .ritual-choice p,
+  .choice-card p {
+    font-size: 1.02rem !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+  }
+
+  .current-trace,
+  .active-trace,
+  .aktuelt-spor,
+  .selected-reading,
+  .reading-summary {
+    width: 100% !important;
+    padding: 16px !important;
+    margin: 18px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .current-trace p,
+  .active-trace p,
+  .aktuelt-spor p,
+  .selected-reading p {
+    font-size: clamp(1.08rem, 4.8vw, 1.35rem) !important;
+    line-height: 1.45 !important;
+  }
+
+  .creature-actions,
+  .reading-actions,
+  .ritual-actions,
+  .passage-actions,
+  .bottom-actions,
+  .action-row,
+  .choices {
+    width: var(--mobile-card-w) !important;
+    max-width: var(--mobile-card-w) !important;
+    margin: 22px auto calc(88px + var(--mobile-bottom-safe)) !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .creature-actions .wide,
+  .reading-actions .wide,
+  .ritual-actions .wide,
+  .passage-actions .wide,
+  .bottom-actions .wide,
+  .action-row .wide,
+  .creature-actions button:last-child:nth-child(odd),
+  .reading-actions button:last-child:nth-child(odd),
+  .ritual-actions button:last-child:nth-child(odd),
+  .passage-actions button:last-child:nth-child(odd),
+  .choices button:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  .creature-actions button,
+  .reading-actions button,
+  .ritual-actions button,
+  .passage-actions button,
+  .bottom-actions button,
+  .action-row button,
+  .back-button,
+  .restart-button,
+  .map-button,
+  .choice {
+    min-height: 58px !important;
+    height: auto !important;
+    padding: 12px 14px !important;
+    font-size: clamp(0.92rem, 4vw, 1.12rem) !important;
+    line-height: 1.22 !important;
+    letter-spacing: 0.10em !important;
+    white-space: normal !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .creature-image,
+  .creature-portrait,
+  .being-image,
+  .creature-visual,
+  .archive-image,
+  .creature-reveal-media img,
+  .creature-image-frame img {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto 18px !important;
+    display: block !important;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--mobile-header-h) + 24px) !important;
+  }
+
+  .menu-panel,
+  .nav-panel,
+  .drawer,
+  .mobile-drawer {
+    width: min(88vw, 360px) !important;
+    max-width: 88vw !important;
+    right: 12px !important;
+    left: auto !important;
+    top: calc(var(--mobile-header-h) - 20px) !important;
+    max-height: calc(100svh - var(--mobile-header-h) - var(--mobile-bottom-safe)) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body.mobile-fullscreen-state {
+    overflow: hidden !important;
+    height: 100svh !important;
+    max-height: 100svh !important;
+  }
+
+  body.mobile-fullscreen-state .creature-found-screen,
+  body.mobile-fullscreen-state .found-creature-screen,
+  body.mobile-fullscreen-state .creature-transition-screen,
+  body.mobile-fullscreen-state .awaken-screen,
+  body.mobile-fullscreen-state .wake-screen,
+  body.mobile-fullscreen-state .ritual-intro-screen,
+  body.mobile-fullscreen-state .reading-intro-screen,
+  body.mobile-fullscreen-state #passage-ritual.show,
+  body.mobile-fullscreen-state .creature-awakening-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    overflow-y: auto !important;
+    z-index: 3000 !important;
+  }
+}
+
+@media (max-width: 390px) and (orientation: portrait) {
+  :root {
+    --mobile-header-h: 118px;
+    --mobile-page-pad: 12px;
+    --mobile-card-w: 94vw;
+  }
+
+  .lang-toggle,
+  .language-toggle,
+  .accessibility-toggle,
+  .access-toggle,
+  .top-btn,
+  .nav-pill,
+  #lang-toggle,
+  #access-toggle {
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 14px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .accessibility-toggle,
+  .access-toggle,
+  #access-toggle {
+    min-width: 132px !important;
+  }
+
+  .lang-toggle,
+  .language-toggle,
+  #lang-toggle {
+    min-width: 96px !important;
+  }
+
+  .bergen-pride-logo,
+  .bp-logo,
+  .site-logo,
+  .logo,
+  .brand-logo,
+  .progress-logo img,
+  .progress-logo {
+    width: 50px !important;
+    max-width: 50px !important;
+  }
+
+  .creature-card,
+  .reading-card,
+  .ritual-card,
+  .passage-card,
+  .p-body,
+  .creature-header,
+  .reading-ritual,
+  #tab-content {
+    padding: 18px 14px !important;
+  }
+
+  .creature-actions,
+  .reading-actions,
+  .ritual-actions,
+  .passage-actions,
+  .bottom-actions,
+  .action-row,
+  .choices {
+    grid-template-columns: 1fr !important;
+  }
+
+  .creature-actions button,
+  .reading-actions button,
+  .ritual-actions button,
+  .passage-actions button,
+  .bottom-actions button,
+  .action-row button,
+  .choices button {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  #passage-ritual {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2000 !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #passage-ritual.show {
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow-y: auto !important;
+    pointer-events: auto !important;
+  }
+
+  .creature-awakening-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: 3000 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -12944,6 +13621,53 @@ let passageRitualTimeout = null;
 let passageRitualEndsAt = 0;
 let legendaryDisplayTimeout = null;
 
+function resetMobileScroll() {
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  if (!isMobile) return;
+
+  requestAnimationFrame(() => {
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+
+    const scrollers = document.querySelectorAll(
+      '.main-content, .game-content, .passage-content, .creature-content, .reading-content, .ritual-content, .creature-found-screen, .awaken-screen, .wake-screen, .creature-transition-screen, #scroll, #scroll-inner, #passage-ritual'
+    );
+
+    scrollers.forEach(el => {
+      if (el && typeof el.scrollTo === 'function') {
+        try {
+          el.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } catch (e) {
+          el.scrollTo(0, 0);
+        }
+      } else if (el) {
+        el.scrollTop = 0;
+      }
+    });
+  });
+}
+
+function lockMobileFullScreenState(stateName) {
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  if (!isMobile) return;
+
+  document.body.classList.add('mobile-fullscreen-state');
+
+  if (stateName) {
+    document.body.dataset.mobileState = stateName;
+  }
+
+  resetMobileScroll();
+}
+
+function unlockMobileFullScreenState() {
+  document.body.classList.remove('mobile-fullscreen-state');
+  delete document.body.dataset.mobileState;
+}
+
 function prefersReducedPassageMotion() {
   return document.body.classList.contains('access-low-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -12963,6 +13687,7 @@ function showPassageRitual(fromPassage, toPassage) {
   if (!hasVisiblePassage && toPassage === 'start') {
     ritual.classList.remove('show');
     document.body.classList.remove('passage-transition-active');
+    unlockMobileFullScreenState();
     passageRitualEndsAt = 0;
     return { swapDelay: 0 };
   }
@@ -12979,12 +13704,14 @@ function showPassageRitual(fromPassage, toPassage) {
   void ritual.offsetWidth;
   document.body.classList.add('passage-transition-active');
   ritual.classList.add('show');
+  lockMobileFullScreenState('creature-transition');
   const lowMotion = prefersReducedPassageMotion();
   const ritualDuration = lowMotion ? 160 : 620;
   passageRitualEndsAt = performance.now() + ritualDuration;
   passageRitualTimeout = setTimeout(() => {
     ritual.classList.remove('show');
     document.body.classList.remove('passage-transition-active');
+    unlockMobileFullScreenState();
     if (performance.now() >= passageRitualEndsAt) passageRitualEndsAt = 0;
   }, ritualDuration);
   return { swapDelay: lowMotion ? 30 : (mode === 'map' ? 180 : 140) };
@@ -13071,6 +13798,7 @@ function go(passage, opts = {}) {
     showAgeGate(passage, opts);
     return;
   }
+  resetMobileScroll();
   const fromPassage = document.body?.dataset.passage || state.current || '';
   const transition = showPassageRitual(fromPassage, passage);
   haptic([50, 40, 80, 40, 50]);
@@ -13103,6 +13831,7 @@ function go(passage, opts = {}) {
     si.classList.add('fade-in');
     si.style.opacity = 1;
     document.getElementById('scroll').scrollTop = 0;
+    resetMobileScroll();
     if (passage === 'map') {
       requestAnimationFrame(() => {
         initMap();
@@ -13239,6 +13968,7 @@ function bindChoices() {
       const opts = el.dataset.opts ? JSON.parse(el.dataset.opts) : {};
       const navOpts = tgt === 'start' ? { ...opts, forceStart: true } : opts;
       if (el.dataset.found) {
+        lockMobileFullScreenState('creature-transition');
         markFound(el.dataset.found);
         if (window.pulsePrideWeather) {
           const discoveryWeather = { nokken:'water', huldra:'forest', fossegren:'music', draugen:'water', mare:'dream', bergtroll:'stone' };
@@ -13638,7 +14368,7 @@ function initMap() {
   if (!wrap) return;
   const canvas = document.getElementById('map-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const ctx = canvas.getContext('2d', { willReadFrequently: false });
   const tooltip = document.getElementById('map-tooltip');
   const runToken = ++mapRenderToken;
   ensureTerrainToggleBinding();
@@ -13764,7 +14494,7 @@ function initMap() {
       return;
     }
     
-    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.25 : 1.5);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -13852,7 +14582,7 @@ function initMap() {
   }
 
   function draw() {
-    const dpr = Math.min(devicePixelRatio||1, window.innerWidth < 800 ? 1.25 : 1.5);
+    const dpr = Math.min(devicePixelRatio||1, 1.5);
     const W = canvas.width/dpr, H = canvas.height/dpr;
     const parkPath = (pts) => { ctx.beginPath(); pts.forEach(([fx,fy],i)=> i===0?ctx.moveTo(fx*W,fy*H):ctx.lineTo(fx*W,fy*H)); ctx.closePath(); };
 
@@ -14729,7 +15459,7 @@ function kittelsenCanvas(creature, w=300, h=200) {
   const id = 'kit-' + creature + '-' + Date.now();
   setTimeout(()=>{
     const canvas = document.getElementById(id); if(!canvas) return;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const ctx = canvas.getContext('2d', { willReadFrequently: false });
     const dpr = devicePixelRatio||1;
     canvas.width = w*dpr; canvas.height = h*dpr;
     canvas.style.width=w+'px'; canvas.style.height=h+'px';
@@ -16234,7 +16964,8 @@ const PASSAGES = {
       <div class="info-card"><div class="info-label"></div><div class="info-val">Saturday June 6, 2026<br>22:00 to 03:00</div></div>
       <div class="info-card"><div class="info-label">LOCATION</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
       <div class="info-card"><div class="info-label">THEME</div><div class="info-val">Norwegian folklore &amp; queer future<br>Sound-reactive forest installation</div></div>
-      <div class="info-card"><div class="info-label">CONTRIBUTORS</div><div class="info-val">Club Seduction<br>Dennis Van Gorkum<br>Logan Moore<br>Witch Princess</div></div>
+      <div class="info-card"><div class="info-label">PERFORMERS</div><div class="info-val">Selina (Huldra)<br>Aftab (Fossegrimen)<br>Logan Moore (Nøkken)<br>Dennixx (Draugen)<br>Diesel / Daniel Soheili (Bergtrollet)<br>Alma Adore (Mare)</div></div>
+      <div class="info-card"><div class="info-label">DJs</div><div class="info-val">Witch Princess<br>DJ Pizza$lut / Nina Lyons</div></div>
       <div class="info-card"><div class="info-label">AGE LIMIT</div><div class="info-val">18 years. ID required.<br>Ticket required. bergenpride.no</div></div>
     </div>
     <p>The forest that is the background for this game is also the visual installation at Marinehagen this night. Kittelsen's creatures live in real time with the music. The Bergen mountain silhouette with wireframe mesh. Northern lights. Fossegrimen's strings in pride colors. Nøkkens eyes over Langedammen. Draugen rises with the names the water refused to forget. Here folklore becomes club ritual. Here shame becomes movement.</p>
@@ -16262,7 +16993,8 @@ const PASSAGES = {
       <div class="info-card"><div class="info-label"></div><div class="info-val">Lørdag 6. juni 2026<br>22:00 til 03:00</div></div>
       <div class="info-card"><div class="info-label">STED</div><div class="info-val">Marinehagen, Bergen<br>Thormøhlens gate 53E, 5006 Bergen</div></div>
       <div class="info-card"><div class="info-label">TEMA</div><div class="info-val">Norsk folklore &amp; skeiv fremtid<br>Lydreaktiv skogsinstallasjon</div></div>
-      <div class="info-card"><div class="info-label">MEDVIRKENDE</div><div class="info-val">Club Seduction<br>Dennis Van Gorkum<br>Logan Moore<br>Witch Princess</div></div>
+      <div class="info-card"><div class="info-label">UTØVERE</div><div class="info-val">Selina (Huldra)<br>Aftab (Fossegrimen)<br>Logan Moore (Nøkken)<br>Dennixx (Draugen)<br>Diesel / Daniel Soheili (Bergtrollet)<br>Alma Adore (Mare)</div></div>
+      <div class="info-card"><div class="info-label">DJs</div><div class="info-val">Witch Princess<br>DJ Pizza$lut / Nina Lyons</div></div>
       <div class="info-card"><div class="info-label">ALDERSGRENSE</div><div class="info-val">18 år. ID kreves.<br>Billett kreves. bergenpride.no</div></div>
     </div>
     <p>Skogen som er bakgrunn for dette spillet er også den visuelle installasjonen på Marinehagen denne natten. Kittelsens skapninger lever i sanntid med musikken. Bergen-fjellsilhuetten med wireframe-nett. Nordlys. Fossegrimenes strenger i pridefargene. Nøkkens øyne over Langedammen. Draugen stiger opp med navnene vannet nektet å glemme. Her blir folklore til klubbritual. Her blir skam til bevegelse.</p>
@@ -16471,25 +17203,28 @@ nokken: {
     folklore: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Nøkken lives in the water. That is the simplest thing one can say about him, and it is more or less all one needs to know. He plays the fiddle. Anyone who hears him walks towards the sound without knowing why. He can take the shape of a horse with a wet mane, of a man with wet hair, of a voice coming from nowhere. He is not evil. He is not kind. He is the water, and water wants what it wants.</p>
-        <p>In the old days, people threw metal into the water before crossing a bridge. It was for Nøkken. He took his due, and then he let them be.</p>
+        <p>Nøkken belongs to the water. In Norwegian folk belief he is a water spirit living in rivers, lakes, ponds and dark waters. He is known for luring people closer to the water — often until they lose their footing, wade out into the depths, or drown.</p>
+        <p>Nøkken can appear in many forms. Sometimes he is a man standing at the water's edge, sometimes a log, a sound, an animal or a horse. What makes him dangerous is not only that he attacks. It is that he makes the boundary between solid ground and water seem less clear.</p>
+        <p>In some traditions Nøkken is also linked to music. His tones can be beautiful, but they are never neutral. They lure, bind and pull the body towards the water. To meet Nøkken is therefore to meet a threshold: between land and water, control and pull, life and disappearance.</p>
       </div>
     ` : `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Nøkken bor i vannet. Det er det enkleste man kan si om ham, og det er omtrent alt man trenger å vite. Han spiller fele. Den som hører ham, går mot lyden uten å skjønne hvorfor. Han kan ta form av en hest med våt manke, av en mann med vått hår, av en stemme som kommer fra ingen steder. Han er ikke ond. Han er ikke god. Han er vannet, og vannet vil ha det det vil ha.</p>
-        <p>I gamle dager kastet folk metall i vannet før de gikk over en bro. Det var for Nøkken. Han fikk sitt, så lot han dem være.</p>
+        <p>Nøkken holder til ved vannet. I norsk folketro er han et vannvette som lever i elver, tjern, innsjøer og mørke vann. Han er kjent for å lokke mennesker nærmere vannet, ofte slik at de mister fotfestet, går ut i dypet eller drukner.</p>
+        <p>Nøkken kan vise seg i flere skikkelser. Noen ganger er han en mann ved vannkanten, noen ganger en trestokk, en lyd, et dyr eller en hest. Det farlige ved Nøkken er ikke bare at han angriper. Det farlige er at han får grensen mellom trygg grunn og vann til å virke mindre tydelig.</p>
+        <p>I noen tradisjoner er Nøkken også knyttet til musikk. Tonene hans kan være vakre, men de er aldri nøytrale. De lokker, binder og trekker kroppen mot vannet. Å møte Nøkken er derfor å møte en grense: mellom land og vann, kontroll og dragning, liv og forsvinning.</p>
       </div>
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
+        <p class="creature-lede">In Pride Park, Nøkken is not an enemy to defeat but a memory of everything that had to exist in hiding. Water keeps secrets. Some people met where no one could see them. Some had to learn to move carefully through the city — close enough to community to feel it, but far enough away to be safe. Nøkken becomes a figure for hidden meetings, desire and risk. He is a reminder that the queer has not always been visible, but it has always been there, beneath the surface.</p>
         <p class="history">Section 213 of Norwegian criminal law made sex between men illegal from 1902 to 1972. For seventy years, love was a crime. Nygårdsvannet lies where it lies — central, open, but surrounded by trees. At night it was dark enough. The men who met here had nowhere else to go. They did not meet because the park was romantic. They met because it was the only option.</p>
         <p>Nøkken saw them. He has seen everyone who has come here, every night for a hundred years. He has never said a word to anyone.</p>
         <p>In 1972 the law was repealed. The water is still the same water.</p>
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Nøkken lytter under vannet. I norsk folketro lokker han dem som våger seg for nær. I denne skogen vokter han et minne om skjulte møter. Frem til 1972 var seksuelle handlinger mellom menn straffbart i Norge under straffelovens §213, og parker som Byparken i Bergen var dokumenterte rom for diskré liv. Nøkken bærer disse stillhetene videre. <em>(Skeivt arkiv, UiB)</em></p>
+        <p class="creature-lede">I Pride Park blir Nøkken ikke en fiende som skal beseires, men et minne om alt som har måttet finnes i skjul. Vannet holder på hemmeligheter. Noen møttes der ingen så dem. Noen måtte lære å bevege seg forsiktig gjennom byen, nær nok til fellesskapet til å kjenne det, men langt nok unna til å være trygge. Nøkken blir derfor en figur for skjulte møter, begjær og risiko. Han minner om at det skeive ikke alltid har vært synlig, men det har alltid vært der, under overflaten. <em>(Skeivt arkiv, UiB)</em></p>
         <p class="history">Paragraf 213 i den norske straffeloven gjorde sex mellom menn ulovlig fra 1902 til 1972. I sytti år var kjærligheten kriminell. Nygårdsvannet ligger der det ligger — sentralt, åpent, men omgitt av trær. Om natten var det mørkt nok. Mennene som møttes her hadde ikke andre steder å gå. De møttes ikke fordi parken var romantisk. De møttes fordi den var den eneste muligheten.</p>
         <p>Nøkken så dem. Han har sett alle som har kommet hit, hver natt i hundre år. Han har aldri sagt et ord til noen.</p>
         <p>I 1972 ble paragrafen opphevet. Vannet er fortsatt det samme vannet.</p>
@@ -16524,25 +17259,28 @@ nokken: {
     folklore: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Huldra is beautiful from the front and hollow at the back. Or she has a tail — a cow's tail, a fox's tail, depending on who tells the story. She lives in the forest. She falls in love with men. Sometimes she marries them. Then she has to hide the tail.</p>
-        <p>That is what the story says. What the story does not say is what happens if she stops hiding it.</p>
+        <p>Huldra belongs to the forest, the mountains and the summer-farm landscape. In Norwegian folk belief she is a female being connected to the huldrfolk — the hidden people, the underground folk. She can be beautiful, alluring and musical, but her body reveals that she does not fully belong to the human world. In many stories she has a tail, a hollow back, or another mark that must be concealed.</p>
+        <p>Huldra can lure people into the forest or the mountain. She can enchant them, hold them fast, confuse them or draw them into a space beyond the human. At the same time she is not simply evil. She can help, warn, make agreements and guard places.</p>
+        <p>What matters most about Huldra is the doubleness. She is visible and hidden at the same time. She can look like a person, but she cannot be read as fully human. She stands at the border between nature and culture, attraction and danger, recognition and strangeness.</p>
       </div>
     ` : `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Huldra er vakker forfra og hul bak. Eller hun har en hale — en kuhale, en revehale, kommer an på hvem som forteller. Hun bor i skogen. Hun blir forelsket i menn. Av og til gifter hun seg med dem. Da må hun skjule halen.</p>
-        <p>Det er det fortellingen sier. Det fortellingen ikke sier, er hva som skjer hvis hun slutter å skjule den.</p>
+        <p>Huldra hører til i skog, fjell og seterlandskap. I norsk folketro er hun et kvinnelig vesen knyttet til huldrefolket og de underjordiske. Hun kan være vakker, lokkende og musikalsk, men kroppen hennes avslører at hun ikke hører helt til menneskenes verden. I mange fortellinger har hun hale, hul rygg eller et annet tegn som må skjules.</p>
+        <p>Huldra kan lokke mennesker inn i skogen eller fjellet. Hun kan bergta dem, holde dem fast, forvirre dem eller føre dem inn i et annet rom enn det menneskelige. Samtidig er hun ikke bare ond. Hun kan hjelpe, advare, inngå avtaler og vokte steder.</p>
+        <p>Det viktigste ved Huldra er dobbeltheten. Hun er synlig og skjult på samme tid. Hun kan ligne et menneske, men ikke leses helt som et menneske. Hun står ved grensen mellom natur og kultur, tiltrekning og fare, gjenkjennelse og fremmedhet.</p>
       </div>
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
+        <p class="creature-lede">In Pride Park, Huldra becomes a figure for readability. She knows what it means for a body to be interpreted before you get to explain yourself. She knows what it costs to be revealed, but also what it can mean to refuse to make yourself fully legible to others. Huldra carries not only shame or danger. She carries the right to be beautiful, incomprehensible and self-determined. She shows that what is hidden is not always a defeat. Sometimes it is a survival strategy.</p>
         <p class="history">Trans people in Norway only gained legal recognition of gender without surgery in 2016. Before that, you had to be sterilised to become who you were. Think about that. You had to give up one thing to be allowed to be another.</p>
         <p>Bergen has had queer women and trans people using Nygårdsparken since the 1970s. They met here because they could be themselves here. They went home and were someone else.</p>
         <p>Huldra understood. She has always understood. The difference is that in the park now, this week in June, no one needs to hide the tail.</p>
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Huldra speider mellom trærne. Hun skjuler halen under stakken og bærer skogens stillhet i kroppen. Hennes skjul er ikke svik. Det er overlevelse. Norsk transhistorie er full av slike skjul, av skjær mellom å vise og å beskytte. Huldra peker tilbake til alle de halene som ble pakket bort i en tid da kjønn ikke fikk være sitt eget. <em>(Kristiansen 2008; Jordåen 2010)</em></p>
+        <p class="creature-lede">I Pride Park blir Huldra en figur for lesbarhet. Hun vet hva det betyr at kroppen blir tolket før man får forklare seg selv. Hun vet hva det koster å bli avslørt, men også hva det kan bety å nekte å gjøre seg helt lesbar for andre. Huldra bærer ikke bare skam eller fare. Hun bærer retten til å være vakker, uforståelig og selvbestemt. Hun viser at det skjulte ikke alltid er et nederlag. Noen ganger er det en overlevelsesstrategi. <em>(Kristiansen 2008; Jordåen 2010)</em></p>
         <p class="history">Transpersoner i Norge fikk juridisk anerkjennelse av kjønn uten kirurgi først i 2016. Før det måtte du steriliseres for å bli den du var. Tenk på det. Du måtte gi opp én ting for å få lov til å være en annen.</p>
         <p>Bergen har hatt skeive kvinner og transpersoner som har brukt Nygårdsparken siden 1970-tallet. De møttes her fordi de kunne være seg selv her. De gikk hjem og var noen andre.</p>
         <p>Huldra forsto det. Hun har forstått det hele tiden. Forskjellen er at i parken nå, denne uken i juni, trenger ingen å skjule halen.</p>
@@ -16577,28 +17315,29 @@ nokken: {
     folklore: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Fossegrimen plays the hardingfele fiddle in the waterfall. He teaches, but you have to pay. A piece of meat, the old ones said. In Bergen we throw a skillingsbolle backwards over the shoulder, and it has to be a Thursday evening, and you say nothing until it hits the water. Then he comes. He takes your hand, and he teaches you to play until the trees dance and the strings bleed.</p>
-        <p>Edvard Grieg grew up in Bergen. There is no proof he ever met Fossegrimen. But listen to the Holberg Suite again and tell me he didn't.</p>
+        <p>Fossegrimen lives at the waterfall and the mill. In Norwegian folk belief he is a supernatural being connected to the sound of water — above all to fiddle-playing. He plays in dark and quiet evenings, and his tones can lure people towards the falls.</p>
+        <p>Those who wished to learn from Fossegrimen had to bring an offering. In several legends, meat or food is left at the falls or the mill. The quality of the offering determines what knowledge is returned. A poor offering gives poor playing. A worthy offering can yield music powerful enough to move people, animals and landscape.</p>
+        <p>Fossegrimen is therefore not only a musician. He is a master-teacher at a dangerous threshold. His music comes from the water, from the dark, and from the risk of approaching something you cannot control.</p>
       </div>
     ` : `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Fossegrimen spiller hardingfele i fossen. Han lærer bort, men du må betale. Et stykke kjøtt sa de gamle. I Bergen kaster vi en skillingsbolle baklengs over skulderen, og det skal være en torsdag kveld, og du sier ingenting før den treffer vannet. Da kommer han. Han tar deg i hånden, og han lærer deg å spille så trærne danser og strengene blør.</p>
-        <p>Edvard Grieg vokste opp i Bergen. Det er ikke bevist at han noen gang traff Fossegrimen. Men hør på Holberg-suiten igjen og fortell meg at han ikke har det.</p>
+        <p>Fossegrimen bor ved fossen og kvernen. I norsk folketro er han et overnaturlig vesen knyttet til vannets lyd, særlig til felespill. Han spiller i mørke og stille kvelder, og tonene hans kan lokke mennesker mot fossen.</p>
+        <p>Den som ville lære å spille av Fossegrimen, måtte gi et offer. I flere sagn legges mat, kjøtt eller annet ved fossen eller kvernen. Gaven avgjør hva slags lærdom man får tilbake. Et dårlig offer gir dårlig spill. Et godt offer kan gi musikk med kraft nok til å bevege både mennesker, dyr og landskap.</p>
+        <p>Fossegrimen er derfor ikke bare en musiker. Han er en læremester ved en farlig grense. Musikken hans kommer fra vannet, fra mørket og fra risikoen ved å nærme seg noe man ikke kontrollerer.</p>
       </div>
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
+        <p class="creature-lede">In Pride Park, Fossegrimen is about sound as transmission. He teaches something that cannot be owned alone. Music becomes a community, a practice, a way of passing experience forward. He never taught the most powerful. He taught those who needed a place to belong.</p>
         <p>Music has always been a space where queer people could exist. Cabaret. Drag. Folk song. Choir. When words didn't work, the note did. When you weren't allowed to say "I love him," you could sing it, and no one could take that from you.</p>
-        <p class="history">In Bergen there is a line running from Grieg to the stage today. From Den Nationale Scene to Fincken. From the choir halls to Pride Park. It is the same line. It has only been hidden under other names.</p>
-        <p>Fossegrimen never taught the greatest. He taught those who needed it most.</p>
+        <p class="history"><strong>Bergen sound / poetic city layer</strong><br>This is an associative Pride Park interpretation, not folklore fact. In Bergen, Fossegrimen's sound line can be drawn from the waterfall and folk music to queer stages, dance floors and spaces where sound has carried community. Fincken, Bergen's longest-running queer venue, opened in 1992 and serves here as a local memory point: a place where voices, bodies and music could gather when other rooms were not open enough. In this reading, Fossegrimen is not Grieg but a sound-keeper — standing at the crossing between water, instrument and body.</p>
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Fossegrimen spiller for den som lytter. Han bytter sanger mot blod og brennevin, men aldri mot regler. I denne skogen er han kunstneren som har vandret i skeive miljøer i over hundre år, fra hemmelige sammenkomster til klubber som Fincken. Tonen hans bærer det som aldri fikk skrives ned. <em>(Skeivopedia; Skeivt arkiv, UiB)</em></p>
+        <p class="creature-lede">I Pride Park handler Fossegrimen om lyd som overføring. Han lærer bort noe som ikke kan eies alene. Musikk blir et fellesskap, en praksis og en måte å føre erfaring videre på. Han lærte aldri bort til de mektigste. Han lærte bort til dem som trengte et rom å høre til i. <em>(Skeivopedia; Skeivt arkiv, UiB)</em></p>
         <p>Musikk har alltid vært et rom hvor skeive kunne være. Cabaret. Drag. Visesang. Korsang. Når ord ikke gikk, gikk tonen. Når man ikke fikk lov å si «jeg elsker ham», kunne man synge det, og ingen kunne ta deg.</p>
-        <p class="history">I Bergen finnes det en linje fra Grieg til scenen i dag. Fra Den Nationale Scene til Fincken. Fra korsalene til Pride Park. Det er den samme linjen. Den har bare vært skjult under andre navn.</p>
-        <p>Fossegrimen lærte aldri bort til de største. Han lærte bort til dem som trengte det mest.</p>
+        <p class="history"><strong>Bergen lyd / poetisk bylag</strong><br>Dette er en assosiativ Pride Park-tolkning, ikke folketro-fakta. I Bergen kan Fossegrimenes lydlinje trekkes fra fossen og folkemusikken til skeive scener, dansegulv og steder der lyd har båret fellesskap. Fincken, Bergens lengstlevende skeive utested, åpnet i 1992 og fungerer her som et lokalt minnepunkt: et sted der stemmer, kropper og musikk kunne samles når andre rom ikke var åpne nok. I denne tolkningen blir Fossegrimen ikke Grieg, men en lydvokter — han står ved overgangen mellom vann, instrument og kropp.</p>
       </div>
     `,
     park: (kit) => LANG.current === 'en' ? `
@@ -16630,23 +17369,28 @@ nokken: {
     folklore: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Draugen is a man who drowned and was not buried. He sails in half a boat along the coast. He screams when the wind rises. Fishermen on the west coast heard him every winter. Those who did not come home sometimes became Draugen themselves. That is how it worked. You became who you were forgotten as.</p>
+        <p>Draugen is a revenant. In older folk belief he could be a dead person returning to haunt the living. Later he becomes especially connected to the sea: a drowned person who has found no rest, who was never given consecrated ground, or who still drifts in the boundary between ocean and land.</p>
+        <p>Draugen can appear at sea, in a boat, by the boathouse or along the coast. He often warns of death, accident or danger. To meet Draugen is to meet something unfinished. The sea took the body, but the story comes back.</p>
+        <p>Draugen is therefore not only a creature of terror. He is a sign of restless death, loss, omen and haunting. He carries what disappeared, but never stopped acting.</p>
       </div>
     ` : `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Draugen er en mann som druknet og ikke ble begravet. Han seiler i en halv båt langs kysten. Han skriker når det blåser. Fiskere på Vestlandet hørte ham hver vinter. De som ikke kom hjem, ble av og til Draugen selv. Det var slik det fungerte. Du ble den du ble glemt som.</p>
+        <p>Draugen er en gjenganger. I eldre folketro kunne draugen være en avdød som gikk igjen og hjemsøkte de levende. Senere blir han særlig knyttet til sjøen: en druknet person som ikke har fått hvile, ikke har kommet i vigslet jord, eller som fortsatt driver i grensen mellom hav og land.</p>
+        <p>Draugen kan vise seg ved sjøen, i båt, ved naust eller langs kysten. Han varsler ofte død, ulykke eller fare. Møtet med Draugen er et møte med det som ikke er avsluttet. Havet har tatt kroppen, men historien kommer tilbake.</p>
+        <p>Draugen er derfor ikke bare et skremmevesen. Han er et tegn på urolig død, tap, varsel og hjemsøkelse. Han bærer med seg det som forsvant, men som ikke sluttet å virke.</p>
       </div>
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
+        <p class="creature-lede">In Pride Park, Draugen becomes an archive figure for loss and unfinished stories. He is a reminder of those who found no place in the official narrative, yet keep returning. Draugen is about memories that cannot be fully buried. He carries grief, warning and survival. In a queer archive, he is the voice of what almost disappeared — but is still calling from the water's edge.</p>
         <p class="history">The AIDS epidemic struck Bergen in the 1980s and 90s. Men died. They were young. Many had not told their families who they were, and the families brought them home and buried them under a name that was not the whole of them. Some were not buried at all — others took care of that.</p>
         <p>We do not know all the names. That is the point.</p>
         <p>Draugen is for them. Not as a ghost. As a reminder. The park you are standing in now is the park they walked in. It is theirs too, still.</p>
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Draugen stiger fra dypet. Han er den glemte sjømannen, det navnet ingen sa høyt. I denne skogen bærer han AIDS-krisens tap, alle de unge mennene Norge mistet på 1980-tallet. Karen-Christine Friele kjempet for at de skulle få navn igjen. Draugen bærer dem videre. <em>(Karen-Christine Friele-arkivet, Skeivt arkiv)</em></p>
+        <p class="creature-lede">I Pride Park blir Draugen en arkivfigur for tap og uferdige historier. Han minner om dem som ikke fikk plass i den offisielle fortellingen, men som likevel fortsetter å vende tilbake. Draugen handler om minner som ikke kan begraves helt. Han bærer sorg, varsel og overlevelse. I et skeivt arkiv er han stemmen fra det som nesten ble borte, men som fortsatt roper fra vannkanten. Karen-Christine Friele kjempet for at de skulle få navn igjen. Draugen bærer dem videre. <em>(Karen-Christine Friele-arkivet, Skeivt arkiv)</em></p>
         <p class="history">Aidsepidemen rammet Bergen på 1980- og 90-tallet. Menn døde. De var unge. Mange av dem hadde ikke fortalt familien sin hvem de var, og familien tok dem hjem og begravet dem under et navn som ikke var hele dem. Noen ble ikke begravet i det hele tatt — andre tok hånd om det.</p>
         <p>Vi vet ikke alle navnene. Det er det som er saken.</p>
         <p>Draugen er for dem. Ikke som spøkelse. Som påminnelse. Den parken du står i nå, er parken de gikk i. Den er deres også, fortsatt.</p>
@@ -16681,25 +17425,28 @@ nokken: {
     folklore: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>The mountain troll lives in the rock. It has lived there a long time. How long is not easy to say — the troll itself does not know, and if it did, it would not answer. The troll is not angry. The troll is not kind. The troll is old. That is the main thing.</p>
-        <p>If you are quiet enough when you walk past the rock, you can hear it breathing.</p>
+        <p>The mountain troll belongs to the mountain, the stone and the old landscape. In Norwegian folk belief, trolls, giants and related beings are connected to superhuman size, strength and age. They live outside the human order — often in cliffs, mountains, forests or remote landscapes.</p>
+        <p>Trolls can be dangerous, foolish, wise, ancient, greedy or bound to the place they come from. Many stories explain stones, rock formations and landscapes as traces left by trolls or giants. The trolls belong to a different time than humans, but they still exist as impressions in the world.</p>
+        <p>The mountain troll is therefore not simply a monster. It is the body of the landscape. It carries weight, time, stone and memories of forces greater than any human.</p>
       </div>
     ` : `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Bergtrollet bor i berget. Det har bodd der lenge. Hvor lenge er ikke lett å si — trollet selv vet det ikke, og hvis det visste det, ville det ikke svart. Trollet er ikke sint. Trollet er ikke snill. Trollet er gammelt. Det er hovedsaken.</p>
-        <p>Hvis du er stille nok når du går forbi berget, hører du det puste.</p>
+        <p>Bergtrollet hører til i fjellet, steinen og det gamle landskapet. I norsk folketro er troll, jutuler og lignende vesener knyttet til overmenneskelig størrelse, styrke og alder. De lever utenfor menneskenes orden, ofte i berg, fjell, skog eller øde landskap.</p>
+        <p>Troll kan være farlige, dumme, kloke, eldgamle, grådige eller bundet til stedet de kommer fra. Mange fortellinger forklarer steiner, fjellformasjoner og landskap som spor etter troll eller jutuler. Trollene tilhører en annen tid enn menneskene, men de finnes fortsatt som avtrykk i verden.</p>
+        <p>Bergtrollet er derfor ikke bare et monster. Det er landskapets kropp. Det bærer tyngde, tid, stein og minner om krefter større enn mennesket.</p>
       </div>
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
+        <p class="creature-lede">In Pride Park, the mountain troll becomes a guardian figure. It is not to be defeated. It is to be recognised. It carries the weight of what has lasted a long time, even when it was hidden. The troll points towards queer history that has lain in the city like stone: silent, pressed down, but still there. It reminds the player that community does not always begin as light and celebration. Sometimes it begins as something heavy that refuses to disappear.</p>
         <p class="history">The first Norwegian queer organisation was DF-48, Den Norske Forening 48, which became Det Norske Forbundet av 1948 (DNF-48). In Vestland, that history continues today through FRI Vestland. That means there has been queer organising in this city for over fifty years.</p>
         <p>It also means there are queer Bergensers who remember when it was illegal. Who remember the first Pride parade in Norway. Who remember when AIDS came. Who remember the day they could marry. They are still here. Many of them will be in the park that weekend.</p>
         <p>The mountain troll has seen it all. It remembers from before. If you want to know something, ask the elders in the park. They are the troll's people.</p>
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Bergtrollet sover i fjellet. Det har sett alt og glemt lite. I denne skogen er det fellesskapets eldste vitne. Det husker den dagen i november 1970 da Kenneth Brophy delte ut løpesedler i Byparken og stiftet Bergens avdeling av DNF-48. Bergtrollet bærer både årene som var og årene som kommer. <em>(Skeivt arkiv, UiB; Halsos 2001)</em></p>
+        <p class="creature-lede">I Pride Park blir Bergtrollet en vokterfigur. Det skal ikke beseires. Det skal gjenkjennes. Det bærer tyngden av det som har vart lenge, også når det har vært skjult. Bergtrollet peker mot skeiv historie som har ligget i byen som stein: taus, presset ned, men fortsatt der. Det minner spilleren om at fellesskap ikke alltid begynner som lys og feiring. Noen ganger begynner det som noe tungt som nekter å forsvinne. Det husker den dagen i november 1970 da Kenneth Brophy delte ut løpesedler i Byparken og stiftet Bergens avdeling av DNF-48. <em>(Skeivt arkiv, UiB; Halsos 2001)</em></p>
         <p class="history">Den første norske skeive organiseringen var DF-48, Den Norske Forening 48, som ble Det Norske Forbundet av 1948 (DNF-48). I Vestland lever denne historien videre i dag gjennom FRI Vestland. Det betyr at det har vært skeiv organisering i denne byen i over femti år.</p>
         <p>Det betyr også at det finnes skeive bergensere som husker da det var ulovlig. Som husker det første prideparadet i Norge. Som husker da aids kom. Som husker da de fikk gifte seg. De er fortsatt her. Mange av dem skal være i parken den helgen.</p>
         <p>Bergtrollet har sett alt. Det husker fra før. Hvis du vil vite noe, spør de eldste i parken. De er trollets folk.</p>
@@ -16735,25 +17482,28 @@ TAB_CONTENT.mare = {
   folklore: (kit) => LANG.current === 'en' ? `
     <div class="p-body">
       <div class="kittelsen-scene">${kit}</div>
-      <p>Mare rides the sleeper. That is all she is. She presses the chest, she takes the breath for a second, and she leaves images daylight cannot clear. You wake and you do not know if you slept. Hand against the chest, breath a little too shallow. Mare has always been there. Most have had her visit once.</p>
-      <p>The old ones said she rode over people at night to torment them. But that is an interpretation. There is another way to read her.</p>
+      <p>Mare comes in the night. In Norwegian folk belief she is often a female choking-demon who rides people or animals while they sleep. She gives bad dreams, heavy breathing and pressure on the chest. The word nightmare carries her trace still: mare and ride.</p>
+      <p>Mare is not met on the open road. She comes when the body is still, when the room is dark and the defences are low. She makes sleep heavy, breath tight and the body strange to itself.</p>
+      <p>In folk belief, Mare is also linked to protection, signs and countermeasures. People tried to prevent her from riding humans, animals or the home. She is both an explanation for nightly fear and a bodily experience of pressure.</p>
     </div>
   ` : `
     <div class="p-body">
       <div class="kittelsen-scene">${kit}</div>
-      <p>Mare rir den sovende. Det er alt hun er. Hun presser brystet, hun tar pusten et sekund, og hun setter igjen bilder som ikke ryddes opp av dagslyset. Du våkner og vet ikke om du sov. Hånden mot brystet, pusten litt for lett. Mare har alltid vært der. De fleste har fått besøk av henne én gang.</p>
-      <p>De gamle sa hun red over menneskene om natten for å plage dem. Men det er en fortolkning. Det er en annen måte å lese henne på.</p>
+      <p>Mare kommer om natten. I norsk folketro er hun ofte en kvinnelig kveledemon som rir mennesker eller dyr mens de sover. Hun gir vonde drømmer, tung pust og trykk over brystet. Ordet mareritt bærer fortsatt spor av henne: mare og ritt.</p>
+      <p>Mare møter man ikke på åpen vei. Hun kommer når kroppen ligger stille, når rommet er mørkt og forsvaret er lavt. Hun gjør søvnen tung, pusten trang og kroppen fremmed for seg selv.</p>
+      <p>I folketroen kan Mare også knyttes til vern, tegn og motmidler. Man forsøkte å hindre henne i å ri mennesker, dyr eller hjem. Hun er både en forklaring på nattlig frykt og en kroppslig erfaring av press.</p>
     </div>
   `,
   queer: (kit) => LANG.current === 'en' ? `
     <div class="p-body">
+      <p class="creature-lede">In Pride Park, Mare becomes a figure for what the body carries in the dark: unease, shame, memory, pressure, longing and sleepless nights. She makes the invisible physical. Mare is not only fear. She is a sign that the body knows something before language can explain it. In a queer game she is a reminder that the experiences of the night are also real, and that belonging must make room for bodies that do not always rest easily.</p>
       <p>The body at night is a different country. It is where you cannot control what you dream, what you long for, what surfaces from where you have held it down. For queer people across generations, night was the only place they were themselves — and the only place taken from them by shame and fear.</p>
       <p class="history">Mare is that night. Not as punishment. As truth. The body you sleep in knows more than you are allowed to know by day.</p>
       <p>In 1972, the law was repealed. But the body remembers longer than the law.</p>
     </div>
   ` : `
     <div class="p-body">
-      <p class="creature-lede">Mare rir i drømmer. Hun setter seg på brystet om natten og legger en vekt mellom deg og det du ikke vil huske. Skeiv historie ligger i kroppen før den ligger i bok. Mare er hukommelsen som bor i muskelen, redselen som ikke gikk vekk da loven ble endret. <em>(Ahmed 2006; Muñoz 1999)</em></p>
+      <p class="creature-lede">I Pride Park blir Mare en figur for det kroppen bærer i mørket: uro, skam, minner, press, lengsel og søvnløse netter. Hun gjør det usynlige fysisk. Mare er ikke bare frykt. Hun er et tegn på at kroppen vet noe før språket rekker å forklare det. I et skeivt spill minner hun om at også nattens erfaringer er virkelige, og at tilhørighet må romme kropper som ikke alltid hviler lett. <em>(Ahmed 2006; Muñoz 1999)</em></p>
       <p>Kroppen om natten er et annet land. Det er der du ikke kan kontrollere hva du drømmer, hva du lengter etter, hva som kommer opp fra der du har holdt det nede. For skeive mennesker i generasjoner var natten det eneste stedet de var seg selv — og det eneste stedet som ble tatt fra dem av skam og frykt.</p>
       <p class="history">Mare er den natten. Ikke som straff. Som sannhet. Den kroppen du sover i vet mer enn du har lov til å vite om dagen.</p>
       <p>I 1972 ble paragrafen opphevet. Men kroppen husker lenger enn loven.</p>
@@ -17582,7 +18332,7 @@ const CW = () => window.innerWidth, CH = () => window.innerHeight;
 const CID = ['c-bg','c-mount','c-fjord','c-fog','c-weather','c-forest','c-wisps'];
 const CV = {};
 CID.forEach(id => { const el = document.getElementById(id); CV[id] = {el, cx: el.getContext('2d', { willReadFrequently: false })}; });
-const gfxDpr=()=>Math.min(devicePixelRatio||1,window.innerWidth<800?1.2:1.5);
+const gfxDpr=()=>Math.min(devicePixelRatio||1,1.5);
 function csz(id,w,h){const dpr=gfxDpr();const{el}=CV[id];el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=w+'px';el.style.height=h+'px';}
 function resizeAll(){const w=CW(),h=CH();CID.forEach(id=>csz(id,w,h));initFrst();initFg();initWsp();_cSky=null;}
 window.addEventListener('resize',resizeAll);
@@ -18696,14 +19446,14 @@ function bindStageInteractions() {
 
 // Aurora shader overlay inspired by Bergen sky over Nygårdsparken
 const auroraCanvas = document.getElementById('c-aurora-shader');
-const auroraCtx = auroraCanvas ? auroraCanvas.getContext('2d', { willReadFrequently: true }) : null;
+const auroraCtx = auroraCanvas ? auroraCanvas.getContext('2d', { willReadFrequently: false }) : null;
 const fog2Canvas = document.getElementById('c-fog-2');
-const fog2Ctx = fog2Canvas ? fog2Canvas.getContext('2d', { willReadFrequently: true }) : null;
+const fog2Ctx = fog2Canvas ? fog2Canvas.getContext('2d', { willReadFrequently: false }) : null;
 
 function resizeAddedCanvases() {
   [auroraCanvas, fog2Canvas].forEach(c => {
     if (!c) return;
-    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.2 : 1.4);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     c.width = Math.round(window.innerWidth * dpr);
     c.height = Math.round(window.innerHeight * dpr);
     c.style.width = window.innerWidth + 'px';
@@ -18722,7 +19472,7 @@ function auroraLoop(ts=0) {
   }
   auroraLastFrame = ts;
   if (auroraCtx && auroraCanvas) {
-    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.2 : 1.4);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const W = auroraCanvas.width / dpr, H = auroraCanvas.height / dpr;
     auroraCtx.setTransform(dpr,0,0,dpr,0,0);
     auroraCtx.clearRect(0,0,W,H);
@@ -18750,7 +19500,7 @@ function auroraLoop(ts=0) {
     }
   }
   if (fog2Ctx && fog2Canvas) {
-    const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.2 : 1.4);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const W = fog2Canvas.width / dpr, H = fog2Canvas.height / dpr;
     fog2Ctx.setTransform(dpr,0,0,dpr,0,0);
     fog2Ctx.clearRect(0,0,W,H);
@@ -18883,6 +19633,8 @@ function handleCreatureQrDeepLink() {
   }
   if (!creature || !TRACKED_CREATURES.includes(creature)) return false;
   const alreadyFound = !!state.found[creature];
+  resetMobileScroll();
+  if (!alreadyFound) lockMobileFullScreenState('creature-transition');
   if (!alreadyFound) markFound(creature);
   saveDiscoveredCreatures();
   updateProgress();
@@ -18921,6 +19673,7 @@ PASSAGES.start = () => `
           <div class="epic-start-metric"><strong>${TRACKED_CREATURES.length} ${LANG.current === 'en' ? 'BEINGS' : 'VESENER'}</strong><span>${LANG.current === 'en' ? 'Hidden across the park map' : 'Skjult rundt i park-kartet'}</span></div>
           <div class="epic-start-metric"><strong>${LANG.current === 'en' ? '1 REWARD' : '1 PREMIE'}</strong><span>${LANG.current === 'en' ? 'Unlock the guardian screen' : 'L&aring;s opp vokterskjermen'}</span></div>
           <div class="epic-start-metric"><strong>${LANG.current === 'en' ? 'WHOLE CITY' : 'HELE BYEN'}</strong><span>${LANG.current === 'en' ? 'Built for families, friends and first-timers' : 'Laget for familier, venner og nye spillere'}</span></div>
+          <div class="epic-start-metric"><strong>${LANG.current === 'en' ? 'FREE' : 'GRATIS'}</strong><span>${LANG.current === 'en' ? 'Open to all in Nygårdsparken 3–6 June' : 'Åpent for alle i Nygårdsparken 3.–6. juni'}</span></div>
         </div>
         <div class="epic-start-scan" aria-hidden="true">
           ${epicStartScanHTML()}
@@ -20452,11 +21205,11 @@ document.addEventListener('passage-change', function(event) {
 const canvas = document.getElementById("cdn-network");
 if(!canvas) return;
 
-const ctx = canvas.getContext("2d", { willReadFrequently: true });
+const ctx = canvas.getContext("2d", { willReadFrequently: false });
 let nodes = [];
 
 function resize(){
-  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 800 ? 1 : 1.25);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   canvas.width = Math.round(window.innerWidth * dpr);
   canvas.height = Math.round(window.innerHeight * dpr);
   canvas.style.width = window.innerWidth + "px";
@@ -20534,10 +21287,10 @@ dust.style.opacity="0.25";
 
 document.body.appendChild(dust);
 
-const dctx=dust.getContext("2d", { willReadFrequently: true });
+const dctx=dust.getContext("2d", { willReadFrequently: false });
 
 function resizeDust(){
-const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 800 ? 1 : 1.25);
+const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 dust.width=Math.round(window.innerWidth*dpr);
 dust.height=Math.round(window.innerHeight*dpr);
 dust.style.width=window.innerWidth+"px";
