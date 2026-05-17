@@ -11605,22 +11605,12 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   }
 }
 
-/* NØDFIKS: svart overlay-sikkerhet på mobil */
+/* Safety: force content visible when no transition is active on mobile */
 @media (max-width: 768px) {
   body:not(.passage-transition-active) #scroll-inner {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
-  }
-  body:not(.passage-transition-active) #veil::after {
-    opacity: calc(0.82 - (var(--forest-awake, 0) * 0.18)) !important;
-  }
-  body:not(.mobile-fullscreen-state) {
-    overflow-y: auto !important;
-    height: auto !important;
-    max-height: none !important;
-    position: static !important;
-    inset: auto !important;
   }
   body:not(.passage-transition-active) #passage-ritual {
     opacity: 0 !important;
@@ -11643,9 +11633,15 @@ body.access-text-scaled #accessibility-menu .audio-credits {
     var h=window.innerHeight||document.documentElement.clientHeight||0;
     var framed=false;
     try{framed=window.self!==window.top;}catch(e){framed=true;}
-    var screenH=Math.min.apply(null,[screen.height,screen.availHeight].filter(function(v){return v&&v>0;}));
-    if(framed&&isMobile&&screenH&&h>screenH*1.25)h=screenH;
-    return Math.max(320,Math.round(h||screenH||0));
+    var screenH=0;
+    try{var sv=[screen.height,screen.availHeight].filter(function(v){return typeof v==='number'&&v>0;});screenH=sv.length?Math.min.apply(null,sv):0;}catch(e){}
+    if(framed&&isMobile&&screenH>200){
+      // In mobile iframe, window.innerHeight can be wrong in both directions:
+      // too small (partial iframe visibility) or too large (full document height).
+      // Use screenH when innerHeight falls outside 50%-125% of physical screen.
+      if(h<screenH*0.5||h>screenH*1.25)return Math.round(screenH);
+    }
+    return Math.max(320,Math.round(h||screenH||600));
   }
   window.getPrideParkViewportHeight=effectiveViewportHeight;
   function setH(){
