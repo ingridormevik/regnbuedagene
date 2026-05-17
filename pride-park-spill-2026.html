@@ -11444,6 +11444,19 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   }
 }
 
+/* === MOBILE: general Safari height-safety ===
+   Prevents 100vh/100svh from locking content on mobile when
+   the browser chrome (toolbar/bottom bar) shifts height.
+   Uses --real-window-h set by visualViewport API instead. */
+@media (max-width: 768px) {
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+  }
+}
+
 /* === EMBEDDED MOBILE MODE ===
    When Pride Park runs inside a Vev/iframe on mobile,
    switch to natural document flow so the body scrolls instead
@@ -11461,7 +11474,8 @@ body.is-embedded-mobile {
 .is-embedded-mobile #game {
   position: relative !important;
   inset: auto !important;
-  min-height: 100svh !important;
+  /* Use visualViewport-based height var; fall back through svh → vh */
+  min-height: var(--real-window-h, 100vh) !important;
   height: auto !important;
   overflow: visible !important;
   align-items: flex-start !important;
@@ -11491,6 +11505,13 @@ body.is-embedded-mobile.mobile-fullscreen-state {
   outline: 0 !important;
   box-shadow: none !important;
 }
+/* Fullscreen overlays that ARE allowed full real-vh */
+@media (max-width: 768px) {
+  #passage-ritual {
+    height: calc(var(--real-vh, 1vh) * 100) !important;
+    min-height: calc(var(--real-vh, 1vh) * 100) !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -11507,30 +11528,46 @@ body.is-embedded-mobile.mobile-fullscreen-state {
   if(isEmbedded&&isMobile){document.documentElement.classList.add('is-embedded-mobile');document.body.classList.add('is-embedded-mobile');}
   window.IS_EMBEDDED_MOBILE=isEmbedded&&isMobile;
   function effectiveViewportHeight(){
-    var h=window.innerHeight||document.documentElement.clientHeight||0;
+    // Prefer visualViewport API — gives accurate height on Safari (excludes browser chrome)
+    var vv=window.visualViewport;
+    var h=(vv&&vv.height>100)?vv.height:(window.innerHeight||document.documentElement.clientHeight||0);
     var framed=false;
     try{framed=window.self!==window.top;}catch(e){framed=true;}
     var screenH=0;
     try{var sv=[screen.height,screen.availHeight].filter(function(v){return typeof v==='number'&&v>0;});screenH=sv.length?Math.min.apply(null,sv):0;}catch(e){}
     if(framed&&isMobile&&screenH>200){
-      // In mobile iframe, window.innerHeight can be wrong in both directions:
-      // too small (partial iframe visibility) or too large (full document height).
-      // Use screenH when innerHeight falls outside 50%-125% of physical screen.
+      // In mobile iframe, window.innerHeight can be wrong in both directions.
+      // Use screenH when height falls outside 50%-125% of physical screen.
       if(h<screenH*0.5||h>screenH*1.25)return Math.round(screenH);
     }
     return Math.max(320,Math.round(h||screenH||600));
   }
   window.getPrideParkViewportHeight=effectiveViewportHeight;
+  function setRealViewportVars(){
+    var vv=window.visualViewport;
+    var h=vv&&vv.height>100?vv.height:window.innerHeight;
+    var w=vv&&vv.width>0?vv.width:window.innerWidth;
+    document.documentElement.style.setProperty('--real-vh',(h*0.01)+'px');
+    document.documentElement.style.setProperty('--real-vw',(w*0.01)+'px');
+    document.documentElement.style.setProperty('--real-window-h',h+'px');
+    document.documentElement.style.setProperty('--real-window-w',w+'px');
+  }
   function setH(){
+    setRealViewportVars();
     var h=effectiveViewportHeight()+'px';
     document.documentElement.style.setProperty('--app-height',h);
     document.documentElement.style.setProperty('--app-h',h);
   }
   setH();
   setTimeout(setH,300);
+  setTimeout(setH,800);
   window.addEventListener('resize',setH);
-  window.addEventListener('orientationchange',function(){setTimeout(setH,260);});
+  window.addEventListener('orientationchange',function(){setTimeout(setH,80);setTimeout(setH,260);setTimeout(setH,600);});
   window.addEventListener('pageshow',setH);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',setH);
+    window.visualViewport.addEventListener('scroll',setRealViewportVars);
+  }
 })();</script>
 
 <img id="bergen-pride-logo" src="assets/logo.png" alt="Bergen Pride">
