@@ -46,6 +46,7 @@
   --safe-bottom:env(safe-area-inset-bottom,0px);
   --safe-left:env(safe-area-inset-left,0px);
 }
+html{background:var(--bg);}
 html,body{width:100%;max-width:100%;min-height:var(--app-h);margin:0;overflow-x:hidden;}
 body{
   background:var(--bg);
@@ -13044,6 +13045,23 @@ function resetMobileScroll() {
   });
 }
 
+function resetPageScrollToTop() {
+  requestAnimationFrame(() => {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch(e) { window.scrollTo(0, 0); }
+    document.querySelectorAll(
+      'html, body, #scroll, #scroll-inner, .main-content, .game-content, .passage-content, .creature-content, .reading-content, .ritual-content'
+    ).forEach(el => {
+      if (!el) return;
+      try { el.scrollTop = 0; el.scrollLeft = 0; } catch(e) {}
+    });
+  });
+  setTimeout(() => {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch(e) { window.scrollTo(0, 0); }
+    const scroll = document.getElementById('scroll');
+    if (scroll) scroll.scrollTop = 0;
+  }, 80);
+}
+
 function prefersReducedPassageMotion() {
   return document.body.classList.contains('access-low-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -13206,7 +13224,7 @@ function go(passage, opts = {}) {
     si.classList.add('fade-in');
     si.style.opacity = 1;
     document.getElementById('scroll').scrollTop = 0;
-    resetMobileScroll();
+    resetPageScrollToTop();
     if (passage === 'map') {
       requestAnimationFrame(() => {
         initMap();
@@ -19007,6 +19025,11 @@ function handleCreatureQrDeepLink() {
   setTimeout(() => go(creature), alreadyFound ? 120 : 520);
   return true;
 }
+
+// Listen for scroll-to-top request from parent frame (e.g. when iframe loads)
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.type === 'PRIDE_PARK_SCROLL_TOP') resetPageScrollToTop();
+});
 
 // Listen for creature-unlock postMessage from parent frame
 // (enables bergenpride.no/pride-park-spillet?vesen=nokken to work)
