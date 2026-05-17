@@ -19186,6 +19186,22 @@ function handleCreatureQrDeepLink() {
   return true;
 }
 
+// Listen for creature-unlock postMessage from parent frame
+// (enables bergenpride.no/pride-park-spillet?vesen=nokken to work)
+window.addEventListener('message', function(e) {
+  if (!e.data || typeof e.data !== 'object') return;
+  if (e.data.type !== 'pride-creature-unlock') return;
+  const raw = String(e.data.vesen || e.data.creature || e.data.being || '').trim().toLowerCase();
+  const creature = normalizeCreatureQrId(raw);
+  if (!creature || !TRACKED_CREATURES.includes(creature)) return;
+  const alreadyFound = !!state.found[creature];
+  if (!alreadyFound) markFound(creature);
+  saveDiscoveredCreatures();
+  updateProgress();
+  syncDiscoveredCreatureDom();
+  setTimeout(() => go(creature), alreadyFound ? 120 : 520);
+});
+
 function handleMapDeepLink() {
   try {
     const params = new URLSearchParams(window.location.search);
