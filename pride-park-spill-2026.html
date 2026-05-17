@@ -11444,74 +11444,20 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   }
 }
 
-/* === MOBILE: general Safari height-safety ===
-   Prevents 100vh/100svh from locking content on mobile when
-   the browser chrome (toolbar/bottom bar) shifts height.
-   Uses --real-window-h set by visualViewport API instead. */
-@media (max-width: 768px) {
-  html, body {
-    height: auto !important;
-    min-height: 100% !important;
-    max-height: none !important;
-    overflow-x: hidden !important;
-  }
-}
+/* === EMBEDDED MOBILE: safe-only overrides ===
+   Do NOT change body overflow or #game position here.
+   iOS Safari stops rendering position:fixed canvas/veil layers
+   when body gets overflow:auto inside an iframe — causes black screen.
+   The game keeps its original fixed-app layout in all contexts.
+   Only truly harmless things below. */
 
-/* === EMBEDDED MOBILE MODE ===
-   When Pride Park runs inside a Vev/iframe on mobile,
-   switch to natural document flow so the body scrolls instead
-   of locking everything to a fixed 100vh app shell. */
-html.is-embedded-mobile,
-body.is-embedded-mobile {
-  height: auto !important;
-  max-height: none !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  position: static !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-/* Game shell: relative flow instead of fixed fullscreen */
-.is-embedded-mobile #game {
-  position: relative !important;
-  inset: auto !important;
-  /* 100svh = "small viewport height" — stable, does NOT shrink when Safari toolbar appears */
-  min-height: 100vh !important;
-  min-height: 100svh !important;
-  height: auto !important;
-  overflow: visible !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-}
-/* Scroll panel: expand to content height, let body scroll */
-.is-embedded-mobile #scroll,
-body.is-embedded-mobile #scroll,
-body.is-embedded-mobile[data-passage] #scroll,
-body.is-embedded-mobile[data-passage]:not([data-passage="start"]) #scroll {
-  max-height: none !important;
-  height: auto !important;
-  overflow-y: visible !important;
-}
-/* Fullscreen-lock is a no-op in embedded mobile */
-body.is-embedded-mobile.mobile-fullscreen-state {
-  overflow-y: auto !important;
-  height: auto !important;
-  position: static !important;
-  inset: auto !important;
-}
-/* Remove stray borders/outlines in embedded context */
+/* Remove debug borders in embedded context */
 .is-embedded-mobile iframe,
 .is-embedded-mobile .page-frame,
 .is-embedded-mobile .embed-frame {
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
-}
-/* Fullscreen overlays that ARE allowed full real-vh */
-@media (max-width: 768px) {
-  #passage-ritual {
-    height: calc(var(--real-vh, 1vh) * 100) !important;
-    min-height: calc(var(--real-vh, 1vh) * 100) !important;
-  }
 }
 </style>
 </head>
