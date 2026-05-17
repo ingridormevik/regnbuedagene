@@ -11605,6 +11605,29 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   }
 }
 
+/* NØDFIKS: svart overlay-sikkerhet på mobil */
+@media (max-width: 768px) {
+  body:not(.passage-transition-active) #scroll-inner {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  body:not(.passage-transition-active) #veil::after {
+    opacity: calc(0.82 - (var(--forest-awake, 0) * 0.18)) !important;
+  }
+  body:not(.mobile-fullscreen-state) {
+    overflow-y: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    position: static !important;
+    inset: auto !important;
+  }
+  body:not(.passage-transition-active) #passage-ritual {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -13137,7 +13160,11 @@ let legendaryDisplayTimeout = null;
 
 function unlockMobileScroll() {
   document.body.classList.remove('mobile-fullscreen-state');
+  document.body.classList.remove('passage-transition-active');
   document.documentElement.classList.remove('mobile-fullscreen-state');
+
+  const ritual = document.getElementById('passage-ritual');
+  if (ritual) ritual.classList.remove('show');
 
   document.body.style.overflow = '';
   document.body.style.height = '';
@@ -13149,7 +13176,25 @@ function unlockMobileScroll() {
   document.documentElement.style.overflow = '';
   document.documentElement.style.height = '';
   document.documentElement.style.maxHeight = '';
+  document.documentElement.style.position = '';
 }
+
+/* Safety: if iframe hides the page during transition, timeout may not fire */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && window.matchMedia('(max-width: 768px)').matches) {
+    const stuck = passageRitualEndsAt && performance.now() > passageRitualEndsAt + 800;
+    if (stuck || document.body.classList.contains('passage-transition-active')) {
+      unlockMobileScroll();
+    }
+  }
+});
+window.addEventListener('pageshow', () => {
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    setTimeout(() => {
+      if (document.body.classList.contains('passage-transition-active')) unlockMobileScroll();
+    }, 900);
+  }
+});
 
 function resetMobileScroll() {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
