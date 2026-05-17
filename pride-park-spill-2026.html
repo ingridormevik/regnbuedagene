@@ -11474,8 +11474,9 @@ body.is-embedded-mobile {
 .is-embedded-mobile #game {
   position: relative !important;
   inset: auto !important;
-  /* Use visualViewport-based height var; fall back through svh → vh */
-  min-height: var(--real-window-h, 100vh) !important;
+  /* 100svh = "small viewport height" — stable, does NOT shrink when Safari toolbar appears */
+  min-height: 100vh !important;
+  min-height: 100svh !important;
   height: auto !important;
   overflow: visible !important;
   align-items: flex-start !important;
@@ -11565,7 +11566,9 @@ body.is-embedded-mobile.mobile-fullscreen-state {
   window.addEventListener('orientationchange',function(){setTimeout(setH,80);setTimeout(setH,260);setTimeout(setH,600);});
   window.addEventListener('pageshow',setH);
   if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',setH);
+    // Only update CSS vars on visualViewport resize, NOT --app-h.
+    // Updating --app-h on every toolbar show/hide shrinks the layout in a loop.
+    window.visualViewport.addEventListener('resize',setRealViewportVars);
     window.visualViewport.addEventListener('scroll',setRealViewportVars);
   }
 })();</script>
@@ -13162,8 +13165,6 @@ function notifyParentOfHeight() {
   try { window.parent.postMessage({ type: 'PRIDE_PARK_HEIGHT', height: h }, '*'); } catch(e) {}
 }
 window.addEventListener('load', notifyParentOfHeight);
-window.addEventListener('resize', notifyParentOfHeight);
-setInterval(notifyParentOfHeight, 1200);
 
 function prefersReducedPassageMotion() {
   return document.body.classList.contains('access-low-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
