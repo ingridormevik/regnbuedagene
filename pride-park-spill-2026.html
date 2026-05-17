@@ -11464,7 +11464,7 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   .reading-content,
   .ritual-content {
     height: auto !important;
-    min-height: 100svh !important;
+    min-height: var(--app-h, 100svh) !important;
     max-height: none !important;
     overflow-x: hidden !important;
     overflow-y: visible !important;
@@ -11487,20 +11487,29 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   #game {
     width: 100vw !important;
     max-width: 100vw !important;
-    height: 100svh !important;
-    max-height: 100svh !important;
+    height: var(--app-h, 100svh) !important;
+    max-height: var(--app-h, 100svh) !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
 
   #scroll {
-    max-height: calc(100svh - 24px) !important;
+    max-height: calc(var(--app-h, 100svh) - 24px) !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-y: contain !important;
     touch-action: pan-y !important;
     box-sizing: border-box !important;
+  }
+
+  body:not(.map-mobile-active) #scroll {
+    max-height: calc(var(--app-h, 100svh) - 24px) !important;
+  }
+
+  body.mobile-node-passage #scroll.node-passage:not(.info-game-map-mode),
+  body[data-passage]:not([data-passage="start"]):not([data-passage="map"]) #scroll {
+    max-height: calc(var(--app-h, 100svh) - 86px) !important;
   }
 
   #scroll-inner {
@@ -11533,8 +11542,8 @@ body.access-text-scaled #accessibility-menu .audio-credits {
 
   body.mobile-fullscreen-state {
     overflow: hidden !important;
-    height: 100svh !important;
-    max-height: 100svh !important;
+    height: var(--app-h, 100svh) !important;
+    max-height: var(--app-h, 100svh) !important;
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;
@@ -11549,8 +11558,8 @@ body.access-text-scaled #accessibility-menu .audio-credits {
 
   body.a11y-open {
     overflow: hidden !important;
-    height: 100svh !important;
-    max-height: 100svh !important;
+    height: var(--app-h, 100svh) !important;
+    max-height: var(--app-h, 100svh) !important;
     touch-action: none !important;
   }
 
@@ -11559,7 +11568,7 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   .landing-screen,
   .hero-screen {
     height: auto !important;
-    min-height: 100svh !important;
+    min-height: var(--app-h, 100svh) !important;
     max-height: none !important;
     overflow-y: visible !important;
     padding-bottom: calc(160px + env(safe-area-inset-bottom)) !important;
@@ -11607,8 +11616,17 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   if(isMobile)document.documentElement.classList.add('is-mobile');
   if(isIOS)document.documentElement.classList.add('is-ios');
   if(isIOS&&isSafari)document.documentElement.classList.add('is-ios-safari');
+  function effectiveViewportHeight(){
+    var h=window.innerHeight||document.documentElement.clientHeight||0;
+    var framed=false;
+    try{framed=window.self!==window.top;}catch(e){framed=true;}
+    var screenH=Math.min.apply(null,[screen.height,screen.availHeight].filter(function(v){return v&&v>0;}));
+    if(framed&&isMobile&&screenH&&h>screenH*1.25)h=screenH;
+    return Math.max(320,Math.round(h||screenH||0));
+  }
+  window.getPrideParkViewportHeight=effectiveViewportHeight;
   function setH(){
-    var h=window.innerHeight+'px';
+    var h=effectiveViewportHeight()+'px';
     document.documentElement.style.setProperty('--app-height',h);
     document.documentElement.style.setProperty('--app-h',h);
   }
@@ -12581,7 +12599,10 @@ let mobileMapExperienceTimer = null;
 
 function isCompactMobileViewport() {
   const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-  return coarsePointer && Math.max(window.innerWidth, window.innerHeight) <= 960;
+  const viewportHeight = typeof window.getPrideParkViewportHeight === 'function'
+    ? window.getPrideParkViewportHeight()
+    : window.innerHeight;
+  return coarsePointer && Math.max(window.innerWidth, viewportHeight) <= 960;
 }
 
 function isCompactLandscapeViewport() {
