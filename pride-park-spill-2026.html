@@ -11443,6 +11443,54 @@ body.access-text-scaled #accessibility-menu .audio-credits {
     pointer-events: none !important;
   }
 }
+
+/* === EMBEDDED MOBILE MODE ===
+   When Pride Park runs inside a Vev/iframe on mobile,
+   switch to natural document flow so the body scrolls instead
+   of locking everything to a fixed 100vh app shell. */
+html.is-embedded-mobile,
+body.is-embedded-mobile {
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: static !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+/* Game shell: relative flow instead of fixed fullscreen */
+.is-embedded-mobile #game {
+  position: relative !important;
+  inset: auto !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  overflow: visible !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+/* Scroll panel: expand to content height, let body scroll */
+.is-embedded-mobile #scroll,
+body.is-embedded-mobile #scroll,
+body.is-embedded-mobile[data-passage] #scroll,
+body.is-embedded-mobile[data-passage]:not([data-passage="start"]) #scroll {
+  max-height: none !important;
+  height: auto !important;
+  overflow-y: visible !important;
+}
+/* Fullscreen-lock is a no-op in embedded mobile */
+body.is-embedded-mobile.mobile-fullscreen-state {
+  overflow-y: auto !important;
+  height: auto !important;
+  position: static !important;
+  inset: auto !important;
+}
+/* Remove stray borders/outlines in embedded context */
+.is-embedded-mobile iframe,
+.is-embedded-mobile .page-frame,
+.is-embedded-mobile .embed-frame {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
 </style>
 </head>
 <body>
@@ -11451,9 +11499,13 @@ body.access-text-scaled #accessibility-menu .audio-credits {
   var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var isSafari=/^((?!chrome|android).)*safari/i.test(ua);
   var isMobile=window.matchMedia('(max-width:900px),(hover:none) and (pointer:coarse)').matches;
-  if(isMobile)document.documentElement.classList.add('is-mobile');
+  var isEmbedded=false;try{isEmbedded=window.self!==window.top;}catch(e){isEmbedded=true;}
+  if(isMobile){document.documentElement.classList.add('is-mobile');document.body.classList.add('is-mobile');}
   if(isIOS)document.documentElement.classList.add('is-ios');
   if(isIOS&&isSafari)document.documentElement.classList.add('is-ios-safari');
+  if(isEmbedded){document.documentElement.classList.add('is-embedded');document.body.classList.add('is-embedded');}
+  if(isEmbedded&&isMobile){document.documentElement.classList.add('is-embedded-mobile');document.body.classList.add('is-embedded-mobile');}
+  window.IS_EMBEDDED_MOBILE=isEmbedded&&isMobile;
   function effectiveViewportHeight(){
     var h=window.innerHeight||document.documentElement.clientHeight||0;
     var framed=false;
@@ -13062,6 +13114,20 @@ function resetPageScrollToTop() {
   }, 80);
 }
 
+function notifyParentOfHeight() {
+  if (window.self === window.top) return;
+  const h = Math.max(
+    document.documentElement.scrollHeight || 0,
+    document.body ? document.body.scrollHeight || 0 : 0,
+    document.documentElement.offsetHeight || 0,
+    document.body ? document.body.offsetHeight || 0 : 0
+  );
+  try { window.parent.postMessage({ type: 'PRIDE_PARK_HEIGHT', height: h }, '*'); } catch(e) {}
+}
+window.addEventListener('load', notifyParentOfHeight);
+window.addEventListener('resize', notifyParentOfHeight);
+setInterval(notifyParentOfHeight, 1200);
+
 function prefersReducedPassageMotion() {
   return document.body.classList.contains('access-low-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -13225,6 +13291,7 @@ function go(passage, opts = {}) {
     si.style.opacity = 1;
     document.getElementById('scroll').scrollTop = 0;
     resetPageScrollToTop();
+    notifyParentOfHeight();
     if (passage === 'map') {
       requestAnimationFrame(() => {
         initMap();
