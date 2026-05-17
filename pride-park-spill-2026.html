@@ -12065,64 +12065,6 @@ body.access-text-scaled #accessibility-menu .audio-credits {
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
-  html,
-  body:not(.passage-transition-active) {
-    height: auto !important;
-    max-height: none !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    touch-action: pan-y !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-
-  body:not(.passage-transition-active).mobile-fullscreen-state {
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    touch-action: pan-y !important;
-  }
-
-  body.passage-transition-active,
-  body.passage-transition-active.mobile-fullscreen-state {
-    overflow: hidden !important;
-    height: 100svh !important;
-    max-height: 100svh !important;
-  }
-
-  body:not([data-passage="map"]):not(.passage-transition-active) #game {
-    position: relative !important;
-    inset: auto !important;
-    min-height: 100svh !important;
-    height: auto !important;
-    overflow: visible !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-    padding:
-      calc(env(safe-area-inset-top, 0px) + 12px)
-      max(12px, env(safe-area-inset-left, 0px))
-      calc(env(safe-area-inset-bottom, 0px) + 36px)
-      max(12px, env(safe-area-inset-right, 0px)) !important;
-  }
-
-  body:not([data-passage="map"]):not(.passage-transition-active) #scroll {
-    height: auto !important;
-    min-height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    width: min(100%, 680px) !important;
-    max-width: calc(100vw - 24px) !important;
-    margin: 0 auto !important;
-    touch-action: pan-y !important;
-  }
-
-  body:not([data-passage="map"]):not(.passage-transition-active) #scroll-inner {
-    height: auto !important;
-    min-height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
-    touch-action: pan-y !important;
-  }
-
   body:not(.passage-transition-active) #passage-ritual:not(.show) {
     display: none !important;
     visibility: hidden !important;
