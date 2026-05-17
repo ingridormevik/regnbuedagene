@@ -12065,6 +12065,34 @@ body.access-text-scaled #accessibility-menu .audio-credits {
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
+  body:not(.passage-transition-active) #passage-ritual:not(.show) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  body:not(.passage-transition-active).mobile-fullscreen-state {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  body:not(.passage-transition-active) #scroll {
+    height: calc(100svh - 12px) !important;
+    max-height: calc(100svh - 12px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+  }
+
+  body:not(.passage-transition-active) #scroll-inner {
+    overflow: visible !important;
+    min-height: auto !important;
+    touch-action: pan-y !important;
+  }
+
   #passage-ritual {
     position: fixed !important;
     inset: 0 !important;
@@ -13620,6 +13648,7 @@ const PASSAGE_RITUAL_COPY = {
 let passageRitualTimeout = null;
 let passageRitualEndsAt = 0;
 let legendaryDisplayTimeout = null;
+let mobileFullScreenUnlockTimeout = null;
 
 function resetMobileScroll() {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
@@ -13654,6 +13683,7 @@ function lockMobileFullScreenState(stateName) {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   if (!isMobile) return;
 
+  clearTimeout(mobileFullScreenUnlockTimeout);
   document.body.classList.add('mobile-fullscreen-state');
 
   if (stateName) {
@@ -13661,9 +13691,16 @@ function lockMobileFullScreenState(stateName) {
   }
 
   resetMobileScroll();
+  mobileFullScreenUnlockTimeout = setTimeout(() => {
+    if (!document.body.classList.contains('passage-transition-active')) {
+      unlockMobileFullScreenState();
+    }
+  }, 1200);
 }
 
 function unlockMobileFullScreenState() {
+  clearTimeout(mobileFullScreenUnlockTimeout);
+  mobileFullScreenUnlockTimeout = null;
   document.body.classList.remove('mobile-fullscreen-state');
   delete document.body.dataset.mobileState;
 }
