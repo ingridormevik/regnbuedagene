@@ -12387,8 +12387,10 @@ const CREATURE_QR_ALIASES = {
   nokken: 'nokken',
   'nøkken': 'nokken',
   huldra: 'huldra',
+  fossegrim: 'fossegren',
   fossegren: 'fossegren',
   fossegrimen: 'fossegren',
+  fossegrimmen: 'fossegren',
   draugen: 'draugen',
   mare: 'mare',
   bergtroll: 'bergtroll',
@@ -13317,6 +13319,7 @@ function getPassageRitualMode(fromPassage, toPassage) {
   if (toPassage === 'alle_funnet') return 'finale';
   if (toPassage === 'start') return 'intro';
   if (toPassage === 'map') return fromPassage === 'start' ? 'map' : 'return';
+  if (toPassage === 'fossegren') return 'being-fossegrimen';
   if (TRACKED_CREATURES.includes(toPassage)) return 'being-' + toPassage;
   if (typeof toPassage === 'string' && toPassage.includes('_')) return 'being';
   return 'festival';
@@ -16043,7 +16046,7 @@ const PASSAGES = {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px;">
             <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="nokken">${LANG.current==='en'?'NØKKEN':'NØKKEN'}</button>
             <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="huldra">${LANG.current==='en'?'HULDRA':'HULDRA'}</button>
-            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="fossegrim">${LANG.current==='en'?'FOSSEGRIMEN':'FOSSEGRIMEN'}</button>
+            <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="fossegren">${LANG.current==='en'?'FOSSEGRIMEN':'FOSSEGRIMEN'}</button>
             <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="draugen">${LANG.current==='en'?'DRAUGEN':'DRAUGEN'}</button>
             <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="mare">${LANG.current==='en'?'MARE':'MARE'}</button>
             <button class="choice" style="font-size:0.68rem;padding:6px 8px;text-align:center;margin:0;" data-go="bergtrollet">${LANG.current==='en'?'BERGTROLLET':'BERGTROLLET'}</button>
@@ -16477,12 +16480,6 @@ const PASSAGES = {
       <div class="info-card"><div class="info-label">CONTACT</div><div class="info-val">post@bergenpride.no<br>@bergen.minipride</div></div>
     </div>
     ${miniPrideParentInfoHTML('en')}
-    <div class="stripe">
-      <span style="background:var(--pride-r)"></span><span style="background:var(--pride-o)"></span>
-      <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
-      <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
-    </div>
-    <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. Because children deserve to see their future represented. And because Pride is not only a parade. It is also a home.</p>
     ${miniPrideUnicornPreviewHTML('en')}
   </div>
   <div class="choices">
@@ -16549,12 +16546,6 @@ const PASSAGES = {
       <div class="info-card"><div class="info-label">KONTAKT</div><div class="info-val">post@bergenpride.no<br>@bergen.minipride</div></div>
     </div>
     ${miniPrideParentInfoHTML('no')}
-    <div class="stripe">
-      <span style="background:var(--pride-r)"></span><span style="background:var(--pride-o)"></span>
-      <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
-      <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
-    </div>
-    <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert. Pride er ikke bare en parade. Det er også et hjem.</p>
     ${miniPrideUnicornPreviewHTML('no')}
   </div>
   <div class="choices">
@@ -16665,7 +16656,6 @@ const PASSAGES = {
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
     <a class="choice gold-choice" href="index.html"><span class="arr">→</span>BUY TICKETS HERE!</a>
     <button class="choice" data-go="parade"><span class="arr">→</span>${t('event-regnbuenatt-before')}</button>
-    <button class="choice" data-go="minipride"><span class="arr">→</span>${t('event-minipride-short')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 ` : `
@@ -16693,7 +16683,6 @@ const PASSAGES = {
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
     <a class="choice gold-choice" href="index.html"><span class="arr">→</span>KJØP BILLETT HER!</a>
     <button class="choice" data-go="parade"><span class="arr">→</span>${t('event-regnbuenatt-before')}</button>
-    <button class="choice" data-go="minipride"><span class="arr">→</span>${t('event-minipride-short')}</button>
     <button class="choice back" data-go="start"><span class="arr">←</span>${t('back-to-start')}</button>
   </div>
 `,
