@@ -10676,7 +10676,7 @@ img, video, iframe, svg {
   word-break: break-word;
 }
 .mini-pride-card-title {
-  font-family: system-ui, sans-serif;
+  font-family: 'Cinzel', serif;
   font-size: clamp(10px, 2.4vw, 11px);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -11895,14 +11895,14 @@ const TRANSLATIONS = {
   'map-title': { no: 'Kartet over', en: 'Map of' },
   'map-subtitle': { no: 'skogen', en: 'the forest' },
   'eira-welcome': { 
-    no: 'Skogen husker dem som måtte møtes i skjul. Nå lærer den nye stier: åpne, synlige og fulle av navn. Følg de glødende sonene. Seks vesener venter — hvert av dem bærer sin del av historien.',
-    en: 'The forest remembers those who had to meet in secret. Now it learns new paths: open, visible and full of names. Follow the glowing zones. Six beings wait — each carrying their part of the story.'
+    no: 'Skogen husker dem som måtte møtes i skjul. Nå lærer den nye stier: åpne, synlige og fulle av navn. Følg de glødende sonene. Seks vesener venter. Hvert av dem bærer sin del av historien.',
+    en: 'The forest remembers those who had to meet in secret. Now it learns new paths: open, visible and full of names. Follow the glowing zones. Six beings wait. Each carrying their part of the story.'
   },
   'start-scene': { no: 'Nygårdsparken, Bergen. Det er natt. Lyktene langs Langedammen lyser blågrønt mot vannet, og noe beveger seg mellom trærne.', en: 'Nygårdsparken, Bergen. It is night. The lights along Langedammen glow teal across the water, and something moves between the trees.' },
   'start-sound': { no: 'Du hører musikk. Ikke fra en høyttaler. Fra skogen.', en: 'You hear music. Not from a speaker. From the forest.' },
   'start-eira-label': { no: 'SKOGENS STEMME', en: 'THE FOREST VOICE' },
   'start-eira-text': { no: 'Skogen spør ikke om du passer inn. Den spør hva som våkner når du slutter å gjøre deg liten. Lytt etter lysene, trykk på kartet, og la parken vise deg det den har ventet på å si.', en: 'The forest does not ask if you fit in. It asks what awakens when you stop making yourself small. Listen for the lights, tap the map, and let the park show you what it has been waiting to say.' },
-  'start-summary': { no: 'Pride Park 2026. Nygårdsparken, Bergen. 4.–6. juni. Seks vesener bor i denne skogen, og hvert av dem bærer sin del av en større historie — om fellesskap, synlighet, motstand og retten til å ta plass. De har levd her lenge. Finn dem, lytt til dem, og la kartet åpne seg sone for sone.', en: 'Pride Park 2026. Nygårdsparken, Bergen. June 4–6. Six beings live in this forest, each carrying part of a larger story — about community, visibility, resistance and the right to take up space. They have lived here a long time. Find them, listen to them, and let the map open zone by zone.' },
+  'start-summary': { no: 'Pride Park 2026. Nygårdsparken, Bergen. 4.–6. juni. Seks vesener bor i denne skogen, og hvert av dem bærer sin del av en større historie: fellesskap, synlighet, motstand og retten til å ta plass. De har levd her lenge. Finn dem, lytt til dem, og la kartet åpne seg sone for sone.', en: 'Pride Park 2026. Nygårdsparken, Bergen. June 4–6. Six beings live in this forest, each carrying part of a larger story: community, visibility, resistance and the right to take up space. They have lived here a long time. Find them, listen to them, and let the map open zone by zone.' },
   'start-open-map': { no: 'ÅPNE KARTET - NYGÅRDSPARKEN PRIDE PARK', en: 'OPEN THE MAP - NYGÅRDSPARKEN PRIDE PARK' },
   'start-nokken': { no: 'NØKKEN / innsjøånden i langedammen', en: 'NØKKEN / the lake spirit at Langedammen' },
   'start-huldra': { no: 'HULDRA / skogens frue i nord', en: 'HULDRA / the forest lady in the north' },
@@ -15617,16 +15617,14 @@ function miniPrideParentInfoHTML(lang = LANG.current) {
   const isEn = lang === 'en';
   const cards = isEn
     ? [
-        { title:'QUIET LANDING', text:'A softer pocket with seating, shade and slower pacing for children who need breaks between activities.' },
-        { title:'PARENT OVERVIEW', text:'Adults can see the play area, creative tables and exit path at a glance, so the space feels easy to navigate together.' },
-        { title:'SMOKE-FREE FLOW', text:'The zone stays smoke- and alcohol-free, with short activity loops so children can join, leave, and return without pressure.' },
-        { title:'CARE ACCESS', text:'Changing space, wheelchair access and calmer edges of the park are communicated clearly for families who need practical support.' }
+        { title:'FOREST ENTRY', text:'Enter when you\'re ready. Pause when you need to. Leave and come back. Activities cycle and the story loops. No performance required. Nothing lost.' },
+        { title:'CLEAR SIGHT', text:'The whole zone is visible from anywhere inside it. Play area, creative tables and exit are always in view. Navigate together, separate calmly, find each other easily.' },
+        { title:'CALM EDGES', text:'Changing space, wheelchair access and quieter corners available throughout. Smoke- and alcohol-free. Short activity loops so children can join, rest and return without pressure.' }
       ]
     : [
-        { title:'ROLIG LANDING', text:'En mykere lomme med sitteplasser, skygge og lavere tempo for barn som trenger pauser mellom aktivitetene.' },
-        { title:'FORELDREOVERSIKT', text:'Voksne kan se lekeområdet, kreative bord og utgangen raskt, slik at sonen er enkel å bevege seg gjennom sammen.' },
-        { title:'RØYKFRI FLYT', text:'Området holder seg røyk- og alkoholfritt, med korte aktivitetsløyper så barn kan bli med, gå ut og komme tilbake uten press.' },
-        { title:'OMSORG OG TILGANG', text:'Stellerom, rullestoltilgang og roligere kanter av parken kommuniseres tydelig for familier som trenger praktisk støtte.' }
+        { title:'SKOGSINNGANG', text:'Kom inn når dere er klare. Ta pause når dere trenger det. Gå og kom tilbake. Aktivitetene gjentas og historien løper videre. Ingen prestasjon kreves. Ingenting går tapt.' },
+        { title:'KLAR OVERSIKT', text:'Hele sonen er synlig innenfra. Lekeområde, kreative bord og utgang er alltid i sikte. Beveg dere sammen, skill dere rolig, finn hverandre enkelt.' },
+        { title:'ROLIGE KANTER', text:'Stellerom, rullestoltilgang og stillere hjørner tilgjengelig gjennom hele. Røyk- og alkoholfritt. Korte aktivitetsløyper gjør at barn kan bli med, hvile og komme tilbake uten press.' }
       ];
 
   return `<section class="mini-pride-parent-grid">${cards.map(card => `
@@ -16013,7 +16011,7 @@ const PASSAGES = {
   <h1 class="p-title"><span class="creature-col">Main Stage</span></h1>
   <div class="p-body">
     <p class="em">Fossegrimen played these mountains before the stage existed.</p>
-    <p>The Main Stage is the loud heart of Pride Park. Here old strings meet new speakers; here the forest comes to dance. Concerts, drag, DJs, parade energy and late-night park pulse gather here — all in the shadow of something older.</p>
+    <p>The Main Stage is the loud heart of Pride Park. Here old strings meet new speakers; here the forest comes to dance. Concerts, drag, DJs, parade energy and late-night park pulse gather here. All in the shadow of something older.</p>
     ${mainStageProgrammeHTML('en')}
   </div>
   <div class="choices">
@@ -16027,7 +16025,7 @@ const PASSAGES = {
   <h1 class="p-title"><span class="creature-col">Hovedscene</span></h1>
   <div class="p-body">
     <p class="em">Fossegrimen spilte disse fjellene lenge før scenen fantes.</p>
-    <p>Hovedscene er det bankende hjertet i Pride Park. Her møtes gamle strenger og nye høyttalere; her kommer skogen for å danse. Konserter, drag, DJs, paradeenergi og sen parkpuls samles her — alt i skyggen av noe eldre.</p>
+    <p>Hovedscene er det bankende hjertet i Pride Park. Her møtes gamle strenger og nye høyttalere; her kommer skogen for å danse. Konserter, drag, DJs, paradeenergi og sen parkpuls samles her. Alt i skyggen av noe eldre.</p>
     ${mainStageProgrammeHTML('no')}
   </div>
   <div class="choices">
@@ -16269,7 +16267,7 @@ const PASSAGES = {
     <p class="em">The forest keeps its secrets for a thousand years. Pride House does not.</p>
     <div class="forest-voice-wrap">
       <div class="eira-name">THE FOREST VOICE</div>
-      <p class="eira-text">"Huldra came into the open because she got tired of being beautiful and silent. Draugen rose because the names deserved to be spoken. Pride House is where we do the same — in the light, with our full names. Free entry until 21:00. Under 18? Fill out the guardian form at bergenpride.no."</p>
+      <p class="eira-text">"Huldra came into the open because she got tired of being beautiful and silent. Draugen rose because the names deserved to be spoken. Pride House is where we do the same. In the light, with our full names. Free entry until 21:00. Under 18? Fill out the guardian form at bergenpride.no."</p>
     </div>
     <p>Pride House is Bergen's political arena during Pride week. Arranged at The Academic Quarter (Kvarteret) from May 30 to June 2, 2026, before Pride Park opens in Nygårdsparken on June 4.</p>
     <p class="lore">"Politics without culture is empty. Culture without politics is blind. Pride House is where the two meet."</p>
@@ -16318,7 +16316,7 @@ const PASSAGES = {
     <p class="em">Skogen beholder hemmelighetene sine i tusen år. Pride House gjør ikke det.</p>
     <div class="forest-voice-wrap">
       <div class="eira-name">SKOGENS STEMME</div>
-      <p class="eira-text">«Huldra kom ut i det åpne fordi hun ble lei av å være vakker og stille. Draugen steg opp fordi navnene fortjente å bli sagt. Pride House er der vi gjør det samme — i lyset, med fulle navn. Gratis inngang til 21:00. Under 18? Fyll ut skjema for foresatte på bergenpride.no.»</p>
+      <p class="eira-text">«Huldra kom ut i det åpne fordi hun ble lei av å være vakker og stille. Draugen steg opp fordi navnene fortjente å bli sagt. Pride House er der vi gjør det samme. I lyset, med fulle navn. Gratis inngang til 21:00. Under 18? Fyll ut skjema for foresatte på bergenpride.no.»</p>
     </div>
     <p>Pride House er Bergens politiske arena under Pride-uken. Arrangert på Det Akademiske Kvarter (Kvarteret) 30. mai til 2. juni 2026, før Pride Park åpner i Nygårdsparken 4. juni.</p>
     <p class="lore">«Politikk uten kultur er tom. Kultur uten politikk er blind. Pride House er der de to møtes.»</p>
@@ -16366,6 +16364,11 @@ const PASSAGES = {
   <span class="p-tag">FAMILY AREA &nbsp;/&nbsp; PRIDE PARK 2026</span>
   <h1 class="p-title"><span class="creature-col">Mini Pride</span></h1>
   <div class="p-body">
+    <p class="em">Huldra learned her first song from her daughter. The forest has always had room for this.</p>
+    <div class="forest-voice-wrap">
+      <div class="eira-name">THE FOREST VOICE</div>
+      <p class="eira-text">"Here nobody needs to explain their family. Nøkken mirrors everyone who passes. Huldra waves to those who are usually overlooked. You are expected here."</p>
+    </div>
     <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride ritual logo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
       <div class="mp-stars">
         <span class="mp-star"></span>
@@ -16390,25 +16393,24 @@ const PASSAGES = {
         <div class="mp-stat-sep">·</div>
         <div class="mp-stat-item"><span class="mp-stat-n">🦄</span><span class="mp-stat-l">mini pride</span></div>
       </div>
-      <p>Mini Pride is Bergen's family area during Pride week — a calm, colourful corner for children, parents, grandparents and anyone who wants a gentler entry into Pride Park.</p>
-      <p>Own tent, play area, and activities including face painting, balloon animals, storytelling and workshops. All activities are smoke- and substance-free.</p>
+      <p>Mini Pride is Bergen's family area during Pride week. A colourful clearing in the forest where children lead and adults breathe out. Own tent, play area, face painting, balloon animals, storytelling and workshops. Smoke- and substance-free.</p>
     </div>
     <div class="mini-pride-card-grid">
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">What is Mini Pride?</div>
-        <p>Mini Pride is Bergen's family-friendly area during Pride week. Here children and families can experience queer culture in a safe, inclusive environment with their own tent and activities.</p>
+        <div class="mini-pride-card-title">In Huldra's Clearing</div>
+        <p>Huldra came out of the forest because she found her people. Mini Pride is a clearing where queer families are not the exception. They are the centre.</p>
       </div>
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">For children</div>
-        <p>Some will run straight to the unicorn. Some will read everything. Some will just sit and look at the colours. All of that counts.</p>
+        <div class="mini-pride-card-title">Nøkken's Mirror</div>
+        <p>Some children will run straight to the unicorn. Some will read everything. Some will just sit and look at the colours. Nøkken says all three are correct answers.</p>
       </div>
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">For adults</div>
-        <p>Nobody needs to perform Pride perfectly here. Parents, grandparents and carers can land, breathe out, and let children lead at their own pace.</p>
+        <div class="mini-pride-card-title">Bergtrollet's Shade</div>
+        <p>Bergtrollet does not rush. Adults can sit, breathe out, and let children lead at their own pace. The story waits. Enter, pause, leave, return.</p>
       </div>
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">Take a break</div>
-        <p>Pride can be a parade, sound and big crowds. Pride can also be a child seeing a rainbow figure and understanding that the world has room for many ways to be a family.</p>
+        <div class="mini-pride-card-title">Fossegrimen's Rhythm</div>
+        <p>The music here is light enough for small ears. Slow enough to dance to with a toddler on your hip. Brave enough to be heard from the park's edge.</p>
       </div>
     </div>
     <div class="info-grid">
@@ -16423,7 +16425,7 @@ const PASSAGES = {
       <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
       <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
     </div>
-    <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. Because children deserve to see their future represented. And because Pride is not only a parade — it is also a home.</p>
+    <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. Because children deserve to see their future represented. And because Pride is not only a parade. It is also a home.</p>
     ${miniPrideUnicornPreviewHTML('en')}
   </div>
   <div class="choices">
@@ -16434,6 +16436,11 @@ const PASSAGES = {
   <span class="p-tag">FAMILIEOMRÅDE &nbsp;/&nbsp; PRIDE PARK 2026</span>
   <h1 class="p-title"><span class="creature-col">Mini Pride</span></h1>
   <div class="p-body">
+    <p class="em">Huldra lærte sin første sang fra sin datter. Skogen har alltid hatt plass til dette.</p>
+    <div class="forest-voice-wrap">
+      <div class="eira-name">SKOGENS STEMME</div>
+      <p class="eira-text">«Her trenger ingen å forklare familien sin. Nøkken speiler alle som kommer forbi. Huldra vinker til dem som vanligvis ikke blir sett. Du er forventet her.»</p>
+    </div>
     <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride-rituallogo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
       <div class="mp-stars">
         <span class="mp-star"></span>
@@ -16458,25 +16465,24 @@ const PASSAGES = {
         <div class="mp-stat-sep">·</div>
         <div class="mp-stat-item"><span class="mp-stat-n">🦄</span><span class="mp-stat-l">mini pride</span></div>
       </div>
-      <p>Mini Pride er Bergens familieområde under Pride-uken — et rolig, fargerikt hjørne for barn, foreldre, besteforeldre og alle som vil ha en mykere inngang til Pride Park.</p>
-      <p>Eget telt, lekeområde og aktiviteter som ansiktsmaling, ballongdyr, historiefortelling og workshops. Alle aktiviteter er røyk- og rusfrie.</p>
+      <p>Mini Pride er Bergens familieområde under Pride-uken. En fargerik lysning i skogen der barn leder og voksne puster ut. Eget telt, lekeområde, ansiktsmaling, ballongdyr, historiefortelling og workshops. Røyk- og rusfritt.</p>
     </div>
     <div class="mini-pride-card-grid">
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">Hva er Mini Pride?</div>
-        <p>Mini Pride er stedet for sm\u00e5 oppdagere, slitne voksne, nysgjerrige besteforeldre og alle som trenger en mykere inngang til Pride Park.</p>
+        <div class="mini-pride-card-title">I Huldras Lysning</div>
+        <p>Huldra kom ut av skogen fordi hun fant sitt folk. Mini Pride er en lysning der skeive familier ikke er unntaket. De er midtpunktet.</p>
       </div>
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">For barn</div>
-        <p>Her trenger ingen \u00e5 prestere Pride perfekt. Noen vil l\u00f8pe rett mot enhjørningen. Noen vil lese alt. Noen vil bare sitte litt og se p\u00e5 fargene. Alt teller.</p>
+        <div class="mini-pride-card-title">Nøkkens Speil</div>
+        <p>Noen barn vil løpe rett mot enhjørningen. Noen vil lese alt. Noen vil bare sitte og se på fargene. Nøkken sier at alle tre er riktige svar.</p>
       </div>
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">For voksne</div>
-        <p>Her kan du følge Glimmerstien, møte sm\u00e5 venner, trykke p\u00e5 logoen, h\u00f8re musikk og ta pauser uten \u00e5 miste historien.</p>
+        <div class="mini-pride-card-title">Bergtrollets Skygge</div>
+        <p>Bergtrollet haster ikke. Voksne kan sitte, puste ut og la barna lede i eget tempo. Historien venter. Kom inn, ta pause, gå, kom tilbake.</p>
       </div>
       <div class="mini-pride-card">
-        <div class="mini-pride-card-title">Ta en pause</div>
-        <p>Pride er ikke bare parade, lyd og store folkemengder. Pride kan ogs\u00e5 v\u00e6re et barn som ser en regnbuefigur og skj\u00f8nner at verden har plass til mange m\u00e5ter \u00e5 v\u00e6re familie p\u00e5.</p>
+        <div class="mini-pride-card-title">Fossegrimenes Rytme</div>
+        <p>Musikken her er lett nok for små ører. Rolig nok til å danse til med en toddler på hoften. Sterk nok til å høres fra parkens yttergrense.</p>
       </div>
     </div>
     <div class="info-grid">
@@ -16491,7 +16497,7 @@ const PASSAGES = {
       <span style="background:var(--pride-y)"></span><span style="background:var(--pride-g)"></span>
       <span style="background:var(--pride-b)"></span><span style="background:var(--pride-p)"></span>
     </div>
-    <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert. Pride er ikke bare en parade — det er også et hjem.</p>
+    <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert. Pride er ikke bare en parade. Det er også et hjem.</p>
     ${miniPrideUnicornPreviewHTML('no')}
   </div>
   <div class="choices">
@@ -16642,7 +16648,7 @@ const PASSAGES = {
   <div class="p-body completion-screen">
     <section class="completion-hero">
       <div class="completion-badge">MERCH / INFO REWARD COUPON</div>
-      <p class="hero-lead completion-lead">All six beings found. The forest is no longer just a map — it is a community of voices, memories, rhythms and bodies. You followed the traces, listened to what was hidden, and gathered what Pride Park needed to wake.</p>
+      <p class="hero-lead completion-lead">All six beings found. The forest is no longer just a map. It is a community of voices, memories, rhythms and bodies. You followed the traces, listened to what was hidden, and gathered what Pride Park needed to wake.</p>
       <div class="completion-status-grid">
         <article class="completion-status-card"><strong>FOUND</strong><span>All six map beings awakened</span></article>
         <article class="completion-status-card"><strong>SCREEN</strong><span>Valid as your merch coupon</span></article>
@@ -16692,7 +16698,7 @@ const PASSAGES = {
   <div class="p-body completion-screen">
     <section class="completion-hero">
       <div class="completion-badge">MERCH / INFO BELØNNINGSKUPONG</div>
-      <p class="hero-lead completion-lead">Alle seks vesener er funnet. Skogen er ikke lenger bare et kart — den er et fellesskap av stemmer, minner, rytmer og kropper. Du fulgte sporene, lyttet til det skjulte og samlet det Pride Park trengte for å våkne.</p>
+      <p class="hero-lead completion-lead">Alle seks vesener er funnet. Skogen er ikke lenger bare et kart. Det er et fellesskap av stemmer, minner, rytmer og kropper. Du fulgte sporene, lyttet til det skjulte og samlet det Pride Park trengte for å våkne.</p>
       <div class="completion-status-grid">
         <article class="completion-status-card"><strong>FUNNET</strong><span>Alle seks kartvesenene er vekket</span></article>
         <article class="completion-status-card"><strong>SKJERM</strong><span>Gjelder som merch-kupongen din</span></article>
@@ -16842,14 +16848,14 @@ nokken: {
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
-        <p class="history">Section 213 of Norwegian criminal law made sex between men illegal from 1902 to 1972. For seventy years, love was a crime. Nygårdsvannet lies where it lies — central, open, but surrounded by trees. At night it was dark enough. The men who met here had nowhere else to go. They did not meet because the park was romantic. They met because it was the only option.</p>
+        <p class="history">Section 213 of Norwegian criminal law made sex between men illegal from 1902 to 1972. For seventy years, love was a crime. Nygårdsvannet lies where it lies. Central, open, but surrounded by trees. At night it was dark enough. The men who met here had nowhere else to go. They did not meet because the park was romantic. They met because it was the only option.</p>
         <p>Nøkken saw them. He has seen everyone who has come here, every night for a hundred years. He has never said a word to anyone.</p>
         <p>In 1972 the law was repealed. The water is still the same water.</p>
       </div>
     ` : `
       <div class="p-body">
         <p class="creature-lede">Nøkken lytter under vannet. I norsk folketro lokker han dem som våger seg for nær. I denne skogen vokter han et minne om skjulte møter. Frem til 1972 var seksuelle handlinger mellom menn straffbart i Norge under straffelovens §213, og parker som Byparken i Bergen var dokumenterte rom for diskré liv. Nøkken bærer disse stillhetene videre. <em>(Skeivt arkiv, UiB)</em></p>
-        <p class="history">Paragraf 213 i den norske straffeloven gjorde sex mellom menn ulovlig fra 1902 til 1972. I sytti år var kjærligheten kriminell. Nygårdsvannet ligger der det ligger — sentralt, åpent, men omgitt av trær. Om natten var det mørkt nok. Mennene som møttes her hadde ikke andre steder å gå. De møttes ikke fordi parken var romantisk. De møttes fordi den var den eneste muligheten.</p>
+        <p class="history">Paragraf 213 i den norske straffeloven gjorde sex mellom menn ulovlig fra 1902 til 1972. I sytti år var kjærligheten kriminell. Nygårdsvannet ligger der det ligger. Sentralt, åpent, men omgitt av trær. Om natten var det mørkt nok. Mennene som møttes her hadde ikke andre steder å gå. De møttes ikke fordi parken var romantisk. De møttes fordi den var den eneste muligheten.</p>
         <p>Nøkken så dem. Han har sett alle som har kommet hit, hver natt i hundre år. Han har aldri sagt et ord til noen.</p>
         <p>I 1972 ble paragrafen opphevet. Vannet er fortsatt det samme vannet.</p>
       </div>
@@ -16883,13 +16889,13 @@ nokken: {
     folklore: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Huldra is beautiful from the front and hollow at the back. Or she has a tail — a cow's tail, a fox's tail, depending on who tells the story. She lives in the forest. She falls in love with men. Sometimes she marries them. Then she has to hide the tail.</p>
+        <p>Huldra is beautiful from the front and hollow at the back. Or she has a tail: a cow's tail, a fox's tail, depending on who tells the story. She lives in the forest. She falls in love with men. Sometimes she marries them. Then she has to hide the tail.</p>
         <p>That is what the story says. What the story does not say is what happens if she stops hiding it.</p>
       </div>
     ` : `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Huldra er vakker forfra og hul bak. Eller hun har en hale — en kuhale, en revehale, kommer an på hvem som forteller. Hun bor i skogen. Hun blir forelsket i menn. Av og til gifter hun seg med dem. Da må hun skjule halen.</p>
+        <p>Huldra er vakker forfra og hul bak. Eller hun har en hale: en kuhale, en revehale, kommer an på hvem som forteller. Hun bor i skogen. Hun blir forelsket i menn. Av og til gifter hun seg med dem. Da må hun skjule halen.</p>
         <p>Det er det fortellingen sier. Det fortellingen ikke sier, er hva som skjer hvis hun slutter å skjule den.</p>
       </div>
     `,
@@ -16999,14 +17005,14 @@ nokken: {
     `,
     queer: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
-        <p class="history">The AIDS epidemic struck Bergen in the 1980s and 90s. Men died. They were young. Many had not told their families who they were, and the families brought them home and buried them under a name that was not the whole of them. Some were not buried at all — others took care of that.</p>
+        <p class="history">The AIDS epidemic struck Bergen in the 1980s and 90s. Men died. They were young. Many had not told their families who they were, and the families brought them home and buried them under a name that was not the whole of them. Some were not buried at all. Others took care of that.</p>
         <p>We do not know all the names. That is the point.</p>
         <p>Draugen is for them. Not as a ghost. As a reminder. The park you are standing in now is the park they walked in. It is theirs too, still.</p>
       </div>
     ` : `
       <div class="p-body">
         <p class="creature-lede">Draugen stiger fra dypet. Han er den glemte sjømannen, det navnet ingen sa høyt. I denne skogen bærer han AIDS-krisens tap, alle de unge mennene Norge mistet på 1980-tallet. Karen-Christine Friele kjempet for at de skulle få navn igjen. Draugen bærer dem videre. <em>(Karen-Christine Friele-arkivet, Skeivt arkiv)</em></p>
-        <p class="history">Aidsepidemen rammet Bergen på 1980- og 90-tallet. Menn døde. De var unge. Mange av dem hadde ikke fortalt familien sin hvem de var, og familien tok dem hjem og begravet dem under et navn som ikke var hele dem. Noen ble ikke begravet i det hele tatt — andre tok hånd om det.</p>
+        <p class="history">Aidsepidemen rammet Bergen på 1980- og 90-tallet. Menn døde. De var unge. Mange av dem hadde ikke fortalt familien sin hvem de var, og familien tok dem hjem og begravet dem under et navn som ikke var hele dem. Noen ble ikke begravet i det hele tatt. Andre tok hånd om det.</p>
         <p>Vi vet ikke alle navnene. Det er det som er saken.</p>
         <p>Draugen er for dem. Ikke som spøkelse. Som påminnelse. Den parken du står i nå, er parken de gikk i. Den er deres også, fortsatt.</p>
       </div>
@@ -17040,13 +17046,13 @@ nokken: {
     folklore: (kit) => LANG.current === 'en' ? `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>The mountain troll lives in the rock. It has lived there a long time. How long is not easy to say — the troll itself does not know, and if it did, it would not answer. The troll is not angry. The troll is not kind. The troll is old. That is the main thing.</p>
+        <p>The mountain troll lives in the rock. It has lived there a long time. How long is not easy to say. The troll itself does not know, and if it did, it would not answer. The troll is not angry. The troll is not kind. The troll is old. That is the main thing.</p>
         <p>If you are quiet enough when you walk past the rock, you can hear it breathing.</p>
       </div>
     ` : `
       <div class="p-body">
         <div class="kittelsen-scene">${kit}</div>
-        <p>Bergtrollet bor i berget. Det har bodd der lenge. Hvor lenge er ikke lett å si — trollet selv vet det ikke, og hvis det visste det, ville det ikke svart. Trollet er ikke sint. Trollet er ikke snill. Trollet er gammelt. Det er hovedsaken.</p>
+        <p>Bergtrollet bor i berget. Det har bodd der lenge. Hvor lenge er ikke lett å si. Trollet selv vet det ikke, og hvis det visste det, ville det ikke svart. Trollet er ikke sint. Trollet er ikke snill. Trollet er gammelt. Det er hovedsaken.</p>
         <p>Hvis du er stille nok når du går forbi berget, hører du det puste.</p>
       </div>
     `,
@@ -17106,14 +17112,14 @@ TAB_CONTENT.mare = {
   `,
   queer: (kit) => LANG.current === 'en' ? `
     <div class="p-body">
-      <p>The body at night is a different country. It is where you cannot control what you dream, what you long for, what surfaces from where you have held it down. For queer people across generations, night was the only place they were themselves — and the only place taken from them by shame and fear.</p>
+      <p>The body at night is a different country. It is where you cannot control what you dream, what you long for, what surfaces from where you have held it down. For queer people across generations, night was the only place they were themselves. The only place taken from them by shame and fear.</p>
       <p class="history">Mare is that night. Not as punishment. As truth. The body you sleep in knows more than you are allowed to know by day.</p>
       <p>In 1972, the law was repealed. But the body remembers longer than the law.</p>
     </div>
   ` : `
     <div class="p-body">
       <p class="creature-lede">Mare rir i drømmer. Hun setter seg på brystet om natten og legger en vekt mellom deg og det du ikke vil huske. Skeiv historie ligger i kroppen før den ligger i bok. Mare er hukommelsen som bor i muskelen, redselen som ikke gikk vekk da loven ble endret. <em>(Ahmed 2006; Muñoz 1999)</em></p>
-      <p>Kroppen om natten er et annet land. Det er der du ikke kan kontrollere hva du drømmer, hva du lengter etter, hva som kommer opp fra der du har holdt det nede. For skeive mennesker i generasjoner var natten det eneste stedet de var seg selv — og det eneste stedet som ble tatt fra dem av skam og frykt.</p>
+      <p>Kroppen om natten er et annet land. Det er der du ikke kan kontrollere hva du drømmer, hva du lengter etter, hva som kommer opp fra der du har holdt det nede. For skeive mennesker i generasjoner var natten det eneste stedet de var seg selv. Det eneste stedet som ble tatt fra dem av skam og frykt.</p>
       <p class="history">Mare er den natten. Ikke som straff. Som sannhet. Den kroppen du sover i vet mer enn du har lov til å vite om dagen.</p>
       <p>I 1972 ble paragrafen opphevet. Men kroppen husker lenger enn loven.</p>
     </div>
@@ -18112,7 +18118,7 @@ const CREATURE_STAGE = {
 const SPIRIT_DATA = {
   nokken: {
     get archetype(){ return LANG.current==='en'?'DESIRE WITHOUT APOLOGY':'BEGJÆR UTEN UNNSKYLDNING'; },
-    get desc(){ return LANG.current==='en'?'He lives where the surface lies. His lure is the oldest story: desire that was called dangerous before it found a language. Here he is not a threat — he is a mirror. What pulls you toward the water is something you already carried.':'Han bor der overflaten lyver. Lokkingen hans er den eldste historien: begjær som ble kalt farlig før det fikk et språk. Her er han ikke en trussel — han er et speil. Det som trekker deg mot vannet, er noe du allerede bar på.'; },
+    get desc(){ return LANG.current==='en'?'He lives where the surface lies. His lure is the oldest story: desire that was called dangerous before it found a language. Here he is not a threat. He is a mirror. What pulls you toward the water is something you already carried.':'Han bor der overflaten lyver. Lokkingen hans er den eldste historien: begjær som ble kalt farlig før det fikk et språk. Her er han ikke en trussel. Han er et speil. Det som trekker deg mot vannet, er noe du allerede bar på.'; },
     get quote(){ return LANG.current==='en'?'"The body knows before the words arrive."':'"Kroppen vet før ordene kommer."'; }
   },
   huldra: {
@@ -18127,17 +18133,17 @@ const SPIRIT_DATA = {
   },
   fossegren: {
     get archetype(){ return LANG.current==='en'?'ANDROGYNOUS MAGIC':'ANDROGYN MAGI'; },
-    get desc(){ return LANG.current==='en'?'They do not teach music as decoration. They teach rhythm as survival. In the waterfall, tradition is not a cage — it is an instrument that can be retuned. The strings carry no gender. They carry everything else.':'Hen lærer ikke bort musikk som pynt. Hen lærer bort rytme som overlevelse. I fossen er tradisjon ikke et bur — det er et instrument som kan stemmes på nytt. Stråkene bærer ikke kjønn. De bærer alt annet.'; },
+    get desc(){ return LANG.current==='en'?'They do not teach music as decoration. They teach rhythm as survival. In the waterfall, tradition is not a cage. It is an instrument that can be retuned. The strings carry no gender. They carry everything else.':'Hen lærer ikke bort musikk som pynt. Hen lærer bort rytme som overlevelse. I fossen er tradisjon ikke et bur. Det er et instrument som kan stemmes på nytt. Stråkene bærer ikke kjønn. De bærer alt annet.'; },
     get quote(){ return LANG.current==='en'?'"Some stories are inherited. Others must be played differently before they can carry us."':'"Noen historier arves. Andre må spilles om før de kan bære oss."'; }
   },
   draugen: {
     get archetype(){ return LANG.current==='en'?'RESURRECTED TRUTH':'GJENOPPSTANDEN SANNHET'; },
-    get desc(){ return LANG.current==='en'?'He comes from the sea with what history cannot put down. He is not only terror — he is memory, grief and warning. Queer history has its own ghosts. Some of them do not ask for fear. They ask to be remembered.':'Han kommer fra havet med det historien ikke klarer å legge fra seg. Han er ikke bare skrekk — han er minne, sorg og varsel. Skeiv historie har også sine spøkelser. Noen av dem ber ikke om frykt. De ber om å bli husket.'; },
+    get desc(){ return LANG.current==='en'?'He comes from the sea with what history cannot put down. He is not only terror. He is memory, grief and warning. Queer history has its own ghosts. Some of them do not ask for fear. They ask to be remembered.':'Han kommer fra havet med det historien ikke klarer å legge fra seg. Han er ikke bare skrekk. Han er minne, sorg og varsel. Skeiv historie har også sine spøkelser. Noen av dem ber ikke om frykt. De ber om å bli husket.'; },
     get quote(){ return LANG.current==='en'?'"To remember is also a right. No freedom lasts if the history must disappear for the celebration to begin."':'"Å minnes er også en rettighet. Ingen frihet varer hvis historien må forsvinne for at festen skal begynne."'; }
   },
   mare: {
     get archetype(){ return LANG.current==='en'?'NIGHT\'S AUTHORITY':'NATTENS AUTORITET'; },
-    get desc(){ return LANG.current==='en'?'She sits on the chest when the night grows too heavy. She knows the pressure that does not always show from the outside. In this game she is not only a nightmare — she is a reminder that rest, breath and boundaries are also part of Pride.':'Mare sitter på brystet når natten blir for tung. Hun kjenner presset som ikke alltid synes utenfra. I dette spillet er hun ikke bare et mareritt — hun er en påminnelse om at hvile, pust og grenser også er en del av Pride.'; },
+    get desc(){ return LANG.current==='en'?'She sits on the chest when the night grows too heavy. She knows the pressure that does not always show from the outside. In this game she is not only a nightmare. She is a reminder that rest, breath and boundaries are also part of Pride.':'Mare sitter på brystet når natten blir for tung. Hun kjenner presset som ikke alltid synes utenfra. I dette spillet er hun ikke bare et mareritt. Hun er en påminnelse om at hvile, pust og grenser også er en del av Pride.'; },
     get quote(){ return LANG.current==='en'?'"The body remembers what language was not allowed to say. That is why rest is also resistance."':'"Kroppen husker det språket ikke fikk si. Derfor er ro også motstand."'; }
   }
 };
