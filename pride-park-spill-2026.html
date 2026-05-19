@@ -1284,6 +1284,41 @@ body.passage-transition-active #veil::after{
   --ritual-accent:rgba(255,110,150,.92);
   --ritual-glow:rgba(255,110,150,.22);
 }
+#passage-ritual[data-mode="being-huldra"]     {--ritual-accent:rgba(255,180,80,.94); --ritual-glow:rgba(255,180,80,.22);}
+#passage-ritual[data-mode="being-nokken"]     {--ritual-accent:rgba(0,200,110,.94);  --ritual-glow:rgba(0,200,110,.22);}
+#passage-ritual[data-mode="being-fossegrimen"]{--ritual-accent:rgba(255,180,80,.94); --ritual-glow:rgba(255,180,80,.21);}
+#passage-ritual[data-mode="being-draugen"]    {--ritual-accent:rgba(0,200,180,.94);  --ritual-glow:rgba(0,200,180,.20);}
+#passage-ritual[data-mode="being-mare"]       {--ritual-accent:rgba(255,138,31,.96); --ritual-glow:rgba(255,138,31,.19);}
+#passage-ritual[data-mode="being-bergtroll"]  {--ritual-accent:rgba(160,60,220,.94); --ritual-glow:rgba(160,60,220,.20);}
+#passage-ritual[data-mode="being-huldra"]      .pr-sigil::before{content:'ᚺ ᚢ ᛚ ᛞ ᚱ ᚨ';}
+#passage-ritual[data-mode="being-nokken"]      .pr-sigil::before{content:'ᚾ ᛟ ᚲ ᚲ ᛖ ᚾ';}
+#passage-ritual[data-mode="being-fossegrimen"] .pr-sigil::before{content:'ᚠ ᛟ ᛋ ᛋ ᛖ ᚷ';}
+#passage-ritual[data-mode="being-draugen"]     .pr-sigil::before{content:'ᛞ ᚱ ᚨ ᚢ ᚷ ᛖ';}
+#passage-ritual[data-mode="being-mare"]        .pr-sigil::before{content:'ᛗ ᚨ ᚱ ᛖ ᚾ ᚨ';}
+#passage-ritual[data-mode="being-bergtroll"]   .pr-sigil::before{content:'ᛒ ᛖ ᚱ ᚷ ᛏ';}
+@keyframes forestSweep{
+  0%  {opacity:0;transform:translateX(-120%) skewX(-14deg);}
+  40% {opacity:.38;}
+  100%{opacity:0;transform:translateX(140%) skewX(-14deg);}
+}
+#passage-ritual.show .pr-backdrop::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent 10%,var(--ritual-glow) 50%,transparent 90%);
+  animation:forestSweep .58s cubic-bezier(.4,0,.6,1) forwards;
+  filter:blur(22px);
+}
+@keyframes forestGlitch{
+  0%  {filter:blur(1.5px) saturate(.92) hue-rotate(0deg);  opacity:.16;}
+  30% {filter:blur(2px)   saturate(1.8) hue-rotate(40deg); opacity:.08;}
+  60% {filter:blur(1px)   saturate(.6)  hue-rotate(-20deg);opacity:.22;}
+  100%{filter:blur(1.5px) saturate(.92) hue-rotate(0deg);  opacity:.16;}
+}
+body.passage-transition-active.forest-glitch #scroll-inner{
+  animation:forestGlitch .18s ease forwards;
+}
 #passage-ritual .pr-backdrop{
   position:absolute;
   inset:0;
@@ -1372,7 +1407,9 @@ body.passage-transition-active #veil::after{
   #passage-ritual .pr-sigil,
   #passage-ritual .pr-sigil::before,
   body.passage-transition-active #veil::before,
-  body.passage-transition-active #scroll-inner {
+  body.passage-transition-active #scroll-inner,
+  #passage-ritual.show .pr-backdrop::after,
+  body.forest-glitch #scroll-inner {
     animation:none !important;
     transform:none !important;
     filter:none !important;
@@ -6235,6 +6272,93 @@ body {
   font-style: normal;
 }
 
+/* ── MINI PRIDE — CATEGORY SYSTEM ── */
+.mp-cat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.mp-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  font-family: system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+.mp-cat-badge.mp-cat-barn   { background:rgba(255,80,140,0.18); border:1px solid rgba(255,80,140,0.36);  color:rgba(255,160,200,0.92); }
+.mp-cat-badge.mp-cat-ungdom { background:rgba(120,80,255,0.18); border:1px solid rgba(140,100,255,0.36); color:rgba(190,160,255,0.92); }
+.mp-cat-badge.mp-cat-familie{ background:rgba(255,200,50,0.14); border:1px solid rgba(255,200,50,0.30);  color:rgba(255,220,120,0.92); }
+.mp-cat-badge.mp-cat-other  { background:rgba(80,200,200,0.14); border:1px solid rgba(80,200,200,0.26);  color:rgba(140,230,230,0.92); }
+.mp-event-card.mp-cat-barn   { border-left:3px solid rgba(255,80,140,0.50); }
+.mp-event-card.mp-cat-ungdom { border-left:3px solid rgba(140,100,255,0.50); }
+.mp-event-card.mp-cat-familie{ border-left:3px solid rgba(255,200,50,0.50); }
+.mp-event-card.mp-cat-other  { border-left:3px solid rgba(80,200,200,0.40); }
+.mp-event-time .mp-cat-badge { display:block; margin-top:5px; }
+.mp-event-note {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-family: system-ui, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,214,80,0.80);
+}
+.mp-day.mp-opening-day > h3 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.mp-opening-tag {
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255,214,80,0.16);
+  border: 1px solid rgba(255,214,80,0.34);
+  color: rgba(255,230,120,0.92);
+}
+/* Mini Pride intro stats strip */
+.mp-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 14px 0 16px;
+  flex-wrap: wrap;
+}
+.mp-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.mp-stat-n {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255,180,220,0.95);
+}
+.mp-stat-l {
+  font-family: system-ui, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+}
+.mp-stat-sep {
+  font-size: 18px;
+  color: rgba(255,255,255,0.20);
+  margin-bottom: 8px;
+}
+
 .mainstage-programme {
   border: 0;
   margin: 24px 0 0;
@@ -10591,11 +10715,6 @@ img, video, iframe, svg {
   #scroll[data-passage="minipride"] .p-title {
     font-size: clamp(22px, 7vw, 36px) !important;
   }
-  #scroll[data-passage="minipride"] .eira-wrap {
-    flex-direction: column !important;
-    gap: 10px !important;
-    align-items: flex-start !important;
-  }
   #scroll[data-passage="minipride"] .mp-logo-frame {
     width: clamp(100px, 42%, 160px) !important;
     margin: 0.8rem auto 1rem !important;
@@ -10646,10 +10765,6 @@ img, video, iframe, svg {
   #scroll[data-passage="minipride"] .p-body {
     padding-top: 12px !important;
     font-size: 14px !important;
-  }
-  #scroll[data-passage="minipride"] .eira-text {
-    font-size: 14px !important;
-    line-height: 1.52 !important;
   }
   .mini-pride-card-title {
     font-size: 9px !important;
@@ -13000,8 +13115,32 @@ const PASSAGE_RITUAL_COPY = {
     en: { kicker:'PATH RETURN', title:'The map opens again', sub:'Forest and festival slide back into the same rhythm.' }
   },
   being: {
-    no: { kicker:'VESEN I NARHETEN', title:'Skogen svarer', sub:'En mytisk stemme trekker deg narmere.' },
+    no: { kicker:'VESEN I NÆRHETEN', title:'Skogen svarer', sub:'En mytisk stemme trekker deg nærmere.' },
     en: { kicker:'A BEING NEARBY', title:'The forest answers', sub:'A mythic voice draws you closer.' }
+  },
+  'being-huldra': {
+    no: { kicker:'I TRÆRNES SKYGGE', title:'Huldra viser seg', sub:'En gyllen stemme kaller fra løvverket.' },
+    en: { kicker:'IN THE TREE SHADOW', title:'Huldra appears', sub:'A golden voice calls from the canopy.' }
+  },
+  'being-nokken': {
+    no: { kicker:'UNDER OVERFLATEN', title:'Vannet taler', sub:'Et ansikt glimter i mørket under deg.' },
+    en: { kicker:'BENEATH THE SURFACE', title:'The water speaks', sub:'A face glimmers in the dark below.' }
+  },
+  'being-fossegrimen': {
+    no: { kicker:'VED FOSSENS BRØL', title:'Musikken stiger', sub:'Fiolinen skjærer gjennom fossens drønn.' },
+    en: { kicker:'AT THE WATERFALL', title:'The music rises', sub:'The fiddle cuts through the roar of water.' }
+  },
+  'being-draugen': {
+    no: { kicker:'FRA DYPET', title:'Draugen stiger', sub:'Skipet uten baug glir inn fra tåken.' },
+    en: { kicker:'FROM THE DEEP', title:'Draugen rises', sub:'The ship without a bow drifts in from the fog.' }
+  },
+  'being-mare': {
+    no: { kicker:'I DRØMMENS GRENSE', title:'Maren setter seg', sub:'Nattetyngden legger seg over skuldrene dine.' },
+    en: { kicker:'AT DREAM\'S EDGE', title:'The mare settles', sub:'The weight of night presses on your shoulders.' }
+  },
+  'being-bergtroll': {
+    no: { kicker:'FJELLSIDEN RISTER', title:'Bergtrollet trår', sub:'Steintrinnene gjenoppstår under deg.' },
+    en: { kicker:'THE HILLSIDE SHAKES', title:'The mountain troll steps', sub:'Stone stairs reform beneath your feet.' }
   },
   festival: {
     no: { kicker:'PASSASJE', title:'Pride Park skifter form', sub:'Lys, minner og stier flyter videre.' },
@@ -13120,7 +13259,8 @@ function getPassageRitualMode(fromPassage, toPassage) {
   if (toPassage === 'alle_funnet') return 'finale';
   if (toPassage === 'start') return 'intro';
   if (toPassage === 'map') return fromPassage === 'start' ? 'map' : 'return';
-  if (TRACKED_CREATURES.includes(toPassage) || (typeof toPassage === 'string' && toPassage.includes('_'))) return 'being';
+  if (TRACKED_CREATURES.includes(toPassage)) return 'being-' + toPassage;
+  if (typeof toPassage === 'string' && toPassage.includes('_')) return 'being';
   return 'festival';
 }
 
@@ -13258,6 +13398,8 @@ function go(passage, opts = {}) {
   const swapDelay = transition.swapDelay || 0;
   setTimeout(() => {
     restoreProgressHome();
+    document.body.classList.add('forest-glitch');
+    setTimeout(() => document.body.classList.remove('forest-glitch'), 200);
     si.classList.remove('fade-in');
     si.classList.add('fade-out');
     si.style.opacity = 0;
@@ -15393,10 +15535,23 @@ function prideHouseProgrammeHTML(lang = LANG.current) {
 }
 
 const MINI_PRIDE_EVENTS = [
-  { dateNo:'30. mai', dateEn:'May 30', time:'12:00-16:00', placeNo:'Storelogen / Det Akademiske Kvarter', placeEn:'Storelogen / Det Akademiske Kvarter', titleNo:'Mini Pride', titleEn:'Mini Pride', typeNo:'Barn / familieområde', typeEn:'Children / family area' },
-  { dateNo:'4. juni', dateEn:'June 4', time:'16:00-17:00', placeNo:'Mini Pride / Nygårdsparken', placeEn:'Mini Pride / Nygårdsparken', titleNo:'Bingo', titleEn:'Bingo', typeNo:'Barn', typeEn:'Children' },
-  { dateNo:'4. juni', dateEn:'June 4', time:'17:00-18:00', placeNo:'Mini Pride / Nygårdsparken', placeEn:'Mini Pride / Nygårdsparken', titleNo:'Dronningtimen', titleEn:'The Queen Hour', typeNo:'Show / familieprogram', typeEn:'Show / family programme', performers:'Nabi Yeon Geisha' },
-  { dateNo:'5. juni', dateEn:'June 5', time:'15:00-20:00', placeNo:'Mini Pride / Nygårdsparken', placeEn:'Mini Pride / Nygårdsparken', titleNo:'Ungdom', titleEn:'Youth', typeNo:'Barn / ungdom', typeEn:'Children / youth' }
+  { dateNo:'Lørdag 30. mai', dateEn:'Sat 30 May', time:'12:00–16:00', placeNo:'Kvarteret Storelogen (3.etg)', placeEn:'Kvarteret Storelogen (3rd fl.)', titleNo:'Familiekafé og hobbyverksted', titleEn:'Family café and hobby workshop', typeNo:'Barn / familier', typeEn:'Children / families', category:'familie' },
+  { dateNo:'Lørdag 31. mai', dateEn:'Sat 31 May', time:'12:00–14:00', placeNo:'Kvarteret Storelogen', placeEn:'Kvarteret Storelogen', titleNo:'Ungdomstreff', titleEn:'Youth gathering', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' },
+  { dateNo:'Lørdag 31. mai', dateEn:'Sat 31 May', time:'15:00–17:00', placeNo:'Kvarteret Speilsalen', placeEn:'Kvarteret Speilsalen', titleNo:'Foreldrekafé – foreldre med kjønnskreative barn', titleEn:'Parent café – parents of gender-creative children', typeNo:'Familier (norsk)', typeEn:'Families (Norwegian)', category:'familie' },
+  { dateNo:'Lørdag 31. mai', dateEn:'Sat 31 May', time:'15:00–18:00', placeNo:'Kvarteret Storelogen', placeEn:'Kvarteret Storelogen', titleNo:'Ungdomskafé', titleEn:'Youth café', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' },
+  { dateNo:'Lørdag 31. mai', dateEn:'Sat 31 May', time:'17:00–18:00', placeNo:'Kvarteret Speilsalen', placeEn:'Kvarteret Speilsalen', titleNo:'TransAlliansen', titleEn:'TransAlliansen', typeNo:'Norsk', typeEn:'(Norwegian)', category:'other' },
+  { dateNo:'Mandag 1. juni', dateEn:'Mon 1 June', time:'15:00–20:00', placeNo:'Kvarteret Storelogen', placeEn:'Kvarteret Storelogen', titleNo:'Spillkultur', titleEn:'Gaming culture', typeNo:'Åpent', typeEn:'Open', category:'other' },
+  { dateNo:'Mandag 1. juni', dateEn:'Mon 1 June', time:'–', placeNo:'Forandringshuset V13', placeEn:'Forandringshuset V13', titleNo:'Kunstverksted', titleEn:'Art workshop', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' },
+  { dateNo:'Tirsdag 2. juni', dateEn:'Tue 2 June', time:'15:00–19:00', placeNo:'Nordnesparken + Forandringshuset V13', placeEn:'Nordnesparken + Forandringshuset V13', titleNo:'Parkdag og filmkveld', titleEn:'Park day and film evening', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom', noteNo:'Parkdag 15–17 · Filmkveld 18–19', noteEn:'Park day 15–17 · Film evening 18–19' },
+  { dateNo:'Onsdag 3. juni', dateEn:'Wed 3 June', time:'12:00–14:00', placeNo:'Sandbrogaten 5', placeEn:'Sandbrogaten 5', titleNo:'Barseltreff og gravidtreff', titleEn:'New parent & pregnancy gathering', typeNo:'Barn / familier', typeEn:'Families', category:'familie', noteNo:'Mini Pride Åpningsdag', noteEn:'Mini Pride Opening Day' },
+  { dateNo:'Onsdag 3. juni', dateEn:'Wed 3 June', time:'16:00–19:00', placeNo:'Forandringshuset V13', placeEn:'Forandringshuset V13', titleNo:'Skeiv hangout', titleEn:'Queer hangout', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' },
+  { dateNo:'Onsdag 3. juni', dateEn:'Wed 3 June', time:'16:00–21:00', placeNo:'Forandringshuset', placeEn:'Forandringshuset', titleNo:'United sisters', titleEn:'United sisters', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' },
+  { dateNo:'Torsdag 4. juni', dateEn:'Thu 4 June', time:'15:00–18:00', placeNo:'Nygårdsparken', placeEn:'Nygårdsparken', titleNo:'Mini-Pride i Pride Park', titleEn:'Mini Pride in Pride Park', typeNo:'Barn', typeEn:'Children', category:'barn' },
+  { dateNo:'Torsdag 4. juni', dateEn:'Thu 4 June', time:'17:00–18:00', placeNo:'Nygårdsparken', placeEn:'Nygårdsparken', titleNo:'Dronningtimen', titleEn:'The Queen Hour', typeNo:'Barn', typeEn:'Children', category:'barn' },
+  { dateNo:'Torsdag 4. juni', dateEn:'Thu 4 June', time:'17:00–19:00', placeNo:'Forandringshuset V13', placeEn:'Forandringshuset V13', titleNo:'Plakat- og bannerverksted', titleEn:'Poster and banner workshop', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' },
+  { dateNo:'Fredag 5. juni', dateEn:'Fri 5 June', time:'16:00–20:00', placeNo:'Nygårdsparken', placeEn:'Nygårdsparken', titleNo:'Pride Park', titleEn:'Pride Park', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' },
+  { dateNo:'Lørdag 6. juni', dateEn:'Sat 6 June', time:'14:00–18:00', placeNo:'Nygårdsparken', placeEn:'Nygårdsparken', titleNo:'Mini-Pride i Pride Park', titleEn:'Mini Pride in Pride Park', typeNo:'Barn', typeEn:'Children', category:'barn' },
+  { dateNo:'Lørdag 6. juni', dateEn:'Sat 6 June', time:'18:00–23:00', placeNo:'Forandringshuset V13', placeEn:'Forandringshuset V13', titleNo:'Regnbuenatt – Ung', titleEn:'Rainbow Night – Youth', typeNo:'Ungdom', typeEn:'Youth', category:'ungdom' }
 ];
 
 const MAINSTAGE_EVENTS = [
@@ -15419,29 +15574,41 @@ const MAINSTAGE_EVENTS = [
 function miniPrideProgrammeHTML(lang = LANG.current) {
   const isEn = lang === 'en';
   const labels = isEn
-    ? { heading:'Mini Pride programme', sub:'Family and youth entries from the event report.', place:'Place', type:'Type', performers:'Contributors' }
-    : { heading:'Mini Pride-program', sub:'Familie- og ungdomsposter fra eventrapporten.', place:'Sted', type:'Type', performers:'Medvirkende' };
+    ? { heading:'Mini Pride programme', sub:'Family and youth events throughout Pride week.', place:'Place', performers:'Contributors' }
+    : { heading:'Mini Pride-program', sub:'Familie- og ungdomsarrangementer gjennom Pride-uka.', place:'Sted', performers:'Medvirkende' };
+  const catLabel = isEn
+    ? { barn:'Children', ungdom:'Youth', familie:'Families', other:'Open' }
+    : { barn:'Barn', ungdom:'Ungdom', familie:'Familier', other:'Åpent' };
+  const catIcon = { barn:'🌈', ungdom:'✨', familie:'💛', other:'🎉' };
   const dates = [...new Map(MINI_PRIDE_EVENTS.map(e => [isEn ? e.dateEn : e.dateNo, e])).keys()];
   return `<section class="programme minipride-programme">
     <div class="mp-programme-head">
       <span>${isEn ? 'MINI PRIDE / FAMILY NODE ONLINE' : 'MINI PRIDE / FAMILIENODEN ER ÅPEN'}</span>
       <h2>${labels.heading}</h2>
       <p>${labels.sub}</p>
+      <div class="mp-cat-legend">
+        <span class="mp-cat-badge mp-cat-barn">${catIcon.barn} ${catLabel.barn}</span>
+        <span class="mp-cat-badge mp-cat-ungdom">${catIcon.ungdom} ${catLabel.ungdom}</span>
+        <span class="mp-cat-badge mp-cat-familie">${catIcon.familie} ${catLabel.familie}</span>
+        <span class="mp-cat-badge mp-cat-other">${catIcon.other} ${catLabel.other}</span>
+      </div>
     </div>
-    ${dates.map(date => `<section class="mp-day">
-      <h3>${date}</h3>
-      ${MINI_PRIDE_EVENTS
-        .filter(e => (isEn ? e.dateEn : e.dateNo) === date)
-        .map(e => `<article class="mp-event-card">
-          <div class="mp-event-time">${e.time}</div>
+    ${dates.map(date => {
+      const dayEvents = MINI_PRIDE_EVENTS.filter(e => (isEn ? e.dateEn : e.dateNo) === date);
+      const isOpening = dayEvents.some(e => e.noteNo === 'Mini Pride Åpningsdag');
+      return `<section class="mp-day${isOpening ? ' mp-opening-day' : ''}">
+        <h3>${date}${isOpening ? `<span class="mp-opening-tag">${isEn ? '⭐ Opening Day' : '⭐ Åpningsdag'}</span>` : ''}</h3>
+        ${dayEvents.map(e => `<article class="mp-event-card mp-cat-${e.category||'other'}">
+          <div class="mp-event-time">${e.time||'–'}<span class="mp-cat-badge mp-cat-${e.category||'other'}">${catIcon[e.category||'other']} ${catLabel[e.category||'other']}</span></div>
           <div class="mp-event-main">
             <strong>${isEn ? e.titleEn : e.titleNo}</strong>
             <span>${labels.place}: ${isEn ? e.placeEn : e.placeNo}</span>
-            <span>${labels.type}: ${isEn ? e.typeEn : e.typeNo}</span>
+            ${(isEn ? e.noteEn : e.noteNo) ? `<span class="mp-event-note">${isEn ? e.noteEn : e.noteNo}</span>` : ''}
             ${e.performers ? `<em>${labels.performers}: ${e.performers}</em>` : ''}
           </div>
         </article>`).join('')}
-    </section>`).join('')}
+      </section>`;
+    }).join('')}
   </section>`;
 }
 
@@ -16194,13 +16361,6 @@ const PASSAGES = {
   <span class="p-tag">FAMILY AREA &nbsp;/&nbsp; PRIDE PARK 2026</span>
   <h1 class="p-title"><span class="creature-col">Mini Pride</span></h1>
   <div class="p-body">
-    <div class="eira-wrap">
-      <div class="eira-svg">${eiraSVG(52)}</div>
-      <div>
-        <div class="eira-name"></div>
-        <p class="eira-text">"This is my corner — and everyone is welcome here. Families, children, grandparents, all kinds of people. Mini Pride is the soft, safe, colourful space in the middle of the adventure. You can move fast or slow. Both are fine."</p>
-      </div>
-    </div>
     <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride ritual logo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
       <div class="mp-stars">
         <span class="mp-star"></span>
@@ -16215,8 +16375,16 @@ const PASSAGES = {
       </div>
       <div class="ritual-overlay" aria-hidden="true"></div>
     </div>
+    ${miniPrideProgrammeHTML('en')}
     <div class="mini-pride-block">
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
+      <div class="mp-stats-row">
+        <div class="mp-stat-item"><span class="mp-stat-n">17</span><span class="mp-stat-l">events</span></div>
+        <div class="mp-stat-sep">·</div>
+        <div class="mp-stat-item"><span class="mp-stat-n">6</span><span class="mp-stat-l">days</span></div>
+        <div class="mp-stat-sep">·</div>
+        <div class="mp-stat-item"><span class="mp-stat-n">🦄</span><span class="mp-stat-l">mini pride</span></div>
+      </div>
       <p>Mini Pride is Bergen's family area during Pride week — a calm, colourful corner for children, parents, grandparents and anyone who wants a gentler entry into Pride Park.</p>
       <p>Own tent, play area, and activities including face painting, balloon animals, storytelling and workshops. All activities are smoke- and substance-free.</p>
     </div>
@@ -16252,7 +16420,6 @@ const PASSAGES = {
     </div>
     <p>Why is a family area important during Pride? Because queer families have existed as long as queer people. Because children deserve to see their future represented. And because Pride is not only a parade — it is also a home.</p>
     ${miniPrideUnicornPreviewHTML('en')}
-    ${miniPrideProgrammeHTML('en')}
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
@@ -16262,13 +16429,6 @@ const PASSAGES = {
   <span class="p-tag">FAMILIEOMRÅDE &nbsp;/&nbsp; PRIDE PARK 2026</span>
   <h1 class="p-title"><span class="creature-col">Mini Pride</span></h1>
   <div class="p-body">
-    <div class="eira-wrap">
-      <div class="eira-svg">${eiraSVG(52)}</div>
-      <div>
-        <div class="eira-name"></div>
-        <p class="eira-text">«Mini Pride er familieområdet i Pride Park. Her kan barn, foreldre, besteforeldre og omsorgspersoner lande litt, leke i eget tempo og kjenne at Pride også kan være mykt, trygt og fullt av fantasi.»</p>
-      </div>
-    </div>
     <div class="mp-logo-frame" data-minipride-ritual tabindex="0" role="button" aria-label="Mini Pride-rituallogo" style="width: clamp(140px, 50%, 200px); margin: 1rem auto 1.5rem;">
       <div class="mp-stars">
         <span class="mp-star"></span>
@@ -16283,8 +16443,16 @@ const PASSAGES = {
       </div>
       <div class="ritual-overlay" aria-hidden="true"></div>
     </div>
+    ${miniPrideProgrammeHTML('no')}
     <div class="mini-pride-block">
       <div class="mp-title">🦄 MINI PRIDE 2026</div>
+      <div class="mp-stats-row">
+        <div class="mp-stat-item"><span class="mp-stat-n">17</span><span class="mp-stat-l">arrangementer</span></div>
+        <div class="mp-stat-sep">·</div>
+        <div class="mp-stat-item"><span class="mp-stat-n">6</span><span class="mp-stat-l">dager</span></div>
+        <div class="mp-stat-sep">·</div>
+        <div class="mp-stat-item"><span class="mp-stat-n">🦄</span><span class="mp-stat-l">mini pride</span></div>
+      </div>
       <p>Mini Pride er Bergens familieområde under Pride-uken — et rolig, fargerikt hjørne for barn, foreldre, besteforeldre og alle som vil ha en mykere inngang til Pride Park.</p>
       <p>Eget telt, lekeområde og aktiviteter som ansiktsmaling, ballongdyr, historiefortelling og workshops. Alle aktiviteter er røyk- og rusfrie.</p>
     </div>
@@ -16320,7 +16488,6 @@ const PASSAGES = {
     </div>
     <p>Hvorfor er et familieområde viktig under Pride? Fordi skeive familier har eksistert like lenge som skeive personer. Og fordi barn fortjener å se sin fremtid representert. Pride er ikke bare en parade — det er også et hjem.</p>
     ${miniPrideUnicornPreviewHTML('no')}
-    ${miniPrideProgrammeHTML('no')}
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
