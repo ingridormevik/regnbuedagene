@@ -13364,6 +13364,13 @@ function showPassageRitual(fromPassage, toPassage) {
 // ============================================================
 // NAVIGATION
 // ============================================================
+function normalizePassageId(passage) {
+  const raw = String(passage || '').trim();
+  const key = raw.toLowerCase();
+  if (key === 'fossegrim' || key === 'fossegrimen' || key === 'fossegrimmen') return 'fossegren';
+  return raw;
+}
+
 function spawnDiscoveryFlash(origin = {}) {
   const fl = document.createElement('div');
   fl.className = 'discovery-flash';
@@ -13438,6 +13445,11 @@ function spawnForestComplete() {
 }
 
 function go(passage, opts = {}) {
+  passage = normalizePassageId(passage);
+  const autoDiscover = normalizeCreatureQrId(opts.autoDiscover || '');
+  if (autoDiscover && autoDiscover === passage && !state.found[autoDiscover]) {
+    markFound(autoDiscover);
+  }
   if (passage === 'regnbuenatt' && !hasMarinehagenAgeAccess()) {
     showAgeGate(passage, opts);
     return;
@@ -15045,7 +15057,10 @@ function initMap() {
       setTimeout(() => { if(PASSAGES[dest]) go(dest); }, 520);
       return;
     }
-    if(PASSAGES[dest]) { haptic([60,25,80]); go(dest); }
+    if(PASSAGES[dest]) {
+      haptic([60,25,80]);
+      go(dest, dest === 'fossegren' ? { autoDiscover: 'fossegren' } : {});
+    }
   });
 
   canvas.addEventListener('touchend', e => {
@@ -15087,7 +15102,10 @@ function initMap() {
       setTimeout(() => { if(PASSAGES[dest]) go(dest); }, 520);
       return;
     }
-    if(PASSAGES[dest]) { haptic([60,25,80]); go(dest); }
+    if(PASSAGES[dest]) {
+      haptic([60,25,80]);
+      go(dest, dest === 'fossegren' ? { autoDiscover: 'fossegren' } : {});
+    }
   });
 
   canvas.addEventListener('mouseleave',()=>{mapHov=null;tooltip.classList.remove('show');});
