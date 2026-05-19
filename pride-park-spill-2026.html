@@ -11646,12 +11646,12 @@ body.access-text-scaled #accessibility-menu .audio-credits {
       <button class="a11y-close" type="button" data-a11y-close><span data-i18n="a11y-close">Lukk</span></button>
       <section class="access-menu-section">
         <span id="access-menu-sound">Lydspor</span>
-        <div id="playlist-control" aria-label="Eira playlist player">
+        <div id="playlist-control" aria-label="Forest Voice playlist player">
           <button id="playlist-prev" class="playlist-button" type="button" aria-label="Forrige lydspor" data-i18n-aria-label="playlist-prev-label">&lt;&lt;</button>
           <button id="playlist-toggle" class="playlist-button" type="button" aria-label="Spill spilleliste" data-i18n-aria-label="playlist-toggle-label">&gt;</button>
           <div class="playlist-meta">
             <span id="playlist-label" class="playlist-label">SPILLELISTE</span>
-            <span id="playlist-track" class="playlist-track">Eiras lydspor</span>
+            <span id="playlist-track" class="playlist-track">Skogens lydspor</span>
             <div class="audio-meta">
               <span class="audio-status" data-audio-status>Paused</span>
               <strong data-audio-title></strong>
@@ -11874,7 +11874,7 @@ const TRANSLATIONS = {
   'hotspot-nokken': { no: 'Bor i Langedammen.', en: 'Lives in Langedammen.' },
   'hotspot-draugen': { no: 'Stiger opp fra Langedammen i mørket.', en: 'Rises from Langedammen in the dark.' },
   'hotspot-mare': { no: 'Hviler ved fontenen. Klikk for å møte henne.', en: 'Rests by the fountain. Click to meet her.' },
-  'hotspot-minipride': { no: 'Familieområde. Røyk/rusfritt. Eira er her!', en: 'Family area. Smoke/drug-free. Eira is here!' },
+  'hotspot-minipride': { no: 'Familieområde. Røyk/rusfritt. Skogens stemme er her!', en: 'Family area. Smoke/drug-free. The Forest Voice is here!' },
   'hotspot-scene': { no: 'Konserter daglig 14-20. Åpningskonsert 4. juni.', en: 'Concerts daily 14-20. Opening concert June 4.' },
   'hotspot-scene2': { no: 'Scene 2 med eget program. Sørsiden av parken.', en: 'Stage 2 with its own program. South side of the park.' },
   'hotspot-bar': { no: 'To barer ved Fontplassen. 18+ etter 21:00.', en: 'Two bars at Fontplassen. 18+ after 21:00.' },
@@ -16012,7 +16012,8 @@ const PASSAGES = {
   <span class="p-tag">4-6 JUNE 2026 &nbsp;/&nbsp; MAIN STAGE, NYGÅRDSPARKEN</span>
   <h1 class="p-title"><span class="creature-col">Main Stage</span></h1>
   <div class="p-body">
-    <p>The Main Stage is the loud heart of Pride Park. Concerts, drag, DJs, parade energy and late-night park pulse gather here.</p>
+    <p class="em">Fossegrimen played these mountains before the stage existed.</p>
+    <p>The Main Stage is the loud heart of Pride Park. Here old strings meet new speakers; here the forest comes to dance. Concerts, drag, DJs, parade energy and late-night park pulse gather here — all in the shadow of something older.</p>
     ${mainStageProgrammeHTML('en')}
   </div>
   <div class="choices">
@@ -16025,7 +16026,8 @@ const PASSAGES = {
   <span class="p-tag">4.-6. JUNI 2026 &nbsp;/&nbsp; HOVEDSCENE, NYGÅRDSPARKEN</span>
   <h1 class="p-title"><span class="creature-col">Hovedscene</span></h1>
   <div class="p-body">
-    <p>Hovedscene er det bankende hjertet i Pride Park. Konserter, drag, DJs, paradeenergi og sen parkpuls samles her.</p>
+    <p class="em">Fossegrimen spilte disse fjellene lenge før scenen fantes.</p>
+    <p>Hovedscene er det bankende hjertet i Pride Park. Her møtes gamle strenger og nye høyttalere; her kommer skogen for å danse. Konserter, drag, DJs, paradeenergi og sen parkpuls samles her — alt i skyggen av noe eldre.</p>
     ${mainStageProgrammeHTML('no')}
   </div>
   <div class="choices">
@@ -16264,9 +16266,10 @@ const PASSAGES = {
   <h1 class="p-title"><span class="creature-col">Pride House</span></h1>
   <div class="p-body">
     <img id="ph-photo" src="" alt="Pride House - Det Akademiske Kvarter" style="width:100%;border-radius:8px;display:none;object-fit:cover;max-height:240px;margin-bottom:1rem;" onload="this.style.display='block'"><!-- INSERT PRIDE HOUSE PHOTO: set src="data:image/jpeg;base64,..." -->
+    <p class="em">The forest keeps its secrets for a thousand years. Pride House does not.</p>
     <div class="forest-voice-wrap">
       <div class="eira-name">THE FOREST VOICE</div>
-      <p class="eira-text">"Pride House is where the brain meets the heart. Debates, lectures, workshops and cultural expressions. And free entry until 21:00! If you're under 18, you can fill out the parent form."</p>
+      <p class="eira-text">"Huldra came into the open because she got tired of being beautiful and silent. Draugen rose because the names deserved to be spoken. Pride House is where we do the same — in the light, with our full names. Free entry until 21:00. Under 18? Fill out the guardian form at bergenpride.no."</p>
     </div>
     <p>Pride House is Bergen's political arena during Pride week. Arranged at The Academic Quarter (Kvarteret) from May 30 to June 2, 2026, before Pride Park opens in Nygårdsparken on June 4.</p>
     <p class="lore">"Politics without culture is empty. Culture without politics is blind. Pride House is where the two meet."</p>
@@ -16312,9 +16315,10 @@ const PASSAGES = {
   <h1 class="p-title"><span class="creature-col">Pride House</span></h1>
   <div class="p-body">
     <img id="ph-photo" src="" alt="Pride House - Det Akademiske Kvarter" style="width:100%;border-radius:8px;display:none;object-fit:cover;max-height:240px;margin-bottom:1rem;" onload="this.style.display='block'"><!-- SETT INN PRIDE HOUSE BILDE: src="data:image/jpeg;base64,..." -->
+    <p class="em">Skogen beholder hemmelighetene sine i tusen år. Pride House gjør ikke det.</p>
     <div class="forest-voice-wrap">
       <div class="eira-name">SKOGENS STEMME</div>
-      <p class="eira-text">«Pride House er der hjernen møter hjertet. Debatter, foredrag, workshops og kulturuttrykk. Og gratis inngang til 21:00! Er du under 18, kan du fylle ut skjema for foresatte.»</p>
+      <p class="eira-text">«Huldra kom ut i det åpne fordi hun ble lei av å være vakker og stille. Draugen steg opp fordi navnene fortjente å bli sagt. Pride House er der vi gjør det samme — i lyset, med fulle navn. Gratis inngang til 21:00. Under 18? Fyll ut skjema for foresatte på bergenpride.no.»</p>
     </div>
     <p>Pride House er Bergens politiske arena under Pride-uken. Arrangert på Det Akademiske Kvarter (Kvarteret) 30. mai til 2. juni 2026, før Pride Park åpner i Nygårdsparken 4. juni.</p>
     <p class="lore">«Politikk uten kultur er tom. Kultur uten politikk er blind. Pride House er der de to møtes.»</p>
@@ -16410,7 +16414,7 @@ const PASSAGES = {
     <div class="info-grid">
       <div class="info-card"><div class="info-label">OPENING HOURS</div><div class="info-val">Thursday-Friday: 14:00-18:00<br>Saturday: 14:00-17:00<br>Sunday: 13:00-17:00</div></div>
       <div class="info-card"><div class="info-label">AGE GROUP</div><div class="info-val">All children accompanied by an adult. Changing room available. Wheelchair accessible.</div></div>
-      <div class="info-card"><div class="info-label">ACTIVITIES</div><div class="info-val">Face painting, balloon animals, storytelling with Eira, creative workshop</div></div>
+      <div class="info-card"><div class="info-label">ACTIVITIES</div><div class="info-val">Face painting, balloon animals, storytelling with the Forest Voice, creative workshop</div></div>
       <div class="info-card"><div class="info-label">CONTACT</div><div class="info-val">post@bergenpride.no<br>@bergen.minipride</div></div>
     </div>
     ${miniPrideParentInfoHTML('en')}
@@ -16478,7 +16482,7 @@ const PASSAGES = {
     <div class="info-grid">
       <div class="info-card"><div class="info-label">ÅPNINGSTIDER</div><div class="info-val">Torsdag-fredag: 14:00-18:00<br>Lørdag: 14:00-17:00<br>Søndag: 13:00-17:00</div></div>
       <div class="info-card"><div class="info-label">ALDERSGRUPPE</div><div class="info-val">Alle barn i følge med voksen. Stellerom tilgjengelig. Rullestolvennlig.</div></div>
-      <div class="info-card"><div class="info-label">AKTIVITETER</div><div class="info-val">Ansiktsmaling, ballongdyr, historiefortelling med Eira, kreativ workshop</div></div>
+      <div class="info-card"><div class="info-label">AKTIVITETER</div><div class="info-val">Ansiktsmaling, ballongdyr, historiefortelling med Skogens Stemme, kreativ workshop</div></div>
       <div class="info-card"><div class="info-label">KONTAKT</div><div class="info-val">post@bergenpride.no<br>@bergen.minipride</div></div>
     </div>
     ${miniPrideParentInfoHTML('no')}
@@ -16501,6 +16505,7 @@ const PASSAGES = {
   <span class="p-tag">JUNE 6, 2026 &nbsp;/&nbsp; BERGEN</span>
   <h1 class="p-title">The Parade to <span class="creature-col">Nygårdsparken</span></h1>
   <div class="p-body">
+    <p class="em">Bergen has been walked before. By hands that left no record. By voices the mountain did not return. Today you add yours.</p>
     <p>The Bergen Pride parade is one of Vestland's largest demonstrations. It is a marking of visibility, resistance and celebration at once. Since the Stonewall riots in 1969, Pride parades have spread to thousands of cities worldwide.</p>
     <div class="programme parade-programme">
       <div class="prog-row">
@@ -16526,7 +16531,7 @@ const PASSAGES = {
     </div>
     <p class="lore">"Bryggen → Torget → Strandkaien → Strandgaten → Christian Michelsens gate → Markeveien → Veiten → Engen → Magnus Barfots gate → Øysteins gate → Sydnesplassen → Langes gate → Olaf Ryes vei → Parkveien → Nygårdsparken"</p>
     <p>Individuals do not need to register. Organizations and groups must register at bergenpride.no/parade.</p>
-    <p class="history">Bergen Pride was established in 2003. The Norwegian Penal Code § 213, which criminalized homosexuality, was repealed in 1972. For over 50 years since, the queer movement in Bergen has gone from hidden meetings to a parade through the city's heart. Vehicles stop in Hans Holmboes gate for unloading passengers.</p>
+    <p class="history">Bergen Pride was established in 2003. The Norwegian Penal Code § 213, which criminalized homosexuality, was repealed in 1972. For over 50 years since, the queer movement in Bergen has gone from hidden meetings to a parade through the city's heart. The six beings of the park walk with you today. Some in plain sight. Some only you can see. Vehicles stop in Hans Holmboes gate for unloading passengers.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
@@ -16537,6 +16542,7 @@ const PASSAGES = {
   <span class="p-tag">6. JUNI 2026 &nbsp;/&nbsp; BERGEN</span>
   <h1 class="p-title">Paraden til <span class="creature-col">Nygårdsparken</span></h1>
   <div class="p-body">
+    <p class="em">Bergen har blitt gått før. Av hender som ikke etterlot seg spor. Av stemmer fjellet ikke ga tilbake. I dag legger du din til.</p>
     <p>Bergen Pride-paraden er en av Vestlands største demonstrasjoner. Den er en markering av synlighet, motstand og feiring på én gang. Siden Stonewall-opptøyene i 1969 har Pride-parader spredd seg til tusenvis av byer verden over.</p>
     <div class="programme parade-programme">
       <div class="prog-row">
@@ -16562,7 +16568,7 @@ const PASSAGES = {
     </div>
     <p class="lore">"Bryggen → Torget → Strandkaien → Strandgaten → Christian Michelsens gate → Markeveien → Veiten → Engen → Magnus Barfots gate → Øysteins gate → Sydnesplassen → Langes gate → Olaf Ryes vei → Parkveien → Nygårdsparken"</p>
     <p>Enkeltpersoner trenger ikke å registrere seg. Organisasjoner og grupper må registrere seg på bergenpride.no/parade.</p>
-    <p class="history">Bergen Pride ble etablert i 2003. Den norske Straffeloven § 213, som kriminaliserte homofili, ble opphevet i 1972. I over 50 år siden har skeiv bevegelse i Bergen gått fra skjulte møter til en parade gjennom byens hjerte. Kjøretøy stopper i Hans Holmboes gate for av- og påstigning.</p>
+    <p class="history">Bergen Pride ble etablert i 2003. Den norske Straffeloven § 213, som kriminaliserte homofili, ble opphevet i 1972. I over 50 år siden har skeiv bevegelse i Bergen gått fra skjulte møter til en parade gjennom byens hjerte. De seks vesene i parken går med deg i dag. Noen i åpent lys. Noen bare du kan se. Kjøretøy stopper i Hans Holmboes gate for av- og påstigning.</p>
   </div>
   <div class="choices">
     <button class="choice gold-choice" data-go="map"><span class="arr">→</span>${t('back-to-map')}</button>
