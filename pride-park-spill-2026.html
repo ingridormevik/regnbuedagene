@@ -4995,6 +4995,26 @@ body::after{
   background: linear-gradient(180deg, rgba(8,30,42,0.95), rgba(6,18,26,0.92));
 }
 
+/* Locked features — åpner under Pride */
+.locked-pride-feature {
+  opacity: 0.52;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  filter: grayscale(0.45) saturate(0.7);
+  position: relative;
+}
+.locked-pride-feature .lock-badge {
+  display: inline-block;
+  font-size: 0.75em;
+  letter-spacing: 0.22em;
+  color: rgba(255,200,220,0.88);
+  margin-top: 4px;
+  font-family: 'Cinzel', serif;
+  font-style: normal;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
 .ph-programme-head,
 .mp-programme-head,
 .stage-programme-head {
@@ -15753,7 +15773,7 @@ function miniPrideUnicornPreviewHTML(lang = LANG.current) {
         <p>${beat.text}</p>
       </article>`).join('')}
     </div>
-    <a class="mini-pride-prototype-link" href="mini-pride-unicorn.html">${isEn ? 'Open Glimmer Trail' : 'Åpne Glimmerstien'}</a>
+    <span class="mini-pride-prototype-link locked-pride-feature" aria-disabled="true">${isEn ? 'Glimmer Trail' : 'Glimmerstien'}<br><span class="lock-badge">${isEn ? '✦ Opens during Bergen Pride ❤' : '✦ Åpner under Pride ❤'}</span></span>
   </section>`;
 }
 
@@ -15934,7 +15954,7 @@ const PASSAGES = {
       <button class="choice back" data-go="map"><span class="arr">←</span>${t('back-to-map')}</button>
       <a class="choice cdn-action-link" href="https://open.spotify.com/show/0wu2LStxmC2rT8xTSC5ld4" target="_blank" rel="noreferrer">Off Center / Spotify ↗</a>
       <a class="choice cdn-action-link" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" rel="noreferrer">Visit CDN website ↗</a>
-      <a class="choice gold-choice cdn-action-link" href="cdn-learning-lab.html">Open Learning Lab →</a>
+      <span class="choice gold-choice cdn-action-link locked-pride-feature" aria-disabled="true">Learning Lab<br><span class="lock-badge">✦ Opens during Bergen Pride ❤</span></span>
     </div>
   </div>
 </section>
@@ -15970,7 +15990,7 @@ const PASSAGES = {
       <button class="choice back" data-go="map"><span class="arr">←</span>${t('back-to-map')}</button>
       <a class="choice cdn-action-link" href="https://open.spotify.com/show/0wu2LStxmC2rT8xTSC5ld4" target="_blank" rel="noreferrer">Off Center / Spotify ↗</a>
       <a class="choice cdn-action-link" href="https://www4.uib.no/en/research/research-centres/center-for-digital-narrative" target="_blank" rel="noreferrer">Besøk CDN-nettstedet ↗</a>
-      <a class="choice gold-choice cdn-action-link" href="cdn-learning-lab.html">Åpne Learning Lab →</a>
+      <span class="choice gold-choice cdn-action-link locked-pride-feature" aria-disabled="true">Learning Lab<br><span class="lock-badge">✦ Åpner under Pride ❤</span></span>
     </div>
   </div>
 </section>
