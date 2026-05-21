@@ -60,7 +60,7 @@ img,svg,video,canvas{max-width:100%;}
 
 /* CANVAS LAYERS */
 #c-bg,#c-aurora-shader,#c-mount,#c-fjord,#c-fog,#c-fog-2,#c-forest,#c-wisps{
-  position:fixed;inset:0;pointer-events:none;z-index:0;
+  position:fixed;inset:0;pointer-events:none;z-index:0;will-change:transform;
 }
 #veil{
   position:fixed;inset:0;z-index:7;pointer-events:none;
@@ -11650,6 +11650,12 @@ body.access-text-scaled #accessibility-menu .audio-credits {
     max-height: none !important;
   }
 }
+#perf-panel{position:fixed;bottom:12px;right:12px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-family:monospace;font-size:11px;color:rgba(255,255,255,0.45);pointer-events:none;line-height:1.4;}
+#perf-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;align-self:flex-end;transition:background 0.5s;}
+#perf-toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);z-index:9991;background:rgba(0,0,8,0.85);border:1px solid rgba(255,180,80,0.3);color:rgba(255,180,80,0.9);font-family:'EB Garamond',serif;font-size:14px;padding:10px 18px;border-radius:4px;opacity:0;transition:opacity 0.4s;pointer-events:none;text-align:center;max-width:320px;white-space:nowrap;}
+.perf-toast-show{opacity:1!important;}
+body.gfx-reduced #scroll{backdrop-filter:none;-webkit-backdrop-filter:none;}
+body.gfx-reduced .choice{backdrop-filter:none;-webkit-backdrop-filter:none;}
 </style>
 </head>
 <body>
@@ -11708,7 +11714,7 @@ body.access-text-scaled #accessibility-menu .audio-credits {
     // Only update CSS vars on visualViewport resize, NOT --app-h.
     // Updating --app-h on every toolbar show/hide shrinks the layout in a loop.
     window.visualViewport.addEventListener('resize',setRealViewportVars);
-    window.visualViewport.addEventListener('scroll',setRealViewportVars);
+    window.visualViewport.addEventListener('scroll',setRealViewportVars,{passive:true});
   }
 })();</script>
 
@@ -11842,6 +11848,8 @@ body.access-text-scaled #accessibility-menu .audio-credits {
 
 
 <div id="cursor"></div>
+<div id="perf-panel"><div id="perf-dot"></div><div id="perf-fps">-- fps</div><div id="perf-mem">-- RAM</div></div>
+<div id="perf-toast"></div>
 <canvas id="c-bg"></canvas>
 <canvas id="c-aurora-shader"></canvas>
 <canvas id="c-mount"></canvas>
@@ -18032,7 +18040,7 @@ const CID = ['c-bg','c-mount','c-fjord','c-fog','c-weather','c-forest','c-wisps'
 const CV = {};
 CID.forEach(id => { const el = document.getElementById(id); CV[id] = {el, cx: el.getContext('2d', { willReadFrequently: false })}; });
 const gfxDpr=()=>Math.min(devicePixelRatio||1,window.innerWidth<800?1.2:1.5);
-function csz(id,w,h){const dpr=gfxDpr();const{el}=CV[id];el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=w+'px';el.style.height=h+'px';}
+function csz(id,w,h){const dpr=gfxDpr()*(gfxConfig?.dprScale??1.0);const{el}=CV[id];el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);el.style.width=w+'px';el.style.height=h+'px';}
 function resizeAll(){const w=CW(),h=CH();CID.forEach(id=>csz(id,w,h));initFrst();initFg();initWsp();_cSky=null;}
 window.addEventListener('resize',resizeAll);
 let ambT=0;
@@ -18115,17 +18123,71 @@ const skyPts=bldSky(WW,HH);cx.beginPath();cx.moveTo(0,HH);skyPts.forEach(([px,py
 let fjT=0;
 function rFj(){const{el,cx}=CV['c-fjord'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();fjT+=0.003+ae*0.004;const fy=HH*0.71;const wg=cx.createLinearGradient(0,fy,0,HH);wg.addColorStop(0,'rgba(0,2,10,0.92)');wg.addColorStop(1,'rgba(0,1,6,1)');cx.fillStyle=wg;cx.fillRect(0,fy,WW,HH-fy);for(let w=0;w<3;w++){const wY=fy+w*(HH-fy)*0.08;const amp=1.5+w*0.5+ae*2;cx.beginPath();cx.moveTo(0,wY);for(let x=0;x<=WW;x+=10)cx.lineTo(x,wY+Math.sin(x*0.004+fjT*(0.4+w*0.12))*amp);cx.lineTo(WW,wY+amp*2);cx.lineTo(0,wY+amp*2);cx.closePath();cx.fillStyle=`rgba(255,180,80,${(0.035-w*0.006)+ae*0.025})`;cx.fill();}cx.restore();}
 let fgB=[];
-function initFg(){fgB=[];for(let i=0;i<14;i++)fgB.push({x:Math.random()*CW(),y:CH()*(0.38+Math.random()*0.45),r:180+Math.random()*140,vx:(Math.random()-0.5)*0.12,vy:(Math.random()-0.5)*0.03,a:0.022+Math.random()*0.020,ph:Math.random()*TAU,layer:i<8?0:1});}
+function initFg(){fgB=[];const n=gfxConfig.fogCount;for(let i=0;i<n;i++)fgB.push({x:Math.random()*CW(),y:CH()*(0.38+Math.random()*0.45),r:180+Math.random()*140,vx:(Math.random()-0.5)*0.12,vy:(Math.random()-0.5)*0.03,a:0.022+Math.random()*0.020,ph:Math.random()*TAU,layer:i<Math.floor(n*0.57)?0:1});}
 function rFog(){const{el,cx}=CV['c-fog'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();fgB.forEach(f=>{const spd=(f.layer===0?0.3:0.65)*(ae*0.3+0.04);f.x+=f.vx*spd;f.y+=f.vy*spd;f.ph+=0.0004+ae*0.001;if(f.x<-f.r)f.x=WW+f.r;if(f.x>WW+f.r)f.x=-f.r;const a=Math.max(0,f.a*(f.layer===0?1.4:0.9)*(1+0.05*Math.sin(f.ph))*(0.4+ae*0.7));const r2=f.r*(1+ae*0.1);const g2=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,r2);g2.addColorStop(0,`rgba(20,10,40,${a})`);g2.addColorStop(1,'transparent');cx.fillStyle=g2;cx.beginPath();cx.ellipse(f.x,f.y,r2,r2*0.5,0,0,TAU);cx.fill();});cx.restore();}
 let trs=[];
-function initFrst(){trs=[];const n=5+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const x=(i/(n-1))*CW()+(Math.random()-0.5)*CW()*0.08;trs.push({x,y:CH(),h:CH()*(0.22+Math.random()*0.22),trunk:4+Math.random()*6,depth:6+Math.floor(Math.random()*2),spread:0.5+Math.random()*0.4,sway:0,swayV:0,seed:Math.random()*1000});}}
+function initFrst(){trs=[];const n=5+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const x=(i/(n-1))*CW()+(Math.random()-0.5)*CW()*0.08;trs.push({x,y:CH(),h:CH()*(0.22+Math.random()*0.22),trunk:4+Math.random()*6,depth:gfxConfig.treeDepth,spread:0.5+Math.random()*0.4,sway:0,swayV:0,seed:Math.random()*1000});}}
 function dBr(cx,x,y,angle,len,width,depth,sway,en,tr){if(depth===0||len<1.5)return;const ex=x+Math.cos(angle+sway)*len,ey=y+Math.sin(angle+sway)*len;const glow=depth<3?en:0;cx.beginPath();cx.moveTo(x,y);cx.lineTo(ex,ey);cx.strokeStyle=`rgba(${8+glow*60},${12+glow*30},${16+glow*90},${0.45+glow*0.4})`;cx.lineWidth=width;cx.stroke();const sr=0.8+Math.sin(tr.seed+depth)*0.1;dBr(cx,ex,ey,angle-tr.spread*0.7+sway*0.3,len*sr,width*0.65,depth-1,sway*0.8,en,tr);dBr(cx,ex,ey,angle+tr.spread*0.6+sway*0.2,len*sr*0.9,width*0.6,depth-1,sway*0.8,en,tr);}
 function rFrst(){const{el,cx}=CV['c-forest'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE(),t=performance.now()*0.001;trs.forEach(tr=>{tr.swayV+=(-tr.sway*0.01+Math.sin(t*0.4+tr.seed)*0.0003);tr.swayV*=0.94;tr.sway+=tr.swayV;dBr(cx,tr.x,tr.y,-Math.PI/2,tr.h,tr.trunk,tr.depth,tr.sway*(0.5+ae*0.5),ae*0.35,tr);});cx.restore();}
 let wsps=[];
 function initWsp(){wsps=[];for(let i=0;i<8;i++)wsps.push({x:Math.random()*CW(),y:CH()*(0.38+Math.random()*0.42),vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.25,r:2+Math.random()*3.5,a:0.22+Math.random()*0.3,ph:Math.random()*TAU,phSpd:0.01+Math.random()*0.018,speed:0.3+Math.random()*0.45});}
 function rWsp(){const{el,cx}=CV['c-wisps'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clearRect(0,0,el.width,el.height);cx.save();cx.scale(dpr,dpr);const ae=ambE();wsps.forEach(w=>{w.ph+=w.phSpd*(1+ae*1.5);w.vx+=(Math.random()-0.5)*0.03+Math.sin(w.ph*0.7)*0.015;w.vy+=(Math.random()-0.5)*0.02-0.006+Math.cos(w.ph*0.5)*0.008;w.vx*=0.97;w.vy*=0.97;w.x+=w.vx*w.speed;w.y+=w.vy*w.speed;if(w.x<-20)w.x=WW+20;if(w.x>WW+20)w.x=-20;if(w.y<HH*0.2)w.vy=Math.abs(w.vy);if(w.y>HH*0.9)w.vy=-Math.abs(w.vy);const a=w.a*(0.35+0.3*Math.sin(w.ph)+ae*0.3);const r=w.r*(1+ae*0.2);const wg=cx.createRadialGradient(w.x,w.y,0,w.x,w.y,r*5);wg.addColorStop(0,`rgba(255,200,100,${a*0.4})`);wg.addColorStop(1,'transparent');cx.fillStyle=wg;cx.fillRect(w.x-r*5,w.y-r*5,r*10,r*10);cx.beginPath();cx.arc(w.x,w.y,r,0,TAU);cx.fillStyle=`rgba(255,255,255,${a*0.75})`;cx.shadowBlur=r*4;cx.shadowColor='rgba(255,200,100,0.8)';cx.fill();cx.shadowBlur=0;});cx.restore();}
+// --- PERFORMANCE SYSTEM ---
+const gfxConfig={tier:'high',mainFrameMs:33,auroraOff:false,wispsOff:false,fogScale:1.0,weatherOff:false,dprScale:1.0,treeDepth:7,fogCount:14};
+const perfMon=(()=>{
+  let frames=0,lastFpsUpdate=0,fpsHistory=[],fps=60;
+  function update(ts){
+    frames++;
+    if(ts-lastFpsUpdate>=1000){
+      fps=Math.round(frames*1000/(ts-lastFpsUpdate));
+      frames=0;lastFpsUpdate=ts;
+      fpsHistory.push(fps);
+      if(fpsHistory.length>5)fpsHistory.shift();
+      _checkTier();_updateUI();
+    }
+  }
+  function getMemPct(){if(performance.memory)return performance.memory.usedJSHeapSize/performance.memory.jsHeapSizeLimit;return null;}
+  function _avg(){return fpsHistory.length?fpsHistory.reduce((a,b)=>a+b,0)/fpsHistory.length:60;}
+  function _checkTier(){
+    if(fpsHistory.length<3)return;
+    const avg=_avg(),mem=getMemPct();
+    const newTier=(avg<20||(mem&&mem>0.80))?'low':(avg<30||(mem&&mem>0.65))?'medium':'high';
+    if(newTier!==gfxConfig.tier)_applyTier(newTier);
+  }
+  function _applyTier(tier){
+    gfxConfig.tier=tier;
+    if(tier==='low'){gfxConfig.mainFrameMs=33;gfxConfig.auroraOff=true;gfxConfig.wispsOff=true;gfxConfig.fogScale=0.25;gfxConfig.weatherOff=true;gfxConfig.dprScale=0.5;gfxConfig.treeDepth=4;gfxConfig.fogCount=4;}
+    else if(tier==='medium'){gfxConfig.mainFrameMs=33;gfxConfig.auroraOff=true;gfxConfig.wispsOff=false;gfxConfig.fogScale=0.5;gfxConfig.weatherOff=false;gfxConfig.dprScale=0.75;gfxConfig.treeDepth=5;gfxConfig.fogCount=8;}
+    else{gfxConfig.mainFrameMs=33;gfxConfig.auroraOff=false;gfxConfig.wispsOff=false;gfxConfig.fogScale=1.0;gfxConfig.weatherOff=false;gfxConfig.dprScale=1.0;gfxConfig.treeDepth=7;gfxConfig.fogCount=14;}
+    document.body.classList.toggle('gfx-reduced',tier!=='high');
+    setTimeout(resizeAll,0);
+    if(tier!=='high')_showToast(tier);
+  }
+  function _updateUI(){
+    const fEl=document.getElementById('perf-fps'),mEl=document.getElementById('perf-mem'),dEl=document.getElementById('perf-dot');
+    if(!fEl)return;
+    fEl.textContent=fps+' fps';
+    const mem=getMemPct();
+    mEl.textContent=mem!==null?Math.round(mem*100)+'% RAM':'';
+    dEl.style.background=gfxConfig.tier==='high'?'#4ade80':gfxConfig.tier==='medium'?'#facc15':'#f87171';
+  }
+  function _showToast(tier){
+    const t=document.getElementById('perf-toast');if(!t)return;
+    t.textContent=tier==='low'?'Grafikk redusert til lavt nivå — enheten er under press':'Grafikk redusert for bedre ytelse på denne enheten';
+    t.classList.add('perf-toast-show');
+    setTimeout(()=>t.classList.remove('perf-toast-show'),4500);
+  }
+  return{update,getMemPct,getFps:()=>fps};
+})();
+(function detectDeviceTier(){
+  const isMobile=/Mobi|Android/i.test(navigator.userAgent);
+  const cores=navigator.hardwareConcurrency||4;
+  const mem=navigator.deviceMemory;
+  if((isMobile&&cores<=4)||(mem&&mem<=2)){gfxConfig.tier='medium';gfxConfig.mainFrameMs=33;gfxConfig.auroraOff=true;gfxConfig.fogScale=0.5;gfxConfig.dprScale=0.75;document.body.classList.add('gfx-reduced');}
+})();
+// --- END PERFORMANCE SYSTEM ---
 let _mainFrame=0;
-function mainLoop(ts=0){if(ts-_mainFrame>=33){ambT+=0.024;rBg();rMt();rFj();rFog();rFrst();rWsp();_mainFrame=ts;}requestAnimationFrame(mainLoop);}
+function mainLoop(ts=0){if(ts-_mainFrame>=gfxConfig.mainFrameMs){perfMon.update(ts);ambT+=0.024;rBg();rMt();rFj();if(gfxConfig.fogScale>0)rFog();rFrst();if(!gfxConfig.wispsOff)rWsp();_mainFrame=ts;}requestAnimationFrame(mainLoop);}
 resizeAll();
 setTimeout(()=>requestAnimationFrame(mainLoop),60);
 
@@ -19170,6 +19232,11 @@ function auroraLoop(ts=0) {
     return;
   }
   auroraLastFrame = ts;
+  if (gfxConfig.auroraOff) {
+    if (auroraCtx && auroraCanvas) auroraCtx.clearRect(0,0,auroraCanvas.width,auroraCanvas.height);
+    requestAnimationFrame(auroraLoop);
+    return;
+  }
   if (auroraCtx && auroraCanvas) {
     const dpr = Math.min(devicePixelRatio || 1, window.innerWidth < 800 ? 1.2 : 1.4);
     const W = auroraCanvas.width / dpr, H = auroraCanvas.height / dpr;
@@ -20459,6 +20526,7 @@ document.addEventListener('passage-change', function(event) {
 
   function weatherLoop(now) {
     requestAnimationFrame(weatherLoop);
+    if (gfxConfig.weatherOff) { lastTime = now; return; }
     const dt = Math.min(now - lastTime, 64);
     lastTime = now;
 
