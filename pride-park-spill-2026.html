@@ -12596,8 +12596,8 @@ function updateTerrainToggleUI() {
         ? 'Reduced motion is active, so terrain visuals are paused.'
         : 'Redusert bevegelse er aktiv, så terrengvisningen er pauset.'))
     : (LANG.current === 'en'
-      ? 'Adds depth to the map without changing the rules.'
-      : 'Gir kartet dybde uten å endre spillreglene.');
+      ? 'Reveals creatures hidden across the map.'
+      : 'Avdekker vesener skjult i kartet.');
   const help = document.querySelector('[data-terrain-help]');
   if (help) {
     help.textContent = blocked
@@ -16070,7 +16070,7 @@ const PASSAGES = {
         <button class="map-terrain-toggle" type="button" data-terrain-toggle aria-pressed="${terrainModeActive() ? 'true' : 'false'}">${LANG.current === 'en' ? 'Scan for creatures' : 'Scan etter vesnene'}</button>
         <span data-terrain-help>${terrainMotionBlocked()
           ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
-          : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.')}</span>
+          : (LANG.current === 'en' ? 'Reveals creatures hidden across the map.' : 'Avdekker vesener skjult i kartet.')}</span>
       </div>
       <div id="map-canvas-wrap" class="info-game-map map-stage map-shell">
         <canvas id="map-canvas"></canvas>
