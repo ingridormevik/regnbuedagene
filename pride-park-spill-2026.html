@@ -18135,7 +18135,7 @@ function rWsp(){const{el,cx}=CV['c-wisps'],dpr=gfxDpr(),WW=CW(),HH=CH();cx.clear
 // --- PERFORMANCE SYSTEM ---
 const gfxConfig={tier:'high',mainFrameMs:33,auroraOff:false,wispsOff:false,fogScale:1.0,weatherOff:false,dprScale:1.0,treeDepth:7,fogCount:14};
 const perfMon=(()=>{
-  let frames=0,lastFpsUpdate=0,fpsHistory=[],fps=60;
+  let frames=0,lastFpsUpdate=0,fpsHistory=[],fps=60,lastTierChange=0;
   function update(ts){
     frames++;
     if(ts-lastFpsUpdate>=1000){
@@ -18150,9 +18150,15 @@ const perfMon=(()=>{
   function _avg(){return fpsHistory.length?fpsHistory.reduce((a,b)=>a+b,0)/fpsHistory.length:60;}
   function _checkTier(){
     if(fpsHistory.length<3)return;
-    const avg=_avg(),mem=getMemPct();
-    const newTier=(avg<20||(mem&&mem>0.80))?'low':(avg<30||(mem&&mem>0.65))?'medium':'high';
-    if(newTier!==gfxConfig.tier)_applyTier(newTier);
+    const avg=_avg(),mem=getMemPct(),now=performance.now();
+    const memHigh=mem&&mem>0.80,memMed=mem&&mem>0.65;
+    // Hysterese: ned ved <26fps, opp KUN ved >=35fps — eliminerer flapping i 26-34fps-båndet
+    const newTier=(avg<20||memHigh)?'low':(avg<26||memMed)?'medium':(avg>=35)?'high':gfxConfig.tier;
+    if(newTier===gfxConfig.tier)return;
+    const isDown=(newTier==='low'&&gfxConfig.tier!=='low')||(newTier==='medium'&&gfxConfig.tier==='high');
+    if(now-lastTierChange<(isDown?8000:25000))return;
+    lastTierChange=now;
+    _applyTier(newTier);
   }
   function _applyTier(tier){
     gfxConfig.tier=tier;
@@ -18160,7 +18166,7 @@ const perfMon=(()=>{
     else if(tier==='medium'){gfxConfig.mainFrameMs=33;gfxConfig.auroraOff=true;gfxConfig.wispsOff=false;gfxConfig.fogScale=0.5;gfxConfig.weatherOff=false;gfxConfig.dprScale=0.75;gfxConfig.treeDepth=5;gfxConfig.fogCount=8;}
     else{gfxConfig.mainFrameMs=33;gfxConfig.auroraOff=false;gfxConfig.wispsOff=false;gfxConfig.fogScale=1.0;gfxConfig.weatherOff=false;gfxConfig.dprScale=1.0;gfxConfig.treeDepth=7;gfxConfig.fogCount=14;}
     document.body.classList.toggle('gfx-reduced',tier!=='high');
-    setTimeout(resizeAll,0);
+    (function(){const w=CW(),h=CH();CID.forEach(id=>csz(id,w,h));_cSky=null;})();
     if(tier!=='high')_showToast(tier);
   }
   function _updateUI(){
@@ -21015,6 +21021,7 @@ for(let i=0;i<(window.innerWidth < 800 ? 12 : 18);i++){
 
 let lastNetworkFrame = 0;
 function draw(ts=0){
+  if(!canvas||!canvas.isConnected)return;
   if(ts-lastNetworkFrame<50){
     requestAnimationFrame(draw);
     return;
@@ -21097,6 +21104,7 @@ vy:0.1+Math.random()*0.2
 
 let lastDustFrame = 0;
 function drawDust(ts=0){
+if(!dust||!dust.isConnected)return;
 if(ts-lastDustFrame<50){
 requestAnimationFrame(drawDust);
 return;
