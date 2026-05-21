@@ -12586,7 +12586,7 @@ function updateTerrainToggleUI() {
   toggle.classList.toggle('is-requested', requested);
   toggle.classList.toggle('is-blocked', blocked && requested);
   toggle.disabled = false;
-  toggle.textContent = LANG.current === 'en' ? 'Terrain mode' : 'Terrengmodus';
+  toggle.textContent = LANG.current === 'en' ? 'Scan for creatures' : 'Scan etter vesnene';
   toggle.title = blocked
     ? (requested
       ? (LANG.current === 'en'
@@ -16067,7 +16067,7 @@ const PASSAGES = {
         return route ? (LANG.current === 'en' ? route.en : route.no) : (LANG.current==='en'?'Tap a hotspot, or use the creature scan below.':'Trykk på en hotspot, eller bruk vesenscanen under.');
       })()}</div>
       <div class="map-terrain-control">
-        <button class="map-terrain-toggle" type="button" data-terrain-toggle aria-pressed="${terrainModeActive() ? 'true' : 'false'}">${LANG.current === 'en' ? 'Listen to the creatures' : 'Lytt til vesnene'}</button>
+        <button class="map-terrain-toggle" type="button" data-terrain-toggle aria-pressed="${terrainModeActive() ? 'true' : 'false'}">${LANG.current === 'en' ? 'Scan for creatures' : 'Scan etter vesnene'}</button>
         <span data-terrain-help>${terrainMotionBlocked()
           ? (LANG.current === 'en' ? 'Reduced motion is active.' : 'Redusert bevegelse er aktiv.')
           : (LANG.current === 'en' ? 'Adds depth to the map without changing the rules.' : 'Gir kartet dybde uten å endre spillreglene.')}</span>
