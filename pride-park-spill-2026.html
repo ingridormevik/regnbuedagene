@@ -19357,9 +19357,7 @@ initAmbientLifeLayer();
 const _origMarkFound = markFound;
 markFound = function(c) {
   if (!TRACKED_CREATURES.includes(c) || state.found[c]) return;
-  const origin = getCreatureAwakeningOrigin(c);
   _origMarkFound(c);
-  spawnCreatureAwakening(c, { origin });
   showLegendary(c);
   ritualFeedback(document.getElementById('scroll') || document.body, foundCount());
   if (c === 'draugen') draugenDiscoveryFeedback(document.getElementById('scroll') || document.body);
@@ -19420,7 +19418,10 @@ function handleCreatureQrDeepLink() {
   }
   if (!creature || !TRACKED_CREATURES.includes(creature)) return false;
   const alreadyFound = !!state.found[creature];
-  if (!alreadyFound) markFound(creature);
+  if (!alreadyFound) {
+    markFound(creature);
+    spawnCreatureAwakening(creature, { origin: getCreatureAwakeningOrigin(creature) });
+  }
   saveDiscoveredCreatures();
   updateProgress();
   syncDiscoveredCreatureDom();
@@ -19445,7 +19446,10 @@ window.addEventListener('message', function(e) {
   const creature = normalizeCreatureQrId(raw);
   if (!creature || !TRACKED_CREATURES.includes(creature)) return;
   const alreadyFound = !!state.found[creature];
-  if (!alreadyFound) markFound(creature);
+  if (!alreadyFound) {
+    markFound(creature);
+    spawnCreatureAwakening(creature, { origin: getCreatureAwakeningOrigin(creature) });
+  }
   saveDiscoveredCreatures();
   updateProgress();
   syncDiscoveredCreatureDom();
