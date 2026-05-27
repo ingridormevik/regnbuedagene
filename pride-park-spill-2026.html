@@ -18,6 +18,7 @@
 <title>Pride Park 2026 - The Mythic Forest</title>
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<script>(function(){var v=new URLSearchParams(location.search).get('vesen');if(!v)return;document.querySelectorAll('link[rel=preload][as=image]').forEach(function(l){if(l.href.indexOf(v)>-1)l.setAttribute('fetchpriority','high');});})();</script>
 <link rel="preload" href="assets/huldra.png" as="image">
 <link rel="preload" href="assets/nokken.png" as="image">
 <link rel="preload" href="assets/fossegrimen.png" as="image">
@@ -25,6 +26,7 @@
 <link rel="preload" href="assets/bergtrollet.png" as="image">
 <link rel="preload" href="assets/mare.png" as="image">
 <style>
+body.qr-loading #scroll{opacity:0!important;transition:none!important;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
   --bg:#00000a;
@@ -15917,8 +15919,8 @@ function creatureRevealScene(id) {
       <img src="${scene.img}" alt="${scene.nameText}" loading="lazy" width="280" height="320" />
     </div>
     <div class="creature-reveal-copy">
-      <div class="creature-reveal-state">${fragmentLabel}</div>
-      <div class="creature-reveal-kicker">${labels.unlocked}</div>
+      <div class="creature-reveal-state">${id === 'mare' ? (isEn ? 'BODY CLASSIFICATION FAILED' : 'KLASSIFISERING FEILET') : fragmentLabel}</div>
+      <div class="creature-reveal-kicker">${id === 'mare' ? (isEn ? 'REGISTRATION FAILED' : 'REGISTRERING FEILET') : labels.unlocked}</div>
       <div class="creature-reveal-title">${scene.nameHtml}</div>
       <p class="creature-hook">${LANG.current==='en'?scene.hookEn:scene.hookNo}</p>
       <p class="creature-reveal-sub">${isEn ? scene.en : scene.no}</p>
@@ -16948,8 +16950,8 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Nøkken lytter under vannet. I norsk folketro lokker han dem som våger seg for nær. I denne skogen vokter han et minne om skjulte møter. Frem til 1972 var seksuelle handlinger mellom menn straffbart i Norge under straffelovens §213, og parker som Byparken i Bergen var dokumenterte rom for diskré liv. Nøkken bærer disse stillhetene videre. <em>(Skeivt arkiv, UiB)</em></p>
-        <p class="history">Paragraf 213 i den norske straffeloven gjorde sex mellom menn ulovlig fra 1902 til 1972. I sytti år var kjærligheten kriminell. Nygårdsvannet ligger der det ligger. Sentralt, åpent, men omgitt av trær. Om natten var det mørkt nok. Mennene som møttes her hadde ikke andre steder å gå. De møttes ikke fordi parken var romantisk. De møttes fordi den var den eneste muligheten.</p>
+        <p class="creature-lede">Nøkken er begjæret og risikoen. Da kjærlighet mellom menn var ulovlig, var møtene hemmelige — i parker, på utesteder, i private rom og i byens mellomrom — med fare for politi, utpressing og avsløring. Frem til 1972 var seksuelle handlinger mellom menn straffbart etter straffelovens §213. Å følge lyden var å følge lengselen når den var farlig. <em>(Skeivt arkiv, UiB)</em></p>
+        <p class="history">Ikke stol på hvert speilbilde: dobbeltlivet, masken utad og begjæret innad. Nøkken handler ikke om å bli reddet eller fordømt, men om hva du velger å følge.</p>
         <p>Nøkken så dem. Han har sett alle som har kommet hit, hver natt i hundre år. Han har aldri sagt et ord til noen.</p>
         <p>I 1972 ble paragrafen opphevet. Vannet er fortsatt det samme vannet.</p>
       </div>
@@ -17001,10 +17003,10 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Huldra speider mellom trærne. Hun skjuler halen under stakken og bærer skogens stillhet i kroppen. Hennes skjul er ikke svik. Det er overlevelse. Norsk transhistorie er full av slike skjul, av skjær mellom å vise og å beskytte. Huldra peker tilbake til alle de halene som ble pakket bort i en tid da kjønn ikke fikk være sitt eget. <em>(Kristiansen 2008; Jordåen 2010)</em></p>
+        <p class="creature-lede">Huldra holder spørsmålet om synlighet. Skapet var ikke bare skam, det var også overlevelse: å gå skjult, å passe inn, å lese kodene andre sendte. Synlighet er ikke alltid trygghet. Å bli avslørt mot sin vilje kunne koste jobb, familie og frihet. <em>(Kristiansen 2008; Jordåen 2010)</em></p>
         <p class="history">Transpersoner i Norge fikk juridisk anerkjennelse av kjønn uten kirurgi først i 2016. Før det måtte du steriliseres for å bli den du var. Tenk på det. Du måtte gi opp én ting for å få lov til å være en annen.</p>
-        <p>Bergen har hatt skeive kvinner og transpersoner som har brukt Nygårdsparken siden 1970-tallet. De møttes her fordi de kunne være seg selv her. De gikk hjem og var noen andre.</p>
-        <p>Huldra forsto det. Hun har forstått det hele tiden. Forskjellen er at i parken nå, denne uken i juni, trenger ingen å skjule halen.</p>
+        <p>Huldra minner om at kamuflasje også kan være omsorg, og at det å velge når og for hvem man er synlig, er en form for makt. Skogen beskytter det ikke alle skal få eie.</p>
+        <p>Forskjellen er at i parken nå, denne uken i juni, trenger ingen å skjule halen.</p>
       </div>
     `,
     park: (kit) => LANG.current === 'en' ? `
@@ -17054,10 +17056,10 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Fossegrimen spiller for den som lytter. Han bytter sanger mot blod og brennevin, men aldri mot regler. I denne skogen er han kunstneren som har vandret i skeive miljøer i over hundre år, fra hemmelige sammenkomster til klubber som Fincken. Tonen hans bærer det som aldri fikk skrives ned. <em>(Skeivopedia; Skeivt arkiv, UiB)</em></p>
+        <p class="creature-lede">Skeiv historie er også en historie om lyd, scene og natteliv som fristed. Da loven og klinikken sa nei, var dansegulvet, koret og festivalen stedet du kunne høre til. Fra 1990-tallet ble Skeive filmer et viktig rom for skeive fortellinger på lerretet, og scenene i byene, også her i Bergen, ble steder der kroppen fikk lov til å være hel. <em>(Skeivopedia; Skeivt arkiv, UiB)</em></p>
         <p>Musikk har alltid vært et rom hvor skeive kunne være. Cabaret. Drag. Visesang. Korsang. Når ord ikke gikk, gikk tonen. Når man ikke fikk lov å si «jeg elsker ham», kunne man synge det, og ingen kunne ta deg.</p>
         <p class="history">I Bergen finnes det en linje fra Grieg til scenen i dag. Fra Den Nationale Scene til Fincken. Fra korsalene til Pride Park. Det er den samme linjen. Den har bare vært skjult under andre navn.</p>
-        <p>Fossegrimen lærte aldri bort til de største. Han lærte bort til dem som trengte det mest.</p>
+        <p>Fossegrimen er ånden for å finne tilhørighet gjennom rytme. Han spiller ikke for å underholde, men for å åpne noe.</p>
       </div>
     `,
     park: (kit) => LANG.current === 'en' ? `
@@ -17105,10 +17107,10 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Draugen stiger fra dypet. Han er den glemte sjømannen, det navnet ingen sa høyt. I denne skogen bærer han AIDS-krisens tap, alle de unge mennene Norge mistet på 1980-tallet. Karen-Christine Friele kjempet for at de skulle få navn igjen. Draugen bærer dem videre. <em>(Karen-Christine Friele-arkivet, Skeivt arkiv)</em></p>
+        <p class="creature-lede">Draugen er minnet og de tapte. Aidskrisen tok en hel generasjon, og navn holdt på å forsvinne fra historien. I 1988 slo Høyesterett fast i Henki-dommen at hivstatus ikke var oppsigelsesgrunn, og i 1990 ble en forening for hivpositive stiftet. Karen-Christine Friele kjempet for at de skulle få navn igjen. <em>(Karen-Christine Friele-arkivet, Skeivt arkiv)</em></p>
         <p class="history">Aidsepidemen rammet Bergen på 1980- og 90-tallet. Menn døde. De var unge. Mange av dem hadde ikke fortalt familien sin hvem de var, og familien tok dem hjem og begravet dem under et navn som ikke var hele dem. Noen ble ikke begravet i det hele tatt. Andre tok hånd om det.</p>
         <p>Vi vet ikke alle navnene. Det er det som er saken.</p>
-        <p>Draugen er for dem. Ikke som spøkelse. Som påminnelse. Den parken du står i nå, er parken de gikk i. Den er deres også, fortsatt.</p>
+        <p>Draugen bærer plikten til å huske. Den parken du står i nå, er parken de gikk i. Den er deres også, fortsatt.</p>
       </div>
     `,
     park: (kit) => LANG.current === 'en' ? `
@@ -17158,8 +17160,8 @@ nokken: {
       </div>
     ` : `
       <div class="p-body">
-        <p class="creature-lede">Bergtrollet sover i fjellet. Det har sett alt og glemt lite. I denne skogen er det fellesskapets eldste vitne. Det husker den dagen i november 1970 da Kenneth Brophy delte ut løpesedler i Byparken og stiftet Bergens avdeling av DNF-48. Bergtrollet bærer både årene som var og årene som kommer. <em>(Skeivt arkiv, UiB; Halsos 2001)</em></p>
-        <p class="history">Den første norske skeive organiseringen var DF-48, Den Norske Forening 48, som ble Det Norske Forbundet av 1948 (DNF-48). I Vestland lever denne historien videre i dag gjennom FRI Vestland. Det betyr at det har vært skeiv organisering i denne byen i over femti år.</p>
+        <p class="creature-lede">Bergtrollet er de som sto imot. Det lange, seige arbeidet bak hver rettighet: Det Norske Forbundet av 1948 fra 1950, avkriminaliseringen i 1972, og at Norge i 1981 ga homofile og lesbiske et særskilt strafferettslig vern mot hatefulle ytringer. Bergtrollet bærer forfedrene og formødrene som ikke flyttet seg, så andre kunne finnes. <em>(NIM; Skeivt arkiv, UiB; Halsos 2001)</em></p>
+        <p class="history">Den første norske skeive organiseringen var Det Norske Forbundet av 1948 (DNF-48). I Vestland lever denne historien videre i dag gjennom FRI Vestland. Det betyr at det har vært skeiv organisering i denne byen i over femti år.</p>
         <p>Det betyr også at det finnes skeive bergensere som husker da det var ulovlig. Som husker det første prideparadet i Norge. Som husker da aids kom. Som husker da de fikk gifte seg. De er fortsatt her. Mange av dem skal være i parken den helgen.</p>
         <p>Bergtrollet har sett alt. Det husker fra før. Hvis du vil vite noe, spør de eldste i parken. De er trollets folk.</p>
       </div>
@@ -17212,10 +17214,9 @@ TAB_CONTENT.mare = {
     </div>
   ` : `
     <div class="p-body">
-      <p class="creature-lede">Mare rir i drømmer. Hun setter seg på brystet om natten og legger en vekt mellom deg og det du ikke vil huske. Skeiv historie ligger i kroppen før den ligger i bok. Mare er hukommelsen som bor i muskelen, redselen som ikke gikk vekk da loven ble endret. <em>(Ahmed 2006; Muñoz 1999)</em></p>
-      <p>Kroppen om natten er et annet land. Det er der du ikke kan kontrollere hva du drømmer, hva du lengter etter, hva som kommer opp fra der du har holdt det nede. For skeive mennesker i generasjoner var natten det eneste stedet de var seg selv. Det eneste stedet som ble tatt fra dem av skam og frykt.</p>
-      <p class="history">Mare er den natten. Ikke som straff. Som sannhet. Den kroppen du sover i vet mer enn du har lov til å vite om dagen.</p>
-      <p>I 1972 ble paragrafen opphevet. Men kroppen husker lenger enn loven.</p>
+      <p class="creature-lede">Mare er tyngden av å bli sett på og lest feil. I Norge ble homofili først avdiagnostisert av Norsk Psykiatrisk Forening i 1977, før Sosialdepartementet fjernet homofili som sykdomsdiagnose i 1982. Sex mellom menn var straffbart etter straffelovens paragraf 213 frem til 1972. Lenge ble skeive og trans kropper forsøkt forklart, kurert og rettet opp. <em>(Ahmed 2006; Muñoz 1999)</em></p>
+      <p class="history">1. januar 2024 trådte forbudet mot konverteringsterapi i kraft i Norge. Men kampen er ikke over. Transpersoners rettigheter, trygghet og tilgang til verdig helsehjelp er fortsatt under press.</p>
+      <p>Maren her er arkivet, loven og journalen som la seg over kroppen og kalte den avvik. Men hun er også motstanden: i det du møter blikket direkte, mister det makt.</p>
     </div>
   `,
   park: (kit) => LANG.current === 'en' ? `
@@ -19412,7 +19413,9 @@ function handleCreatureQrDeepLink() {
   updateProgress();
   syncDiscoveredCreatureDom();
   clearCreatureQrParameter();
-  setTimeout(() => go(creature), alreadyFound ? 120 : 520);
+  document.body.classList.add('qr-loading');
+  const qrDelay = window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 250 : 900;
+  setTimeout(() => { document.body.classList.remove('qr-loading'); go(creature); }, qrDelay);
   return true;
 }
 
