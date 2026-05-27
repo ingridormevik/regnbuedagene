@@ -19395,6 +19395,12 @@ function clearCreatureQrParameter() {
   try {
     const url = new URL(window.location.href);
     ['vesen', 'creature', 'being'].forEach(key => url.searchParams.delete(key));
+    if (url.hash) {
+      const hashParams = new URLSearchParams(url.hash.replace(/^#/, ''));
+      ['vesen', 'creature', 'being'].forEach(key => hashParams.delete(key));
+      const remaining = hashParams.toString();
+      url.hash = remaining ? remaining : '';
+    }
     const next = `${url.pathname}${url.search}${url.hash}`;
     window.history.replaceState({}, document.title, next || url.pathname);
   } catch (e) {}
@@ -19404,7 +19410,11 @@ function handleCreatureQrDeepLink() {
   let creature = null;
   try {
     const params = new URLSearchParams(window.location.search);
-    creature = normalizeCreatureQrId(params.get('vesen') || params.get('creature') || params.get('being'));
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    creature = normalizeCreatureQrId(
+      params.get('vesen') || params.get('creature') || params.get('being') ||
+      hashParams.get('vesen') || hashParams.get('creature') || hashParams.get('being')
+    );
   } catch (e) {
     creature = null;
   }
